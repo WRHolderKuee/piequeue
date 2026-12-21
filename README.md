@@ -54,6 +54,7 @@ cargo run --release --bin piequeue-client -- --seed 42 --rd 8 --fov 110 --jar pa
 - [`docs/horizon_arch_spec.md`](docs/horizon_arch_spec.md) — Horizon-inspired crate layout, performance techniques, 1.16.1 `client.jar` asset inventory, and ARM64 notes
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — Dependency DAG, data flow, differential verification, and asset policy
 - [`CHANGELOG.md`](CHANGELOG.md) — Project milestones and release notes
+- [`AGENTS.md`](AGENTS.md) & [`docs/handoffs/README.md`](docs/handoffs/README.md) — Agent entry guide, per-crate handoffs, honest gaps, and vanilla 1.16.1 QC loop
 
 ## Project Origin & Agent Context (How This Started)
 
