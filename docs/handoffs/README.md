@@ -14,7 +14,7 @@ Concise, honest handoff notes from every worker that built PieQueue (`2026-12-21
 | **Performance Audit** (read-only) | [`perf-auditor.md`](perf-auditor.md) | — | Release benchmarks on Snapdragon X Plus + P0/P1/P2 roadmap |
 | **Research Specs** (`docs/*.md`) | [`research-specs.md`](research-specs.md) | `391becc` | Exact 1.16.1, SeedQueue, and Horizon architecture specs |
 | **Toolchain, Git & CI/Hygiene** | [`toolchain.md`](toolchain.md) | `391becc`–`79ba6f5` | ARM64 Rust 1.100.1 + LLVM-MinGW 23.1.8 + MinGit + `gh` + GitHub remote |
-| **QA & Visual Verification** | `qa-verifier.md` *(pending v2 screenshots)* | — | v1 caught DX12/overlay/camera/tint bugs (all fixed in `79ba6f5`); v2 sign-off pending |
+| **QA & Visual Verification** | [`qa-verifier.md`](qa-verifier.md) | `79ba6f5` | **PASS** — 60 fps DX12 Adreno X1-45, 0 stderr, all v1 bugs verified fixed + 4 QC polish items logged |
 
 ## Release Handoff Rule
 

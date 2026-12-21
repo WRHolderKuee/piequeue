@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Verified & Documented
+- **v2 live DX12 visual sign-off (`79ba6f5`)** on Windows 11 ARM64 (`Qualcomm(R) Adreno(TM) X1-45 GPU`): `piequeue-client.exe --seed 42 --rd 6 --fov 110 --dx12` runs at **60 fps (16.71 ms)** (`169 loaded | 82 drawn | 87 culled | 248,602 tris`, `391.00 MB WS`, exit 0, zero stderr); `piequeue.exe --tab wall` (`384.30 MB WS`, 1,094 sps, 8 workers) and `--tab matrix` (`383.89 MB WS`, 1,074 sps) verified clean in pixels. Full workspace: **0 warnings**, **16/16 tests**, **16,177/16,177** exact 1.16.1 oracle assertions.
+- **Agent handoffs & QC guide**: added `AGENTS.md` and `docs/handoffs/` (`README.md`, `mc116-core.md`, `scanner-core.md`, `client-core.md`, `app-ui.md`, `diff-verifier.md`, `perf-auditor.md`, `research-specs.md`, `toolchain.md`, `qa-verifier.md`) including honest vanilla 1.16.1 gaps and the Horizon-style Wandering QC loop.
+
 ### Fixed & Improved
 - **QA fixes & polish (`piequeue-client`, `mc116`, `piequeue-app`)**:
   - Requested DX12 `max_texture_array_layers` (up to `min(adapter_max, 2048)`) and `max_texture_dimension_2d` (up to 8192) so the 695-layer `Texture2DArray` uploads cleanly (`crates/client/src/engine.rs`).
