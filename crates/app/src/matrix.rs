@@ -10,7 +10,7 @@ use egui::{
     Stroke, StrokeKind, Ui, Vec2,
 };
 use scanner::{
-    column_value, AppSettings, ColumnId, FilterMode, FilterPreset, ScanResult, SeedFilter,
+    column_value, AppSettings, ColumnId, FilterMode, ScanResult, SeedFilter,
     SeedSummary, COLUMNS,
 };
 
@@ -99,7 +99,7 @@ pub fn show_matrix(
                     .inner_margin(Margin::same(10)),
             )
             .show(ui, |ui| {
-                let insp_action = show_inspector(ui, sel, settings, state, &filter.preset);
+                let insp_action = show_inspector(ui, sel, settings, state);
                 if !matches!(insp_action, MatrixAction::None) {
                     action = insp_action;
                 }
@@ -114,38 +114,49 @@ pub fn show_matrix(
                 .inner_margin(Margin::symmetric(10, 6)),
         )
         .show(ui, |ui| {
-            // Row 1: ZRSG/ZSG Filter Presets
+            // Row 1: Individual variable filters (click to cycle Any -> REQ -> EXC)
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(4.0, 4.0);
-                ui.label(RichText::new("PRESETS").size(10.0).strong().color(TEXT_MUTED));
-                for &preset in FilterPreset::ALL {
-                    if preset == FilterPreset::Custom {
-                        continue;
-                    }
-                    let active = filter.preset == preset;
-                    let fill = if active { EMERALD_DARK } else { BG_STONE };
-                    let stroke = if active {
-                        Stroke::new(1.0, EMERALD)
-                    } else {
-                        Stroke::new(1.0, BORDER_SUBTLE)
+                ui.label(RichText::new("VARS").size(10.0).strong().color(TEXT_MUTED));
+                for def in &COLUMNS {
+                    let mode = filter.get(def.id);
+                    let (fill, stroke, text_col, prefix) = match mode {
+                        FilterMode::Any => (
+                            BG_STONE,
+                            Stroke::new(1.0, BORDER_SUBTLE),
+                            TEXT_MUTED,
+                            "",
+                        ),
+                        FilterMode::Require => (
+                            EMERALD_DARK,
+                            Stroke::new(1.0, EMERALD),
+                            EMERALD_BRIGHT,
+                            "+",
+                        ),
+                        FilterMode::Exclude => (
+                            RED_DARK,
+                            Stroke::new(1.0, RED_EXCLUDE),
+                            Color32::from_rgb(252, 165, 165),
+                            "−",
+                        ),
                     };
-                    let color = if active { EMERALD_BRIGHT } else { TEXT_PRIMARY };
+                    let label = format!("{}{}", prefix, def.short_header);
                     if ui
                         .add(
-                            egui::Button::new(RichText::new(preset.label()).size(11.0).color(color))
+                            egui::Button::new(RichText::new(label).size(10.5).strong().color(text_col))
                                 .fill(fill)
                                 .stroke(stroke)
                                 .corner_radius(CornerRadius::same(2)),
                         )
-                        .on_hover_text(preset.description())
+                        .on_hover_text(format!(
+                            "{}\n{}\nClick to cycle: Any → Require (+) → Exclude (−)",
+                            def.full_label, def.tooltip
+                        ))
                         .clicked()
                     {
-                        filter.apply_preset(preset);
+                        filter.cycle(def.id);
                         action = MatrixAction::FilterChanged;
                     }
-                }
-                if filter.preset == FilterPreset::Custom {
-                    ui.label(RichText::new("● Custom").size(11.0).color(GOLD_LOCK));
                 }
             });
 
@@ -251,7 +262,7 @@ pub fn show_matrix(
                         state.selected_seed = Some(row.seed);
                         action = MatrixAction::SendToWall(SeedSummary::from_report(
                             &row.report,
-                            filter.preset.label(),
+                            "",
                         ));
                     }
 
@@ -520,7 +531,6 @@ fn show_inspector(
     sel: &ScanResult,
     settings: &AppSettings,
     state: &mut MatrixViewState,
-    preset: &FilterPreset,
 ) -> MatrixAction {
     let mut action = MatrixAction::None;
     let r = &sel.report;
@@ -605,10 +615,10 @@ fn show_inspector(
                     )
                     .clicked()
                 {
-                    action = MatrixAction::SendToWall(SeedSummary::from_report(r, preset.label()));
+                    action = MatrixAction::SendToWall(SeedSummary::from_report(r, ""));
                 }
                 if ui.button(RichText::new("Add to Bank").size(11.0)).clicked() {
-                    action = MatrixAction::AddToBank(SeedSummary::from_report(r, preset.label()));
+                    action = MatrixAction::AddToBank(SeedSummary::from_report(r, ""));
                 }
                 if ui.button(RichText::new("Copy Seed").size(11.0)).clicked() {
                     action = MatrixAction::CopySeed(sel.seed);
@@ -748,16 +758,15 @@ fn show_inspector(
                     let dist = (dx * dx + dz * dz).sqrt();
                     ui.label(
                         RichText::new(format!(
-                            "• {:?} @ ({}, {}) — {:.0}m{}",
+                            "• {:?} @ ({}, {}) — {:.0}m",
                             s.kind,
                             s.block_x,
                             s.block_z,
-                            dist,
-                            if s.likely_blacksmith { " [BS]" } else { "" }
+                            dist
                         ))
                         .monospace()
                         .size(10.0)
-                        .color(if s.likely_blacksmith { EMERALD_BRIGHT } else { TEXT_PRIMARY }),
+                        .color(TEXT_PRIMARY),
                     );
                 }
             }

@@ -100,7 +100,7 @@ mod tests {
         }
 
         let mut f = SeedFilter::from_preset(FilterPreset::TwoRdBlacksmithNoTundraIgloo);
-        let good = ColumnId::Furnace.bit() | ColumnId::LikelyBlacksmith.bit();
+        let good = ColumnId::Furnace.bit();
         let tundra = good | ColumnId::TundraVillage.bit();
         let igloo = good | ColumnId::Igloo.bit();
         assert!(f.matches_bits(good));

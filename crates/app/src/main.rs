@@ -100,7 +100,7 @@ impl PieQueueApp {
         }
         // Populate initial Wall tiles so Screen 2 immediately displays real 1.16.1 Dual Previews!
         for r in rows.iter().take(queue.grid_size()) {
-            let sum = SeedSummary::from_report(&r.report, filter.preset.label());
+            let sum = SeedSummary::from_report(&r.report, "");
             queue.push_to_wall(sum, true, settings.wall.main_fill_order, 8);
         }
 
@@ -193,7 +193,7 @@ impl PieQueueApp {
             }
             let r = &self.rows[idx];
             if !self.queue.has_seed(r.seed) {
-                let sum = SeedSummary::from_report(&r.report, self.filter.preset.label());
+                let sum = SeedSummary::from_report(&r.report, "");
                 self.queue
                     .push_to_wall(sum, true, self.settings.wall.main_fill_order, max_prep);
                 added += 1;
@@ -435,7 +435,7 @@ impl eframe::App for PieQueueApp {
                         let mut pushed = 0usize;
                         for idx in order.into_iter().take(n) {
                             let r = &self.rows[idx];
-                            let sum = SeedSummary::from_report(&r.report, self.filter.preset.label());
+                            let sum = SeedSummary::from_report(&r.report, "");
                             self.queue.push_to_wall(sum, true, self.settings.wall.main_fill_order, n.max(4));
                             pushed += 1;
                         }

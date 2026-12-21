@@ -46,38 +46,36 @@ impl FilterMode {
     }
 }
 
-/// All 20 Seed Matrix columns tracked by PieQueue.
+/// All 19 Seed Matrix columns tracked by PieQueue (raw pie-chart & biome checks only).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u8)]
 pub enum ColumnId {
     Furnace = 0,
-    LikelyBlacksmith = 1,
-    Campfire = 2,
-    TundraVillage = 3,
-    TaigaVillage = 4,
-    SnowBiome = 5,
-    Igloo = 6,
-    ElderGuardian = 7,
-    Monument = 8,
-    BuriedTreasure = 9,
-    BeachBiome = 10,
-    ParticlesLavaOrCrying = 11,
-    LavaNearby = 12,
-    CryingObsidianNearby = 13,
-    RuinedPortal = 14,
-    ChestEntitySpike = 15,
-    Shipwreck = 16,
-    DesertPyramid = 17,
-    JungleTemple = 18,
-    PillagerOutpost = 19,
+    Campfire = 1,
+    TundraVillage = 2,
+    TaigaVillage = 3,
+    SnowBiome = 4,
+    Igloo = 5,
+    ElderGuardian = 6,
+    Monument = 7,
+    BuriedTreasure = 8,
+    BeachBiome = 9,
+    ParticlesLavaOrCrying = 10,
+    LavaNearby = 11,
+    CryingObsidianNearby = 12,
+    RuinedPortal = 13,
+    ChestEntitySpike = 14,
+    Shipwreck = 15,
+    DesertPyramid = 16,
+    JungleTemple = 17,
+    PillagerOutpost = 18,
 }
 
 impl ColumnId {
-    pub const COUNT: usize = 20;
+    pub const COUNT: usize = 19;
 
     pub const ALL: [Self; Self::COUNT] = [
         Self::Furnace,
-        Self::LikelyBlacksmith,
         Self::Campfire,
         Self::TundraVillage,
         Self::TaigaVillage,
@@ -142,18 +140,9 @@ pub const COLUMNS: [ColumnDef; ColumnId::COUNT] = [
         id: ColumnId::Furnace,
         short_header: "FUR",
         full_label: "Furnace",
-        tooltip: "Tickable furnace block entity spike within furnace RD (blacksmith/snowy house/igloo).",
+        tooltip: "Tickable furnace block entity spike within furnace RD (raw pie-chart check: has furnace or not).",
         is_biome_tag: false,
         active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::LikelyBlacksmith,
-        short_header: "BS",
-        full_label: "Likely Blacksmith",
-        tooltip: "Furnace spike consistent with plains/desert weaponsmith (not excluded by tundra/igloo).",
-        is_biome_tag: false,
-        active_rgb: [0, 230, 118],
         dim_rgb: GREEN_DIM,
     },
     ColumnDef {
@@ -351,12 +340,12 @@ impl FilterPreset {
     pub fn label(self) -> &'static str {
         match self {
             Self::AllSeeds => "All Seeds",
-            Self::TwoRdBlacksmithNoTundraIgloo => "2RD Blacksmith (no tundra/igloo)",
-            Self::BlacksmithMonument => "Blacksmith + Monument",
-            Self::BuriedTreasureBeach => "Buried Treasure (beach)",
-            Self::RuinedPortalLavaCrying => "Ruined Portal + Lava/Crying",
-            Self::VillageBlacksmith => "Village + Blacksmith",
-            Self::Custom => "Custom",
+            FilterPreset::TwoRdBlacksmithNoTundraIgloo => "2RD Furnace (no tundra/igloo)",
+            FilterPreset::BlacksmithMonument => "Furnace + Monument",
+            FilterPreset::BuriedTreasureBeach => "Buried Treasure (beach)",
+            FilterPreset::RuinedPortalLavaCrying => "Ruined Portal + Lava/Crying",
+            FilterPreset::VillageBlacksmith => "Furnace (no campfire)",
+            FilterPreset::Custom => "Custom",
         }
     }
 
@@ -364,10 +353,10 @@ impl FilterPreset {
         match self {
             Self::AllSeeds => "No filter rules applied — show every scanned seed.",
             Self::TwoRdBlacksmithNoTundraIgloo => {
-                "Require Furnace + Likely Blacksmith, exclude Snowy Tundra Village & Igloo."
+                "Require Furnace pie-chart spike, exclude Snowy Tundra Village & Igloo."
             }
             Self::BlacksmithMonument => {
-                "Require Likely Blacksmith + Ocean Monument / Elder Guardian."
+                "Require Furnace pie-chart spike + Ocean Monument / Elder Guardian."
             }
             Self::BuriedTreasureBeach => {
                 "Require Buried Treasure + Beach biome + Chest entity spike."
@@ -376,7 +365,7 @@ impl FilterPreset {
                 "Require Ruined Portal + Lava/Crying Obsidian particles."
             }
             Self::VillageBlacksmith => {
-                "Require Furnace + Likely Blacksmith (excludes campfire/taiga-only hits)."
+                "Require Furnace pie-chart spike (excludes campfire/taiga hits)."
             }
             Self::Custom => "User-customized per-column filter rules.",
         }
@@ -389,7 +378,6 @@ impl FilterPreset {
 pub struct SeedFilter {
     pub preset: FilterPreset,
     pub furnace: FilterMode,
-    pub likely_blacksmith: FilterMode,
     pub campfire: FilterMode,
     pub tundra_village: FilterMode,
     pub taiga_village: FilterMode,
@@ -423,7 +411,6 @@ impl SeedFilter {
         let mut f = Self {
             preset,
             furnace: FilterMode::Any,
-            likely_blacksmith: FilterMode::Any,
             campfire: FilterMode::Any,
             tundra_village: FilterMode::Any,
             taiga_village: FilterMode::Any,
@@ -449,12 +436,11 @@ impl SeedFilter {
             FilterPreset::AllSeeds => {}
             FilterPreset::TwoRdBlacksmithNoTundraIgloo => {
                 f.furnace = FilterMode::Require;
-                f.likely_blacksmith = FilterMode::Require;
                 f.tundra_village = FilterMode::Exclude;
                 f.igloo = FilterMode::Exclude;
             }
             FilterPreset::BlacksmithMonument => {
-                f.likely_blacksmith = FilterMode::Require;
+                f.furnace = FilterMode::Require;
                 f.monument = FilterMode::Require;
                 f.elder_guardian = FilterMode::Require;
             }
@@ -469,7 +455,6 @@ impl SeedFilter {
             }
             FilterPreset::VillageBlacksmith => {
                 f.furnace = FilterMode::Require;
-                f.likely_blacksmith = FilterMode::Require;
                 f.campfire = FilterMode::Exclude;
             }
             FilterPreset::Custom => {}
@@ -486,7 +471,6 @@ impl SeedFilter {
     pub fn get(&self, col: ColumnId) -> FilterMode {
         match col {
             ColumnId::Furnace => self.furnace,
-            ColumnId::LikelyBlacksmith => self.likely_blacksmith,
             ColumnId::Campfire => self.campfire,
             ColumnId::TundraVillage => self.tundra_village,
             ColumnId::TaigaVillage => self.taiga_village,
@@ -511,7 +495,6 @@ impl SeedFilter {
     pub fn set(&mut self, col: ColumnId, mode: FilterMode) {
         match col {
             ColumnId::Furnace => self.furnace = mode,
-            ColumnId::LikelyBlacksmith => self.likely_blacksmith = mode,
             ColumnId::Campfire => self.campfire = mode,
             ColumnId::TundraVillage => self.tundra_village = mode,
             ColumnId::TaigaVillage => self.taiga_village = mode,
@@ -572,7 +555,7 @@ impl SeedFilter {
                 .all(|&c| self.get(c) == other.get(c))
     }
 
-    /// Fast bitmask matching against compact 20-bit column feature flags.
+    /// Fast bitmask matching against compact 19-bit column feature flags.
     #[inline]
     pub fn matches_bits(&self, bits: u32) -> bool {
         let (req, exc) = self.masks();
@@ -619,7 +602,6 @@ pub fn column_value(report: &mc116::SeedReport, col: ColumnId) -> bool {
     let f = &report.features;
     match col {
         ColumnId::Furnace => f.furnace,
-        ColumnId::LikelyBlacksmith => f.likely_blacksmith,
         ColumnId::Campfire => f.campfire,
         ColumnId::TundraVillage => f.tundra_village,
         ColumnId::TaigaVillage => f.taiga_village,
@@ -641,16 +623,13 @@ pub fn column_value(report: &mc116::SeedReport, col: ColumnId) -> bool {
     }
 }
 
-/// Pack all 20 Seed Matrix column booleans from an `mc116::SeedReport` into a compact `u32`.
+/// Pack all 19 Seed Matrix column booleans from an `mc116::SeedReport` into a compact `u32`.
 #[inline]
 pub fn row_bits(report: &mc116::SeedReport) -> u32 {
     let f = &report.features;
     let mut bits = 0u32;
     if f.furnace {
         bits |= ColumnId::Furnace.bit();
-    }
-    if f.likely_blacksmith {
-        bits |= ColumnId::LikelyBlacksmith.bit();
     }
     if f.campfire {
         bits |= ColumnId::Campfire.bit();
@@ -722,7 +701,7 @@ pub const POSITIVE_FEATURE_MASK: u32 = {
     m
 };
 
-/// Count how many positive (green) features are set in a 20-bit row mask.
+/// Count how many positive (green) features are set in a 19-bit row mask.
 #[inline]
 pub fn count_positive_hits(bits: u32) -> u8 {
     (bits & POSITIVE_FEATURE_MASK).count_ones() as u8

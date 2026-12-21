@@ -107,7 +107,7 @@ pub fn box_color(col: ColumnId, present: bool) -> Color32 {
     }
 }
 
-/// Render a compact horizontal mini strip of all 20 feature boxes (used on Wall & Seed Bank).
+/// Render a compact horizontal mini strip of all feature boxes (used on Wall & Seed Bank).
 pub fn draw_feature_mini_strip(ui: &mut Ui, feature_bits: u32, box_size: f32, gap: f32) -> Response {
     let n = ColumnId::COUNT as f32;
     let total_w = n * box_size + (n - 1.0) * gap;

@@ -161,37 +161,6 @@ pub fn show_settings(
                 }
             }
 
-            ui.add_space(10.0);
-            ui.separator();
-
-            ui.label(RichText::new("QUICK PROFILES").size(9.5).strong().color(TEXT_MUTED));
-            if ui
-                .add(egui::Button::new("ZRSG Fast").min_size(Vec2::new(ui.available_width(), 24.0)))
-                .clicked()
-            {
-                settings.apply_zrsg_fast_preset();
-                action = SettingsAction::ApplyToScanner;
-            }
-            if ui
-                .add(
-                    egui::Button::new("2RD PieChart")
-                        .min_size(Vec2::new(ui.available_width(), 24.0)),
-                )
-                .clicked()
-            {
-                settings.apply_2rd_piechart_preset();
-                action = SettingsAction::ApplyToScanner;
-            }
-            if ui
-                .add(
-                    egui::Button::new("Chunkmap 90×90")
-                        .min_size(Vec2::new(ui.available_width(), 24.0)),
-                )
-                .clicked()
-            {
-                settings.apply_chunkmap_mode_preset();
-                action = SettingsAction::ApplyToScanner;
-            }
         });
 
     // Main Settings Content
