@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **GitHub remote**: wired `origin` to `https://github.com/WRHolderKuee/piequeue.git`.
 - **Open-source licensing & agent context**: added MIT `LICENSE` (explicitly excluding Mojang assets/source) and expanded `README.md` with full project origin, pie-chart logic, 4-screen UX, and bootstrap context.
 - **`crates/mc116` (`mc116`)**: implemented exact 1.16.1 core (`rng.rs`, `blocks.rs`, `biomes.rs`, `spawn.rs`, `structures.rs`, `piechart.rs`, `terrain.rs`, `tests/diff_oracle.rs`). Verified **16,177/16,177 exact oracle assertions** across 32 seeds, **101/101 block texture stems** against `minecraft-1.16.1-client-obf.jar`, and compact Horizon-style chunk storage (`<200 KiB`/chunk, ~160 seeds/sec single-threaded).
-- **Wave 2 in progress**: `crates/scanner`, `crates/client`, and `crates/app`.
+- **`crates/scanner` (`scanner`)**: implemented parallel SeedQueue engine, filters, and settings (`settings.rs` w/ all 9 SeedQueue categories & 14 keybinds, `filters.rs` w/ 20 columns & 7 ZRSG/ZSG presets, `engine.rs` w/ `rayon` + bounded channel & RAM cap eviction, `queue.rs` w/ wall/locked/preparing/bank/benchmark state). `cargo test -p scanner` passing (6/6, 0 warnings).
+- **Wave 2 in progress**: `crates/client` and `crates/app`.
 
 ## [0.1.0] - 2026-12-21
 
