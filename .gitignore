@@ -1,0 +1,26 @@
+# Rust build outputs
+/target
+**/*.rs.bk
+
+# Compiled binaries and debug symbols
+*.exe
+*.pdb
+*.dll
+*.class
+
+# Mojang assets & vanilla JARs (NEVER redistribute or commit)
+*.jar
+*.mcmeta
+*.mca
+
+# Local runtime state & caches
+settings.json
+seed_bank.json
+cache/
+
+# Reference clones / scratch directories
+_ref_*/
+
+# OS metadata
+.DS_Store
+Thumbs.db

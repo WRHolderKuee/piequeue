@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to PieQueue will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- **Wave 2 in progress**: parallel implementation of `crates/mc116`, `crates/scanner`, `crates/client`, and `crates/app`, plus JDK 21 differential oracle (`tests_diff/oracle_1_16_1.json` covering 32 seeds).
+
+## [0.1.0] - 2026-12-21
+
+### Added
+- **Research specifications** (`docs/`):
+  - `docs/mc_1_16_1_spec.md`: exact 1.16.1 RNG, `BiomeLayers` pipeline, spawn locator, NBT-verified structure counts, and F3 pie-chart profiler behavior.
+  - `docs/seedqueue_spec.md`: SeedQueue architecture, all 9 settings categories, all 14 keybinds, MCSR optimization mapping, and 4-screen UI/UX design spec.
+  - `docs/horizon_arch_spec.md`: Horizon-inspired crate layout, performance techniques, verified 1.16.1 `client.jar` asset inventory, and Windows ARM64 DX12-first guidance.
+- **Native Windows ARM64 toolchain & workspace**:
+  - Rust `1.100.1` (`stable-aarch64-pc-windows-gnullvm`) + portable `MartinStorsjo.LLVM-MinGW.UCRT 23.1.8` (`clang` + `ld.lld`).
+  - 4-crate Cargo workspace (`crates/mc116`, `crates/scanner`, `crates/client`, `crates/app`) with unified `[workspace.dependencies]` (`eframe`/`egui` `0.38.1`, `wgpu` `30.0.2`, `winit` `0.30.13`, `rayon` `1.12.0`, `glam` `0.34.3`, `zip` `9.10.0`, `image` `0.25.10`).
+  - Verified clean `cargo check --workspace` across all 4 crates with zero duplicate `wgpu`/`winit`/`egui` versions.
+- **Repository hygiene & docs**:
+  - Added `.gitignore` (excluding build artifacts, Mojang JARs/assets, local runtime state, and `_ref_*/`).
+  - Added `README.md`, `ARCHITECTURE.md`, and `CHANGELOG.md`.
