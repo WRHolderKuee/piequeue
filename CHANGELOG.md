@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Differential oracle** (`tests_diff/`): JDK 21 oracle (`OracleGen.java`, `oracle_1_16_1.json` for 32 seeds incl. 64-bit edge cases & spawn fallback, `verify_rust.py`) with 608 direct JAR bytecode assertions against `minecraft-1.16.1-client-yarn.jar`.
 - **GitHub remote**: wired `origin` to `https://github.com/WRHolderKuee/piequeue.git`.
 - **Open-source licensing & agent context**: added MIT `LICENSE` (explicitly excluding Mojang assets/source) and expanded `README.md` with full project origin, pie-chart logic, 4-screen UX, and bootstrap context.
-- **Wave 2 in progress**: parallel implementation of `crates/mc116`, `crates/scanner`, `crates/client`, and `crates/app`.
+- **`crates/mc116` (`mc116`)**: implemented exact 1.16.1 core (`rng.rs`, `blocks.rs`, `biomes.rs`, `spawn.rs`, `structures.rs`, `piechart.rs`, `terrain.rs`, `tests/diff_oracle.rs`). Verified **16,177/16,177 exact oracle assertions** across 32 seeds, **101/101 block texture stems** against `minecraft-1.16.1-client-obf.jar`, and compact Horizon-style chunk storage (`<200 KiB`/chunk, ~160 seeds/sec single-threaded).
+- **Wave 2 in progress**: `crates/scanner`, `crates/client`, and `crates/app`.
 
 ## [0.1.0] - 2026-12-21
 
