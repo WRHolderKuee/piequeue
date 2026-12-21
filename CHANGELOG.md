@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Differential oracle** (`tests_diff/`): JDK 21 oracle (`OracleGen.java`, `oracle_1_16_1.json` for 32 seeds incl. 64-bit edge cases & spawn fallback, `verify_rust.py`) with 608 direct JAR bytecode assertions against `minecraft-1.16.1-client-yarn.jar`.
 - **GitHub remote**: wired `origin` to `https://github.com/WRHolderKuee/piequeue.git`.
+- **Open-source licensing & agent context**: added MIT `LICENSE` (explicitly excluding Mojang assets/source) and expanded `README.md` with full project origin, pie-chart logic, 4-screen UX, and bootstrap context.
 - **Wave 2 in progress**: parallel implementation of `crates/mc116`, `crates/scanner`, `crates/client`, and `crates/app`.
 
 ## [0.1.0] - 2026-12-21
