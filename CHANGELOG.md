@@ -8,7 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **Wave 2 in progress**: parallel implementation of `crates/mc116`, `crates/scanner`, `crates/client`, and `crates/app`, plus JDK 21 differential oracle (`tests_diff/oracle_1_16_1.json` covering 32 seeds).
+- **Differential oracle** (`tests_diff/`): JDK 21 oracle (`OracleGen.java`, `oracle_1_16_1.json` for 32 seeds incl. 64-bit edge cases & spawn fallback, `verify_rust.py`) with 608 direct JAR bytecode assertions against `minecraft-1.16.1-client-yarn.jar`.
+- **GitHub remote**: wired `origin` to `https://github.com/WRHolderKuee/piequeue.git`.
+- **Wave 2 in progress**: parallel implementation of `crates/mc116`, `crates/scanner`, `crates/client`, and `crates/app`.
 
 ## [0.1.0] - 2026-12-21
 
