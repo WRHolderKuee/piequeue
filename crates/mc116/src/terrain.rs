@@ -234,24 +234,35 @@ impl Chunk {
             + self.sections.iter().map(ChunkSection::memory_bytes).sum::<usize>()
     }
 
-    /// Recompute heightmap and vertical skylight column pass (fast baseline).
+    /// Recompute heightmap and vertical skylight column pass (skips uniform Air sky sections).
     pub fn recompute_heightmap_and_sky_light(&mut self) {
+        let mut uniform_air_sky15 = [false; SECTION_COUNT];
+        for sy in 0..SECTION_COUNT {
+            uniform_air_sky15[sy] = self.sections[sy].uniform_block() == Some(BlockId::Air);
+        }
+
         for lz in 0..16 {
             for lx in 0..16 {
                 let mut sky = 15u8;
                 let mut top = 0u8;
                 let mut found_top = false;
-                for y in (0..CHUNK_HEIGHT).rev() {
-                    let b = self.sections[y >> 4].get_block(lx, y & 15, lz);
-                    if !found_top && b != BlockId::Air {
-                        top = y as u8;
-                        found_top = true;
+                for sy in (0..SECTION_COUNT).rev() {
+                    if uniform_air_sky15[sy] && sky == 15 {
+                        continue;
                     }
-                    self.sections[y >> 4].set_sky_light(lx, y & 15, lz, sky);
-                    if b.is_opaque() {
-                        sky = 0;
-                    } else if b == BlockId::Water || b.is_transparent() && b != BlockId::Air {
-                        sky = sky.saturating_sub(if b == BlockId::Water { 2 } else { 1 });
+                    let y_base = sy * 16;
+                    for ly in (0..16).rev() {
+                        let b = self.sections[sy].get_block(lx, ly, lz);
+                        if !found_top && b != BlockId::Air {
+                            top = (y_base + ly) as u8;
+                            found_top = true;
+                        }
+                        self.sections[sy].set_sky_light(lx, ly, lz, sky);
+                        if b.is_opaque() {
+                            sky = 0;
+                        } else if b == BlockId::Water || (b.is_transparent() && b != BlockId::Air) {
+                            sky = sky.saturating_sub(if b == BlockId::Water { 2 } else { 1 });
+                        }
                     }
                 }
                 self.heightmap[(lz << 4) | lx] = top;
@@ -375,15 +386,56 @@ impl WorldGen {
         let wx0 = cx * 16;
         let wz0 = cz * 16;
 
-        // Sample biomes & heights for the 16x16 column.
+        // Pre-sample the 1:4 biome quart halo once (~64 lookups instead of 2,304!).
+        let qx0 = (wx0 - 6) >> 2;
+        let qz0 = (wz0 - 6) >> 2;
+        let qx1 = (wx0 + 21) >> 2;
+        let qz1 = (wz0 + 21) >> 2;
+        let qw = (qx1 - qx0 + 1) as usize;
+        let qh = (qz1 - qz0 + 1) as usize;
+        let quart_biomes = self.biomes.sample_grid_quart(qx0, qz0, qw, qh);
+        let sample_cached = |wx: i32, wz: i32| -> BiomeId {
+            let iq_x = ((wx >> 2) - qx0) as usize;
+            let iq_z = ((wz >> 2) - qz0) as usize;
+            quart_biomes[iq_z * qw + iq_x]
+        };
+
+        // Sample biomes & heights for the 16x16 column using the cached quart halo.
         let mut heights = [SEA_LEVEL; 256];
         for lz in 0..16 {
             for lx in 0..16 {
                 let wx = wx0 + lx as i32;
                 let wz = wz0 + lz as i32;
-                let biome = self.biomes.sample_biome(wx, 63, wz);
+                let biome = sample_cached(wx, wz);
                 chunk.biomes[(lz << 4) | lx] = biome;
-                heights[(lz << 4) | lx] = self.surface_height_at(wx, wz);
+
+                let mut avg_base = 0.0f32;
+                let mut avg_var = 0.0f32;
+                let mut w_sum = 0.0f32;
+                for dz in -1..=1 {
+                    for dx in -1..=1 {
+                        let w = if dx == 0 && dz == 0 { 2.0 } else { 1.0 };
+                        let b = sample_cached(wx + dx * 6, wz + dz * 6);
+                        let (bh, bv) = biome_info(b)
+                            .map(|i| (i.base_height, i.height_variation))
+                            .unwrap_or((0.1, 0.1));
+                        avg_base += bh * w;
+                        avg_var += bv * w;
+                        w_sum += w;
+                    }
+                }
+                avg_base /= w_sum;
+                avg_var /= w_sum;
+
+                let n1 = val_noise(wx as f64 / 96.0, wz as f64 / 96.0, s.wrapping_add(11)) * 2.0 - 1.0;
+                let n2 = val_noise(wx as f64 / 36.0, wz as f64 / 36.0, s.wrapping_add(37)) * 2.0 - 1.0;
+                let n3 = val_noise(wx as f64 / 14.0, wz as f64 / 14.0, s.wrapping_add(73)) * 2.0 - 1.0;
+                let detail = n1 * 0.55 + n2 * 0.30 + n3 * 0.15;
+                let h = SEA_LEVEL as f64
+                    + 4.0
+                    + avg_base as f64 * 14.0
+                    + detail * (4.0 + avg_var as f64 * 22.0);
+                heights[(lz << 4) | lx] = h.round().clamp(18.0, 180.0) as i32;
             }
         }
 

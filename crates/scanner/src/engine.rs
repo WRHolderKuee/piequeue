@@ -187,8 +187,7 @@ impl ScannerEngine {
                     .map(|d| d.as_nanos() as u64)
                     .unwrap_or(0x9E37_79B9_7F4A_7C15);
 
-                let batch_per_thread: usize = 8;
-                let batch_size = (threads * batch_per_thread).max(16);
+                let batch_size: usize = 512;
                 let mut round: u64 = 0;
 
                 while !shared.stop.load(Ordering::Relaxed) {

@@ -208,8 +208,19 @@ impl ClientApp {
         let backend_name = format!("{:?}", info.backend);
         let adapter_name = info.name.clone();
 
+        let adapter_limits = adapter.limits();
+        let requested_layers = self
+            .assets
+            .layer_count
+            .max(256)
+            .min(adapter_limits.max_texture_array_layers);
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
             label: Some("piequeue_client_device"),
+            required_limits: wgpu::Limits {
+                max_texture_array_layers: requested_layers.max(adapter_limits.max_texture_array_layers.min(2048)),
+                max_texture_dimension_2d: adapter_limits.max_texture_dimension_2d.min(8192),
+                ..wgpu::Limits::default()
+            },
             ..Default::default()
         }))
         .expect("failed to request wgpu device");
@@ -605,6 +616,27 @@ impl ClientApp {
                 } => {
                     if generation != self.active_gen {
                         continue;
+                    }
+                    let first_load = !self.chunks.contains_key(&(cx, cz));
+                    if first_load {
+                        let px = self.player.pos.x.floor() as i32;
+                        let pz = self.player.pos.z.floor() as i32;
+                        if px.div_euclid(16) == cx && pz.div_euclid(16) == cz {
+                            let lx = px.rem_euclid(16) as usize;
+                            let lz = pz.rem_euclid(16) as usize;
+                            let mut py = self.player.pos.y.floor().clamp(1.0, 240.0) as usize;
+                            let feet_blocked = chunk.get_block(lx, py, lz).is_solid();
+                            let head_blocked = chunk.get_block(lx, (py + 1).min(255), lz).is_solid();
+                            if feet_blocked || head_blocked {
+                                while py < 245
+                                    && (chunk.get_block(lx, py, lz).is_solid()
+                                        || chunk.get_block(lx, py + 1, lz).is_solid())
+                                {
+                                    py += 1;
+                                }
+                                self.player.teleport(self.player.pos.x, py as f32 + 0.05, self.player.pos.z);
+                            }
+                        }
                     }
                     self.chunks.insert((cx, cz), chunk);
                     self.lights.insert((cx, cz), light);
@@ -1044,15 +1076,29 @@ impl ClientApp {
                 pass.set_vertex_buffer(0, lb.slice(..));
                 pass.draw(0..24, 0..1);
             }
+        }
 
-            // 4. 2D Overlay / Crosshair / Hotbar / F3 / Interactive Pie Chart.
-            if let (Some(vb), Some(ib)) = (&ov_vb, &ov_ib) {
-                pass.set_pipeline(&gpu.overlay_pipeline);
-                pass.set_bind_group(0, &gpu.overlay_bind_group, &[]);
-                pass.set_vertex_buffer(0, vb.slice(..));
-                pass.set_index_buffer(ib.slice(..), wgpu::IndexFormat::Uint32);
-                pass.draw_indexed(0..ov_indices.len() as u32, 0, 0..1);
-            }
+        // 4. 2D Overlay pass (no depth attachment — matches overlay_pipeline.depth_stencil = None).
+        if let (Some(vb), Some(ib)) = (&ov_vb, &ov_ib) {
+            let mut ov_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("piequeue_overlay_pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view: &color_view,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Load,
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: None,
+                ..Default::default()
+            });
+            ov_pass.set_pipeline(&gpu.overlay_pipeline);
+            ov_pass.set_bind_group(0, &gpu.overlay_bind_group, &[]);
+            ov_pass.set_vertex_buffer(0, vb.slice(..));
+            ov_pass.set_index_buffer(ib.slice(..), wgpu::IndexFormat::Uint32);
+            ov_pass.draw_indexed(0..ov_indices.len() as u32, 0, 0..1);
         }
 
         gpu.queue.submit(std::iter::once(encoder.finish()));

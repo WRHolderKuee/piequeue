@@ -119,12 +119,16 @@ pub fn draw_feature_mini_strip(ui: &mut Ui, feature_bits: u32, box_size: f32, ga
             let cell = Rect::from_min_size(Pos2::new(x, rect.min.y), Vec2::splat(box_size));
             let present = (feature_bits & def.id.bit()) != 0;
             let fill = box_color(def.id, present);
-            painter.rect_filled(cell, CornerRadius::ZERO, fill);
+            painter.rect_filled(
+                cell,
+                CornerRadius::ZERO,
+                if present { fill } else { Color32::from_rgb(16, 16, 19) },
+            );
             if !present {
                 painter.rect_stroke(
                     cell,
                     CornerRadius::ZERO,
-                    Stroke::new(0.5, Color32::from_rgb(26, 26, 30)),
+                    Stroke::new(0.8, Color32::from_rgb(46, 46, 54)),
                     StrokeKind::Inside,
                 );
             }

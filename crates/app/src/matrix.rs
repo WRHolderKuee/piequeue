@@ -221,9 +221,10 @@ pub fn show_matrix(
                 Sense::hover(),
             );
             ui.painter().rect_filled(line_rect, CornerRadius::ZERO, BORDER_STRONG);
+            ui.add_space(4.0);
 
             // Virtualized pure-black matrix body
-            let available_h = (ui.available_height() - 24.0).max(120.0);
+            let available_h = (ui.available_height() - 26.0).max(120.0);
             let mut scroll = ScrollArea::vertical()
                 .id_salt("seed_matrix_scroll")
                 .max_height(available_h)
@@ -464,14 +465,18 @@ fn draw_column_headers(ui: &mut Ui, filter: &mut SeedFilter) -> MatrixAction {
             painter.rect_stroke(col_rect, CornerRadius::same(1), Stroke::new(1.0, border), StrokeKind::Inside);
         }
 
-        // Stacked compact vertical header label
+        // Stacked compact vertical header label (uniform neutral styling when Any so all headers align cleanly)
         let [r, g, b] = def.active_rgb;
-        let hdr_color = if mode == FilterMode::Exclude {
-            RED_EXCLUDE
-        } else if def.is_biome_tag {
-            Color32::from_rgb(r, g, b)
-        } else {
-            Color32::from_rgb(210, 224, 215)
+        let hdr_color = match mode {
+            FilterMode::Exclude => RED_EXCLUDE,
+            FilterMode::Require => EMERALD_BRIGHT,
+            FilterMode::Any => {
+                if def.is_biome_tag {
+                    Color32::from_rgb(228, 232, 238)
+                } else {
+                    Color32::from_rgb(205, 222, 212)
+                }
+            }
         };
         painter.text(
             Pos2::new(col_rect.center().x, col_rect.min.y + 15.0),

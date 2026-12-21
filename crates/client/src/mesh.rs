@@ -353,11 +353,16 @@ pub fn mesh_chunk(
                     let bl = bl.max(block.light_emission());
 
                     let layer = assets.layer_for(block, face);
-                    let tint = match block.tint(face) {
-                        TintKind::Grass => grass_tints[col_idx],
-                        TintKind::Foliage => foliage_tints[col_idx],
-                        TintKind::Water => [63, 118, 228],
-                        TintKind::None => [255, 255, 255],
+                    let tint = match block {
+                        // Exact vanilla 1.16.1 constant foliage tints for spruce/birch leaves.
+                        BlockId::SpruceLeaves => [97, 153, 97],
+                        BlockId::BirchLeaves => [128, 167, 85],
+                        _ => match block.tint(face) {
+                            TintKind::Grass => grass_tints[col_idx],
+                            TintKind::Foliage => foliage_tints[col_idx],
+                            TintKind::Water => [63, 118, 228],
+                            TintKind::None => [255, 255, 255],
+                        },
                     };
 
                     // Compute smooth 4-corner AO for opaque/cutout blocks (skip on translucent water).

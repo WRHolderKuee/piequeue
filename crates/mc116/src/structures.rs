@@ -300,36 +300,29 @@ pub fn village_variant_for_biome(biome: BiomeId) -> Option<VillageVariant> {
     }
 }
 
-/// Exact `OceanMonumentFeature.shouldStartAt`.
+/// Exact `OceanMonumentFeature.shouldStartAt` (zero-allocation early exit).
 pub fn monument_should_start_at(biomes: &OverworldBiomeSource, cx: i32, cz: i32) -> bool {
     let bx = cx * 16 + 9;
     let bz = cz * 16 + 9;
-    for id in biomes.get_biomes_in_area(bx, bz, 16) {
-        if !is_valid_biome(StructureKind::OceanMonument, id) {
-            return false;
-        }
+    if !biomes.all_biomes_in_area(bx, bz, 16, |id| is_valid_biome(StructureKind::OceanMonument, id))
+    {
+        return false;
     }
-    for id in biomes.get_biomes_in_area(bx, bz, 29) {
-        match biome_info(id) {
+    biomes.all_biomes_in_area(bx, bz, 29, |id| {
+        matches!(
+            biome_info(id),
             Some(info)
                 if info.category == BiomeCategory::Ocean
-                    || info.category == BiomeCategory::River => {}
-            _ => return false,
-        }
-    }
-    true
+                    || info.category == BiomeCategory::River
+        )
+    })
 }
 
-/// Exact `WoodlandMansionFeature.shouldStartAt` biome check.
+/// Exact `WoodlandMansionFeature.shouldStartAt` biome check (zero-allocation early exit).
 pub fn mansion_should_start_at(biomes: &OverworldBiomeSource, cx: i32, cz: i32) -> bool {
     let bx = cx * 16 + 9;
     let bz = cz * 16 + 9;
-    for id in biomes.get_biomes_in_area(bx, bz, 32) {
-        if !is_valid_biome(StructureKind::WoodlandMansion, id) {
-            return false;
-        }
-    }
-    true
+    biomes.all_biomes_in_area(bx, bz, 32, |id| is_valid_biome(StructureKind::WoodlandMansion, id))
 }
 
 /// Exact `PillagerOutpostFeature.shouldStartAt` (1/5 roll + village exclusion in `[-10..=10]` chunks).
@@ -384,21 +377,25 @@ pub fn buried_treasure_float(world_seed: i64, cx: i32, cz: i32) -> f32 {
 /// First ring of 3 strongholds (matching `ChunkGenerator.java:60-103` before full 128-ring scan).
 pub fn stronghold_first_ring(world_seed: i64, biomes: &OverworldBiomeSource) -> [(i32, i32); 3] {
     use crate::rng::JavaRandom;
-    let stronghold_biomes: Vec<BiomeId> = (0..170)
-        .filter(|&id| {
-            biome_info(BiomeId(id)).is_some_and(|info| {
-                !matches!(
-                    info.category,
-                    BiomeCategory::Ocean
-                        | BiomeCategory::River
-                        | BiomeCategory::Beach
-                        | BiomeCategory::Swamp
-                        | BiomeCategory::Mushroom
-                )
+    use std::sync::OnceLock;
+    static STRONGHOLD_BIOMES: OnceLock<Vec<BiomeId>> = OnceLock::new();
+    let stronghold_biomes = STRONGHOLD_BIOMES.get_or_init(|| {
+        (0..170)
+            .filter(|&id| {
+                biome_info(BiomeId(id)).is_some_and(|info| {
+                    !matches!(
+                        info.category,
+                        BiomeCategory::Ocean
+                            | BiomeCategory::River
+                            | BiomeCategory::Beach
+                            | BiomeCategory::Swamp
+                            | BiomeCategory::Mushroom
+                    )
+                })
             })
-        })
-        .map(BiomeId)
-        .collect();
+            .map(BiomeId)
+            .collect()
+    });
 
     let mut rng = JavaRandom::new(world_seed);
     let mut angle = rng.next_double() * std::f64::consts::PI * 2.0;
@@ -410,7 +407,7 @@ pub fn stronghold_first_ring(world_seed: i64, biomes: &OverworldBiomeSource) -> 
         let mut cx = (angle.cos() * dist).round() as i32;
         let mut cz = (angle.sin() * dist).round() as i32;
         if let Some((bx, _by, bz, _id)) =
-            biomes.locate_biome((cx << 4) + 8, 0, (cz << 4) + 8, 112, &stronghold_biomes, &mut rng)
+            biomes.locate_biome((cx << 4) + 8, 0, (cz << 4) + 8, 112, stronghold_biomes, &mut rng)
         {
             cx = bx >> 4;
             cz = bz >> 4;

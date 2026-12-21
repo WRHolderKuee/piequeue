@@ -7,4 +7,6 @@ description = "Exact Minecraft 1.16.1 RNG, biome layers, spawn locator, structur
 
 [dependencies]
 serde.workspace = true
+
+[dev-dependencies]
 serde_json.workspace = true

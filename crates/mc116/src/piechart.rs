@@ -206,17 +206,16 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
         }
     };
 
-    // Check nearby biomes for snow/beach tags (within 2 RD of spawn).
+    // Check nearby biomes for snow/beach tags (within 2 RD of spawn) without Vec allocation.
     let bio_r = (cfg.rd_furnace.max(2) * 16).min(64);
-    let nearby_biomes = biomes.get_biomes_in_area(spawn.spawn_x, spawn.spawn_z, bio_r);
-    for b in nearby_biomes {
+    biomes.visit_biomes_in_area(spawn.spawn_x, spawn.spawn_z, bio_r, |b| {
         if b.is_snowy() {
             features.snow_biome = true;
         }
         if b.is_beach() {
             features.beach_biome = true;
         }
-    }
+    });
 
     let particle_r = cfg.particle_radius.max(16) as f32 + spawn.fuzz_radius as f32;
 
@@ -231,10 +230,12 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
         match s.kind {
             StructureKind::Village => {
                 update_min(&mut closest_village_dist, block_dist);
-                if s.village_variant == Some(VillageVariant::Snowy) {
+                if s.village_variant == Some(VillageVariant::Snowy) && chunk_dist <= cfg.rd_furnace {
                     features.tundra_village = true;
                 }
-                if s.village_variant == Some(VillageVariant::Taiga) {
+                if s.village_variant == Some(VillageVariant::Taiga)
+                    && chunk_dist <= cfg.rd_campfire.max(cfg.rd_furnace)
+                {
                     features.taiga_village = true;
                 }
                 if s.likely_blacksmith && chunk_dist <= cfg.rd_furnace {
@@ -365,8 +366,10 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
 
     features.furnace = furnace_count > 0 || blast_furnace_count > 0 || smoker_count > 0;
     features.campfire = campfire_count > 0;
-    features.particles_lava_or_crying =
-        particle_lava_hits > 0 || particle_crying_hits > 0 || features.crying_obsidian_nearby;
+    features.particles_lava_or_crying = particle_lava_hits > 0
+        || particle_crying_hits > 0
+        || features.lava_nearby
+        || features.crying_obsidian_nearby;
 
     let h_fov = horizontal_fov_deg(cfg.fov_deg, cfg.stretched_aspect);
 
@@ -416,7 +419,9 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
     let render_be_count_fov =
         render_chest_count + render_spawner_count + render_campfire_count + render_bell_count;
 
-    let entity_spike_pct = ((block_entity_count_total as f32 * 3.2)
+    // `gameRenderer.level.entities` spike reflects BER-rendered block entities + regular entities
+    // (NOT furnaces, which have no BlockEntityRenderer in 1.16.1!).
+    let entity_spike_pct = ((render_be_count_fov as f32 * 4.5)
         + (elder_guardian_count as f32 * 14.0))
         .min(99.0);
     features.chest_entity_spike =

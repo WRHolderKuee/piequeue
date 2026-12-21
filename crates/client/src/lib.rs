@@ -180,9 +180,23 @@ mod tests {
         assert_eq!(dual.seed, 42);
         assert_eq!(dual.front.rgba.len(), 64 * 36 * 4);
         assert_eq!(dual.back.rgba.len(), 64 * 36 * 4);
-        // Ensure we actually rendered terrain/sky (not all zeros).
+        // Ensure we actually rendered terrain/sky (not all zeros or single flat dirt wall).
         assert!(dual.front.rgba.iter().any(|&v| v > 0));
         assert!(dual.back.rgba.iter().any(|&v| v > 0));
+        let unique_front: std::collections::HashSet<[u8; 3]> = dual
+            .front
+            .rgba
+            .chunks_exact(4)
+            .map(|p| [p[0], p[1], p[2]])
+            .collect();
+        let unique_back: std::collections::HashSet<[u8; 3]> = dual
+            .back
+            .rgba
+            .chunks_exact(4)
+            .map(|p| [p[0], p[1], p[2]])
+            .collect();
+        assert!(unique_front.len() > 8, "seed 42 front preview looks occluded ({} colors)", unique_front.len());
+        assert!(unique_back.len() > 8, "seed 42 back preview looks occluded ({} colors)", unique_back.len());
     }
 
     #[test]

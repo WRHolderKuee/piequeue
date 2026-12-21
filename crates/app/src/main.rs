@@ -83,7 +83,7 @@ impl PieQueueApp {
         let jar_ok = assets.loaded_from_jar;
         let jar_tex_count = assets.jar_block_textures;
 
-        let preview_workers = settings.effective_threads().clamp(2, 4);
+        let preview_workers = settings.effective_threads().clamp(2, 8);
         let preview_cache = PreviewCache::new(assets, preview_workers);
 
         let mut scanner = ScannerEngine::new(settings.clone(), filter.clone());
@@ -105,7 +105,12 @@ impl PieQueueApp {
         }
 
         let mut matrix_state = MatrixViewState::default();
-        matrix_state.selected_seed = rows.first().map(|r| r.seed);
+        matrix_state.selected_seed = rows
+            .iter()
+            .find(|r| !r.report.pie_chart.tick_block_entities.is_empty())
+            .or_else(|| rows.iter().find(|r| r.positive_count > 0))
+            .or_else(|| rows.first())
+            .map(|r| r.seed);
 
         if settings.performance.atum_auto_scan {
             scanner.start();
@@ -198,7 +203,7 @@ impl PieQueueApp {
     }
 
     fn drain_scanner_and_enforce_ram(&mut self) {
-        let incoming = self.scanner.drain_results(64);
+        let incoming = self.scanner.drain_results(512);
         if !incoming.is_empty() {
             self.rows.extend(incoming);
         }
@@ -559,13 +564,20 @@ impl eframe::App for PieQueueApp {
             }
         }
 
-        // Smooth responsive repaint while scanning or rendering background previews
+        // Smooth responsive repaint derived from `wall_fps` (clamped 16-200 ms) while active
+        let target_ms = if self.settings.performance.wall_fps_unlimited() {
+            16
+        } else {
+            (1000.0 / self.settings.performance.wall_fps.max(1) as f32)
+                .round()
+                .clamp(16.0, 200.0) as u64
+        };
         if (self.scanner.is_running() && !self.scanner.is_paused())
             || self.preview_cache.has_inflight()
         {
-            ctx.request_repaint_after(Duration::from_millis(50));
+            ctx.request_repaint_after(Duration::from_millis(target_ms));
         } else {
-            ctx.request_repaint_after(Duration::from_millis(250));
+            ctx.request_repaint_after(Duration::from_millis(target_ms.max(200)));
         }
 
         let _ = BG_BLACK;
@@ -604,22 +616,32 @@ fn parse_cli_args() -> (ActiveTab, Option<usize>) {
     (tab, preset)
 }
 
-fn build_wgpu_options() -> eframe::egui_wgpu::WgpuConfiguration {
+fn build_wgpu_options(prefer_dx12: bool) -> eframe::egui_wgpu::WgpuConfiguration {
     let mut cfg = eframe::egui_wgpu::WgpuConfiguration::default();
     let mut setup = eframe::egui_wgpu::WgpuSetupCreateNew::without_display_handle();
-    // Prefer DirectX 12 on Windows ARM64 (Snapdragon X Plus), falling back to Vulkan/GL.
+    // Prefer DirectX 12 on Windows ARM64 (Snapdragon X Plus) unless user disabled `prefer_dx12`.
     setup.instance_descriptor.backends =
         wgpu::Backends::DX12 | wgpu::Backends::VULKAN | wgpu::Backends::GL;
     setup.power_preference = wgpu::PowerPreference::HighPerformance;
-    setup.native_adapter_selector = Some(Arc::new(|adapters, surface| {
+    setup.native_adapter_selector = Some(Arc::new(move |adapters, surface| {
         let pick_by = |backend: wgpu::Backend| {
             adapters.iter().find(|a| {
                 a.get_info().backend == backend
                     && surface.is_none_or(|s| a.is_surface_supported(s))
             })
         };
-        pick_by(wgpu::Backend::Dx12)
-            .or_else(|| pick_by(wgpu::Backend::Vulkan))
+        let first = if prefer_dx12 {
+            wgpu::Backend::Dx12
+        } else {
+            wgpu::Backend::Vulkan
+        };
+        let second = if prefer_dx12 {
+            wgpu::Backend::Vulkan
+        } else {
+            wgpu::Backend::Dx12
+        };
+        pick_by(first)
+            .or_else(|| pick_by(second))
             .or_else(|| pick_by(wgpu::Backend::Gl))
             .or_else(|| adapters.first())
             .cloned()
@@ -631,6 +653,7 @@ fn build_wgpu_options() -> eframe::egui_wgpu::WgpuConfiguration {
 
 fn main() -> eframe::Result {
     let (start_tab, start_preset) = parse_cli_args();
+    let startup_settings = AppSettings::load_or_default(launcher::resolve_data_path("settings.json"));
 
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
@@ -638,7 +661,7 @@ fn main() -> eframe::Result {
             .with_inner_size(Vec2::new(1400.0, 860.0))
             .with_min_inner_size(Vec2::new(980.0, 620.0)),
         renderer: eframe::Renderer::Wgpu,
-        wgpu_options: build_wgpu_options(),
+        wgpu_options: build_wgpu_options(startup_settings.prefer_dx12),
         ..Default::default()
     };
 

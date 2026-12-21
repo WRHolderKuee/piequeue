@@ -47,7 +47,7 @@ pub struct PreviewCache {
 
 impl PreviewCache {
     pub fn new(assets: Arc<AssetPack>, workers: usize) -> Self {
-        let worker_count = workers.clamp(1, 6);
+        let worker_count = workers.clamp(1, 8);
         let (job_tx, job_rx) = bounded::<PreviewJob>(64);
         let (done_tx, done_rx) = bounded::<PreviewDone>(64);
 
@@ -677,8 +677,8 @@ fn draw_wall_tile(
             painter.image(tex_a.id(), rect_a, uv, Color32::WHITE);
             painter.image(tex_b.id(), rect_b, uv, Color32::WHITE);
 
-            draw_view_badge(painter, rect_a, &format!("{lbl_a} {:.0}°", yaw_a));
-            draw_view_badge(painter, rect_b, &format!("{lbl_b} {:.0}°", yaw_b));
+            draw_view_badge(painter, rect_a, &format!("{lbl_a} (yaw {yaw_a:.0}°)"));
+            draw_view_badge(painter, rect_b, &format!("{lbl_b} (yaw {yaw_b:.0}°)"));
 
             if settings.debug.show_debug_menu {
                 painter.text(

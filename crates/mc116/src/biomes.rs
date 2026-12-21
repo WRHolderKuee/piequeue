@@ -482,7 +482,9 @@ const COOL_BIOMES: [i32; 4] = [4, 3, 5, 1];
 const SNOWY_BIOMES: [i32; 4] = [12, 12, 12, 30];
 
 // Direct-mapped cache size (power of 2) per layer node.
-const CACHE_BITS: usize = 10;
+// 512 slots fits the full 3x129 row working set of `locate_spawn` without thrashing,
+// while halving memory footprint vs 1024 slots.
+const CACHE_BITS: usize = 9;
 const CACHE_SIZE: usize = 1 << CACHE_BITS;
 const CACHE_MASK: usize = CACHE_SIZE - 1;
 
@@ -751,8 +753,19 @@ impl OverworldBiomeSource {
         let mut found: Option<(i32, i32, i32, BiomeId)> = None;
         let mut count = 0i32;
 
+        // Fast O(1) target LUT instead of linear slice scan.
+        let mut target_lut = [false; 256];
+        let mut has_ocean = false;
+        for &b in targets {
+            if b.is_ocean() {
+                has_ocean = true;
+            }
+            if (0..256).contains(&b.0) {
+                target_lut[b.0 as usize] = true;
+            }
+        }
         // Fast path: APPLY_OCEAN_TEMP never changes non-ocean biomes and preserves ocean-ness.
-        let top_layer = if targets.iter().any(|b| b.is_ocean()) {
+        let top_layer = if has_ocean {
             L_APPLY_OCEAN_TEMP
         } else {
             L_ADD_RIVERS
@@ -767,10 +780,10 @@ impl OverworldBiomeSource {
                 let bz = cz + dz;
                 for dx in -r_q..=r_q {
                     let bx = cx + dx;
-                    let id = BiomeId(self.eval(top_layer, bx, bz, cache));
-                    if targets.contains(&id) {
+                    let raw = self.eval(top_layer, bx, bz, cache);
+                    if (0..256).contains(&raw) && target_lut[raw as usize] {
                         if found.is_none() || rng.next_int_bound(count + 1) == 0 {
-                            found = Some((bx << 2, y, bz << 2, id));
+                            found = Some((bx << 2, y, bz << 2, BiomeId(raw)));
                         }
                         count += 1;
                     }
@@ -803,6 +816,68 @@ impl OverworldBiomeSource {
         let w = (x1 - x0 + 1).max(0) as usize;
         let h = (z1 - z0 + 1).max(0) as usize;
         self.sample_grid_quart(x0, z0, w, h)
+    }
+
+    /// Zero-allocation early-exit predicate check over `getBiomesInArea(x, 63, z, radius)`.
+    pub fn all_biomes_in_area(
+        &self,
+        x: i32,
+        z: i32,
+        radius: i32,
+        mut pred: impl FnMut(BiomeId) -> bool,
+    ) -> bool {
+        let x0 = (x - radius) >> 2;
+        let z0 = (z - radius) >> 2;
+        let x1 = (x + radius) >> 2;
+        let z1 = (z + radius) >> 2;
+        TLS_CACHE.with(|cell| {
+            let mut opt = cell.borrow_mut();
+            let cache = opt.get_or_insert_with(|| ThreadLayerCache::new(self.seed));
+            cache.reset(self.seed);
+            for bz in z0..=z1 {
+                for bx in x0..=x1 {
+                    if !pred(BiomeId(self.eval(L_APPLY_OCEAN_TEMP, bx, bz, cache))) {
+                        return false;
+                    }
+                }
+            }
+            true
+        })
+    }
+
+    /// Zero-allocation early-exit existence check over `getBiomesInArea(x, 63, z, radius)`.
+    pub fn any_biome_in_area(
+        &self,
+        x: i32,
+        z: i32,
+        radius: i32,
+        mut pred: impl FnMut(BiomeId) -> bool,
+    ) -> bool {
+        !self.all_biomes_in_area(x, z, radius, |b| !pred(b))
+    }
+
+    /// Zero-allocation visitor over `getBiomesInArea(x, 63, z, radius)`.
+    pub fn visit_biomes_in_area(
+        &self,
+        x: i32,
+        z: i32,
+        radius: i32,
+        mut f: impl FnMut(BiomeId),
+    ) {
+        let x0 = (x - radius) >> 2;
+        let z0 = (z - radius) >> 2;
+        let x1 = (x + radius) >> 2;
+        let z1 = (z + radius) >> 2;
+        TLS_CACHE.with(|cell| {
+            let mut opt = cell.borrow_mut();
+            let cache = opt.get_or_insert_with(|| ThreadLayerCache::new(self.seed));
+            cache.reset(self.seed);
+            for bz in z0..=z1 {
+                for bx in x0..=x1 {
+                    f(BiomeId(self.eval(L_APPLY_OCEAN_TEMP, bx, bz, cache)));
+                }
+            }
+        });
     }
 
     #[inline]

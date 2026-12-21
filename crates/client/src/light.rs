@@ -259,6 +259,85 @@ pub fn compute_chunk_light(chunk: &Chunk) -> ChunkLight {
     light
 }
 
+/// Fast path when `mc116::WorldGen::generate_chunk` has already computed vertical skylight:
+/// copies `chunk.sections[sy].sky_light` directly (zero redundant vertical pass!) and
+/// runs bounded BFS flood-fill only for block emitters (lava, torch, furnace, crying obsidian, etc.).
+pub fn compute_block_light_reuse_sky(chunk: &Chunk) -> ChunkLight {
+    let mut light = ChunkLight::new();
+    let mut block_queue: VecDeque<u32> = VecDeque::with_capacity(128);
+
+    for sy in 0..SECTION_COUNT.min(chunk.sections.len()) {
+        let sec = &chunk.sections[sy];
+        light.sky[sy].copy_from_slice(&sec.sky_light);
+        if sec.is_uniform() {
+            let ub = sec.uniform_block().unwrap_or(BlockId::Air);
+            let em = block_emission(ub);
+            if em > 0 {
+                let packed = em | (em << 4);
+                light.block[sy] = [packed; NIBBLE_BYTES];
+            }
+            continue;
+        }
+        let y0 = sy * 16;
+        for ly in 0..16usize {
+            let y = y0 + ly;
+            for z in 0..16usize {
+                for x in 0..16usize {
+                    let em = block_emission(sec.get_block(x, ly, z));
+                    if em > 0 {
+                        light.set_block(x, y, z, em);
+                        block_queue.push_back(pack_node(x, y, z, em));
+                    }
+                }
+            }
+        }
+    }
+
+    const DIRS: [(i32, i32, i32); 6] = [
+        (1, 0, 0),
+        (-1, 0, 0),
+        (0, 1, 0),
+        (0, -1, 0),
+        (0, 0, 1),
+        (0, 0, -1),
+    ];
+
+    let mut blk_steps = 0usize;
+    const MAX_BLK_STEPS: usize = 32_768;
+    while let Some(node) = block_queue.pop_front() {
+        blk_steps += 1;
+        if blk_steps > MAX_BLK_STEPS {
+            break;
+        }
+        let (x, y, z, lvl) = unpack_node(node);
+        if lvl <= 1 || light.get_block(x, y, z) > lvl {
+            continue;
+        }
+        for (dx, dy, dz) in DIRS {
+            let nx = x as i32 + dx;
+            let ny = y as i32 + dy;
+            let nz = z as i32 + dz;
+            if nx < 0 || nx >= 16 || nz < 0 || nz >= 16 || ny < 0 || ny >= CHUNK_HEIGHT as i32 {
+                continue;
+            }
+            let (ux, uy, uz) = (nx as usize, ny as usize, nz as usize);
+            let op = block_opacity(chunk.get_block(ux, uy, uz));
+            if op >= 15 {
+                continue;
+            }
+            let nlvl = lvl.saturating_sub(op.max(1));
+            if nlvl > light.get_block(ux, uy, uz) {
+                light.set_block(ux, uy, uz, nlvl);
+                if nlvl > 1 {
+                    block_queue.push_back(pack_node(ux, uy, uz, nlvl));
+                }
+            }
+        }
+    }
+
+    light
+}
+
 /// Apply computed `ChunkLight` back into a mutable `mc116::terrain::Chunk`.
 pub fn apply_light_to_chunk(chunk: &mut Chunk, light: &ChunkLight) {
     for y in 0..CHUNK_HEIGHT {

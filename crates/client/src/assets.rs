@@ -209,12 +209,12 @@ impl AssetPack {
         }
     }
 
-    /// Sample a texel from layer `layer` at UV `(u, v)` in `[0, 1]` (nearest-neighbor, wrapped).
+    /// Sample a texel from layer `layer` at UV `(u, v)` in `[0, 1]` (nearest-neighbor, clamped).
     #[inline]
     pub fn sample_texel(&self, layer: u16, u: f32, v: f32) -> [u8; 4] {
         let l = (layer as usize).min(self.layer_count.saturating_sub(1) as usize);
-        let px = ((u.rem_euclid(1.0) * TILE_SIZE as f32) as usize).min(TILE_SIZE as usize - 1);
-        let py = ((v.rem_euclid(1.0) * TILE_SIZE as f32) as usize).min(TILE_SIZE as usize - 1);
+        let px = (u.clamp(0.0, 0.9999) * TILE_SIZE as f32) as usize;
+        let py = (v.clamp(0.0, 0.9999) * TILE_SIZE as f32) as usize;
         let off = (l * (TILE_SIZE as usize * TILE_SIZE as usize) + py * TILE_SIZE as usize + px) * 4;
         [
             self.atlas_rgba[off],

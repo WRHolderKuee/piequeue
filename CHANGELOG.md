@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed & Improved
+- **QA fixes & polish (`piequeue-client`, `mc116`, `piequeue-app`)**:
+  - Requested DX12 `max_texture_array_layers` (up to `min(adapter_max, 2048)`) and `max_texture_dimension_2d` (up to 8192) so the 695-layer `Texture2DArray` uploads cleanly (`crates/client/src/engine.rs`).
+  - Split `piequeue_overlay_pass` (`LoadOp::Load`, `depth_stencil_attachment: None`) from `piequeue_main_pass` to fix frame-1 depth-attachment crash (`crates/client/src/engine.rs`).
+  - Computed preview camera ground height from generated chunks with clearance/spawn-unstick so views never spawn inside dirt or trunks, and aimed `pick_best_front_yaw` at the nearest speedrun structure (`crates/client/src/preview.rs`).
+  - Applied vanilla 1.16.1 tints to `SpruceLeaves` (`#619961`) and `BirchLeaves` (`#80A755`) (`crates/mc116/src/blocks.rs`, `crates/client/src/mesh.rs`, `crates/client/src/preview.rs`).
+  - Moved `serde_json` to `[dev-dependencies]` in `crates/mc116/Cargo.toml` (0 workspace warnings).
+  - Aligned `tundra_village`/`taiga_village` RD clamping, `particles_lava_or_crying` (`lava_nearby || crying_obsidian_nearby`), and based `entity_spike_pct` on BER-only `render_be_count_fov + elder_guardian_count` (`crates/mc116/src/piechart.rs`).
+  - Polished Matrix header spacing/unified styling/auto-selected seed with pie data, Wall `FRONT/BACK (yaw N°)` labels & subtle empty mini-box borders, and accurate ~386 MB RAM copy in Settings (`crates/app/`).
+- **Performance optimizations**:
+  - **2.38× faster dual previews** (`53.3 ms → 22.4 ms` at `160×90` on seed 42): contiguous `ChunkGrid` + `air_masks` uniform-Air fast-skip, clamped `sample_texel` multiply, and `compute_block_light_reuse_sky` skipping duplicate skylight pass (`crates/client/`).
+  - **36× fewer chunkgen biome lookups**: pre-sampled 1:4 quart biome halo once per chunk and skipped sky-light nibble writes on uniform Air sections (`crates/mc116/src/terrain.rs`).
+  - Tuned `ThreadLayerCache` to 512 slots (400 KiB/thread) + `[bool; 256]` target LUT, `OnceLock` stronghold biome set, and zero-allocation biome area helpers (`crates/mc116/`).
+  - Bumped rayon scan batch size to `512` (`crates/scanner/src/engine.rs`), raised UI `drain_results(512)` & preview workers up to 8, honored `prefer_dx12` in GUI, and derived repaint interval from `wall_fps` (`crates/app/`).
+
 ### Added
 - **Differential oracle** (`tests_diff/`): JDK 21 oracle (`OracleGen.java`, `oracle_1_16_1.json` for 32 seeds incl. 64-bit edge cases & spawn fallback, `verify_rust.py`) with 608 direct JAR bytecode assertions against `minecraft-1.16.1-client-yarn.jar`.
 - **GitHub remote**: wired `origin` to `https://github.com/WRHolderKuee/piequeue.git`.

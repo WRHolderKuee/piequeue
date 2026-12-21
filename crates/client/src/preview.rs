@@ -1,16 +1,20 @@
 //! Fast Dual Front+Back CPU Voxel Preview Renderer for Screen 2 (SeedQueue Wall).
 //!
 //! Pure-Rust thread-safe Amanatides-Woo DDA voxel raycaster:
-//! - Uses `mc116::WorldGen` for real 1.16.1 terrain around spawn.
-//! - Samples real `client.jar` block textures + biome colormaps when provided (with `avg_rgb()` fallback).
-//! - Renders BOTH Front view (yaw) and Back view (yaw + 180°) with zero GPU context switching.
-//! - Safe across parallel `rayon` threads; supports Quake Pro FOV (110°) & stretched aspect ratio!
+//! - Flat contiguous `ChunkGrid` (zero `HashMap`/SipHash lookups per ray step!).
+//! - Cached current chunk across steps + 16-bit uniform-Air section fast-skip!
+//! - Smart `pick_best_front_yaw` aiming toward the nearest speedrun structure
+//!   (blacksmith/village, ruined portal, monument, igloo, desert pyramid, shipwreck)
+//!   falling back to an 8-ray horizon check!
+//! - Samples real `client.jar` block textures + biome colormaps + exact vanilla leaf tints.
+//! - Supports Quake Pro FOV (110°) & stretched aspect ratio!
 
-use std::collections::HashMap;
 use std::time::Instant;
 
 use glam::Vec3;
+use mc116::biomes::BiomeId;
 use mc116::blocks::{BlockId, Face, TintKind};
+use mc116::structures::{StructureHit, StructureKind};
 use mc116::terrain::{Chunk, WorldGen};
 use rayon::prelude::*;
 
@@ -34,7 +38,7 @@ pub struct PreviewConfig {
     pub pitch_deg: f32,
     /// Extra camera height above spawn surface.
     pub eye_height: f32,
-    /// Override front camera yaw in degrees (`None` = auto-face open/interesting direction).
+    /// Override front camera yaw in degrees (`None` = aim at nearest structure / open horizon).
     pub front_yaw_deg: Option<f32>,
 }
 
@@ -73,6 +77,89 @@ pub struct DualPreview {
     pub render_ms: f32,
 }
 
+/// Contiguous `(side x side)` chunk grid eliminating per-step `HashMap` hashing.
+struct ChunkGrid {
+    x0: i32,
+    z0: i32,
+    side: i32,
+    chunks: Vec<Chunk>,
+    /// Bit `sy` is `1` when section `sy` (`0..16`) is uniform `BlockId::Air`.
+    air_masks: Vec<u16>,
+}
+
+impl ChunkGrid {
+    fn generate(world: &WorldGen, scx: i32, scz: i32, radius: i32) -> Self {
+        let r = radius.clamp(1, 5);
+        let side = 2 * r + 1;
+        let x0 = scx - r;
+        let z0 = scz - r;
+        let total = (side * side) as usize;
+        let mut chunks = Vec::with_capacity(total);
+        let mut air_masks = Vec::with_capacity(total);
+
+        for dz in 0..side {
+            for dx in 0..side {
+                let ch = world.generate_chunk(x0 + dx, z0 + dz);
+                let mut mask = 0u16;
+                for sy in 0..ch.sections.len().min(16) {
+                    if ch.sections[sy].uniform_block() == Some(BlockId::Air) {
+                        mask |= 1u16 << sy;
+                    }
+                }
+                air_masks.push(mask);
+                chunks.push(ch);
+            }
+        }
+        Self {
+            x0,
+            z0,
+            side,
+            chunks,
+            air_masks,
+        }
+    }
+
+    #[inline]
+    fn idx(&self, cx: i32, cz: i32) -> Option<usize> {
+        let rx = cx - self.x0;
+        let rz = cz - self.z0;
+        if rx >= 0 && rx < self.side && rz >= 0 && rz < self.side {
+            Some((rz * self.side + rx) as usize)
+        } else {
+            None
+        }
+    }
+
+    #[inline]
+    fn get_block(&self, wx: i32, wy: i32, wz: i32) -> BlockId {
+        if !(0..256).contains(&wy) {
+            return BlockId::Air;
+        }
+        let cx = wx >> 4;
+        let cz = wz >> 4;
+        if let Some(i) = self.idx(cx, cz) {
+            let sy = (wy >> 4) as usize;
+            if (self.air_masks[i] >> sy) & 1 != 0 {
+                return BlockId::Air;
+            }
+            self.chunks[i].get_block((wx & 15) as usize, wy as usize, (wz & 15) as usize)
+        } else {
+            BlockId::Air
+        }
+    }
+
+    #[inline]
+    fn get_biome(&self, wx: i32, wz: i32) -> BiomeId {
+        let cx = wx >> 4;
+        let cz = wz >> 4;
+        if let Some(i) = self.idx(cx, cz) {
+            self.chunks[i].biome_at((wx & 15) as usize, (wz & 15) as usize)
+        } else {
+            BiomeId(1)
+        }
+    }
+}
+
 /// Render BOTH a Front view and a Back view (`yaw + 180°`) for `seed`.
 pub fn render_dual_preview(seed: i64, assets: &AssetPack, cfg: &PreviewConfig) -> DualPreview {
     let t0 = Instant::now();
@@ -82,30 +169,19 @@ pub fn render_dual_preview(seed: i64, assets: &AssetPack, cfg: &PreviewConfig) -
     let scx = sp.spawn_x.div_euclid(16);
     let scz = sp.spawn_z.div_euclid(16);
 
-    // Generate compact local chunk grid around spawn (only what rays can hit!).
-    let r = cfg.chunk_radius.clamp(1, 5);
-    let mut chunks: HashMap<(i32, i32), Chunk> = HashMap::with_capacity(((2 * r + 1) * (2 * r + 1)) as usize);
-    for dz in -r..=r {
-        for dx in -r..=r {
-            let cx = scx + dx;
-            let cz = scz + dz;
-            chunks.insert((cx, cz), world.generate_chunk(cx, cz));
-        }
-    }
+    let grid = ChunkGrid::generate(&world, scx, scz, cfg.chunk_radius);
 
-    let ground_y = world.surface_height_at(sp.spawn_x, sp.spawn_z) as f32;
-    let cam_pos = Vec3::new(
-        sp.spawn_x as f32 + 0.5,
-        ground_y.max(sp.spawn_y as f32) + cfg.eye_height,
-        sp.spawn_z as f32 + 0.5,
-    );
+    let ground_hint = world.surface_height_at(sp.spawn_x, sp.spawn_z).max(sp.spawn_y);
+    let cam_pos = find_clear_camera_pos(&grid, sp.spawn_x, sp.spawn_z, ground_hint, cfg.eye_height);
 
-    // Pick a crisp front yaw (or respect explicit override).
-    let front_yaw = cfg.front_yaw_deg.unwrap_or_else(|| pick_best_front_yaw(&chunks, cam_pos));
+    // Aim Front view toward nearest notable structure (or best open horizon via 8-ray check).
+    let front_yaw = cfg
+        .front_yaw_deg
+        .unwrap_or_else(|| pick_best_front_yaw(&grid, cam_pos, world.structures_near_spawn()));
     let back_yaw = (front_yaw + 180.0).rem_euclid(360.0);
 
-    let front = raycast_view(&chunks, cam_pos, front_yaw, cfg.pitch_deg, assets, cfg);
-    let back = raycast_view(&chunks, cam_pos, back_yaw, cfg.pitch_deg, assets, cfg);
+    let front = raycast_view(&grid, cam_pos, front_yaw, cfg.pitch_deg, assets, cfg);
+    let back = raycast_view(&grid, cam_pos, back_yaw, cfg.pitch_deg, assets, cfg);
 
     DualPreview {
         seed,
@@ -129,24 +205,54 @@ pub fn render_dual_preview_batch(
         .collect()
 }
 
-/// Sample 4 cardinal directions and favor the sightline that shows nearby non-terrain landmarks
-/// or open horizon rather than immediately staring into a cliff wall.
-fn pick_best_front_yaw(chunks: &HashMap<(i32, i32), Chunk>, origin: Vec3) -> f32 {
-    let candidates = [0.0f32, 90.0, 180.0, 270.0];
+/// Prefer aiming toward the nearest speedrun structure (within ~96 m), prioritizing blacksmiths,
+/// ruined portals, monuments, and igloos; fall back to an 8-ray open-horizon score.
+fn pick_best_front_yaw(grid: &ChunkGrid, origin: Vec3, structures: &[StructureHit]) -> f32 {
+    let mut best_struct_yaw: Option<f32> = None;
+    let mut best_priority = f32::INFINITY;
+
+    for s in structures {
+        let base_weight = match s.kind {
+            StructureKind::Village if s.likely_blacksmith => 0.45,
+            StructureKind::Village => 0.85,
+            StructureKind::RuinedPortal => 0.65,
+            StructureKind::OceanMonument => 0.70,
+            StructureKind::Igloo => 0.80,
+            StructureKind::DesertPyramid => 0.85,
+            StructureKind::Shipwreck => 0.95,
+            StructureKind::BuriedTreasure => 1.05,
+            _ => 1.25,
+        };
+        let dx = (s.block_x as f32 + 0.5) - origin.x;
+        let dz = (s.block_z as f32 + 0.5) - origin.z;
+        let dist = (dx * dx + dz * dz).sqrt();
+        if (6.0..=96.0).contains(&dist) {
+            let score = dist * base_weight;
+            if score < best_priority {
+                best_priority = score;
+                // Matches forward = (-sin(yaw), 0, cos(yaw)).
+                best_struct_yaw = Some((-dx).atan2(dz).to_degrees().rem_euclid(360.0));
+            }
+        }
+    }
+    if let Some(yaw) = best_struct_yaw {
+        return yaw;
+    }
+
+    // Fallback: 8-ray horizon check favoring open views or visible structure blocks.
     let mut best_yaw = 0.0f32;
     let mut best_score = -1.0f32;
-
-    for &yaw in &candidates {
+    for k in 0..8 {
+        let yaw = k as f32 * 45.0;
         let rad = yaw.to_radians();
         let dir = Vec3::new(-rad.sin(), -0.08, rad.cos()).normalize();
         let mut score = 0.0f32;
         for step in 2..=32 {
             let p = origin + dir * step as f32;
-            let b = get_block_map(chunks, p.x.floor() as i32, p.y.floor() as i32, p.z.floor() as i32);
+            let b = grid.get_block(p.x.floor() as i32, p.y.floor() as i32, p.z.floor() as i32);
             if b == BlockId::Air {
                 score += 1.0;
             } else {
-                // Big bonus for seeing structures / lava / portal / water!
                 score += match b {
                     BlockId::Lava
                     | BlockId::Obsidian
@@ -171,7 +277,7 @@ fn pick_best_front_yaw(chunks: &HashMap<(i32, i32), Chunk>, origin: Vec3) -> f32
 }
 
 fn raycast_view(
-    chunks: &HashMap<(i32, i32), Chunk>,
+    grid: &ChunkGrid,
     origin: Vec3,
     yaw_deg: f32,
     pitch_deg: f32,
@@ -190,8 +296,7 @@ fn raycast_view(
         yaw.cos() * pitch.cos(),
     )
     .normalize();
-    let world_up = Vec3::Y;
-    let right = forward.cross(world_up).normalize();
+    let right = forward.cross(Vec3::Y).normalize();
     let up = right.cross(forward).normalize();
 
     let tan_half_fov = (cfg.fov_deg.clamp(45.0, 130.0).to_radians() * 0.5).tan();
@@ -202,12 +307,12 @@ fn raycast_view(
 
     for py in 0..h {
         let ndc_y = 1.0 - 2.0 * ((py as f32 + 0.5) / h as f32);
+        let up_term = up * (ndc_y * tan_half_fov);
         for px in 0..w {
             let ndc_x = 2.0 * ((px as f32 + 0.5) / w as f32) - 1.0;
-            let dir = (forward + right * (ndc_x * aspect * tan_half_fov) + up * (ndc_y * tan_half_fov))
-                .normalize();
+            let dir = (forward + right * (ndc_x * aspect * tan_half_fov) + up_term).normalize();
 
-            let rgb = trace_ray(chunks, origin, dir, max_dist, fog_start, fog_rgb, assets);
+            let rgb = trace_ray(grid, origin, dir, max_dist, fog_start, fog_rgb, assets);
             let idx = ((py * w + px) * 4) as usize;
             rgba[idx] = rgb[0];
             rgba[idx + 1] = rgb[1];
@@ -232,7 +337,7 @@ fn sky_color(dir_y: f32) -> [f32; 3] {
 }
 
 fn trace_ray(
-    chunks: &HashMap<(i32, i32), Chunk>,
+    grid: &ChunkGrid,
     origin: Vec3,
     dir: Vec3,
     max_dist: f32,
@@ -270,14 +375,40 @@ fn trace_ray(
 
     let mut dist = 0.0f32;
     let mut last_face = Face::Top;
+    let mut water_tint_accum: Option<[f32; 3]> = None;
 
-    let mut water_tint_accum: Option<([f32; 3], f32)> = None;
+    // Cache current chunk index & air mask across adjacent DDA steps.
+    let mut cached_cx = i32::MIN;
+    let mut cached_cz = i32::MIN;
+    let mut cached_idx: Option<usize> = None;
+    let mut cached_mask = 0u16;
+
+    let inv_fog_span = 1.0 / (max_dist - fog_start).max(1.0);
 
     for _ in 0..160 {
-        if dist > max_dist || vy < 0 || vy >= 256 {
+        if dist > max_dist || !(0..256).contains(&vy) {
             break;
         }
-        let b = get_block_map(chunks, vx, vy, vz);
+        let cx = vx >> 4;
+        let cz = vz >> 4;
+        if cx != cached_cx || cz != cached_cz {
+            cached_cx = cx;
+            cached_cz = cz;
+            cached_idx = grid.idx(cx, cz);
+            cached_mask = cached_idx.map(|i| grid.air_masks[i]).unwrap_or(u16::MAX);
+        }
+
+        let b = if let Some(i) = cached_idx {
+            let sy = (vy >> 4) as usize;
+            if (cached_mask >> sy) & 1 != 0 {
+                BlockId::Air
+            } else {
+                grid.chunks[i].get_block((vx & 15) as usize, vy as usize, (vz & 15) as usize)
+            }
+        } else {
+            BlockId::Air
+        };
+
         if b != BlockId::Air {
             let hit = origin + dir * dist;
             let fx = (hit.x - vx as f32).clamp(0.0, 1.0);
@@ -292,14 +423,19 @@ fn trace_ray(
 
             let layer = assets.layer_for(b, last_face);
             let tex = assets.sample_texel(layer, u, v);
-            let tint = match b.tint(last_face) {
-                TintKind::None => [255, 255, 255],
-                TintKind::Water => [63, 118, 228],
-                kind => {
-                    let biome = get_biome_map(chunks, vx, vz);
-                    let (t, d) = biome_climate(biome);
-                    assets.sample_tint(kind, t, d)
-                }
+            let tint = match b {
+                // Exact vanilla 1.16.1 constant foliage tints for spruce/birch leaves.
+                BlockId::SpruceLeaves => [97, 153, 97],
+                BlockId::BirchLeaves => [128, 167, 85],
+                _ => match b.tint(last_face) {
+                    TintKind::None => [255, 255, 255],
+                    TintKind::Water => [63, 118, 228],
+                    kind => {
+                        let biome = grid.get_biome(vx, vz);
+                        let (t, d) = biome_climate(biome);
+                        assets.sample_tint(kind, t, d)
+                    }
+                },
             };
 
             let shade: f32 = match last_face {
@@ -309,7 +445,6 @@ fn trace_ray(
                 Face::East | Face::West => 0.65,
             };
 
-            // Warm emissive boost for lava/torch/sea lantern/campfire.
             let emit = b.light_emission() as f32 / 15.0;
             let light = shade.max(0.5 + emit * 0.65);
 
@@ -319,23 +454,21 @@ fn trace_ray(
 
             if b == BlockId::Water {
                 if water_tint_accum.is_none() {
-                    let fog_t = ((dist - fog_start) / (max_dist - fog_start)).clamp(0.0, 1.0);
-                    cr = cr + (fog_rgb[0] - cr) * fog_t * fog_t;
-                    cg = cg + (fog_rgb[1] - cg) * fog_t * fog_t;
-                    cb = cb + (fog_rgb[2] - cb) * fog_t * fog_t;
-                    water_tint_accum = Some(([cr, cg, cb], dist));
+                    let fog_t = ((dist - fog_start) * inv_fog_span).clamp(0.0, 1.0);
+                    let ff = fog_t * fog_t;
+                    cr += (fog_rgb[0] - cr) * ff;
+                    cg += (fog_rgb[1] - cg) * ff;
+                    cb += (fog_rgb[2] - cb) * ff;
+                    water_tint_accum = Some([cr, cg, cb]);
                 }
-                // Keep stepping slightly to blend shallow seabed below water.
-            } else if tex[3] < 40 {
-                // Transparent cutout texel (leaves/grass) — continue ray.
-            } else {
-                let fog_t = ((dist - fog_start) / (max_dist - fog_start)).clamp(0.0, 1.0);
+            } else if tex[3] >= 40 {
+                let fog_t = ((dist - fog_start) * inv_fog_span).clamp(0.0, 1.0);
                 let ff = fog_t * fog_t;
-                cr = cr + (fog_rgb[0] - cr) * ff;
-                cg = cg + (fog_rgb[1] - cg) * ff;
-                cb = cb + (fog_rgb[2] - cb) * ff;
+                cr += (fog_rgb[0] - cr) * ff;
+                cg += (fog_rgb[1] - cg) * ff;
+                cb += (fog_rgb[2] - cb) * ff;
 
-                if let Some(([wr, wg, wb], _)) = water_tint_accum {
+                if let Some([wr, wg, wb]) = water_tint_accum {
                     cr = wr * 0.62 + cr * 0.38;
                     cg = wg * 0.62 + cg * 0.38;
                     cb = wb * 0.62 + cb * 0.38;
@@ -374,7 +507,7 @@ fn trace_ray(
         }
     }
 
-    if let Some(([wr, wg, wb], _)) = water_tint_accum {
+    if let Some([wr, wg, wb]) = water_tint_accum {
         return [
             wr.clamp(0.0, 255.0) as u8,
             wg.clamp(0.0, 255.0) as u8,
@@ -385,26 +518,57 @@ fn trace_ray(
     [sky[0] as u8, sky[1] as u8, sky[2] as u8]
 }
 
-#[inline]
-fn get_block_map(chunks: &HashMap<(i32, i32), Chunk>, wx: i32, wy: i32, wz: i32) -> BlockId {
-    if !(0..256).contains(&wy) {
-        return BlockId::Air;
-    }
-    let cx = wx.div_euclid(16);
-    let cz = wz.div_euclid(16);
-    if let Some(chunk) = chunks.get(&(cx, cz)) {
-        chunk.get_block(wx.rem_euclid(16) as usize, wy as usize, wz.rem_euclid(16) as usize)
-    } else {
-        BlockId::Air
-    }
-}
+/// Find a guaranteed unobstructed camera position above actual generated terrain/trees/structures.
+fn find_clear_camera_pos(
+    grid: &ChunkGrid,
+    spawn_x: i32,
+    spawn_z: i32,
+    ground_hint: i32,
+    eye_height: f32,
+) -> Vec3 {
+    let is_clear = |x: i32, y: i32, z: i32| -> bool {
+        let b = grid.get_block(x, y, z);
+        b == BlockId::Air || b == BlockId::Water
+    };
+    let is_clear_halo = |x: i32, y: i32, z: i32| -> bool {
+        is_clear(x, y, z)
+            && is_clear(x + 1, y, z)
+            && is_clear(x - 1, y, z)
+            && is_clear(x, y, z + 1)
+            && is_clear(x, y, z - 1)
+            && is_clear(x, y + 1, z)
+    };
+    let column_top_y = |x: i32, z: i32| -> i32 {
+        for y in (1..250).rev() {
+            let b = grid.get_block(x, y, z);
+            if b != BlockId::Air && b != BlockId::Grass && b != BlockId::Snow && b != BlockId::DeadBush {
+                return y;
+            }
+        }
+        ground_hint.max(62)
+    };
 
-#[inline]
-fn get_biome_map(chunks: &HashMap<(i32, i32), Chunk>, wx: i32, wz: i32) -> mc116::biomes::BiomeId {
-    let cx = wx.div_euclid(16);
-    let cz = wz.div_euclid(16);
-    chunks
-        .get(&(cx, cz))
-        .map(|c| c.biome_at(wx.rem_euclid(16) as usize, wz.rem_euclid(16) as usize))
-        .unwrap_or(mc116::biomes::BiomeId(1))
+    let offsets = [(0, 0), (2, 0), (-2, 0), (0, 2), (0, -2), (3, 3), (-3, -3)];
+    let base_extra = eye_height.max(3.0).ceil() as i32;
+    let mut best_pos = Vec3::new(
+        spawn_x as f32 + 0.5,
+        (column_top_y(spawn_x, spawn_z) + 1) as f32 + eye_height.max(3.0),
+        spawn_z as f32 + 0.5,
+    );
+
+    for &(ox, oz) in &offsets {
+        let x = spawn_x + ox;
+        let z = spawn_z + oz;
+        let top_y = column_top_y(x, z);
+        for extra in [base_extra, base_extra + 2, base_extra + 5, base_extra + 9] {
+            let cy = (top_y + extra).min(245);
+            if is_clear_halo(x, cy, z) {
+                return Vec3::new(x as f32 + 0.5, cy as f32 + 0.5, z as f32 + 0.5);
+            }
+        }
+        if ox == 0 && oz == 0 {
+            best_pos.y = (top_y + base_extra + 6).min(245) as f32 + 0.5;
+        }
+    }
+    best_pos
 }

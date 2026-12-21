@@ -18,7 +18,7 @@ use mc116::spawn::SpawnResult;
 use mc116::terrain::{Chunk, WorldGen};
 use rayon::prelude::*;
 
-use crate::light::{apply_light_to_chunk, compute_chunk_light, ChunkLight};
+use crate::light::{apply_light_to_chunk, compute_block_light_reuse_sky, compute_chunk_light, ChunkLight};
 
 /// Commands sent from the client/render thread to the integrated server thread.
 pub enum ServerCommand {
@@ -237,8 +237,10 @@ fn server_loop(
             .into_par_iter()
             .map(|(cx, cz)| {
                 let mut chunk = w_ref.generate_chunk(cx, cz);
-                let light = compute_chunk_light(&chunk);
-                apply_light_to_chunk(&mut chunk, &light);
+                let light = compute_block_light_reuse_sky(&chunk);
+                for sy in 0..chunk.sections.len().min(light.block.len()) {
+                    chunk.sections[sy].block_light.copy_from_slice(&light.block[sy]);
+                }
                 ((cx, cz), chunk, light)
             })
             .collect();

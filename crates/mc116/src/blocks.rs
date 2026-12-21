@@ -560,6 +560,8 @@ impl BlockId {
             },
             BlockId::Grass | BlockId::SugarCane => TintKind::Grass,
             BlockId::OakLeaves
+            | BlockId::SpruceLeaves
+            | BlockId::BirchLeaves
             | BlockId::JungleLeaves
             | BlockId::AcaciaLeaves
             | BlockId::DarkOakLeaves => TintKind::Foliage,
