@@ -1,0 +1,21 @@
+[package]
+name = "piequeue-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PieQueue desktop GUI (eframe/egui + wgpu): Seed Matrix, Dual Front+Back 3D Preview wall, Seed Bank & Cold Launch, and Settings."
+
+[[bin]]
+name = "piequeue"
+path = "src/main.rs"
+
+[dependencies]
+mc116.workspace = true
+scanner.workspace = true
+piequeue-client.workspace = true
+eframe.workspace = true
+egui.workspace = true
+wgpu.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+crossbeam-channel.workspace = true
