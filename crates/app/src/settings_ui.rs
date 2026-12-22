@@ -160,6 +160,52 @@ pub fn show_settings(
 ) -> SettingsAction {
     let mut action = SettingsAction::None;
 
+    // Dedicated bottom bar so Done / Apply & Save / Reset Defaults are NEVER clipped at any DPI.
+    egui::Panel::bottom("mc_options_bottom_bar")
+        .exact_size(48.0)
+        .frame(egui::Frame::NONE.inner_margin(Margin::ZERO))
+        .show(ui, |ui| {
+            let bot_rect = ui.max_rect();
+            draw_dirt_bg(ui, bot_rect, &gui.dirt_bg);
+            ui.painter().line_segment(
+                [bot_rect.left_top(), bot_rect.right_top()],
+                egui::Stroke::new(1.0, Color32::BLACK),
+            );
+            ui.horizontal_centered(|ui| {
+                ui.spacing_mut().item_spacing.x = 10.0;
+                let group_w = if state.page == OptionsPage::OptionsHub {
+                    200.0 + 10.0 + 120.0 + 10.0 + 120.0
+                } else {
+                    200.0 + 10.0 + 150.0 + 10.0 + 120.0
+                };
+                let pad = ((ui.available_width() - group_w) * 0.5).max(8.0);
+                ui.add_space(pad);
+
+                if mc_button(ui, gui, "Done", Vec2::new(200.0, 28.0), true).clicked() {
+                    settings.fov_deg = settings.standard.fov;
+                    settings.clamp_all();
+                    action = SettingsAction::SaveSettings;
+                    if state.page != OptionsPage::OptionsHub {
+                        state.page = state.page.parent();
+                    }
+                }
+                if state.page != OptionsPage::OptionsHub {
+                    if mc_button(ui, gui, "Apply & Save", Vec2::new(150.0, 28.0), true).clicked() {
+                        settings.fov_deg = settings.standard.fov;
+                        settings.clamp_all();
+                        action = SettingsAction::SaveSettings;
+                    }
+                } else if mc_button(ui, gui, "Apply", Vec2::new(120.0, 28.0), true).clicked() {
+                    settings.fov_deg = settings.standard.fov;
+                    settings.clamp_all();
+                    action = SettingsAction::ApplyToScanner;
+                }
+                if mc_button(ui, gui, "Reset Defaults", Vec2::new(120.0, 28.0), true).clicked() {
+                    action = SettingsAction::ResetDefaults;
+                }
+            });
+        });
+
     egui::CentralPanel::default()
         .frame(egui::Frame::NONE.inner_margin(Margin::ZERO))
         .show(ui, |ui| {
@@ -167,12 +213,11 @@ pub fn show_settings(
             // Authentic tiled dark Minecraft dirt background!
             draw_dirt_bg(ui, full, &gui.dirt_bg);
 
-            // Layout regions: Top header (title + quick mod tabs), Recessed center list, Bottom Done bar
+            // Layout regions: Top header (title + quick mod tabs), Recessed center list
             let top_h = 68.0;
-            let bot_h = 46.0;
             let list_rect = Rect::from_min_max(
                 Pos2::new(full.min.x, full.min.y + top_h),
-                Pos2::new(full.max.x, (full.max.y - bot_h).max(full.min.y + top_h + 80.0)),
+                Pos2::new(full.max.x, full.max.y.max(full.min.y + top_h + 80.0)),
             );
 
             // Recessed darker dirt list area with classic MC top/bottom drop shadows (for subpages)
@@ -254,46 +299,6 @@ pub fn show_settings(
                         OptionsPage::ModFastReset => show_mod_fast_reset(ui, gui, settings),
                     }
                 });
-
-            // Bottom Done / Apply / Save Bar (classic MC centered Done button!)
-            let bot_rect = Rect::from_min_max(
-                Pos2::new(full.min.x, full.max.y - bot_h),
-                full.max,
-            );
-            let mut bot_ui = ui.new_child(egui::UiBuilder::new().max_rect(bot_rect));
-            bot_ui.horizontal_centered(|ui| {
-                ui.spacing_mut().item_spacing.x = 10.0;
-                let group_w = if state.page == OptionsPage::OptionsHub {
-                    200.0 + 10.0 + 120.0 + 10.0 + 120.0
-                } else {
-                    200.0 + 10.0 + 150.0 + 10.0 + 120.0
-                };
-                let pad = ((ui.available_width() - group_w) * 0.5).max(8.0);
-                ui.add_space(pad);
-
-                if mc_button(ui, gui, "Done", Vec2::new(200.0, 28.0), true).clicked() {
-                    settings.fov_deg = settings.standard.fov;
-                    settings.clamp_all();
-                    action = SettingsAction::SaveSettings;
-                    if state.page != OptionsPage::OptionsHub {
-                        state.page = state.page.parent();
-                    }
-                }
-                if state.page != OptionsPage::OptionsHub {
-                    if mc_button(ui, gui, "Apply & Save", Vec2::new(150.0, 28.0), true).clicked() {
-                        settings.fov_deg = settings.standard.fov;
-                        settings.clamp_all();
-                        action = SettingsAction::SaveSettings;
-                    }
-                } else if mc_button(ui, gui, "Apply", Vec2::new(120.0, 28.0), true).clicked() {
-                    settings.fov_deg = settings.standard.fov;
-                    settings.clamp_all();
-                    action = SettingsAction::ApplyToScanner;
-                }
-                if mc_button(ui, gui, "Reset Defaults", Vec2::new(120.0, 28.0), true).clicked() {
-                    action = SettingsAction::ResetDefaults;
-                }
-            });
         });
 
     action
