@@ -174,8 +174,8 @@ impl PreviewCache {
         let chunk_radius = wp.instant_render_distance.clamp(1, 5) as i32;
         let mirror = wp.mirror_front_settings;
         let cfg = PreviewConfig {
-            width: wp.preview_width.clamp(64, 640),
-            height: wp.preview_height.clamp(36, 360),
+            width: wp.preview_width.clamp(64, 1920),
+            height: wp.preview_height.clamp(36, 1080),
             fov_deg: active_fov.clamp(30.0, 130.0),
             stretched_aspect: (settings.effective_preview_aspect() / (16.0 / 9.0)).clamp(0.55, 2.2),
             max_dist: (wp.chunk_distance as f32 * 8.0).clamp(24.0, 128.0),

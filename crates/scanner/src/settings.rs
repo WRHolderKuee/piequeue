@@ -919,8 +919,8 @@ impl Default for WorldPreviewSettings {
             chunk_distance: 16,
             instant_render_distance: 3,
             data_limit: 100,
-            preview_width: 240,
-            preview_height: 135,
+            preview_width: 480,
+            preview_height: 270,
             pitch_deg: -9.0,
             eye_height: 3.4,
             auto_aim_structure: true,
@@ -943,8 +943,8 @@ impl WorldPreviewSettings {
         self.chunk_distance = self.chunk_distance.clamp(2, 32);
         self.instant_render_distance = self.instant_render_distance.clamp(1, 16);
         self.data_limit = self.data_limit.clamp(1, 1000);
-        self.preview_width = self.preview_width.clamp(64, 640);
-        self.preview_height = self.preview_height.clamp(36, 360);
+        self.preview_width = self.preview_width.clamp(64, 1920);
+        self.preview_height = self.preview_height.clamp(36, 1080);
         self.pitch_deg = self.pitch_deg.clamp(-60.0, 60.0);
         self.eye_height = self.eye_height.clamp(1.6, 12.0);
         self.front_yaw_deg = self.front_yaw_deg.clamp(-180.0, 180.0);
@@ -1341,16 +1341,18 @@ impl AppSettings {
     }
 
     /// Convert PieQueue settings into `mc116::ScanConfig` for the seed evaluator.
+    /// Note: `rd_particles` / `particle_radius` are fixed to vanilla 1.16.1's hardcoded
+    /// `ClientWorld.doRandomBlockDisplayTicks` bounds (radius 16 & 32, 667 samples/tick).
     pub fn to_scan_config(&self) -> mc116::ScanConfig {
         mc116::ScanConfig {
             rd_furnace: self.rd_furnace,
             rd_campfire: self.rd_campfire,
             rd_monument: self.rd_monument,
-            rd_particles: self.rd_particles,
+            rd_particles: 2,
             rd_entities: self.rd_entities,
             fov_deg: self.fov_deg,
             stretched_aspect: self.effective_preview_aspect(),
-            particle_radius: self.particle_radius,
+            particle_radius: 16,
             entity_spike_threshold: self.entity_spike_threshold,
             skip_strongholds: self.skip_strongholds || self.performance.lazy_stronghold,
             skip_decorations: self.skip_decorations,
