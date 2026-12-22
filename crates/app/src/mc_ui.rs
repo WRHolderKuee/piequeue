@@ -561,10 +561,10 @@ pub fn mc_mod_list_row(
     resp
 }
 
-/// Crisp 1.16.1 JAR icons for each Seed Matrix column header (isometric Furnace cube,
-/// real Elder Guardian entity face, campfire, snow, lava, crying obsidian, etc.).
+/// Crisp 1.16.1 JAR icons for the 5 pure F3+Shift Pie Chart Matrix columns:
+/// Furnace (isometric hotbar block), Campfire, Elder Guardian (entity face), Particles, Entities.
 pub struct MatrixIcons {
-    pub icons: [Option<TextureHandle>; 19],
+    pub icons: [Option<TextureHandle>; 5],
 }
 
 impl MatrixIcons {
@@ -572,7 +572,6 @@ impl MatrixIcons {
         let path = Path::new(jar_path);
         let load_tex = |name: &str, entry: &str| -> Option<TextureHandle> {
             let (w, h, raw) = read_jar_png_rgba(path, entry)?;
-            // Crop frame 0 if vertical animated strip (e.g. lava_still.png).
             let sq_h = w.min(h);
             let slice_len = (w * sq_h * 4) as usize;
             let frame = &raw[..slice_len.min(raw.len())];
@@ -592,7 +591,7 @@ impl MatrixIcons {
             )
         });
 
-        // 6: Elder Guardian — authentic entity face/eye cropped from `guardian_elder.png`!
+        // 2: Elder Guardian — authentic entity face/eye cropped from `guardian_elder.png`!
         let elder_guardian = build_elder_guardian_icon(path).map(|(w, h, raw)| {
             ctx.load_texture(
                 "mat_icon_elder_guardian",
@@ -601,30 +600,16 @@ impl MatrixIcons {
             )
         });
 
-        // Order matches `scanner::ColumnId` (0..19):
+        // Order matches `scanner::ColumnId` (0..5):
         let icons = [
             furnace,                                                                    // 0 FUR
             load_tex("cmp", "assets/minecraft/textures/item/campfire.png"),             // 1 CMP
-            load_tex("tv", "assets/minecraft/textures/block/grass_block_snow.png"),     // 2 TV
-            load_tex("tav", "assets/minecraft/textures/block/spruce_log.png"),          // 3 TAV
-            load_tex("sno", "assets/minecraft/textures/block/snow.png"),                // 4 SNO
-            load_tex("igl", "assets/minecraft/textures/block/packed_ice.png"),          // 5 IGL
-            elder_guardian,                                                             // 6 EG
-            load_tex("mon", "assets/minecraft/textures/block/prismarine.png"),          // 7 MON
-            load_tex("bt", "assets/minecraft/textures/item/chest_minecart.png"),        // 8 BT
-            load_tex("bch", "assets/minecraft/textures/block/sand.png"),                // 9 BCH
-            load_tex("prt", "assets/minecraft/textures/item/lava_bucket.png"),          // 10 PRT
-            load_tex("lav", "assets/minecraft/textures/block/lava_still.png"),          // 11 LAV
-            load_tex("cry", "assets/minecraft/textures/block/crying_obsidian.png"),     // 12 CRY
-            load_tex("rp", "assets/minecraft/textures/block/obsidian.png"),             // 13 RP
+            elder_guardian,                                                             // 2 EG
+            load_tex("prt", "assets/minecraft/textures/item/lava_bucket.png"),          // 3 PRT
             Some(ctx.load_texture("mat_icon_chest", {
                 let (w, h, raw) = proc_icon_chest();
                 ColorImage::from_rgba_unmultiplied([w as usize, h as usize], &raw)
-            }, TextureOptions::NEAREST)),                                               // 14 CHS
-            load_tex("shp", "assets/minecraft/textures/block/oak_planks.png"),          // 15 SHP
-            load_tex("dt", "assets/minecraft/textures/block/cut_sandstone.png"),        // 16 DT
-            load_tex("jt", "assets/minecraft/textures/block/mossy_cobblestone.png"),    // 17 JT
-            load_tex("out", "assets/minecraft/textures/block/dark_oak_planks.png"),     // 18 OUT
+            }, TextureOptions::NEAREST)),                                               // 4 ENT
         ];
         Self { icons }
     }

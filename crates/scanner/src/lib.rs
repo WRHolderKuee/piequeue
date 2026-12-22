@@ -97,35 +97,30 @@ mod tests {
     #[test]
     fn filters_presets_and_bitmask_matching() {
         assert_eq!(COLUMNS.len(), ColumnId::COUNT);
+        assert_eq!(ColumnId::COUNT, 5);
         for (i, def) in COLUMNS.iter().enumerate() {
             assert_eq!(def.id.index(), i);
         }
 
-        let mut f = SeedFilter::from_preset(FilterPreset::TwoRdBlacksmithNoTundraIgloo);
-        let good = ColumnId::Furnace.bit();
-        let tundra = good | ColumnId::TundraVillage.bit();
-        let igloo = good | ColumnId::Igloo.bit();
-        assert!(f.matches_bits(good));
-        assert!(!f.matches_bits(tundra));
-        assert!(!f.matches_bits(igloo));
+        let mut f = SeedFilter::default();
+        f.set(ColumnId::Furnace, FilterMode::Require);
+        f.set(ColumnId::Campfire, FilterMode::Exclude);
+        let fur = ColumnId::Furnace.bit();
+        let fur_cmp = fur | ColumnId::Campfire.bit();
+        assert!(f.matches_bits(fur));
+        assert!(!f.matches_bits(fur_cmp));
 
-        f.set(ColumnId::Monument, FilterMode::Require);
-        assert_eq!(f.preset, FilterPreset::Custom);
-        assert!(!f.matches_bits(good));
-        assert!(f.matches_bits(good | ColumnId::Monument.bit()));
+        f.set(ColumnId::ElderGuardian, FilterMode::Require);
+        assert!(!f.matches_bits(fur));
+        assert!(f.matches_bits(fur | ColumnId::ElderGuardian.bit()));
 
-        let bt = SeedFilter::from_preset(FilterPreset::BuriedTreasureBeach);
-        assert!(bt.matches_bits(
-            ColumnId::BuriedTreasure.bit()
-                | ColumnId::BeachBiome.bit()
-                | ColumnId::ChestEntitySpike.bit()
+        f.clear_all();
+        f.set(ColumnId::ParticlesLavaOrCrying, FilterMode::Require);
+        f.set(ColumnId::ChestEntitySpike, FilterMode::Require);
+        assert!(f.matches_bits(
+            ColumnId::ParticlesLavaOrCrying.bit() | ColumnId::ChestEntitySpike.bit()
         ));
-        assert!(!bt.matches_bits(ColumnId::BuriedTreasure.bit()));
-
-        let rp = SeedFilter::from_preset(FilterPreset::RuinedPortalLavaCrying);
-        assert!(rp.matches_bits(
-            ColumnId::RuinedPortal.bit() | ColumnId::ParticlesLavaOrCrying.bit()
-        ));
+        assert!(!f.matches_bits(ColumnId::ParticlesLavaOrCrying.bit()));
     }
 
     #[test]

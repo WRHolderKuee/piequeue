@@ -62,12 +62,10 @@ impl Default for MatrixViewState {
     }
 }
 
-const BOX_SIZE: f32 = 20.0;
-const BOX_GAP: f32 = 4.0;
+const BOX_SIZE: f32 = 34.0;
+const BOX_GAP: f32 = 10.0;
 const CELL_STRIDE: f32 = BOX_SIZE + BOX_GAP;
-const SEED_COL_W: f32 = 152.0;
-const HITS_COL_W: f32 = 34.0;
-const ROW_H: f32 = 24.0;
+const ROW_H: f32 = 38.0;
 
 pub fn show_matrix(
     ui: &mut Ui,
@@ -140,6 +138,9 @@ pub fn show_matrix(
                 scroll = scroll.stick_to_bottom(true);
             }
 
+            let grid_w = COLUMNS.len() as f32 * CELL_STRIDE;
+            let row_pad = ((ui.available_width() - grid_w) * 0.5).max(8.0);
+
             scroll.show_rows(ui, ROW_H, rows.len(), |ui, row_range| {
                 ui.spacing_mut().item_spacing.y = 0.0;
                 for idx in row_range {
@@ -147,7 +148,7 @@ pub fn show_matrix(
                     let is_selected = state.selected_seed == Some(row.seed);
                     let is_protected = locked_or_banked(row.seed);
                     let (row_rect, resp) = ui.allocate_exact_size(
-                        Vec2::new(SEED_COL_W + HITS_COL_W + COLUMNS.len() as f32 * CELL_STRIDE + 180.0, ROW_H),
+                        Vec2::new(row_pad + grid_w + 16.0, ROW_H),
                         Sense::click(),
                     );
 
@@ -170,69 +171,37 @@ pub fn show_matrix(
                     } else {
                         BG_BLACK
                     };
-                    painter.rect_filled(row_rect, CornerRadius::ZERO, bg);
+                    let strip_rect = Rect::from_min_size(
+                        Pos2::new(row_rect.min.x + row_pad - 6.0, row_rect.min.y),
+                        Vec2::new(grid_w + 4.0, ROW_H),
+                    );
+                    painter.rect_filled(strip_rect, CornerRadius::ZERO, bg);
                     if is_selected {
                         painter.rect_stroke(
-                            row_rect,
+                            strip_rect,
                             CornerRadius::ZERO,
                             Stroke::new(1.0, EMERALD),
                             StrokeKind::Inside,
                         );
                     }
 
-                    // Left marker for locked/banked seed
-                    let seed_text_x = row_rect.min.x + 6.0;
                     if is_protected {
                         painter.rect_filled(
-                            Rect::from_min_size(Pos2::new(row_rect.min.x + 1.0, row_rect.min.y + 3.0), Vec2::new(3.0, ROW_H - 6.0)),
+                            Rect::from_min_size(
+                                Pos2::new(strip_rect.min.x + 1.0, strip_rect.min.y + 4.0),
+                                Vec2::new(3.0, ROW_H - 8.0),
+                            ),
                             CornerRadius::ZERO,
                             GOLD_LOCK,
                         );
                     }
 
-                    // Seed ID (monospace)
-                    let seed_color = if row.matched {
-                        if is_selected {
-                            Color32::WHITE
-                        } else {
-                            Color32::from_rgb(220, 228, 224)
-                        }
-                    } else {
-                        TEXT_DIM
-                    };
-                    painter.text(
-                        Pos2::new(seed_text_x + if is_protected { 4.0 } else { 0.0 }, row_rect.center().y),
-                        Align2::LEFT_CENTER,
-                        format!("{}", row.seed),
-                        FontId::monospace(11.0),
-                        seed_color,
-                    );
-
-                    // Positive hit count pill
-                    let hits_color = if row.positive_count >= 5 {
-                        EMERALD_BRIGHT
-                    } else if row.positive_count >= 3 {
-                        EMERALD
-                    } else if row.positive_count >= 1 {
-                        TEXT_MUTED
-                    } else {
-                        TEXT_DIM
-                    };
-                    painter.text(
-                        Pos2::new(row_rect.min.x + SEED_COL_W + HITS_COL_W - 8.0, row_rect.center().y),
-                        Align2::RIGHT_CENTER,
-                        format!("{}", row.positive_count),
-                        FontId::monospace(10.5),
-                        hits_color,
-                    );
-
-                    // Horizontal pixel squares with crisp vertical separator lines between columns!
+                    // Pure 5 Pie-Chart horizontal squares with crisp vertical separator lines!
                     let box_y = row_rect.min.y + (ROW_H - BOX_SIZE) * 0.5;
-                    let start_x = row_rect.min.x + SEED_COL_W + HITS_COL_W;
-                    let sep_col = Color32::from_rgb(38, 38, 46);
+                    let start_x = row_rect.min.x + row_pad;
+                    let sep_col = Color32::from_rgb(44, 44, 54);
                     for (ci, def) in COLUMNS.iter().enumerate() {
                         let x = start_x + ci as f32 * CELL_STRIDE;
-                        // Continuous vertical column divider on the left edge of each box column
                         let sep_x = x - (BOX_GAP * 0.5);
                         painter.line_segment(
                             [Pos2::new(sep_x, row_rect.min.y), Pos2::new(sep_x, row_rect.max.y)],
@@ -250,26 +219,15 @@ pub fn show_matrix(
                             painter.rect_stroke(
                                 cell,
                                 CornerRadius::ZERO,
-                                Stroke::new(0.5, Color32::from_rgb(24, 24, 28)),
+                                Stroke::new(0.8, Color32::from_rgb(28, 28, 34)),
                                 StrokeKind::Inside,
                             );
                         }
                     }
-                    // Final vertical divider after last box column
                     let end_sep_x = start_x + COLUMNS.len() as f32 * CELL_STRIDE - (BOX_GAP * 0.5);
                     painter.line_segment(
                         [Pos2::new(end_sep_x, row_rect.min.y), Pos2::new(end_sep_x, row_rect.max.y)],
                         Stroke::new(1.0, sep_col),
-                    );
-
-                    // Spawn biome ONLY (no closest structure distance)
-                    let info_x = start_x + COLUMNS.len() as f32 * CELL_STRIDE + 8.0;
-                    painter.text(
-                        Pos2::new(info_x, row_rect.center().y),
-                        Align2::LEFT_CENTER,
-                        &row.report.spawn_biome_name,
-                        FontId::proportional(10.5),
-                        TEXT_MUTED,
                     );
 
                     // Hover tooltip detailing which boxes are lit
@@ -354,28 +312,14 @@ pub fn show_matrix(
 
 fn draw_column_headers(ui: &mut Ui, icons: &MatrixIcons, filter: &mut SeedFilter) -> MatrixAction {
     let mut action = MatrixAction::None;
-    let header_h = 54.0;
-    let total_w = SEED_COL_W + HITS_COL_W + COLUMNS.len() as f32 * CELL_STRIDE + 180.0;
-    let (rect, _) = ui.allocate_exact_size(Vec2::new(total_w, header_h), Sense::hover());
+    let header_h = 68.0;
+    let grid_w = COLUMNS.len() as f32 * CELL_STRIDE;
+    let row_pad = ((ui.available_width() - grid_w) * 0.5).max(8.0);
+    let (rect, _) = ui.allocate_exact_size(Vec2::new(row_pad + grid_w + 16.0, header_h), Sense::hover());
     let painter = ui.painter();
 
-    painter.text(
-        Pos2::new(rect.min.x + 6.0, rect.max.y - 12.0),
-        Align2::LEFT_CENTER,
-        "SEED",
-        FontId::monospace(10.5),
-        TEXT_MUTED,
-    );
-    painter.text(
-        Pos2::new(rect.min.x + SEED_COL_W + HITS_COL_W - 8.0, rect.max.y - 12.0),
-        Align2::RIGHT_CENTER,
-        "HIT",
-        FontId::monospace(9.5),
-        TEXT_MUTED,
-    );
-
-    let sep_col = Color32::from_rgb(38, 38, 46);
-    let start_x = rect.min.x + SEED_COL_W + HITS_COL_W;
+    let sep_col = Color32::from_rgb(44, 44, 54);
+    let start_x = rect.min.x + row_pad;
     for (ci, def) in COLUMNS.iter().enumerate() {
         let x = start_x + ci as f32 * CELL_STRIDE;
         let sep_x = x - (BOX_GAP * 0.5);
@@ -411,8 +355,8 @@ fn draw_column_headers(ui: &mut Ui, icons: &MatrixIcons, filter: &mut SeedFilter
 
         // Authentic Minecraft hotbar/entity icon right above the column box!
         let icon_rect = Rect::from_center_size(
-            Pos2::new(col_rect.center().x, col_rect.min.y + 13.0),
-            Vec2::splat(20.0),
+            Pos2::new(col_rect.center().x, col_rect.min.y + 18.0),
+            Vec2::splat(28.0),
         );
         if let Some(Some(tex)) = icons.icons.get(ci) {
             painter.image(
@@ -436,17 +380,17 @@ fn draw_column_headers(ui: &mut Ui, icons: &MatrixIcons, filter: &mut SeedFilter
             }
         };
         painter.text(
-            Pos2::new(col_rect.center().x, col_rect.min.y + 32.0),
+            Pos2::new(col_rect.center().x, col_rect.min.y + 42.0),
             Align2::CENTER_CENTER,
             def.short_header,
-            FontId::monospace(8.0),
+            FontId::monospace(10.0),
             hdr_color,
         );
         painter.text(
-            Pos2::new(col_rect.center().x, col_rect.max.y - 8.0),
+            Pos2::new(col_rect.center().x, col_rect.max.y - 10.0),
             Align2::CENTER_CENTER,
             badge_txt,
-            FontId::monospace(9.0),
+            FontId::monospace(10.5),
             badge_color,
         );
 
@@ -464,14 +408,6 @@ fn draw_column_headers(ui: &mut Ui, icons: &MatrixIcons, filter: &mut SeedFilter
     painter.line_segment(
         [Pos2::new(end_sep_x, rect.min.y), Pos2::new(end_sep_x, rect.max.y)],
         Stroke::new(1.0, sep_col),
-    );
-
-    painter.text(
-        Pos2::new(start_x + COLUMNS.len() as f32 * CELL_STRIDE + 8.0, rect.max.y - 12.0),
-        Align2::LEFT_CENTER,
-        "SPAWN BIOME",
-        FontId::monospace(9.5),
-        TEXT_MUTED,
     );
 
     action

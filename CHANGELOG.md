@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.07] - 2026-12-22
+### Changed
+- Reduced **`1 MATRIX`** strictly to the **5 F3+Shift pie-chart columns** only: **`FUR`** (Furnace isometric cube), **`CMP`** (Campfire), **`EG`** (Elder Guardian entity face), **`PRT`** (Particles), and **`ENT`** (Entities / `blockentities` spike).
+- Removed `SEED`, `HIT`, and `SPAWN BIOME` columns from the Matrix grid (all seed details, spawn coordinates, biome, and live pie chart remain in the Right Inspector when selecting any row).
+- Enlarged boxes to `34×34` with `28×28` icons and crisp continuous vertical dividers centered on pure `#000000` black.
+
 ## [v1.06] - 2026-12-22 (`2982de3`)
 ### Changed & Added
 - Removed `Skip Strongholds` & `Skip Decorations` toggles from **`PieQueue`** settings (now always-on default performance behavior).

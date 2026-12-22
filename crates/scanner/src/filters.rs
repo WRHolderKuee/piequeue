@@ -46,54 +46,26 @@ impl FilterMode {
     }
 }
 
-/// All 19 Seed Matrix columns tracked by PieQueue (raw pie-chart & biome checks only).
+/// The 5 pure F3+Shift Pie Chart columns displayed in the Seed Matrix.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u8)]
 pub enum ColumnId {
     Furnace = 0,
     Campfire = 1,
-    TundraVillage = 2,
-    TaigaVillage = 3,
-    SnowBiome = 4,
-    Igloo = 5,
-    ElderGuardian = 6,
-    Monument = 7,
-    BuriedTreasure = 8,
-    BeachBiome = 9,
-    ParticlesLavaOrCrying = 10,
-    LavaNearby = 11,
-    CryingObsidianNearby = 12,
-    RuinedPortal = 13,
-    ChestEntitySpike = 14,
-    Shipwreck = 15,
-    DesertPyramid = 16,
-    JungleTemple = 17,
-    PillagerOutpost = 18,
+    ElderGuardian = 2,
+    ParticlesLavaOrCrying = 3,
+    ChestEntitySpike = 4,
 }
 
 impl ColumnId {
-    pub const COUNT: usize = 19;
+    pub const COUNT: usize = 5;
 
     pub const ALL: [Self; Self::COUNT] = [
         Self::Furnace,
         Self::Campfire,
-        Self::TundraVillage,
-        Self::TaigaVillage,
-        Self::SnowBiome,
-        Self::Igloo,
         Self::ElderGuardian,
-        Self::Monument,
-        Self::BuriedTreasure,
-        Self::BeachBiome,
         Self::ParticlesLavaOrCrying,
-        Self::LavaNearby,
-        Self::CryingObsidianNearby,
-        Self::RuinedPortal,
         Self::ChestEntitySpike,
-        Self::Shipwreck,
-        Self::DesertPyramid,
-        Self::JungleTemple,
-        Self::PillagerOutpost,
     ];
 
     #[inline]
@@ -127,14 +99,10 @@ pub struct ColumnDef {
 
 const GREEN_POS: [u8; 3] = [34, 197, 94]; // #22C55E
 const GREEN_DIM: [u8; 3] = [20, 83, 45];
-const WHITE_TAG: [u8; 3] = [255, 255, 255]; // #FFFFFF
-const WHITE_DIM: [u8; 3] = [90, 90, 90];
-const CYAN_TAG: [u8; 3] = [125, 211, 252]; // #7DD3FC
-const CYAN_DIM: [u8; 3] = [38, 78, 99];
 const AMBER_TAG: [u8; 3] = [250, 204, 21]; // #FACC15
 const AMBER_DIM: [u8; 3] = [96, 76, 10];
 
-/// Canonical descriptor table matching `ColumnId` discriminant order.
+/// Canonical descriptor table matching `ColumnId` discriminant order (5 pie charts only).
 pub const COLUMNS: [ColumnDef; ColumnId::COUNT] = [
     ColumnDef {
         id: ColumnId::Furnace,
@@ -155,42 +123,6 @@ pub const COLUMNS: [ColumnDef; ColumnId::COUNT] = [
         dim_rgb: AMBER_DIM,
     },
     ColumnDef {
-        id: ColumnId::TundraVillage,
-        short_header: "TV",
-        full_label: "Tundra Village",
-        tooltip: "Snowy tundra village near spawn (regular houses contain furnaces).",
-        is_biome_tag: true,
-        active_rgb: WHITE_TAG,
-        dim_rgb: WHITE_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::TaigaVillage,
-        short_header: "TAV",
-        full_label: "Taiga Village",
-        tooltip: "Taiga or snowy taiga village near spawn (often contains campfires).",
-        is_biome_tag: true,
-        active_rgb: WHITE_TAG,
-        dim_rgb: WHITE_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::SnowBiome,
-        short_header: "SNO",
-        full_label: "Snow Biome",
-        tooltip: "Snowy tundra, snowy taiga, ice spikes, or snowy mountains near spawn.",
-        is_biome_tag: true,
-        active_rgb: WHITE_TAG,
-        dim_rgb: WHITE_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::Igloo,
-        short_header: "IGL",
-        full_label: "Igloo",
-        tooltip: "Igloo near spawn (always contains a furnace; 50% chance of basement).",
-        is_biome_tag: true,
-        active_rgb: WHITE_TAG,
-        dim_rgb: WHITE_DIM,
-    },
-    ColumnDef {
         id: ColumnId::ElderGuardian,
         short_header: "EG",
         full_label: "Elder Guardian",
@@ -200,109 +132,19 @@ pub const COLUMNS: [ColumnDef; ColumnId::COUNT] = [
         dim_rgb: GREEN_DIM,
     },
     ColumnDef {
-        id: ColumnId::Monument,
-        short_header: "MON",
-        full_label: "Ocean Monument",
-        tooltip: "Valid Ocean Monument placement within monument RD.",
-        is_biome_tag: false,
-        active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::BuriedTreasure,
-        short_header: "BT",
-        full_label: "Buried Treasure",
-        tooltip: "Buried treasure chest (`nextFloat() < 0.01`, salt 10387320) near spawn.",
-        is_biome_tag: false,
-        active_rgb: [0, 230, 118],
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::BeachBiome,
-        short_header: "BCH",
-        full_label: "Beach Biome",
-        tooltip: "Beach or snowy beach biome near spawn (valid for Buried Treasure).",
-        is_biome_tag: true,
-        active_rgb: CYAN_TAG,
-        dim_rgb: CYAN_DIM,
-    },
-    ColumnDef {
         id: ColumnId::ParticlesLavaOrCrying,
         short_header: "PRT",
-        full_label: "Particles (Lava/Crying)",
+        full_label: "Particles",
         tooltip: "root.tick.animateTick / root.gameRenderer.level.particles (hardcoded 16 & 32 block radius, 667×2/tick).",
         is_biome_tag: false,
         active_rgb: GREEN_POS,
         dim_rgb: GREEN_DIM,
     },
     ColumnDef {
-        id: ColumnId::LavaNearby,
-        short_header: "LAV",
-        full_label: "Lava Nearby",
-        tooltip: "Lava blocks near spawn (surface pool, blacksmith, or ruined portal).",
-        is_biome_tag: false,
-        active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::CryingObsidianNearby,
-        short_header: "CRY",
-        full_label: "Crying Obsidian",
-        tooltip: "Crying obsidian blocks near spawn (ruined portal 15% per obsidian block).",
-        is_biome_tag: false,
-        active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::RuinedPortal,
-        short_header: "RP",
-        full_label: "Ruined Portal",
-        tooltip: "Ruined portal structure near spawn.",
-        is_biome_tag: false,
-        active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
         id: ColumnId::ChestEntitySpike,
-        short_header: "CHS",
-        full_label: "blockentities Spike",
-        tooltip: "root.gameRenderer.level.entities — blockentities slice spike % vs total entities (chests, spawners, etc.).",
-        is_biome_tag: false,
-        active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::Shipwreck,
-        short_header: "SHP",
-        full_label: "Shipwreck",
-        tooltip: "Shipwreck structure near spawn (wood + supply/food/treasure chests).",
-        is_biome_tag: false,
-        active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::DesertPyramid,
-        short_header: "DT",
-        full_label: "Desert Pyramid",
-        tooltip: "Desert temple/pyramid near spawn (TNT + 4 loot chests).",
-        is_biome_tag: false,
-        active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::JungleTemple,
-        short_header: "JT",
-        full_label: "Jungle Temple",
-        tooltip: "Jungle pyramid/temple near spawn.",
-        is_biome_tag: false,
-        active_rgb: GREEN_POS,
-        dim_rgb: GREEN_DIM,
-    },
-    ColumnDef {
-        id: ColumnId::PillagerOutpost,
-        short_header: "OUT",
-        full_label: "Pillager Outpost",
-        tooltip: "Pillager outpost near spawn (excluding villages within 10 chunks).",
+        short_header: "ENT",
+        full_label: "Entities",
+        tooltip: "root.gameRenderer.level.entities — blockentities slice spike % vs total entities.",
         is_biome_tag: false,
         active_rgb: GREEN_POS,
         dim_rgb: GREEN_DIM,
@@ -472,23 +314,9 @@ impl SeedFilter {
         match col {
             ColumnId::Furnace => self.furnace,
             ColumnId::Campfire => self.campfire,
-            ColumnId::TundraVillage => self.tundra_village,
-            ColumnId::TaigaVillage => self.taiga_village,
-            ColumnId::SnowBiome => self.snow_biome,
-            ColumnId::Igloo => self.igloo,
             ColumnId::ElderGuardian => self.elder_guardian,
-            ColumnId::Monument => self.monument,
-            ColumnId::BuriedTreasure => self.buried_treasure,
-            ColumnId::BeachBiome => self.beach_biome,
             ColumnId::ParticlesLavaOrCrying => self.particles_lava_or_crying,
-            ColumnId::LavaNearby => self.lava_nearby,
-            ColumnId::CryingObsidianNearby => self.crying_obsidian_nearby,
-            ColumnId::RuinedPortal => self.ruined_portal,
             ColumnId::ChestEntitySpike => self.chest_entity_spike,
-            ColumnId::Shipwreck => self.shipwreck,
-            ColumnId::DesertPyramid => self.desert_pyramid,
-            ColumnId::JungleTemple => self.jungle_temple,
-            ColumnId::PillagerOutpost => self.pillager_outpost,
         }
     }
 
@@ -496,23 +324,9 @@ impl SeedFilter {
         match col {
             ColumnId::Furnace => self.furnace = mode,
             ColumnId::Campfire => self.campfire = mode,
-            ColumnId::TundraVillage => self.tundra_village = mode,
-            ColumnId::TaigaVillage => self.taiga_village = mode,
-            ColumnId::SnowBiome => self.snow_biome = mode,
-            ColumnId::Igloo => self.igloo = mode,
             ColumnId::ElderGuardian => self.elder_guardian = mode,
-            ColumnId::Monument => self.monument = mode,
-            ColumnId::BuriedTreasure => self.buried_treasure = mode,
-            ColumnId::BeachBiome => self.beach_biome = mode,
             ColumnId::ParticlesLavaOrCrying => self.particles_lava_or_crying = mode,
-            ColumnId::LavaNearby => self.lava_nearby = mode,
-            ColumnId::CryingObsidianNearby => self.crying_obsidian_nearby = mode,
-            ColumnId::RuinedPortal => self.ruined_portal = mode,
             ColumnId::ChestEntitySpike => self.chest_entity_spike = mode,
-            ColumnId::Shipwreck => self.shipwreck = mode,
-            ColumnId::DesertPyramid => self.desert_pyramid = mode,
-            ColumnId::JungleTemple => self.jungle_temple = mode,
-            ColumnId::PillagerOutpost => self.pillager_outpost = mode,
         }
         self.preset = self.detect_preset();
     }
@@ -596,34 +410,20 @@ impl SeedFilter {
     }
 }
 
-/// Evaluate a single matrix column flag from an `mc116::SeedReport`.
+/// Evaluate a single pie-chart matrix column flag from an `mc116::SeedReport`.
 #[inline]
 pub fn column_value(report: &mc116::SeedReport, col: ColumnId) -> bool {
     let f = &report.features;
     match col {
         ColumnId::Furnace => f.furnace,
         ColumnId::Campfire => f.campfire,
-        ColumnId::TundraVillage => f.tundra_village,
-        ColumnId::TaigaVillage => f.taiga_village,
-        ColumnId::SnowBiome => f.snow_biome,
-        ColumnId::Igloo => f.igloo,
         ColumnId::ElderGuardian => f.elder_guardian,
-        ColumnId::Monument => f.monument,
-        ColumnId::BuriedTreasure => f.buried_treasure,
-        ColumnId::BeachBiome => f.beach_biome,
         ColumnId::ParticlesLavaOrCrying => f.particles_lava_or_crying,
-        ColumnId::LavaNearby => f.lava_nearby,
-        ColumnId::CryingObsidianNearby => f.crying_obsidian_nearby,
-        ColumnId::RuinedPortal => f.ruined_portal,
         ColumnId::ChestEntitySpike => f.chest_entity_spike,
-        ColumnId::Shipwreck => f.shipwreck,
-        ColumnId::DesertPyramid => f.desert_pyramid,
-        ColumnId::JungleTemple => f.jungle_temple,
-        ColumnId::PillagerOutpost => f.pillager_outpost,
     }
 }
 
-/// Pack all 19 Seed Matrix column booleans from an `mc116::SeedReport` into a compact `u32`.
+/// Pack all 5 pie-chart Matrix column booleans from an `mc116::SeedReport` into a compact `u32`.
 #[inline]
 pub fn row_bits(report: &mc116::SeedReport) -> u32 {
     let f = &report.features;
@@ -634,56 +434,14 @@ pub fn row_bits(report: &mc116::SeedReport) -> u32 {
     if f.campfire {
         bits |= ColumnId::Campfire.bit();
     }
-    if f.tundra_village {
-        bits |= ColumnId::TundraVillage.bit();
-    }
-    if f.taiga_village {
-        bits |= ColumnId::TaigaVillage.bit();
-    }
-    if f.snow_biome {
-        bits |= ColumnId::SnowBiome.bit();
-    }
-    if f.igloo {
-        bits |= ColumnId::Igloo.bit();
-    }
     if f.elder_guardian {
         bits |= ColumnId::ElderGuardian.bit();
-    }
-    if f.monument {
-        bits |= ColumnId::Monument.bit();
-    }
-    if f.buried_treasure {
-        bits |= ColumnId::BuriedTreasure.bit();
-    }
-    if f.beach_biome {
-        bits |= ColumnId::BeachBiome.bit();
     }
     if f.particles_lava_or_crying {
         bits |= ColumnId::ParticlesLavaOrCrying.bit();
     }
-    if f.lava_nearby {
-        bits |= ColumnId::LavaNearby.bit();
-    }
-    if f.crying_obsidian_nearby {
-        bits |= ColumnId::CryingObsidianNearby.bit();
-    }
-    if f.ruined_portal {
-        bits |= ColumnId::RuinedPortal.bit();
-    }
     if f.chest_entity_spike {
         bits |= ColumnId::ChestEntitySpike.bit();
-    }
-    if f.shipwreck {
-        bits |= ColumnId::Shipwreck.bit();
-    }
-    if f.desert_pyramid {
-        bits |= ColumnId::DesertPyramid.bit();
-    }
-    if f.jungle_temple {
-        bits |= ColumnId::JungleTemple.bit();
-    }
-    if f.pillager_outpost {
-        bits |= ColumnId::PillagerOutpost.bit();
     }
     bits
 }
