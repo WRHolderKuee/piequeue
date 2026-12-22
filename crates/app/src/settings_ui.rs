@@ -906,75 +906,66 @@ fn show_mod_configs_list(
     });
 }
 
-/// Draw a compact, faithful Minecraft F3+Shift Pie Chart route label right above a setting row.
+/// Draw a clean, strictly aligned F3+Shift Pie Chart route row (every slider flush right!).
 fn mc_pie_route_row(
     ui: &mut Ui,
-    gui: &McGuiTextures,
     route: &str,
     note: &str,
     add_control: impl FnOnce(&mut Ui, Vec2),
 ) {
-    let row_w = ui.available_width().min(620.0);
-    let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
+    let row_w = ui.available_width().min(640.0);
     let ctrl_w = 240.0;
-    ui.horizontal(|ui| {
-        ui.add_space(pad);
-        ui.allocate_ui_with_layout(
-            Vec2::new((row_w - ctrl_w - 12.0).max(160.0), 34.0),
-            egui::Layout::top_down(egui::Align::Min),
-            |ui| {
-                ui.spacing_mut().item_spacing.y = 1.0;
-                ui.label(
-                    RichText::new(route)
-                        .monospace()
-                        .size(10.5)
-                        .strong()
-                        .color(Color32::from_rgb(125, 211, 252)),
-                );
-                ui.label(
-                    RichText::new(note)
-                        .monospace()
-                        .size(9.5)
-                        .color(Color32::from_rgb(180, 180, 188)),
-                );
-            },
+    let label_w = (row_w - ctrl_w - 16.0).max(160.0);
+    let row_h = 34.0;
+    let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
+
+    let (full_rect, _) = ui.allocate_exact_size(Vec2::new(pad + row_w, row_h), egui::Sense::hover());
+    let left_rect = Rect::from_min_size(
+        Pos2::new(full_rect.min.x + pad, full_rect.min.y),
+        Vec2::new(label_w, row_h),
+    );
+    let right_rect = Rect::from_min_size(
+        Pos2::new(full_rect.min.x + pad + label_w + 16.0, full_rect.min.y + 3.0),
+        Vec2::new(ctrl_w, 28.0),
+    );
+
+    let mut left_ui = ui.new_child(egui::UiBuilder::new().max_rect(left_rect));
+    left_ui.vertical(|ui| {
+        ui.spacing_mut().item_spacing.y = 1.0;
+        ui.label(
+            RichText::new(route)
+                .monospace()
+                .size(10.5)
+                .strong()
+                .color(Color32::from_rgb(125, 211, 252)),
         );
-        ui.add_space(12.0);
-        add_control(ui, Vec2::new(ctrl_w, 28.0));
+        ui.label(
+            RichText::new(note)
+                .monospace()
+                .size(9.5)
+                .color(Color32::from_rgb(180, 180, 188)),
+        );
     });
+
+    let mut right_ui = ui.new_child(egui::UiBuilder::new().max_rect(right_rect));
+    add_control(&mut right_ui, Vec2::new(ctrl_w, 28.0));
     ui.add_space(6.0);
 }
 
-/// Separate **PieQueue** mod config tab — accurate pie-chart names, exact F3+Shift profiler routes,
-/// and hardcoded vanilla particle bounds clearly locked (verified from `ClientWorld.java:350-353`).
+/// Separate **PieQueue** mod config tab — exact Minecraft dot-notation routes,
+/// flush-aligned sliders, and hardcoded vanilla particle bounds locked.
 fn show_mod_piequeue(
     ui: &mut Ui,
     gui: &McGuiTextures,
     s: &mut AppSettings,
     action: &mut SettingsAction,
 ) {
-    ui.add_space(6.0);
-    ui.vertical_centered(|ui| {
-        ui.label(
-            RichText::new("F3 + Shift Pie Chart Routes (1.16.1 verified from decompiled client source)")
-                .monospace()
-                .size(11.0)
-                .color(Color32::from_rgb(255, 255, 160)),
-        );
-        ui.label(
-            RichText::new("[0] root → [1] gameRenderer  |  [2] unspecified  |  [3] tick  |  [4] updateDisplay  |  …  [12] fpsUpdate")
-                .monospace()
-                .size(9.5)
-                .color(Color32::from_rgb(175, 175, 185)),
-        );
-    });
-    ui.add_space(10.0);
+    ui.add_space(8.0);
 
     // 1. Furnace (tickable BE — FOV-independent)
     mc_pie_route_row(
         ui,
-        gui,
-        "[0] root → [3] tick → level → entities → blockEntities → furnace",
+        "root.tick.level.entities.blockEntities → furnace",
         "FOV-independent tickable block entity (weaponsmith, snowy house, igloo)",
         |ui, sz| {
             mc_slider_i32_fmt(ui, gui, &mut s.rd_furnace, 1..=16, |v| format!("Furnace RD: {v}"), sz);
@@ -984,20 +975,18 @@ fn show_mod_piequeue(
     // 2. Campfire (tickable BE — FOV-independent)
     mc_pie_route_row(
         ui,
-        gui,
-        "[0] root → [3] tick → level → entities → blockEntities → campfire",
+        "root.tick.level.entities.blockEntities → campfire",
         "FOV-independent tickable block entity (filters taiga villages)",
         |ui, sz| {
             mc_slider_i32_fmt(ui, gui, &mut s.rd_campfire, 1..=16, |v| format!("Campfire RD: {v}"), sz);
         },
     );
 
-    // 3. Elder Guardian (regular entity — renamed from "Monument RD"!)
+    // 3. Elder Guardian (inside Entities pie chart)
     mc_pie_route_row(
         ui,
-        gui,
-        "[0] root → [1] gameRenderer → level → entities",
-        "Regular entity check for Elder Guardians (3 per Ocean Monument)",
+        "root.gameRenderer.level.entities → entities → Elder Guardian",
+        "Elder Guardian entities (3 per Ocean Monument)",
         |ui, sz| {
             mc_slider_i32_fmt(
                 ui,
@@ -1010,19 +999,18 @@ fn show_mod_piequeue(
         },
     );
 
-    // 4. Block Entities (chests / spawners / BERs — renamed from "Entities RD"!)
+    // 4. Entities pie chart (measures blockentities slice spike % vs total entities!)
     mc_pie_route_row(
         ui,
-        gui,
-        "[0] root → [1] gameRenderer → level → entities → blockentities",
-        "Frustum-culled BERs (chests, spawners, campfires; excludes furnaces; 64m range)",
+        "root.gameRenderer.level.entities",
+        "Measures blockentities slice spike % vs total entities (chests, spawners, etc.)",
         |ui, sz| {
             mc_slider_i32_fmt(
                 ui,
                 gui,
                 &mut s.rd_entities,
                 1..=16,
-                |v| format!("Block Entities RD: {v}"),
+                |v| format!("Entities RD: {v}"),
                 sz,
             );
         },
@@ -1031,9 +1019,8 @@ fn show_mod_piequeue(
     // 5. Particles (HARDCODED in vanilla ClientWorld.java:350-353 — NO settings!)
     mc_pie_route_row(
         ui,
-        gui,
-        "[0] root → [3] tick → animateTick  /  [1] gameRenderer → level → particles",
-        "Hardcoded in 1.16.1 ClientWorld.java (radius 16 & 32, 667×2/tick) — fixed",
+        "root.tick.animateTick / root.gameRenderer.level.particles",
+        "Hardcoded in vanilla 1.16.1 (radius 16 & 32, 667×2/tick) — fixed",
         |ui, sz| {
             mc_button(ui, gui, "Particles: FIXED (16/32m)", sz, false);
         },
@@ -1042,7 +1029,7 @@ fn show_mod_piequeue(
     ui.add_space(6.0);
     mc_two_col(
         ui,
-        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut s.entity_spike_threshold, 1.0..=80.0, |v| format!("BE Spike Threshold: {v:.0}%"), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut s.entity_spike_threshold, 1.0..=80.0, |v| format!("blockentities Spike: {v:.0}%"), sz); },
         |ui, sz| {
             let mut ram = s.ram_cap_mb as u32;
             if mc_slider_u32_fmt(ui, gui, &mut ram, 256..=16384, |v| format!("RAM Cap: {v} MB"), sz) {
@@ -1529,7 +1516,7 @@ fn show_mod_seedqueue(
                     egui::TextEdit::singleline(&mut w_str)
                         .desired_width(114.0)
                         .font(egui::FontId::monospace(13.0))
-                        .horizontal_align(egui::Align::Center),
+                        .align(egui::Align2::CENTER_CENTER),
                 );
                 if w_edit.changed() {
                     if let Ok(n) = w_str.trim().parse::<u32>() {
@@ -1544,7 +1531,7 @@ fn show_mod_seedqueue(
                     egui::TextEdit::singleline(&mut h_str)
                         .desired_width(114.0)
                         .font(egui::FontId::monospace(13.0))
-                        .horizontal_align(egui::Align::Center),
+                        .align(egui::Align2::CENTER_CENTER),
                 );
                 if h_edit.changed() {
                     if let Ok(n) = h_str.trim().parse::<u32>() {
