@@ -42,13 +42,32 @@ pub fn cold_launch_client(seed: i64, settings: &AppSettings) -> Result<String, S
         );
     };
 
+    let launch_rd = if settings.standard.toggle_standard_settings {
+        if settings.standard.render_distance_on_world_join.enabled {
+            settings.standard.render_distance_on_world_join.value.round() as i32
+        } else {
+            settings.standard.render_distance.round() as i32
+        }
+    } else {
+        settings.rd_monument.max(settings.rd_entities)
+    };
+    let launch_fov = if settings.standard.toggle_standard_settings {
+        if settings.standard.fov_on_world_join.enabled {
+            settings.standard.fov_on_world_join.value
+        } else {
+            settings.standard.fov
+        }
+    } else {
+        settings.fov_deg
+    };
+
     let mut cmd = Command::new(&bin);
     cmd.arg("--seed")
         .arg(seed.to_string())
         .arg("--rd")
-        .arg(settings.rd_monument.max(settings.rd_entities).clamp(2, 16).to_string())
+        .arg(launch_rd.clamp(2, 16).to_string())
         .arg("--fov")
-        .arg(format!("{:.1}", settings.fov_deg.clamp(50.0, 130.0)))
+        .arg(format!("{:.1}", launch_fov.clamp(30.0, 130.0)))
         .arg("--stretched")
         .arg(format!("{:.3}", settings.effective_preview_aspect().clamp(0.5, 2.5)));
 

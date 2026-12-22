@@ -1,56 +1,122 @@
-//! Screen 4 — Full Minecraft / SeedQueue-themed Settings (all 9 categories + 14 keybinds).
+//! Screen 4 — Authentic Minecraft 1.16.1 Options → SpeedrunAPI Mod Configs UI.
+//!
+//! Styled directly from the user's running `Minecraft* 1.16.1` Options screen & MCSR modpack:
+//! - Tiled dark dirt background (`options_background.png` from user's `client.jar`)
+//! - Classic beveled stone buttons & dark-inset sliders (`widgets.png` from `client.jar`)
+//! - Book & Quill icon (`writable_book.png`) launching SpeedrunAPI-style **Mod Configs**
+//! - Separate mod tabs/pages: **PieQueue**, **StandardSettings**, **WorldPreview**, **SeedQueue**,
+//!   **Sodium**, and **Fast Reset**
+//! - **WorldPreview** includes `Show Back Preview: ON/OFF` and `Mirror Front Settings: ON/OFF`
+//!   (toggle OFF to customize independent Back FOV, Pitch, Eye Height, Gamma, and Fog!)
 
-use crate::theme::{
-    BG_BLACK, BG_CHARCOAL, BG_STONE, BORDER_STRONG, BORDER_SUBTLE, CYAN_BIOME, EMERALD,
-    EMERALD_BRIGHT, EMERALD_DARK, GOLD_LOCK, RED_DARK, RED_EXCLUDE, TEXT_DIM, TEXT_MUTED,
-    TEXT_PRIMARY,
+use crate::mc_ui::{
+    draw_dirt_bg, draw_recessed_list_bg, mc_book_button, mc_button, mc_cycle, mc_shadow_text,
+    mc_slider_f32, mc_slider_i32, mc_slider_u32, mc_toggle, McGuiTextures,
 };
 use crate::wall::key_to_name;
-use egui::{Color32, CornerRadius, FontId, Margin, RichText, ScrollArea, Stroke, Ui, Vec2};
-use scanner::{AppSettings, DualViewLayout, LightingMode, MainFillOrder, SimulatedWindowSize};
+use egui::{
+    Align2, Color32, Margin, Pos2, Rect, RichText, ScrollArea, Ui, Vec2,
+};
+use scanner::{
+    AppSettings, DualViewLayout, LightingMode, MainFillOrder, SimulatedWindowSize, StandardSettings,
+};
+
+pub const DEFAULT_PRISM_MCSR_DIR: &str =
+    r"C:\Users\X\AppData\Roaming\PrismLauncher\instances\1.16.1-random_seed\minecraft\config\mcsr";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum SettingsCategory {
-    Queue,
-    Wall,
-    PerformanceMcsr,
-    PieChartFilters,
-    Keybinds,
-    ThreadingRam,
-    LaunchPaths,
-    MiscAudio,
-    ExperimentalDebug,
+pub enum OptionsPage {
+    OptionsHub,
+    VideoSettings,
+    Controls,
+    MusicSounds,
+    SkinCustomization,
+    ChatSettings,
+    AccessibilitySettings,
+    Language,
+    ResourcePacks,
+    ModConfigsList,
+    ModPieQueue,
+    ModStandardSettings,
+    ModWorldPreview,
+    ModSeedQueue,
+    ModSodium,
+    ModFastReset,
 }
 
-impl SettingsCategory {
+impl OptionsPage {
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::OptionsHub => "Options",
+            Self::VideoSettings => "Video Settings",
+            Self::Controls => "Controls",
+            Self::MusicSounds => "Music & Sounds",
+            Self::SkinCustomization => "Skin Customization",
+            Self::ChatSettings => "Chat Settings",
+            Self::AccessibilitySettings => "Accessibility Settings",
+            Self::Language => "Language",
+            Self::ResourcePacks => "Resource Packs",
+            Self::ModConfigsList => "Mod Configs",
+            Self::ModPieQueue => "PieQueue",
+            Self::ModStandardSettings => "StandardSettings",
+            Self::ModWorldPreview => "WorldPreview",
+            Self::ModSeedQueue => "SeedQueue",
+            Self::ModSodium => "Sodium",
+            Self::ModFastReset => "Fast Reset",
+        }
+    }
+
+    pub fn parent(self) -> Self {
+        match self {
+            Self::OptionsHub => Self::OptionsHub,
+            Self::VideoSettings
+            | Self::Controls
+            | Self::MusicSounds
+            | Self::SkinCustomization
+            | Self::ChatSettings
+            | Self::AccessibilitySettings
+            | Self::Language
+            | Self::ResourcePacks
+            | Self::ModConfigsList => Self::OptionsHub,
+            Self::ModPieQueue
+            | Self::ModStandardSettings
+            | Self::ModWorldPreview
+            | Self::ModSeedQueue
+            | Self::ModSodium
+            | Self::ModFastReset => Self::ModConfigsList,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SeedQueueSubTab {
+    Queue,
+    Wall,
+    Performance,
+    Keybinds,
+    Threading,
+    MiscDebug,
+}
+
+impl SeedQueueSubTab {
     pub const ALL: &'static [Self] = &[
         Self::Queue,
         Self::Wall,
-        Self::PerformanceMcsr,
-        Self::PieChartFilters,
+        Self::Performance,
         Self::Keybinds,
-        Self::ThreadingRam,
-        Self::LaunchPaths,
-        Self::MiscAudio,
-        Self::ExperimentalDebug,
+        Self::Threading,
+        Self::MiscDebug,
     ];
 
     pub fn label(self) -> &'static str {
         match self {
             Self::Queue => "Queue",
-            Self::Wall => "Wall Screen",
-            Self::PerformanceMcsr => "Performance & MCSR",
-            Self::PieChartFilters => "Pie Chart & Filters",
+            Self::Wall => "Wall",
+            Self::Performance => "Perf",
             Self::Keybinds => "Keybinds (14)",
-            Self::ThreadingRam => "Threading & RAM",
-            Self::LaunchPaths => "Launch & Paths",
-            Self::MiscAudio => "Misc & Audio",
-            Self::ExperimentalDebug => "Experimental & Debug",
+            Self::Threading => "Threading",
+            Self::MiscDebug => "Misc & Debug",
         }
-    }
-
-    pub fn is_advanced(self) -> bool {
-        matches!(self, Self::ThreadingRam | Self::ExperimentalDebug)
     }
 }
 
@@ -59,581 +125,1545 @@ pub enum SettingsAction {
     SaveSettings,
     ResetDefaults,
     ApplyToScanner,
+    ImportMcsr(String),
 }
 
 pub struct SettingsViewState {
-    pub category: SettingsCategory,
+    pub page: OptionsPage,
+    pub mod_search: String,
+    pub std_search: String,
+    pub sq_tab: SeedQueueSubTab,
     pub rebinding_id: Option<&'static str>,
     pub pending_advanced_confirm: bool,
+    pub mcsr_dir: String,
 }
 
 impl Default for SettingsViewState {
     fn default() -> Self {
         Self {
-            category: SettingsCategory::Queue,
+            page: OptionsPage::OptionsHub,
+            mod_search: String::new(),
+            std_search: String::new(),
+            sq_tab: SeedQueueSubTab::Queue,
             rebinding_id: None,
             pending_advanced_confirm: false,
+            mcsr_dir: DEFAULT_PRISM_MCSR_DIR.to_string(),
         }
     }
 }
 
 pub fn show_settings(
     ui: &mut Ui,
+    gui: &McGuiTextures,
     settings: &mut AppSettings,
     state: &mut SettingsViewState,
 ) -> SettingsAction {
     let mut action = SettingsAction::None;
 
-    // Left Category Sidebar
-    egui::Panel::left("settings_sidebar")
-        .resizable(false)
-        .exact_size(205.0)
-        .frame(
-            egui::Frame::NONE
-                .fill(BG_CHARCOAL)
-                .stroke(Stroke::new(1.0, BORDER_SUBTLE))
-                .inner_margin(Margin::same(10)),
-        )
-        .show(ui, |ui| {
-            ui.label(RichText::new("SETTINGS").size(10.0).strong().color(TEXT_MUTED));
-            ui.add_space(4.0);
-
-            for &cat in SettingsCategory::ALL {
-                let locked = cat.is_advanced() && !settings.advanced.show_advanced_settings;
-                let active = state.category == cat;
-                let label = if locked {
-                    format!("{} [ADV]", cat.label())
-                } else {
-                    cat.label().to_string()
-                };
-                let fill = if active { EMERALD_DARK } else { BG_STONE };
-                let stroke = if active {
-                    Stroke::new(1.0, EMERALD)
-                } else {
-                    Stroke::new(1.0, BORDER_SUBTLE)
-                };
-                let fg = if active {
-                    EMERALD_BRIGHT
-                } else if locked {
-                    TEXT_DIM
-                } else {
-                    TEXT_PRIMARY
-                };
-                if ui
-                    .add(
-                        egui::Button::new(RichText::new(label).size(11.5).color(fg))
-                            .fill(fill)
-                            .stroke(stroke)
-                            .min_size(Vec2::new(ui.available_width(), 28.0)),
-                    )
-                    .clicked()
-                {
-                    state.category = cat;
-                    state.rebinding_id = None;
-                }
-            }
-
-            ui.add_space(10.0);
-            ui.separator();
-
-            // Advanced Settings Gate
-            let adv_label = if settings.advanced.show_advanced_settings {
-                "Advanced: ON"
-            } else {
-                "Show Advanced…"
-            };
-            if ui
-                .button(
-                    RichText::new(adv_label)
-                        .size(11.0)
-                        .color(if settings.advanced.show_advanced_settings {
-                            GOLD_LOCK
-                        } else {
-                            TEXT_MUTED
-                        }),
-                )
-                .clicked()
-            {
-                if settings.advanced.show_advanced_settings {
-                    settings.advanced.show_advanced_settings = false;
-                } else {
-                    state.pending_advanced_confirm = true;
-                }
-            }
-
-        });
-
-    // Main Settings Content
     egui::CentralPanel::default()
-        .frame(
-            egui::Frame::NONE
-                .fill(BG_BLACK)
-                .inner_margin(Margin::symmetric(16, 10)),
-        )
+        .frame(egui::Frame::NONE.inner_margin(Margin::ZERO))
         .show(ui, |ui| {
-            // Top Action Bar
-            ui.horizontal(|ui| {
-                ui.label(
-                    RichText::new(state.category.label())
-                        .size(16.0)
-                        .strong()
-                        .color(EMERALD_BRIGHT),
-                );
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if ui
-                        .add(
-                            egui::Button::new(
-                                RichText::new("Save Settings")
-                                    .size(11.5)
-                                    .strong()
-                                    .color(Color32::from_rgb(4, 24, 12)),
-                            )
-                            .fill(EMERALD_BRIGHT),
-                        )
-                        .clicked()
-                    {
+            let full = ui.max_rect();
+            // Authentic tiled dark Minecraft dirt background!
+            draw_dirt_bg(ui, full, &gui.dirt_bg);
+
+            // Layout regions: Top header (title + quick mod tabs), Recessed center list, Bottom Done bar
+            let top_h = 68.0;
+            let bot_h = 46.0;
+            let list_rect = Rect::from_min_max(
+                Pos2::new(full.min.x, full.min.y + top_h),
+                Pos2::new(full.max.x, (full.max.y - bot_h).max(full.min.y + top_h + 80.0)),
+            );
+
+            // Recessed darker dirt list area with classic MC top/bottom drop shadows (for subpages)
+            if state.page != OptionsPage::OptionsHub {
+                draw_recessed_list_bg(ui, list_rect, &gui.dirt_bg_dark);
+            }
+
+            // Centered Minecraft Title
+            let title_pos = Pos2::new(full.center().x, full.min.y + 20.0);
+            mc_shadow_text(
+                ui,
+                title_pos,
+                Align2::CENTER_CENTER,
+                state.page.title(),
+                17.0,
+                Color32::WHITE,
+            );
+
+            // Compact quick-jump breadcrumb/tab strip matching user's request for separate tabs
+            let tabs_rect = Rect::from_min_max(
+                Pos2::new(full.min.x + 12.0, full.min.y + 38.0),
+                Pos2::new(full.max.x - 12.0, full.min.y + 64.0),
+            );
+            let mut tabs_ui = ui.new_child(egui::UiBuilder::new().max_rect(tabs_rect));
+            tabs_ui.horizontal_centered(|ui| {
+                ui.spacing_mut().item_spacing.x = 5.0;
+                let total_tabs_w = 92.0 + 100.0 + 92.0 + 126.0 + 104.0 + 92.0 + 92.0 + 6.0 * 5.0;
+                let pad = ((ui.available_width() - total_tabs_w) * 0.5).max(0.0);
+                ui.add_space(pad);
+                for (p, lbl) in [
+                    (OptionsPage::OptionsHub, "Options"),
+                    (OptionsPage::ModConfigsList, "Mod Configs"),
+                    (OptionsPage::ModPieQueue, "PieQueue"),
+                    (OptionsPage::ModStandardSettings, "StandardSettings"),
+                    (OptionsPage::ModWorldPreview, "WorldPreview"),
+                    (OptionsPage::ModSeedQueue, "SeedQueue"),
+                    (OptionsPage::ModSodium, "Sodium"),
+                ] {
+                    let is_active = state.page == p;
+                    let w = match lbl {
+                        "StandardSettings" => 126.0,
+                        "WorldPreview" => 104.0,
+                        "Mod Configs" => 100.0,
+                        _ => 92.0,
+                    };
+                    let btn = mc_button(ui, gui, lbl, Vec2::new(w, 22.0), !is_active);
+                    if btn.clicked() {
+                        state.page = p;
+                        state.rebinding_id = None;
+                    }
+                }
+            });
+
+            // Main Content Area
+            let content_pad = Margin::symmetric(24, 10);
+            let mut body_ui = ui.new_child(egui::UiBuilder::new().max_rect(list_rect.shrink2(Vec2::new(content_pad.left as f32, content_pad.top as f32))));
+            ScrollArea::vertical()
+                .id_salt(("mc_options_scroll", format!("{:?}", state.page)))
+                .auto_shrink([false, false])
+                .show(&mut body_ui, |ui| {
+                    match state.page {
+                        OptionsPage::OptionsHub => show_options_hub(ui, gui, settings, state),
+                        OptionsPage::VideoSettings => show_video_settings(ui, gui, settings),
+                        OptionsPage::Controls => show_controls(ui, gui, settings),
+                        OptionsPage::MusicSounds => show_music_sounds(ui, gui, settings),
+                        OptionsPage::SkinCustomization => show_skin_customization(ui, gui, settings),
+                        OptionsPage::ChatSettings => show_chat_settings(ui, gui, settings),
+                        OptionsPage::AccessibilitySettings => show_accessibility(ui, gui, settings),
+                        OptionsPage::Language => show_language(ui, gui, settings),
+                        OptionsPage::ResourcePacks => show_resource_packs(ui, gui, settings),
+                        OptionsPage::ModConfigsList => show_mod_configs_list(ui, gui, state, &mut action),
+                        OptionsPage::ModPieQueue => show_mod_piequeue(ui, gui, settings, &mut action),
+                        OptionsPage::ModStandardSettings => {
+                            show_mod_standard_settings(ui, gui, settings, state, &mut action)
+                        }
+                        OptionsPage::ModWorldPreview => show_mod_world_preview(ui, gui, settings),
+                        OptionsPage::ModSeedQueue => show_mod_seedqueue(ui, gui, settings, state),
+                        OptionsPage::ModSodium => show_mod_sodium(ui, gui, settings),
+                        OptionsPage::ModFastReset => show_mod_fast_reset(ui, gui, settings),
+                    }
+                });
+
+            // Bottom Done / Apply / Save Bar (classic MC centered Done button!)
+            let bot_rect = Rect::from_min_max(
+                Pos2::new(full.min.x, full.max.y - bot_h),
+                full.max,
+            );
+            let mut bot_ui = ui.new_child(egui::UiBuilder::new().max_rect(bot_rect));
+            bot_ui.horizontal_centered(|ui| {
+                ui.spacing_mut().item_spacing.x = 10.0;
+                let group_w = if state.page == OptionsPage::OptionsHub {
+                    200.0 + 10.0 + 120.0 + 10.0 + 120.0
+                } else {
+                    200.0 + 10.0 + 150.0 + 10.0 + 120.0
+                };
+                let pad = ((ui.available_width() - group_w) * 0.5).max(8.0);
+                ui.add_space(pad);
+
+                if mc_button(ui, gui, "Done", Vec2::new(200.0, 28.0), true).clicked() {
+                    settings.fov_deg = settings.standard.fov;
+                    settings.clamp_all();
+                    action = SettingsAction::SaveSettings;
+                    if state.page != OptionsPage::OptionsHub {
+                        state.page = state.page.parent();
+                    }
+                }
+                if state.page != OptionsPage::OptionsHub {
+                    if mc_button(ui, gui, "Apply & Save", Vec2::new(150.0, 28.0), true).clicked() {
+                        settings.fov_deg = settings.standard.fov;
                         settings.clamp_all();
                         action = SettingsAction::SaveSettings;
                     }
-                    if ui
-                        .button(RichText::new("Apply to Scanner").size(11.5).color(CYAN_BIOME))
-                        .clicked()
-                    {
-                        settings.clamp_all();
-                        action = SettingsAction::ApplyToScanner;
-                    }
-                    if ui
-                        .button(RichText::new("Reset Defaults").size(11.5).color(RED_EXCLUDE))
-                        .clicked()
-                    {
-                        action = SettingsAction::ResetDefaults;
-                    }
-                });
+                } else if mc_button(ui, gui, "Apply", Vec2::new(120.0, 28.0), true).clicked() {
+                    settings.fov_deg = settings.standard.fov;
+                    settings.clamp_all();
+                    action = SettingsAction::ApplyToScanner;
+                }
+                if mc_button(ui, gui, "Reset Defaults", Vec2::new(120.0, 28.0), true).clicked() {
+                    action = SettingsAction::ResetDefaults;
+                }
             });
-
-            // Advanced Settings confirmation prompt
-            if state.pending_advanced_confirm {
-                ui.add_space(6.0);
-                egui::Frame::NONE
-                    .fill(Color32::from_rgb(38, 28, 8))
-                    .stroke(Stroke::new(1.0, GOLD_LOCK))
-                    .inner_margin(Margin::same(8))
-                    .show(ui, |ui| {
-                        ui.horizontal(|ui| {
-                            ui.label(
-                                RichText::new(
-                                    "Unlock Advanced Settings (Threading, Experimental, Debug)?",
-                                )
-                                .color(GOLD_LOCK),
-                            );
-                            if ui.button("Confirm Unlock").clicked() {
-                                settings.advanced.show_advanced_settings = true;
-                                state.pending_advanced_confirm = false;
-                            }
-                            if ui.button("Cancel").clicked() {
-                                state.pending_advanced_confirm = false;
-                            }
-                        });
-                    });
-            }
-
-            ui.add_space(8.0);
-            ui.separator();
-
-            ScrollArea::vertical()
-                .id_salt("settings_body_scroll")
-                .show(ui, |ui| {
-                    match state.category {
-                        SettingsCategory::Queue => show_queue(ui, settings),
-                        SettingsCategory::Wall => show_wall_settings(ui, settings),
-                        SettingsCategory::PerformanceMcsr => show_performance(ui, settings),
-                        SettingsCategory::PieChartFilters => show_piechart_settings(ui, settings),
-                        SettingsCategory::Keybinds => show_keybinds(ui, settings, state),
-                        SettingsCategory::ThreadingRam => show_threading_ram(ui, settings),
-                        SettingsCategory::LaunchPaths => show_launch_paths(ui, settings),
-                        SettingsCategory::MiscAudio => show_misc_audio(ui, settings),
-                        SettingsCategory::ExperimentalDebug => {
-                            show_experimental_debug(ui, settings)
-                        }
-                    }
-                });
         });
 
     action
 }
 
-fn section_box(ui: &mut Ui, title: &str, add: impl FnOnce(&mut Ui)) {
-    egui::Frame::NONE
-        .fill(BG_CHARCOAL)
-        .stroke(Stroke::new(1.0, BORDER_SUBTLE))
-        .corner_radius(CornerRadius::same(2))
-        .inner_margin(Margin::same(12))
-        .show(ui, |ui| {
-            ui.label(RichText::new(title).size(11.0).strong().color(GOLD_LOCK));
-            ui.add_space(4.0);
-            add(ui);
-        });
-    ui.add_space(8.0);
+fn mc_slider_f32_fmt(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    value: &mut f32,
+    range: std::ops::RangeInclusive<f32>,
+    label_fn: impl FnOnce(f32) -> String,
+    size: Vec2,
+) -> bool {
+    let label = label_fn(*value);
+    mc_slider_f32(ui, gui, value, range, &label, size)
 }
 
-fn show_queue(ui: &mut Ui, s: &mut AppSettings) {
-    section_box(ui, "SEEDQUEUE CAPACITY & GENERATION", |ui| {
-        ui.add(egui::Slider::new(&mut s.queue.max_capacity, 0..=30).text("Max Queued Seeds (0 = Auto)"));
-        ui.add(egui::Slider::new(&mut s.queue.max_concurrently, 0..=30).text("Max Generating (Off-Wall)"));
-        ui.add(egui::Slider::new(&mut s.queue.max_concurrently_on_wall, 1..=30).text("Max Generating (On-Wall)"));
-        ui.add(egui::Slider::new(&mut s.queue.max_world_generation_percentage, 0..=100).suffix("%").text("Max World Gen %"));
-        ui.checkbox(&mut s.queue.resume_on_filled_queue, "Resume On Filled Queue");
+fn mc_slider_i32_fmt(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    value: &mut i32,
+    range: std::ops::RangeInclusive<i32>,
+    label_fn: impl FnOnce(i32) -> String,
+    size: Vec2,
+) -> bool {
+    let label = label_fn(*value);
+    mc_slider_i32(ui, gui, value, range, &label, size)
+}
+
+fn mc_slider_u32_fmt(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    value: &mut u32,
+    range: std::ops::RangeInclusive<u32>,
+    label_fn: impl FnOnce(u32) -> String,
+    size: Vec2,
+) -> bool {
+    let label = label_fn(*value);
+    mc_slider_u32(ui, gui, value, range, &label, size)
+}
+
+fn mc_two_col_pair(
+    ui: &mut Ui,
+    add_left: impl FnOnce(&mut Ui, Vec2) -> bool,
+    add_right: impl FnOnce(&mut Ui, Vec2) -> bool,
+) -> (bool, bool) {
+    let col_w = ((ui.available_width() - 12.0).min(560.0) * 0.5).max(160.0);
+    let total_w = col_w * 2.0 + 12.0;
+    let pad = ((ui.available_width() - total_w) * 0.5).max(0.0);
+    let sz = Vec2::new(col_w, 28.0);
+    let mut l = false;
+    let mut r = false;
+    ui.horizontal(|ui| {
+        ui.add_space(pad);
+        ui.spacing_mut().item_spacing.x = 12.0;
+        l = add_left(ui, sz);
+        r = add_right(ui, sz);
+    });
+    ui.add_space(6.0);
+    (l, r)
+}
+
+/// Helper: centered 2-column Minecraft Options row (`260px` wide each, `12px` gap).
+fn mc_two_col(ui: &mut Ui, add_left: impl FnOnce(&mut Ui, Vec2), add_right: impl FnOnce(&mut Ui, Vec2)) {
+    let col_w = ((ui.available_width() - 12.0).min(560.0) * 0.5).max(160.0);
+    let total_w = col_w * 2.0 + 12.0;
+    let pad = ((ui.available_width() - total_w) * 0.5).max(0.0);
+    let sz = Vec2::new(col_w, 28.0);
+    ui.horizontal(|ui| {
+        ui.add_space(pad);
+        ui.spacing_mut().item_spacing.x = 12.0;
+        add_left(ui, sz);
+        add_right(ui, sz);
+    });
+    ui.add_space(6.0);
+}
+
+fn mc_single_centered(ui: &mut Ui, width: f32, add: impl FnOnce(&mut Ui, Vec2)) {
+    let w = width.min(ui.available_width());
+    let pad = ((ui.available_width() - w) * 0.5).max(0.0);
+    ui.horizontal(|ui| {
+        ui.add_space(pad);
+        add(ui, Vec2::new(w, 28.0));
+    });
+    ui.add_space(6.0);
+}
+
+/// Exact Minecraft 1.16.1 Options screen layout matching `mc_ref.png` + SpeedrunAPI Book & Quill!
+fn show_options_hub(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    s: &mut AppSettings,
+    state: &mut SettingsViewState,
+) {
+    ui.add_space(18.0);
+
+    // Top row: FOV slider (matches mc_ref.png "FOV: Quake Pro") | Realms Notifications
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = format!("FOV: {}", StandardSettings::fov_label(s.standard.fov));
+            if mc_slider_f32(ui, gui, &mut s.standard.fov, 30.0..=110.0, &lbl, sz) {
+                s.fov_deg = s.standard.fov;
+            }
+        },
+        |ui, sz| {
+            mc_toggle(ui, gui, "Realms Notifications", &mut s.standard.realms_notifications, sz);
+        },
+    );
+
+    ui.add_space(18.0);
+
+    // Classic 4x2 grid from mc_ref.png
+    let mut nav: Option<OptionsPage> = None;
+    let (l, r) = mc_two_col_pair(
+        ui,
+        |ui, sz| mc_button(ui, gui, "Skin Customization...", sz, true).clicked(),
+        |ui, sz| mc_button(ui, gui, "Music & Sounds...", sz, true).clicked(),
+    );
+    if l { nav = Some(OptionsPage::SkinCustomization); }
+    if r { nav = Some(OptionsPage::MusicSounds); }
+    let (l, r) = mc_two_col_pair(
+        ui,
+        |ui, sz| mc_button(ui, gui, "Video Settings...", sz, true).clicked(),
+        |ui, sz| mc_button(ui, gui, "Controls...", sz, true).clicked(),
+    );
+    if l { nav = Some(OptionsPage::VideoSettings); }
+    if r { nav = Some(OptionsPage::Controls); }
+    let (l, r) = mc_two_col_pair(
+        ui,
+        |ui, sz| mc_button(ui, gui, "Language...", sz, true).clicked(),
+        |ui, sz| mc_button(ui, gui, "Chat Settings...", sz, true).clicked(),
+    );
+    if l { nav = Some(OptionsPage::Language); }
+    if r { nav = Some(OptionsPage::ChatSettings); }
+    let (l, r) = mc_two_col_pair(
+        ui,
+        |ui, sz| mc_button(ui, gui, "Resource Packs...", sz, true).clicked(),
+        |ui, sz| mc_button(ui, gui, "Accessibility Settings...", sz, true).clicked(),
+    );
+    if l { nav = Some(OptionsPage::ResourcePacks); }
+    if r { nav = Some(OptionsPage::AccessibilitySettings); }
+
+    ui.add_space(14.0);
+
+    // Clean alignment for Book & Quill + Mod Configs button (flush with left column!)
+    let col_w = ((ui.available_width() - 12.0).min(560.0) * 0.5).max(160.0);
+    let total_w = col_w * 2.0 + 12.0;
+    let pad = ((ui.available_width() - total_w) * 0.5).max(0.0);
+    let book_tip = if gui.loaded_from_jar {
+        "SpeedrunAPI Mod Configs (GUI textures loaded from 1.16.1 JAR)"
+    } else {
+        "SpeedrunAPI Mod Configs (procedural GUI fallback)"
+    };
+    ui.horizontal(|ui| {
+        ui.add_space(pad);
+        ui.spacing_mut().item_spacing.x = 0.0;
+        if mc_book_button(ui, gui, 28.0)
+            .on_hover_text(book_tip)
+            .clicked()
+        {
+            nav = Some(OptionsPage::ModConfigsList);
+        }
         ui.add_space(4.0);
-        ui.label(
-            RichText::new(format!(
-                "SeedQueue JVM parity formula recommends ≥ {} MiB RAM (Rust PieQueue uses ~386 MB — ~12× less than typical JVM SeedQueue 4,808 MiB!).",
-                s.queue.recommended_min_ram_mb()
-            ))
-            .size(10.5)
-            .color(TEXT_MUTED),
-        );
+        if mc_button(ui, gui, "Mod Configs...", Vec2::new(col_w - 32.0, 28.0), true).clicked() {
+            nav = Some(OptionsPage::ModConfigsList);
+        }
+        ui.add_space(12.0);
+        if mc_button(ui, gui, "PieQueue Config...", Vec2::new(col_w, 28.0), true).clicked() {
+            nav = Some(OptionsPage::ModPieQueue);
+        }
     });
 
-    section_box(ui, "SCANNER LOOP", |ui| {
-        ui.checkbox(&mut s.sequential_scan, "Sequential Seed Scan (otherwise randomized SplitMix64)");
-        ui.horizontal(|ui| {
-            ui.label("Start Seed:");
-            ui.add(egui::DragValue::new(&mut s.start_seed));
-        });
-        ui.add(egui::Slider::new(&mut s.max_matrix_rows, 100..=250_000).logarithmic(true).text("Max Matrix Rows"));
-        ui.checkbox(&mut s.auto_scroll_matrix, "Auto-Scroll Matrix to Latest");
-    });
+    ui.add_space(6.0);
+    let (l, r) = mc_two_col_pair(
+        ui,
+        |ui, sz| mc_button(ui, gui, "StandardSettings...", sz, true).clicked(),
+        |ui, sz| mc_button(ui, gui, "WorldPreview...", sz, true).clicked(),
+    );
+    if l { nav = Some(OptionsPage::ModStandardSettings); }
+    if r { nav = Some(OptionsPage::ModWorldPreview); }
+    if let Some(p) = nav {
+        state.page = p;
+    }
 }
 
-fn show_wall_settings(ui: &mut Ui, s: &mut AppSettings) {
-    section_box(ui, "DUAL PREVIEW WALL LAYOUT", |ui| {
-        ui.checkbox(&mut s.wall.use_wall, "Use Wall Screen");
-        ui.add(egui::Slider::new(&mut s.wall.rows, 1..=10).text("Wall Rows"));
-        ui.add(egui::Slider::new(&mut s.wall.columns, 1..=10).text("Wall Columns"));
-        ui.add(egui::Slider::new(&mut s.wall.reset_cooldown_ms, 0..=1000).suffix(" ms").text("Reset Cooldown"));
-        ui.checkbox(&mut s.wall.show_pause_menu, "Show Pause Menu Overlay (No F3 style)");
-        ui.checkbox(&mut s.wall.wait_for_preview_setup, "Wait for Preview Setup");
-        ui.checkbox(&mut s.wall.bypass_wall, "Bypass Wall Screen (jump to locked ready)");
-        ui.checkbox(&mut s.wall.smart_switch, "Smart Switch (fallback to next locked ready)");
-        ui.checkbox(&mut s.wall.replace_locked_instances, "Replace Locked Positions on Main Wall");
-
-        ui.horizontal(|ui| {
-            ui.label("Dual View Layout:");
-            for &layout in DualViewLayout::ALL {
-                ui.selectable_value(&mut s.wall.dual_view_layout, layout, layout.label());
+fn show_video_settings(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let std = &mut s.standard;
+    ui.add_space(8.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = match std.graphics_mode {
+                0 => "Fast",
+                1 => "Fancy",
+                _ => "Fabulous!",
+            };
+            if mc_cycle(ui, gui, "Graphics", lbl, sz).clicked() {
+                std.graphics_mode = (std.graphics_mode + 1) % 3;
             }
-        });
-        ui.horizontal(|ui| {
-            ui.label("Main Fill Order:");
-            for &order in MainFillOrder::ALL {
-                ui.selectable_value(&mut s.wall.main_fill_order, order, order.label());
+        },
+        |ui, sz| {
+            let lbl = format!("Render Distance: {:.0} chunks", std.render_distance);
+            mc_slider_f32(ui, gui, &mut std.render_distance, 2.0..=32.0, &lbl, sz);
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = match std.ao {
+                0 => "OFF",
+                1 => "Minimum",
+                _ => "Maximum",
+            };
+            if mc_cycle(ui, gui, "Smooth Lighting", lbl, sz).clicked() {
+                std.ao = (std.ao + 1) % 3;
             }
-        });
-    });
-
-    section_box(ui, "SIMULATED WINDOW & STRETCHED ASPECT", |ui| {
-        ui.horizontal_wrapped(|ui| {
-            for (label, preset) in [
-                ("Native", SimulatedWindowSize::NATIVE),
-                ("16:9 (1600×900)", SimulatedWindowSize::RES_16_9),
-                ("16:10 (1680×1050)", SimulatedWindowSize::RES_16_10),
-                ("4:3 (1280×960)", SimulatedWindowSize::RES_4_3),
-                ("Tall (384×16384)", SimulatedWindowSize::TALL),
-                ("Chunkmap (90×90)", SimulatedWindowSize::CHUNKMAP),
-            ] {
-                if ui.button(label).clicked() {
-                    s.apply_aspect_preset(preset);
-                }
-            }
-        });
-        ui.horizontal(|ui| {
-            ui.label("Width:");
-            ui.add(egui::DragValue::new(&mut s.wall.simulated_window_size.width).range(0..=16384));
-            ui.label("Height:");
-            ui.add(egui::DragValue::new(&mut s.wall.simulated_window_size.height).range(0..=16384));
-        });
-        ui.add(egui::Slider::new(&mut s.fov_deg, 30.0..=140.0).suffix("°").text("FOV (110° = Quake Pro)"));
-        ui.add(egui::Slider::new(&mut s.stretched_aspect, 0.5..=2.5).text("Stretched Aspect Ratio"));
-    });
-}
-
-fn show_performance(ui: &mut Ui, s: &mut AppSettings) {
-    section_box(ui, "WALL & PREVIEW PERFORMANCE", |ui| {
-        ui.add(egui::Slider::new(&mut s.performance.wall_fps, 1..=255).text("Wall FPS (255 = Unlimited)"));
-        ui.add(egui::Slider::new(&mut s.performance.preview_fps, 1..=255).text("Preview FPS (255 = Unlimited)"));
-        ui.add(egui::Slider::new(&mut s.performance.preparing_previews, -1..=30).text("Preparing Previews (-1 = Auto)"));
-        ui.checkbox(&mut s.performance.freeze_locked_previews, "Freeze Locked Previews");
-        ui.checkbox(&mut s.performance.reduce_level_list, "Reduce Saved World List");
-        ui.horizontal(|ui| {
-            ui.label("Lighting Mode:");
-            for &m in LightingMode::ALL {
-                ui.selectable_value(&mut s.performance.lighting_mode, m, m.label());
-            }
-        });
-    });
-
-    section_box(ui, "MCSR 1.16.1 OPTIMIZATION EMULATIONS", |ui| {
-        ui.columns(2, |cols| {
-            cols[0].checkbox(&mut s.skip_strongholds, "Skip Strongholds (LazyStronghold)");
-            cols[0].checkbox(&mut s.skip_decorations, "Skip Extra Decorations");
-            cols[0].checkbox(&mut s.performance.lazy_stronghold, "LazyStronghold");
-            cols[0].checkbox(&mut s.performance.fast_reset, "FastReset (zero-disk discard)");
-            cols[0].checkbox(&mut s.performance.lazy_dfu, "LazyDFU (lazy LUT init)");
-            cols[0].checkbox(&mut s.performance.lithium_math, "Lithium (pure math fast-path)");
-            cols[1].checkbox(&mut s.performance.sodium_meshing, "Sodium (culled meshing)");
-            cols[1].checkbox(&mut s.performance.ferrite_compact, "FerriteCore (bitpacked rows)");
-            cols[1].checkbox(&mut s.performance.world_preview_stream, "WorldPreview streaming");
-            cols[1].checkbox(&mut s.performance.standard_settings, "StandardSettings auto-apply");
-            cols[1].checkbox(&mut s.performance.atum_auto_scan, "Atum continuous auto-scan");
-            cols[1].checkbox(&mut s.performance.entity_culling, "EntityCulling");
-            cols[1].checkbox(&mut s.performance.speedrun_igt_timers, "SpeedRunIGT timers");
-        });
-    });
-}
-
-fn show_piechart_settings(ui: &mut Ui, s: &mut AppSettings) {
-    section_box(ui, "PER-CHECK RENDER DISTANCES (CHUNKS)", |ui| {
-        ui.add(egui::Slider::new(&mut s.rd_furnace, 1..=32).text("rd_furnace (tick BE furnace/BS)"));
-        ui.add(egui::Slider::new(&mut s.rd_campfire, 1..=32).text("rd_campfire (taiga/village)"));
-        ui.add(egui::Slider::new(&mut s.rd_monument, 1..=32).text("rd_monument (Ocean Monument / EG)"));
-        ui.add(egui::Slider::new(&mut s.rd_particles, 1..=16).text("rd_particles (lava / crying obsidian)"));
-        ui.add(egui::Slider::new(&mut s.rd_entities, 1..=32).text("rd_entities (chests / BT / shipwreck)"));
-    });
-
-    section_box(ui, "PIE CHART PROFILER THRESHOLDS", |ui| {
-        ui.add(egui::Slider::new(&mut s.particle_radius, 1..=64).suffix(" blocks").text("Particle Radius (animateTick)"));
-        ui.add(egui::Slider::new(&mut s.entity_spike_threshold, 0.0..=100.0).suffix("%").text("Entity Spike Threshold"));
-        ui.add(egui::Slider::new(&mut s.fov_deg, 30.0..=140.0).suffix("°").text("FOV (110° Quake Pro)"));
-        ui.add(egui::Slider::new(&mut s.stretched_aspect, 0.5..=2.5).text("Stretched Aspect Ratio"));
-        ui.label(
-            RichText::new("Nether mode: Vanilla / Unfiltered (ZSG / ZRSG standard).")
-                .size(10.5)
-                .color(CYAN_BIOME),
-        );
-    });
-}
-
-fn show_keybinds(ui: &mut Ui, s: &mut AppSettings, state: &mut SettingsViewState) {
-    // Capture next key when rebinding
-    if let Some(target_id) = state.rebinding_id {
-        let captured = ui.input(|i| {
-            i.events.iter().find_map(|ev| match ev {
-                egui::Event::Key {
-                    key,
-                    pressed: true,
-                    repeat: false,
-                    ..
-                } => Some(*key),
-                _ => None,
-            })
-        });
-        if let Some(key) = captured {
-            if key == egui::Key::Escape {
-                state.rebinding_id = None;
+        },
+        |ui, sz| {
+            let lbl = if std.max_fps >= 259.5 {
+                "Max Framerate: Unlimited".to_string()
             } else {
-                let name = key_to_name(key);
-                for (id, _, b) in s.wall.keybinds.all_bindings_mut() {
-                    if id == target_id {
-                        b.primary = Some(name.clone());
-                        break;
+                format!("Max Framerate: {:.0} fps", std.max_fps)
+            };
+            mc_slider_f32(ui, gui, &mut std.max_fps, 10.0..=260.0, &lbl, sz);
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Use VSync", &mut std.enable_vsync, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "View Bobbing", &mut std.bob_view, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = if std.gui_scale == 0 {
+                "Auto".to_string()
+            } else {
+                format!("{}", std.gui_scale)
+            };
+            if mc_cycle(ui, gui, "GUI Scale", &lbl, sz).clicked() {
+                std.gui_scale = (std.gui_scale + 1) % 5;
+            }
+        },
+        |ui, sz| {
+            let lbl = match std.attack_indicator {
+                0 => "OFF",
+                1 => "Crosshair",
+                _ => "Hotbar",
+            };
+            if mc_cycle(ui, gui, "Attack Indicator", lbl, sz).clicked() {
+                std.attack_indicator = (std.attack_indicator + 1) % 3;
+            }
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = format!("Brightness: {}", StandardSettings::gamma_label(std.gamma));
+            mc_slider_f32(ui, gui, &mut std.gamma, 0.0..=1.0, &lbl, sz);
+        },
+        |ui, sz| {
+            let lbl = match std.render_clouds {
+                0 => "OFF",
+                1 => "Fast",
+                _ => "Fancy",
+            };
+            if mc_cycle(ui, gui, "Clouds", lbl, sz).clicked() {
+                std.render_clouds = (std.render_clouds + 1) % 3;
+            }
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Fullscreen", &mut std.fullscreen, sz); },
+        |ui, sz| {
+            let lbl = match std.particles {
+                0 => "All",
+                1 => "Decreased",
+                _ => "Minimal",
+            };
+            if mc_cycle(ui, gui, "Particles", lbl, sz).clicked() {
+                std.particles = (std.particles + 1) % 3;
+            }
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = if std.mipmap_levels <= 0.1 {
+                "Mipmap Levels: OFF".to_string()
+            } else {
+                format!("Mipmap Levels: {:.0}", std.mipmap_levels)
+            };
+            mc_slider_f32(ui, gui, &mut std.mipmap_levels, 0.0..=4.0, &lbl, sz);
+        },
+        |ui, sz| {
+            let r = std.biome_blend_radius.round() as i32;
+            let lbl = format!("Biome Blend: {}x{}", r * 2 + 1, r * 2 + 1);
+            mc_slider_f32(ui, gui, &mut std.biome_blend_radius, 0.0..=7.0, &lbl, sz);
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Entity Shadows", &mut std.entity_shadows, sz); },
+        |ui, sz| {
+            let lbl = format!("Entity Distance: {:.0}%", std.entity_distance_scaling * 100.0);
+            mc_slider_f32(ui, gui, &mut std.entity_distance_scaling, 0.5..=5.0, &lbl, sz);
+        },
+    );
+    mc_single_centered(ui, 274.0, |ui, sz| {
+        mc_toggle(ui, gui, "Entity Culling (Sodium)", &mut std.entity_culling, sz);
+    });
+}
+
+fn show_controls(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let std = &mut s.standard;
+    ui.add_space(8.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = if std.mouse_sensitivity <= 0.01 {
+                "Sensitivity: *yawn*".to_string()
+            } else if std.mouse_sensitivity >= 0.99 {
+                "Sensitivity: HYPERSPEED!!!".to_string()
+            } else {
+                format!("Sensitivity: {:.0}%", std.mouse_sensitivity * 200.0)
+            };
+            mc_slider_f32(ui, gui, &mut std.mouse_sensitivity, 0.0..=1.0, &lbl, sz);
+        },
+        |ui, sz| { mc_toggle(ui, gui, "Invert Mouse", &mut std.invert_y_mouse, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = format!("Scroll Sensitivity: {:.2}", std.mouse_wheel_sensitivity);
+            mc_slider_f32(ui, gui, &mut std.mouse_wheel_sensitivity, 0.1..=5.0, &lbl, sz);
+        },
+        |ui, sz| { mc_toggle(ui, gui, "Discrete Scrolling", &mut std.discrete_mouse_scroll, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Raw Input", &mut std.raw_mouse_input, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Auto-Jump", &mut std.auto_jump, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = if std.toggle_crouch == 0 { "Hold" } else { "Toggle" };
+            if mc_cycle(ui, gui, "Sneak", lbl, sz).clicked() {
+                std.toggle_crouch = 1 - std.toggle_crouch;
+            }
+        },
+        |ui, sz| {
+            let lbl = if std.toggle_sprint == 0 { "Hold" } else { "Toggle" };
+            if mc_cycle(ui, gui, "Sprint", lbl, sz).clicked() {
+                std.toggle_sprint = 1 - std.toggle_sprint;
+            }
+        },
+    );
+}
+
+fn show_music_sounds(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let std = &mut s.standard;
+    ui.add_space(8.0);
+    mc_single_centered(ui, 420.0, |ui, sz| {
+        mc_slider_f32_fmt(ui, gui, &mut std.sound_master, 0.0..=1.0, |v| format!("Master Volume: {:.0}%", v * 100.0), sz);
+    });
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_music, 0.0..=1.0, |v| format!("Music: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_record, 0.0..=1.0, |v| format!("Jukebox/Note Blocks: {:.0}%", v * 100.0), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_weather, 0.0..=1.0, |v| format!("Weather: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_block, 0.0..=1.0, |v| format!("Blocks: {:.0}%", v * 100.0), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_hostile, 0.0..=1.0, |v| format!("Hostile Creatures: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_neutral, 0.0..=1.0, |v| format!("Friendly Creatures: {:.0}%", v * 100.0), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_player, 0.0..=1.0, |v| format!("Players: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_ambient, 0.0..=1.0, |v| format!("Ambient/Environment: {:.0}%", v * 100.0), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.sound_voice, 0.0..=1.0, |v| format!("Voice/Speech: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Show Subtitles", &mut std.show_subtitles, sz); },
+    );
+}
+
+fn show_skin_customization(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let std = &mut s.standard;
+    ui.add_space(10.0);
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Cape", &mut std.model_part_cape, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Jacket", &mut std.model_part_jacket, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Left Sleeve", &mut std.model_part_left_sleeve, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Right Sleeve", &mut std.model_part_right_sleeve, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Left Pants Leg", &mut std.model_part_left_pants_leg, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Right Pants Leg", &mut std.model_part_right_pants_leg, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Hat", &mut std.model_part_hat, sz); },
+        |ui, sz| {
+            let lbl = if std.main_hand == 0 { "Left" } else { "Right" };
+            if mc_cycle(ui, gui, "Main Hand", lbl, sz).clicked() {
+                std.main_hand = 1 - std.main_hand;
+            }
+        },
+    );
+}
+
+fn show_chat_settings(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let std = &mut s.standard;
+    ui.add_space(10.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = match std.chat_visibility {
+                0 => "Shown",
+                1 => "Commands Only",
+                _ => "Hidden",
+            };
+            if mc_cycle(ui, gui, "Chat", lbl, sz).clicked() {
+                std.chat_visibility = (std.chat_visibility + 1) % 3;
+            }
+        },
+        |ui, sz| { mc_toggle(ui, gui, "Colors", &mut std.chat_colors, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Web Links", &mut std.chat_links, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Prompt on Links", &mut std.chat_links_prompt, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.chat_opacity, 0.0..=1.0, |v| format!("Chat Text Opacity: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.text_background_opacity, 0.0..=1.0, |v| format!("Text Background Opacity: {:.0}%", v * 100.0), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.chat_scale, 0.0..=1.0, |v| format!("Chat Text Size: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut std.chat_width, 0.0..=1.0, |v| format!("Width: {:.0}px", 40.0 + v * 280.0), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Command Suggestions", &mut std.auto_suggestions, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Reduced Debug Info", &mut std.reduced_debug_info, sz); },
+    );
+}
+
+fn show_accessibility(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let std = &mut s.standard;
+    ui.add_space(10.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = match std.narrator {
+                0 => "OFF",
+                1 => "Narrates All",
+                2 => "Narrates Chat",
+                _ => "Narrates System",
+            };
+            if mc_cycle(ui, gui, "Narrator", lbl, sz).clicked() {
+                std.narrator = (std.narrator + 1) % 4;
+            }
+        },
+        |ui, sz| { mc_toggle(ui, gui, "Show Subtitles", &mut std.show_subtitles, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Auto-Jump", &mut std.auto_jump, sz); },
+        |ui, sz| {
+            let lbl = if std.background_for_chat_only == 0 { "Everywhere" } else { "Chat" };
+            if mc_cycle(ui, gui, "Text Background", lbl, sz).clicked() {
+                std.background_for_chat_only = 1 - std.background_for_chat_only;
+            }
+        },
+    );
+}
+
+fn show_language(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    ui.add_space(10.0);
+    mc_single_centered(ui, 300.0, |ui, sz| {
+        mc_toggle(ui, gui, "Force Unicode Font", &mut s.standard.force_unicode_font, sz);
+    });
+    for (code, label) in [
+        ("en_us", "English (US)"),
+        ("en_gb", "English (UK)"),
+        ("lt_lt", "Lietuvių (Lietuva)"),
+        ("de_de", "Deutsch (Deutschland)"),
+        ("fr_fr", "Français (France)"),
+    ] {
+        let active = s.standard.language == code;
+        mc_single_centered(ui, 340.0, |ui, sz| {
+            if mc_button(ui, gui, label, sz, !active).clicked() {
+                s.standard.language = code.to_string();
+            }
+        });
+    }
+}
+
+fn show_resource_packs(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    ui.add_space(10.0);
+    ui.vertical_centered(|ui| {
+        ui.label(
+            RichText::new("Client JAR Textures Source (zero redistributed Mojang files)")
+                .monospace()
+                .size(11.5)
+                .color(Color32::from_rgb(200, 200, 200)),
+        );
+    });
+    ui.add_space(6.0);
+    let jar_ok = std::path::Path::new(&s.minecraft_jar_path).exists();
+    ui.horizontal(|ui| {
+        let pad = ((ui.available_width() - 520.0) * 0.5).max(0.0);
+        ui.add_space(pad);
+        ui.add(
+            egui::TextEdit::singleline(&mut s.minecraft_jar_path)
+                .desired_width(520.0)
+                .hint_text("Path to minecraft-1.16.1-client-obf.jar"),
+        );
+    });
+    ui.add_space(6.0);
+    mc_single_centered(ui, 260.0, |ui, sz| {
+        mc_button(
+            ui,
+            gui,
+            if jar_ok { "Status: 1.16.1 JAR Found" } else { "Status: JAR Missing (Fallback)" },
+            sz,
+            false,
+        );
+    });
+}
+
+/// SpeedrunAPI **Mod Configs** list screen (opened by Book & Quill icon).
+fn show_mod_configs_list(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    state: &mut SettingsViewState,
+    action: &mut SettingsAction,
+) {
+    ui.add_space(6.0);
+    ui.horizontal(|ui| {
+        let pad = ((ui.available_width() - 320.0) * 0.5).max(0.0);
+        ui.add_space(pad);
+        ui.add(
+            egui::TextEdit::singleline(&mut state.mod_search)
+                .desired_width(320.0)
+                .hint_text("Search mods..."),
+        );
+    });
+    ui.add_space(10.0);
+
+    let mods = [
+        ("PieQueue", "Scanner RDs, pie-chart thresholds, RAM cap, DX12", OptionsPage::ModPieQueue),
+        ("StandardSettings", "StandardSettings 2.3 — preview FOV, gamma & join resets", OptionsPage::ModStandardSettings),
+        ("WorldPreview", "WorldPreview 6.3 — Front + Back preview toggle & camera", OptionsPage::ModWorldPreview),
+        ("SeedQueue", "SeedQueue 1.8 — Wall grid, queue, threads & 14 keybinds", OptionsPage::ModSeedQueue),
+        ("Sodium", "Sodium 2.5 — culling, fog occlusion & compact format", OptionsPage::ModSodium),
+        ("Fast Reset", "Fast Reset 2.4 — reset button & save delay", OptionsPage::ModFastReset),
+    ];
+
+    let q = state.mod_search.trim().to_lowercase();
+    for (name, desc, page) in mods {
+        if !q.is_empty() && !name.to_lowercase().contains(&q) && !desc.to_lowercase().contains(&q) {
+            continue;
+        }
+        let row_w = ui.available_width().min(560.0);
+        let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
+        ui.horizontal(|ui| {
+            ui.add_space(pad);
+            if mc_button(ui, gui, name, Vec2::new(200.0, 28.0), true).clicked() {
+                state.page = page;
+            }
+            ui.add_space(8.0);
+            ui.label(
+                RichText::new(desc)
+                    .monospace()
+                    .size(10.5)
+                    .color(Color32::from_rgb(190, 190, 190)),
+            );
+        });
+        ui.add_space(5.0);
+    }
+
+    ui.add_space(16.0);
+    mc_single_centered(ui, 320.0, |ui, sz| {
+        if mc_button(ui, gui, "Import Prism MCSR Configs...", sz, true).clicked() {
+            *action = SettingsAction::ImportMcsr(state.mcsr_dir.clone());
+        }
+    });
+}
+
+/// Separate **PieQueue** mod config tab.
+fn show_mod_piequeue(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    s: &mut AppSettings,
+    action: &mut SettingsAction,
+) {
+    ui.add_space(6.0);
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_i32_fmt(ui, gui, &mut s.rd_furnace, 1..=16, |v| format!("Furnace RD: {v}"), sz); },
+        |ui, sz| { mc_slider_i32_fmt(ui, gui, &mut s.rd_campfire, 1..=16, |v| format!("Campfire RD: {v}"), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_i32_fmt(ui, gui, &mut s.rd_monument, 1..=24, |v| format!("Monument RD: {v}"), sz); },
+        |ui, sz| { mc_slider_i32_fmt(ui, gui, &mut s.rd_particles, 1..=12, |v| format!("Particles RD: {v}"), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_i32_fmt(ui, gui, &mut s.rd_entities, 1..=16, |v| format!("Entities RD: {v}"), sz); },
+        |ui, sz| { mc_slider_i32_fmt(ui, gui, &mut s.particle_radius, 8..=64, |v| format!("Particle Radius: {v}m"), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut s.entity_spike_threshold, 1.0..=80.0, |v| format!("Entity Spike: {v:.0}%"), sz); },
+        |ui, sz| {
+            let mut ram = s.ram_cap_mb as u32;
+            if mc_slider_u32_fmt(ui, gui, &mut ram, 256..=16384, |v| format!("RAM Cap: {v} MB"), sz) {
+                s.ram_cap_mb = ram as u64;
+            }
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Skip Strongholds", &mut s.skip_strongholds, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Skip Decorations", &mut s.skip_decorations, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Sequential Scan", &mut s.sequential_scan, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Auto-Scroll Matrix", &mut s.auto_scroll_matrix, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            let lbl = if s.prefer_dx12 { "DX12 (ARM64)" } else { "Vulkan" };
+            if mc_cycle(ui, gui, "GPU Backend", lbl, sz).clicked() {
+                s.prefer_dx12 = !s.prefer_dx12;
+            }
+        },
+        |ui, sz| {
+            let mut rows = s.max_matrix_rows as u32;
+            if mc_slider_u32_fmt(ui, gui, &mut rows, 100..=50_000, |v| format!("Max Matrix Rows: {v}"), sz) {
+                s.max_matrix_rows = rows as usize;
+            }
+        },
+    );
+    ui.add_space(6.0);
+    let path_w = ui.available_width().min(540.0);
+    let pad = ((ui.available_width() - path_w) * 0.5).max(0.0);
+    ui.horizontal(|ui| {
+        ui.add_space(pad);
+        ui.label(RichText::new("Client JAR:").monospace().size(11.0).color(Color32::LIGHT_GRAY));
+        ui.add(egui::TextEdit::singleline(&mut s.minecraft_jar_path).desired_width((path_w - 95.0).max(180.0)));
+    });
+    ui.add_space(4.0);
+    ui.horizontal(|ui| {
+        ui.add_space(pad);
+        ui.label(RichText::new("Java Exe:  ").monospace().size(11.0).color(Color32::LIGHT_GRAY));
+        ui.add(egui::TextEdit::singleline(&mut s.java_exe_path).desired_width((path_w - 95.0).max(180.0)));
+    });
+    ui.add_space(8.0);
+    mc_single_centered(ui, 240.0, |ui, sz| {
+        if mc_button(ui, gui, "Apply to Scanner", sz, true).clicked() {
+            *action = SettingsAction::ApplyToScanner;
+        }
+    });
+}
+
+/// Separate **StandardSettings** mod config tab — faithful to SpeedrunAPI `StandardSettings 2.3`
+/// with search bar, global toggle, and per-option right-side ON/OFF toggles!
+fn show_mod_standard_settings(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    s: &mut AppSettings,
+    state: &mut SettingsViewState,
+    action: &mut SettingsAction,
+) {
+    ui.add_space(4.0);
+    ui.horizontal(|ui| {
+        let w = ui.available_width().min(560.0);
+        let pad = ((ui.available_width() - w) * 0.5).max(0.0);
+        ui.add_space(pad);
+        ui.add(
+            egui::TextEdit::singleline(&mut state.std_search)
+                .desired_width((w - 205.0).max(160.0))
+                .hint_text("Search StandardSettings..."),
+        );
+        ui.add_space(6.0);
+        if mc_button(ui, gui, "Import Prism MCSR", Vec2::new(195.0, 22.0), true).clicked() {
+            *action = SettingsAction::ImportMcsr(state.mcsr_dir.clone());
+        }
+    });
+    ui.add_space(8.0);
+
+    let std = &mut s.standard;
+    let q = state.std_search.trim().to_lowercase();
+    let show = |name: &str| q.is_empty() || name.to_lowercase().contains(&q);
+
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Toggle StandardSettings", &mut std.toggle_standard_settings, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Toggle All", &mut std.toggle_all, sz); },
+    );
+
+    if show("fov") {
+        let lbl = format!("FOV: {}", StandardSettings::fov_label(std.fov));
+        mc_std_row(ui, gui, "FOV", &mut std.fov_on_world_join.enabled, |ui, sz| {
+            if mc_slider_f32(ui, gui, &mut std.fov, 30.0..=110.0, &lbl, sz) {
+                s.fov_deg = std.fov;
+            }
+        });
+    }
+    if show("render distance") {
+        let lbl = format!("Render Distance: {:.0}", std.render_distance);
+        mc_std_row(ui, gui, "Render Distance", &mut std.render_distance_on_world_join.enabled, |ui, sz| {
+            mc_slider_f32(ui, gui, &mut std.render_distance, 2.0..=32.0, &lbl, sz);
+        });
+    }
+    if show("brightness gamma") {
+        let lbl = format!("Brightness: {}", StandardSettings::gamma_label(std.gamma));
+        mc_single_centered(ui, 440.0, |ui, sz| {
+            mc_slider_f32(ui, gui, &mut std.gamma, 0.0..=1.0, &lbl, sz);
+        });
+    }
+    if show("entity distance") {
+        let lbl = format!("Entity Distance: {:.0}%", std.entity_distance_scaling * 100.0);
+        mc_std_row(ui, gui, "Entity Distance", &mut std.entity_distance_scaling_on_world_join.enabled, |ui, sz| {
+            mc_slider_f32(ui, gui, &mut std.entity_distance_scaling, 0.5..=5.0, &lbl, sz);
+        });
+    }
+    if show("gui scale") {
+        let lbl = if std.gui_scale == 0 { "Auto".to_string() } else { format!("{}", std.gui_scale) };
+        mc_std_row(ui, gui, "GUI Scale", &mut std.gui_scale_on_world_join.enabled, |ui, sz| {
+            if mc_cycle(ui, gui, "GUI Scale", &lbl, sz).clicked() {
+                std.gui_scale = (std.gui_scale + 1) % 5;
+            }
+        });
+    }
+    if show("perspective") {
+        let lbl = match std.perspective.value {
+            0 => "First Person",
+            1 => "Third Person Back",
+            _ => "Third Person Front",
+        };
+        mc_std_row(ui, gui, "Perspective", &mut std.perspective.enabled, |ui, sz| {
+            if mc_cycle(ui, gui, "Perspective", lbl, sz).clicked() {
+                std.perspective.value = (std.perspective.value + 1) % 3;
+            }
+        });
+    }
+    if show("hitboxes") {
+        mc_std_row(ui, gui, "Hitboxes", &mut std.hitboxes.enabled, |ui, sz| {
+            mc_toggle(ui, gui, "Hitboxes", &mut std.hitboxes.value, sz);
+        });
+    }
+    if show("chunk borders") {
+        mc_std_row(ui, gui, "Chunk Borders", &mut std.chunkborders.enabled, |ui, sz| {
+            mc_toggle(ui, gui, "Chunk Borders", &mut std.chunkborders.value, sz);
+        });
+    }
+    if show("f1") {
+        mc_std_row(ui, gui, "F1 Mode", &mut std.f1.enabled, |ui, sz| {
+            mc_toggle(ui, gui, "F1", &mut std.f1.value, sz);
+        });
+    }
+    if show("sneaking") {
+        mc_std_row(ui, gui, "Sneaking", &mut std.sneaking.enabled, |ui, sz| {
+            mc_toggle(ui, gui, "Sneaking", &mut std.sneaking.value, sz);
+        });
+    }
+    if show("sprinting") {
+        mc_std_row(ui, gui, "Sprinting", &mut std.sprinting.enabled, |ui, sz| {
+            mc_toggle(ui, gui, "Sprinting", &mut std.sprinting.value, sz);
+        });
+    }
+    if show("pie directory") {
+        let row_w = ui.available_width().min(560.0);
+        let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
+        ui.horizontal(|ui| {
+            ui.add_space(pad);
+            ui.label(RichText::new("Pie Directory").monospace().size(11.0).color(Color32::WHITE));
+            ui.add(egui::TextEdit::singleline(&mut std.pie_directory.value).desired_width(240.0));
+            mc_toggle(ui, gui, "", &mut std.pie_directory.enabled, Vec2::new(72.0, 26.0));
+        });
+        ui.add_space(5.0);
+    }
+    if show("f3 esc") || show("auto") {
+        mc_two_col(
+            ui,
+            |ui, sz| { mc_toggle(ui, gui, "Auto F3+Esc", &mut std.auto_f3_esc, sz); },
+            |ui, sz| {
+                let lbl = format!("First F3+Esc Delay: {}", std.first_auto_f3_esc_delay);
+                mc_slider_i32(ui, gui, &mut std.first_auto_f3_esc_delay, 0..=100, &lbl, sz);
+            },
+        );
+    }
+    if show("resize") || show("culling") {
+        mc_two_col(
+            ui,
+            |ui, sz| { mc_toggle(ui, gui, "Trigger On Resize", &mut std.trigger_on_resize, sz); },
+            |ui, sz| { mc_toggle(ui, gui, "Entity Culling", &mut std.entity_culling, sz); },
+        );
+    }
+}
+
+fn mc_std_row(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    _name: &str,
+    enabled_on_join: &mut bool,
+    add_widget: impl FnOnce(&mut Ui, Vec2),
+) {
+    let row_w = ui.available_width().min(560.0);
+    let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
+    let widget_w = (row_w - 82.0).max(160.0);
+    ui.horizontal(|ui| {
+        ui.add_space(pad);
+        add_widget(ui, Vec2::new(widget_w, 26.0));
+        ui.add_space(6.0);
+        mc_toggle(ui, gui, "", enabled_on_join, Vec2::new(76.0, 26.0))
+            .on_hover_text("Enable/Disable resetting this setting on world join");
+    });
+    ui.add_space(5.0);
+}
+
+/// Separate **WorldPreview** mod config tab — exact `worldpreview.json` options PLUS
+/// `Show Back Preview` and `Mirror Front Settings` toggle!
+fn show_mod_world_preview(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let wp = &mut s.world_preview;
+    ui.add_space(8.0);
+
+    // Original WorldPreview 6.3.1+1.16.1 config options
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            mc_slider_u32_fmt(
+                ui,
+                gui,
+                &mut wp.chunk_distance,
+                2..=32,
+                |v| format!("Chunk Distance: {v}"),
+                sz,
+            );
+        },
+        |ui, sz| {
+            mc_slider_u32_fmt(
+                ui,
+                gui,
+                &mut wp.instant_render_distance,
+                1..=5,
+                |v| format!("Instant Render Distance: {v}"),
+                sz,
+            );
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            mc_slider_u32_fmt(
+                ui,
+                gui,
+                &mut wp.data_limit,
+                1..=500,
+                |v| format!("Data Limit: {v}"),
+                sz,
+            );
+        },
+        |ui, sz| {
+            mc_toggle(ui, gui, "Fog", &mut wp.fog_enabled, sz);
+        },
+    );
+
+    ui.add_space(8.0);
+    mc_single_centered(ui, 340.0, |ui, sz| {
+        let lbl = format!("Preview Res: {}x{}", wp.preview_width, wp.preview_height);
+        if mc_cycle(ui, gui, "", &lbl, sz).clicked() {
+            let next = match (wp.preview_width, wp.preview_height) {
+                (160, 90) => (240, 135),
+                (240, 135) => (320, 180),
+                _ => (160, 90),
+            };
+            wp.preview_width = next.0;
+            wp.preview_height = next.1;
+        }
+    });
+
+    // Front Preview camera controls
+    ui.add_space(6.0);
+    mc_shadow_text(
+        ui,
+        Pos2::new(ui.max_rect().center().x, ui.cursor().min.y + 8.0),
+        Align2::CENTER_CENTER,
+        "Front Preview",
+        13.0,
+        Color32::from_rgb(255, 255, 160),
+    );
+    ui.add_space(18.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            mc_slider_f32_fmt(
+                ui,
+                gui,
+                &mut wp.pitch_deg,
+                -45.0..=45.0,
+                |v| format!("Pitch: {v:.0}°"),
+                sz,
+            );
+        },
+        |ui, sz| {
+            mc_slider_f32_fmt(
+                ui,
+                gui,
+                &mut wp.eye_height,
+                1.6..=10.0,
+                |v| format!("Eye Height: {v:.1}m"),
+                sz,
+            );
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            mc_toggle(ui, gui, "Auto-Aim Structure", &mut wp.auto_aim_structure, sz);
+        },
+        |ui, sz| {
+            mc_slider_f32_fmt(ui, gui, &mut wp.front_yaw_deg, -180.0..=180.0, |v| format!("Front Yaw: {v:.0}°"), sz);
+        },
+    );
+
+    // Back Preview (PieQueue addition: ON/OFF + Mirror Front Settings toggle!)
+    ui.add_space(10.0);
+    mc_shadow_text(
+        ui,
+        Pos2::new(ui.max_rect().center().x, ui.cursor().min.y + 8.0),
+        Align2::CENTER_CENTER,
+        "Back Preview (Same Seed)",
+        13.0,
+        Color32::from_rgb(130, 255, 175),
+    );
+    ui.add_space(18.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            mc_toggle(ui, gui, "Back Preview", &mut wp.show_back_preview, sz);
+        },
+        |ui, sz| {
+            mc_toggle(ui, gui, "Mirror Front Settings", &mut wp.mirror_front_settings, sz);
+        },
+    );
+
+    if wp.show_back_preview && !wp.mirror_front_settings {
+        ui.add_space(4.0);
+        mc_two_col(
+            ui,
+            |ui, sz| {
+                mc_slider_f32_fmt(ui, gui, &mut wp.back_fov_deg, 30.0..=110.0, |v| format!("Back FOV: {}", StandardSettings::fov_label(v)), sz);
+            },
+            |ui, sz| {
+                mc_slider_f32_fmt(ui, gui, &mut wp.back_gamma, 0.0..=1.0, |v| format!("Back Brightness: {}", StandardSettings::gamma_label(v)), sz);
+            },
+        );
+        mc_two_col(
+            ui,
+            |ui, sz| {
+                mc_slider_f32_fmt(
+                    ui,
+                    gui,
+                    &mut wp.back_pitch_deg,
+                    -45.0..=45.0,
+                    |v| format!("Back Pitch: {v:.0}°"),
+                    sz,
+                );
+            },
+            |ui, sz| {
+                mc_slider_f32_fmt(
+                    ui,
+                    gui,
+                    &mut wp.back_eye_height,
+                    1.6..=10.0,
+                    |v| format!("Back Eye Height: {v:.1}m"),
+                    sz,
+                );
+            },
+        );
+        mc_single_centered(ui, 274.0, |ui, sz| {
+            mc_toggle(ui, gui, "Back Fog", &mut wp.back_fog_enabled, sz);
+        });
+    } else if wp.show_back_preview {
+        ui.add_space(4.0);
+        ui.vertical_centered(|ui| {
+            ui.label(
+                RichText::new("Back preview mirrors Front FOV, Pitch, Eye Height, Brightness, and Fog.")
+                    .monospace()
+                    .size(10.5)
+                    .color(Color32::from_rgb(175, 220, 185)),
+            );
+        });
+    }
+}
+
+/// Separate **SeedQueue** mod config tab (all 9 SeedQueue categories + 14 keybinds in MC style).
+fn show_mod_seedqueue(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    s: &mut AppSettings,
+    state: &mut SettingsViewState,
+) {
+    ui.add_space(4.0);
+    // Sub-tabs row
+    ui.horizontal(|ui| {
+        let total = SeedQueueSubTab::ALL.len() as f32 * 98.0 + (SeedQueueSubTab::ALL.len() - 1) as f32 * 6.0;
+        let pad = ((ui.available_width() - total) * 0.5).max(0.0);
+        ui.add_space(pad);
+        ui.spacing_mut().item_spacing.x = 6.0;
+        for &t in SeedQueueSubTab::ALL {
+            if mc_button(ui, gui, t.label(), Vec2::new(98.0, 22.0), state.sq_tab != t).clicked() {
+                state.sq_tab = t;
+                state.rebinding_id = None;
+            }
+        }
+    });
+    ui.add_space(10.0);
+
+    match state.sq_tab {
+        SeedQueueSubTab::Queue => {
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.queue.max_capacity, 0..=30, |v| format!("Max Queued: {v}"), sz); },
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.queue.max_concurrently, 0..=30, |v| format!("Max Gen (Off-Wall): {v}"), sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.queue.max_concurrently_on_wall, 1..=30, |v| format!("Max Gen (Wall): {v}"), sz); },
+                |ui, sz| {
+                    let mut pct = s.queue.max_world_generation_percentage as u32;
+                    if mc_slider_u32_fmt(ui, gui, &mut pct, 0..=100, |v| format!("Max World Gen: {v}%"), sz) {
+                        s.queue.max_world_generation_percentage = pct as u8;
+                    }
+                },
+            );
+            mc_single_centered(ui, 300.0, |ui, sz| {
+                mc_toggle(ui, gui, "Resume On Filled Queue", &mut s.queue.resume_on_filled_queue, sz);
+            });
+        }
+        SeedQueueSubTab::Wall => {
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "Use Wall", &mut s.wall.use_wall, sz); },
+                |ui, sz| { mc_toggle(ui, gui, "Bypass Wall", &mut s.wall.bypass_wall, sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.wall.rows, 1..=6, |v| format!("Rows: {v}"), sz); },
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.wall.columns, 1..=6, |v| format!("Columns: {v}"), sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.wall.reset_cooldown_ms, 0..=1000, |v| format!("Reset Cooldown: {v}ms"), sz); },
+                |ui, sz| {
+                    let mut vol = s.wall.sound_volume as u32;
+                    if mc_slider_u32_fmt(ui, gui, &mut vol, 0..=100, |v| format!("Sound Volume: {v}%"), sz) {
+                        s.wall.sound_volume = vol as u8;
+                    }
+                },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "Wait For Preview", &mut s.wall.wait_for_preview_setup, sz); },
+                |ui, sz| { mc_toggle(ui, gui, "Show Pause Menu", &mut s.wall.show_pause_menu, sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "Smart Switch", &mut s.wall.smart_switch, sz); },
+                |ui, sz| { mc_toggle(ui, gui, "Replace Locked", &mut s.wall.replace_locked_instances, sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| {
+                    if mc_cycle(ui, gui, "Fill Order", s.wall.main_fill_order.label(), sz).clicked() {
+                        s.wall.main_fill_order = match s.wall.main_fill_order {
+                            MainFillOrder::Forward => MainFillOrder::Backward,
+                            MainFillOrder::Backward => MainFillOrder::Random,
+                            MainFillOrder::Random => MainFillOrder::Forward,
+                        };
+                    }
+                },
+                |ui, sz| {
+                    if mc_cycle(ui, gui, "Dual Layout", s.wall.dual_view_layout.label(), sz).clicked() {
+                        s.wall.dual_view_layout = match s.wall.dual_view_layout {
+                            DualViewLayout::SideBySide => DualViewLayout::Stacked,
+                            DualViewLayout::Stacked => DualViewLayout::SideBySide,
+                        };
+                    }
+                },
+            );
+            mc_single_centered(ui, 360.0, |ui, sz| {
+                let sz_lbl = if s.wall.simulated_window_size.width == 0 {
+                    "Native".to_string()
+                } else {
+                    format!("{}x{}", s.wall.simulated_window_size.width, s.wall.simulated_window_size.height)
+                };
+                if mc_cycle(ui, gui, "Simulated Window", &sz_lbl, sz).clicked() {
+                    let next = match s.wall.simulated_window_size {
+                        SimulatedWindowSize::NATIVE => SimulatedWindowSize::RES_16_10,
+                        SimulatedWindowSize::RES_16_10 => SimulatedWindowSize::RES_4_3,
+                        SimulatedWindowSize::RES_4_3 => SimulatedWindowSize::TALL,
+                        SimulatedWindowSize::TALL => SimulatedWindowSize::CHUNKMAP,
+                        _ => SimulatedWindowSize::NATIVE,
+                    };
+                    s.apply_aspect_preset(next);
+                }
+            });
+        }
+        SeedQueueSubTab::Performance => {
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.performance.wall_fps, 1..=255, |v| format!("Wall FPS: {v}"), sz); },
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.performance.preview_fps, 1..=255, |v| format!("Preview FPS: {v}"), sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "Freeze Locked", &mut s.performance.freeze_locked_previews, sz); },
+                |ui, sz| { mc_toggle(ui, gui, "Reduce Level List", &mut s.performance.reduce_level_list, sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "LazyStronghold", &mut s.performance.lazy_stronghold, sz); },
+                |ui, sz| { mc_toggle(ui, gui, "FastReset", &mut s.performance.fast_reset, sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "LazyDFU", &mut s.performance.lazy_dfu, sz); },
+                |ui, sz| { mc_toggle(ui, gui, "Lithium Math", &mut s.performance.lithium_math, sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "Sodium Meshing", &mut s.performance.sodium_meshing, sz); },
+                |ui, sz| { mc_toggle(ui, gui, "FerriteCore Compact", &mut s.performance.ferrite_compact, sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "Atum Auto-Scan", &mut s.performance.atum_auto_scan, sz); },
+                |ui, sz| {
+                    if mc_cycle(ui, gui, "Lighting", s.performance.lighting_mode.label(), sz).clicked() {
+                        s.performance.lighting_mode = match s.performance.lighting_mode {
+                            LightingMode::Off => LightingMode::Fast,
+                            LightingMode::Fast => LightingMode::Full,
+                            LightingMode::Full => LightingMode::Off,
+                        };
+                    }
+                },
+            );
+        }
+        SeedQueueSubTab::Keybinds => {
+            show_keybinds(ui, gui, s, state);
+        }
+        SeedQueueSubTab::Threading => {
+            if !s.advanced.show_advanced_settings {
+                ui.add_space(12.0);
+                mc_single_centered(ui, 300.0, |ui, sz| {
+                    if mc_button(ui, gui, "Unlock Advanced Threading...", sz, true).clicked() {
+                        state.pending_advanced_confirm = true;
+                    }
+                });
+                if state.pending_advanced_confirm {
+                    let (confirm, cancel) = mc_two_col_pair(
+                        ui,
+                        |ui, sz| mc_button(ui, gui, "Confirm Unlock", sz, true).clicked(),
+                        |ui, sz| mc_button(ui, gui, "Cancel", sz, true).clicked(),
+                    );
+                    if confirm {
+                        s.advanced.show_advanced_settings = true;
+                        state.pending_advanced_confirm = false;
+                    } else if cancel {
+                        state.pending_advanced_confirm = false;
                     }
                 }
-                state.rebinding_id = None;
+            } else {
+                mc_two_col(
+                    ui,
+                    |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.threading.background_executor_threads, 0..=32, |v| format!("BG Threads (0=Auto): {v}"), sz); },
+                    |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.threading.wall_executor_threads, 0..=32, |v| format!("Wall Threads (0=Auto): {v}"), sz); },
+                );
+                mc_two_col(
+                    ui,
+                    |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.threading.chunk_update_threads, 0..=8, |v| format!("Chunk Threads (0=Auto): {v}"), sz); },
+                    |ui, sz| {
+                        let mut t = s.threads as u32;
+                        if mc_slider_u32_fmt(ui, gui, &mut t, 0..=32, |v| format!("Scanner Threads: {v}"), sz) {
+                            s.threads = t as usize;
+                        }
+                    },
+                );
             }
+        }
+        SeedQueueSubTab::MiscDebug => {
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut s.misc.benchmark_resets, 10..=5000, |v| format!("Benchmark Resets: {v}"), sz); },
+                |ui, sz| { mc_toggle(ui, gui, "Check Min Memory", &mut s.troubleshooting.check_min_memory, sz); },
+            );
+            mc_two_col(
+                ui,
+                |ui, sz| { mc_toggle(ui, gui, "Show Debug Menu", &mut s.debug.show_debug_menu, sz); },
+                |ui, sz| { mc_toggle(ui, gui, "Show Chunk Maps", &mut s.debug.show_chunk_maps, sz); },
+            );
+            mc_single_centered(ui, 274.0, |ui, sz| {
+                mc_toggle(ui, gui, "Use Watchdog", &mut s.debug.use_watchdog, sz);
+            });
+        }
+    }
+}
+
+fn show_keybinds(
+    ui: &mut Ui,
+    gui: &McGuiTextures,
+    s: &mut AppSettings,
+    state: &mut SettingsViewState,
+) {
+    if let Some(target_id) = state.rebinding_id {
+        let captured = ui.input(|i| {
+            for ev in &i.events {
+                if let egui::Event::Key { key, pressed: true, .. } = ev {
+                    return Some(key_to_name(*key).to_string());
+                }
+            }
+            None
+        });
+        if let Some(key_name) = captured {
+            for (id, _, bind) in s.wall.keybinds.all_bindings_mut() {
+                if id == target_id {
+                    bind.primary = if key_name == "Backspace" { None } else { Some(key_name) };
+                    break;
+                }
+            }
+            state.rebinding_id = None;
         }
     }
 
     let conflicts = s.wall.keybinds.find_conflicts();
     if !conflicts.is_empty() {
-        egui::Frame::NONE
-            .fill(RED_DARK)
-            .stroke(Stroke::new(1.0, RED_EXCLUDE))
-            .inner_margin(Margin::same(8))
-            .show(ui, |ui| {
-                ui.label(
-                    RichText::new(format!("⚠ {} Keybind Conflict(s) Detected!", conflicts.len()))
-                        .strong()
-                        .color(RED_EXCLUDE),
-                );
-                for (a, b, key) in &conflicts {
-                    ui.label(
-                        RichText::new(format!("• [{key}] bound to both '{a}' and '{b}'"))
-                            .size(11.0)
-                            .color(TEXT_PRIMARY),
-                    );
-                }
-            });
-        ui.add_space(6.0);
-    }
-
-    section_box(ui, "SEEDQUEUE WALL KEYBINDINGS (CLICK TO REBIND, ESC CANCELS)", |ui| {
-        if ui.button("Reset All 14 Keybinds to Defaults").clicked() {
-            s.wall.keybinds.reset_to_defaults();
-            state.rebinding_id = None;
-        }
-        ui.add_space(6.0);
-
-        let conflicting_ids: Vec<&'static str> = conflicts
-            .iter()
-            .flat_map(|(a, b, _)| [*a, *b])
-            .collect();
-
-        for (id, label, binding) in s.wall.keybinds.all_bindings_mut() {
-            let is_rebinding = state.rebinding_id == Some(id);
-            let has_conflict = conflicting_ids.contains(&id);
-
-            ui.horizontal(|ui| {
-                ui.allocate_ui_with_layout(
-                    Vec2::new(190.0, 22.0),
-                    egui::Layout::left_to_right(egui::Align::Center),
-                    |ui| {
-                        ui.label(
-                            RichText::new(label)
-                                .size(11.5)
-                                .color(if has_conflict { RED_EXCLUDE } else { TEXT_PRIMARY }),
-                        );
-                    },
-                );
-
-                let btn_txt = if is_rebinding {
-                    "Press a key… (Esc cancel)".to_string()
-                } else {
-                    binding.display_string()
-                };
-                let fill = if is_rebinding {
-                    EMERALD_DARK
-                } else if has_conflict {
-                    RED_DARK
-                } else {
-                    BG_STONE
-                };
-                let stroke = if is_rebinding {
-                    Stroke::new(1.5, EMERALD_BRIGHT)
-                } else if has_conflict {
-                    Stroke::new(1.0, RED_EXCLUDE)
-                } else {
-                    Stroke::new(1.0, BORDER_STRONG)
-                };
-                if ui
-                    .add(
-                        egui::Button::new(RichText::new(btn_txt).monospace().size(11.0))
-                            .fill(fill)
-                            .stroke(stroke)
-                            .min_size(Vec2::new(165.0, 22.0)),
-                    )
-                    .clicked()
-                {
-                    state.rebinding_id = if is_rebinding { None } else { Some(id) };
-                }
-
-                if ui.small_button("Clear").clicked() {
-                    binding.primary = None;
-                }
-                if has_conflict {
-                    ui.label(RichText::new("CONFLICT").size(9.5).strong().color(RED_EXCLUDE));
-                }
-            });
-        }
-    });
-}
-
-fn show_threading_ram(ui: &mut Ui, s: &mut AppSettings) {
-    section_box(ui, "MEMORY & THREADING BUDGET", |ui| {
-        ui.add(egui::Slider::new(&mut s.ram_cap_mb, 128..=32768).logarithmic(true).suffix(" MB").text("RAM Cap (evicts oldest unlocked rows)"));
-        ui.add(egui::Slider::new(&mut s.threads, 0..=64).text("Scanner Threads (0 = Auto)"));
-        ui.checkbox(&mut s.troubleshooting.check_min_memory, "Check Min Memory (SeedQueue parity warning)");
-        ui.checkbox(&mut s.prefer_dx12, "Prefer DX12 Backend (Recommended on Windows ARM64 / Snapdragon X Plus!)");
-    });
-
-    if !s.advanced.show_advanced_settings {
-        ui.label(
-            RichText::new("Enable 'Show Advanced…' in the sidebar to tune per-pool thread priorities.")
-                .color(GOLD_LOCK),
-        );
-        return;
-    }
-
-    section_box(ui, "ADVANCED SEEDQUEUE THREAD POOLS", |ui| {
-        ui.add(egui::Slider::new(&mut s.threading.seed_queue_thread_priority, 1..=5).text("SeedQueue Coordinator Priority"));
-        ui.add(egui::Slider::new(&mut s.threading.server_thread_priority, 1..=5).text("Worldgen Server Priority"));
-        ui.add(egui::Slider::new(&mut s.threading.background_executor_threads, 0..=32).text("Background Worker Threads (0=Auto)"));
-        ui.add(egui::Slider::new(&mut s.threading.background_executor_thread_priority, 1..=5).text("Background Worker Priority"));
-        ui.add(egui::Slider::new(&mut s.threading.wall_executor_threads, 0..=32).text("Wall Worker Threads (0=Auto)"));
-        ui.add(egui::Slider::new(&mut s.threading.wall_executor_thread_priority, 1..=5).text("Wall Worker Priority"));
-        ui.add(egui::Slider::new(&mut s.threading.chunk_update_threads, 0..=8).text("Chunk Update Threads (0=Auto)"));
-        ui.add(egui::Slider::new(&mut s.threading.chunk_update_thread_priority, 1..=5).text("Chunk Update Priority"));
-    });
-}
-
-fn show_launch_paths(ui: &mut Ui, s: &mut AppSettings) {
-    section_box(ui, "MINECRAFT 1.16.1 ASSET & LAUNCHER PATHS", |ui| {
-        ui.label(RichText::new("minecraft-1.16.1-client-obf.jar (read-only textures & fonts):").size(11.0).color(TEXT_MUTED));
-        ui.add(
-            egui::TextEdit::singleline(&mut s.minecraft_jar_path)
-                .desired_width(f32::INFINITY)
-                .font(FontId::monospace(11.0)),
-        );
-        let jar_ok = std::path::Path::new(&s.minecraft_jar_path).exists();
-        ui.label(
-            RichText::new(if jar_ok {
-                "Status: JAR found — real 1.16.1 block textures active!"
-            } else {
-                "Status: JAR missing — solid-color fallback active."
-            })
-            .size(10.5)
-            .color(if jar_ok { EMERALD } else { GOLD_LOCK }),
-        );
-
-        ui.add_space(8.0);
-        ui.label(RichText::new("Portable Java Executable (optional, only for vanilla JVM comparison):").size(11.0).color(TEXT_MUTED));
-        ui.add(
-            egui::TextEdit::singleline(&mut s.java_exe_path)
-                .desired_width(f32::INFINITY)
-                .font(FontId::monospace(11.0)),
-        );
-        ui.add_space(6.0);
-        ui.checkbox(&mut s.prefer_dx12, "Prefer DirectX 12 (Windows ARM64 Snapdragon X Plus recommended)");
-        ui.label(
-            RichText::new("Cold Play launches native Rust piequeue-client.exe directly (zero JVM startup).")
-                .size(10.5)
-                .color(CYAN_BIOME),
-        );
-    });
-}
-
-fn show_misc_audio(ui: &mut Ui, s: &mut AppSettings) {
-    section_box(ui, "AUDIO, BENCHMARK & STORAGE", |ui| {
-        ui.add(egui::Slider::new(&mut s.wall.sound_volume, 0..=100).suffix("%").text("SeedQueue Sound Volume"));
-        ui.horizontal(|ui| {
-            ui.label("Benchmark Reset Goal:");
-            ui.add(egui::DragValue::new(&mut s.misc.benchmark_resets).range(1..=1_000_000));
+        ui.vertical_centered(|ui| {
+            ui.label(
+                RichText::new(format!("⚠ {} Keybind Conflict(s)!", conflicts.len()))
+                    .monospace()
+                    .color(Color32::from_rgb(255, 110, 110)),
+            );
         });
-        ui.label(RichText::new("Settings JSON Path:").size(11.0).color(TEXT_MUTED));
-        ui.add(egui::TextEdit::singleline(&mut s.misc.settings_path).desired_width(f32::INFINITY));
-        ui.label(RichText::new("Seed Bank JSON Path:").size(11.0).color(TEXT_MUTED));
-        ui.add(egui::TextEdit::singleline(&mut s.misc.seed_bank_path).desired_width(f32::INFINITY));
+        ui.add_space(4.0);
+    }
+
+    let mut toggle_rebind: Option<&'static str> = None;
+    let mut clear_id: Option<&'static str> = None;
+
+    for (id, label, bind) in s.wall.keybinds.all_bindings() {
+        let is_listening = state.rebinding_id == Some(id);
+        let row_w = ui.available_width().min(540.0);
+        let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
+        ui.horizontal(|ui| {
+            ui.add_space(pad);
+            ui.allocate_ui_with_layout(
+                Vec2::new(220.0, 24.0),
+                egui::Layout::left_to_right(egui::Align::Center),
+                |ui| {
+                    ui.label(RichText::new(label).monospace().size(11.5).color(Color32::WHITE));
+                },
+            );
+            let btn_lbl = if is_listening {
+                "> Press key... <".to_string()
+            } else {
+                bind.display_string()
+            };
+            if mc_button(ui, gui, &btn_lbl, Vec2::new(190.0, 24.0), true).clicked() {
+                toggle_rebind = Some(id);
+            }
+            ui.add_space(6.0);
+            if mc_button(ui, gui, "Clear", Vec2::new(72.0, 24.0), bind.is_bound()).clicked() {
+                clear_id = Some(id);
+            }
+        });
+        ui.add_space(3.0);
+    }
+
+    if let Some(id) = toggle_rebind {
+        state.rebinding_id = if state.rebinding_id == Some(id) { None } else { Some(id) };
+    }
+    if let Some(id) = clear_id {
+        for (bid, _, bind) in s.wall.keybinds.all_bindings_mut() {
+            if bid == id {
+                bind.primary = None;
+                break;
+            }
+        }
+    }
+}
+
+/// Separate **Sodium** mod config tab.
+fn show_mod_sodium(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let sod = &mut s.sodium;
+    ui.add_space(10.0);
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Vignette", &mut sod.enable_vignette, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Chunk Multidraw", &mut sod.use_chunk_multidraw, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Block Face Culling", &mut sod.use_block_face_culling, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Compact Vertex Format", &mut sod.use_compact_vertex_format, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Fog Occlusion", &mut sod.use_fog_occlusion, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Entity Culling", &mut sod.use_entity_culling, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Particle Culling", &mut sod.use_particle_culling, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Animate Visible Only", &mut sod.animate_only_visible_textures, sz); },
+    );
+    mc_single_centered(ui, 274.0, |ui, sz| {
+        mc_toggle(ui, gui, "Planar Fog", &mut sod.use_planar_fog, sz);
     });
 }
 
-fn show_experimental_debug(ui: &mut Ui, s: &mut AppSettings) {
-    if !s.advanced.show_advanced_settings {
-        ui.label(
-            RichText::new("Enable 'Show Advanced…' in the sidebar to access Experimental & Debug toggles.")
-                .color(GOLD_LOCK),
-        );
-        return;
-    }
-
-    section_box(ui, "EXPERIMENTAL FAST-PATHS", |ui| {
-        ui.checkbox(&mut s.experimental.fast_biome_prefilter, "Fast Biome Pre-filter");
-        ui.checkbox(&mut s.experimental.aggressive_preview_culling, "Aggressive Preview Culling");
-        ui.checkbox(&mut s.experimental.parallel_noise_gen, "Parallel Noise Generation");
-        ui.checkbox(&mut s.experimental.simd_noise_path, "SIMD Noise Path (experimental)");
-    });
-
-    section_box(ui, "DEBUG OVERLAYS", |ui| {
-        ui.checkbox(&mut s.debug.show_debug_menu, "Show Debug Menu (render ms on previews)");
-        ui.checkbox(&mut s.debug.use_watchdog, "Enable Watchdog Stall Logger");
-        ui.checkbox(&mut s.debug.show_chunk_maps, "Show Chunkmap Overlay");
-    });
+/// Separate **Fast Reset** mod config tab.
+fn show_mod_fast_reset(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let fr = &mut s.fast_reset;
+    ui.add_space(10.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            if mc_cycle(ui, gui, "Button Location", &fr.button_location, sz).clicked() {
+                fr.button_location = match fr.button_location.as_str() {
+                    "BOTTOM_RIGHT" => "TOP_LEFT".to_string(),
+                    "TOP_LEFT" => "TOP_RIGHT".to_string(),
+                    "TOP_RIGHT" => "REPLACE_SQ".to_string(),
+                    _ => "BOTTOM_RIGHT".to_string(),
+                };
+            }
+        },
+        |ui, sz| {
+            mc_slider_u32_fmt(
+                ui,
+                gui,
+                &mut fr.always_save_after,
+                0..=1000,
+                |v| format!("Always Save After: {v}"),
+                sz,
+            );
+        },
+    );
 }

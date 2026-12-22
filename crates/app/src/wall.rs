@@ -83,10 +83,36 @@ impl PreviewCache {
     }
 
     pub fn config_key(settings: &AppSettings) -> u64 {
-        let fov = (settings.fov_deg * 10.0).round() as u32;
-        let aspect = (settings.effective_preview_aspect() * 100.0).round() as u32;
-        let chunkmap = u32::from(settings.wall.is_chunkmap_mode());
-        ((fov as u64) << 32) | ((aspect as u64) << 8) | (chunkmap as u64)
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        let wp = &settings.world_preview;
+        let fov = if settings.standard.toggle_standard_settings {
+            settings.standard.fov
+        } else {
+            settings.fov_deg
+        };
+        (fov * 10.0).round().to_bits().hash(&mut h);
+        (settings.effective_preview_aspect() * 100.0).round().to_bits().hash(&mut h);
+        (settings.standard.gamma * 100.0).round().to_bits().hash(&mut h);
+        wp.preview_width.hash(&mut h);
+        wp.preview_height.hash(&mut h);
+        wp.instant_render_distance.hash(&mut h);
+        wp.pitch_deg.to_bits().hash(&mut h);
+        wp.eye_height.to_bits().hash(&mut h);
+        wp.auto_aim_structure.hash(&mut h);
+        wp.front_yaw_deg.to_bits().hash(&mut h);
+        wp.fog_enabled.hash(&mut h);
+        wp.show_back_preview.hash(&mut h);
+        wp.mirror_front_settings.hash(&mut h);
+        if !wp.mirror_front_settings {
+            wp.back_fov_deg.to_bits().hash(&mut h);
+            wp.back_pitch_deg.to_bits().hash(&mut h);
+            wp.back_eye_height.to_bits().hash(&mut h);
+            wp.back_gamma.to_bits().hash(&mut h);
+            wp.back_fog_enabled.hash(&mut h);
+        }
+        settings.wall.is_chunkmap_mode().hash(&mut h);
+        h.finish()
     }
 
     /// Upload any completed background renders to GPU textures.
@@ -139,16 +165,35 @@ impl PreviewCache {
         if !self.inflight.insert((seed, key)) {
             return;
         }
+        let wp = &settings.world_preview;
+        let active_fov = if settings.standard.toggle_standard_settings {
+            settings.standard.fov
+        } else {
+            settings.fov_deg
+        };
+        let chunk_radius = wp.instant_render_distance.clamp(1, 5) as i32;
+        let mirror = wp.mirror_front_settings;
         let cfg = PreviewConfig {
-            width: 240,
-            height: 135,
-            fov_deg: settings.fov_deg.clamp(50.0, 130.0),
+            width: wp.preview_width.clamp(64, 640),
+            height: wp.preview_height.clamp(36, 360),
+            fov_deg: active_fov.clamp(30.0, 130.0),
             stretched_aspect: (settings.effective_preview_aspect() / (16.0 / 9.0)).clamp(0.55, 2.2),
-            max_dist: 52.0,
-            chunk_radius: 2,
-            pitch_deg: -9.0,
-            eye_height: 3.4,
-            front_yaw_deg: None,
+            max_dist: (wp.chunk_distance as f32 * 8.0).clamp(24.0, 128.0),
+            chunk_radius,
+            pitch_deg: wp.pitch_deg.clamp(-60.0, 60.0),
+            eye_height: wp.eye_height.clamp(1.6, 12.0),
+            front_yaw_deg: if wp.auto_aim_structure {
+                None
+            } else {
+                Some(wp.front_yaw_deg)
+            },
+            gamma: settings.standard.gamma.clamp(0.0, 1.0),
+            fog_enabled: wp.fog_enabled,
+            back_fov_deg: if mirror { None } else { Some(wp.back_fov_deg) },
+            back_pitch_deg: if mirror { None } else { Some(wp.back_pitch_deg) },
+            back_eye_height: if mirror { None } else { Some(wp.back_eye_height) },
+            back_gamma: if mirror { None } else { Some(wp.back_gamma) },
+            back_fog_enabled: if mirror { None } else { Some(wp.back_fog_enabled) },
         };
         if self
             .job_tx
@@ -273,7 +318,27 @@ pub fn show_wall(
                     .on_hover_text("Toggle Quake Pro (110°) ↔ Normal (70°) FOV")
                     .clicked()
                 {
-                    settings.fov_deg = if is_quake { 70.0 } else { 110.0 };
+                    let next_fov = if is_quake { 70.0 } else { 110.0 };
+                    settings.fov_deg = next_fov;
+                    settings.standard.fov = next_fov;
+                }
+
+                // Back Preview ON/OFF toggle (mirrors WorldPreview mod setting)
+                let back_on = settings.world_preview.show_back_preview;
+                if ui
+                    .add(
+                        egui::Button::new(
+                            RichText::new(if back_on { "Back: ON" } else { "Back: OFF" })
+                                .size(11.0)
+                                .color(if back_on { EMERALD_BRIGHT } else { TEXT_MUTED }),
+                        )
+                        .fill(BG_STONE)
+                        .stroke(Stroke::new(1.0, if back_on { EMERALD } else { BORDER_SUBTLE })),
+                    )
+                    .on_hover_text("Toggle Back 180° preview on each seed (WorldPreview mod setting)")
+                    .clicked()
+                {
+                    settings.world_preview.show_back_preview = !back_on;
                 }
 
                 // Stretched Aspect Ratio toggle
@@ -625,9 +690,38 @@ fn draw_wall_tile(
         TEXT_MUTED,
     );
 
-    // Dual Front + Back 3D views (or chunkmap mode!)
+    // Dual Front + Back 3D views (or Front-only when Back Preview is OFF, or chunkmap mode!)
     if settings.wall.is_chunkmap_mode() {
         draw_chunkmap_placeholder(painter, view_rect, &slot);
+    } else if !settings.world_preview.show_back_preview {
+        if let Some(tex) = preview_cache.get(slot.seed) {
+            let uv = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
+            painter.image(tex.front.id(), view_rect, uv, Color32::WHITE);
+            draw_view_badge(painter, view_rect, &format!("FRONT (yaw {:.0}°)", tex.front_yaw_deg));
+        } else {
+            painter.rect_filled(view_rect, CornerRadius::ZERO, BG_BLACK);
+            painter.text(
+                view_rect.center(),
+                Align2::CENTER_CENTER,
+                "Rendering FRONT…",
+                FontId::monospace(10.0),
+                TEXT_MUTED,
+            );
+        }
+        if settings.wall.show_pause_menu {
+            painter.rect_filled(
+                view_rect,
+                CornerRadius::ZERO,
+                Color32::from_rgba_unmultiplied(0, 0, 0, 110),
+            );
+            painter.text(
+                view_rect.center(),
+                Align2::CENTER_CENTER,
+                "GAME MENU (No F3)",
+                FontId::monospace(11.0),
+                Color32::WHITE,
+            );
+        }
     } else {
         let (rect_a, rect_b) = match settings.wall.dual_view_layout {
             DualViewLayout::SideBySide => {

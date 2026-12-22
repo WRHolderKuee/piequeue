@@ -615,3 +615,15 @@ fn fallback_glyph_5x7(ch: u8) -> [u8; 7] {
         _ => [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
     }
 }
+
+/// Read an arbitrary PNG entry (e.g. `assets/minecraft/textures/gui/widgets.png`) from a
+/// Minecraft 1.16.1 client JAR as raw RGBA8 pixels. Zero Mojang assets are redistributed.
+pub fn read_jar_png_rgba(jar_path: &Path, entry_path: &str) -> Option<(u32, u32, Vec<u8>)> {
+    if !jar_path.exists() {
+        return None;
+    }
+    let file = File::open(jar_path).ok()?;
+    let mut archive = ZipArchive::new(file).ok()?;
+    let rgba = read_zip_png(&mut archive, entry_path)?;
+    Some((rgba.width(), rgba.height(), rgba.into_raw()))
+}

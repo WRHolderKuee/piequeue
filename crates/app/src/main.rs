@@ -6,6 +6,7 @@
 mod bank;
 mod launcher;
 mod matrix;
+mod mc_ui;
 mod settings_ui;
 mod theme;
 mod wall;
@@ -44,6 +45,7 @@ struct PieQueueApp {
     queue: SeedQueueState,
     rows: Vec<ScanResult>,
     preview_cache: PreviewCache,
+    mc_gui: mc_ui::McGuiTextures,
     jar_ok: bool,
     jar_tex_count: usize,
 
@@ -82,6 +84,7 @@ impl PieQueueApp {
         let assets = Arc::new(launcher::load_asset_pack(&settings.minecraft_jar_path));
         let jar_ok = assets.loaded_from_jar;
         let jar_tex_count = assets.jar_block_textures;
+        let mc_gui = mc_ui::McGuiTextures::load(&cc.egui_ctx, &settings.minecraft_jar_path);
 
         let preview_workers = settings.effective_threads().clamp(2, 8);
         let preview_cache = PreviewCache::new(assets, preview_workers);
@@ -124,6 +127,7 @@ impl PieQueueApp {
             queue,
             rows,
             preview_cache,
+            mc_gui,
             jar_ok,
             jar_tex_count,
             matrix_state,
@@ -271,7 +275,7 @@ impl PieQueueApp {
                         (ActiveTab::Matrix, "1 MATRIX"),
                         (ActiveTab::Wall, "2 PREVIEW WALL"),
                         (ActiveTab::Bank, "3 SEED BANK"),
-                        (ActiveTab::Settings, "4 SETTINGS"),
+                        (ActiveTab::Settings, "4 OPTIONS"),
                     ] {
                         if theme::tab_button(ui, label, self.tab == tab).clicked() {
                             self.tab = tab;
@@ -531,9 +535,28 @@ impl eframe::App for PieQueueApp {
                 }
             }
             ActiveTab::Settings => {
-                let action = settings_ui::show_settings(ui, &mut self.settings, &mut self.settings_state);
+                let action = settings_ui::show_settings(
+                    ui,
+                    &self.mc_gui,
+                    &mut self.settings,
+                    &mut self.settings_state,
+                );
                 match action {
                     SettingsAction::None => {}
+                    SettingsAction::ImportMcsr(dir) => {
+                        match self.settings.import_mcsr_dir(&dir) {
+                            Ok(files) => {
+                                let _ = self.settings.save(&self.settings_path);
+                                self.scanner
+                                    .update_config(self.settings.clone(), self.filter.clone());
+                                self.set_toast(
+                                    format!("Imported MCSR configs: {}", files.join(", ")),
+                                    false,
+                                );
+                            }
+                            Err(e) => self.set_toast(e, true),
+                        }
+                    }
                     SettingsAction::SaveSettings => {
                         self.settings_path = Path::new(&self.settings.misc.settings_path).to_path_buf();
                         self.bank_path = Path::new(&self.settings.misc.seed_bank_path).to_path_buf();

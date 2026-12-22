@@ -40,6 +40,16 @@ pub struct PreviewConfig {
     pub eye_height: f32,
     /// Override front camera yaw in degrees (`None` = aim at nearest structure / open horizon).
     pub front_yaw_deg: Option<f32>,
+    /// Minecraft Brightness / Gamma (`0.0` = Moody, `1.0` = Bright).
+    pub gamma: f32,
+    /// Enable distance horizon fog in previews.
+    pub fog_enabled: bool,
+    /// Optional independent Back-preview overrides (when `None`, mirrors Front settings).
+    pub back_fov_deg: Option<f32>,
+    pub back_pitch_deg: Option<f32>,
+    pub back_eye_height: Option<f32>,
+    pub back_gamma: Option<f32>,
+    pub back_fog_enabled: Option<bool>,
 }
 
 impl Default for PreviewConfig {
@@ -54,6 +64,13 @@ impl Default for PreviewConfig {
             pitch_deg: -10.0,
             eye_height: 3.5,
             front_yaw_deg: None,
+            gamma: 0.5,
+            fog_enabled: true,
+            back_fov_deg: None,
+            back_pitch_deg: None,
+            back_eye_height: None,
+            back_gamma: None,
+            back_fog_enabled: None,
         }
     }
 }
@@ -181,7 +198,17 @@ pub fn render_dual_preview(seed: i64, assets: &AssetPack, cfg: &PreviewConfig) -
     let back_yaw = (front_yaw + 180.0).rem_euclid(360.0);
 
     let front = raycast_view(&grid, cam_pos, front_yaw, cfg.pitch_deg, assets, cfg);
-    let back = raycast_view(&grid, cam_pos, back_yaw, cfg.pitch_deg, assets, cfg);
+    let back_cam_pos = if let Some(b_eye) = cfg.back_eye_height {
+        find_clear_camera_pos(&grid, sp.spawn_x, sp.spawn_z, ground_hint, b_eye)
+    } else {
+        cam_pos
+    };
+    let mut back_cfg = cfg.clone();
+    if let Some(v) = cfg.back_fov_deg { back_cfg.fov_deg = v; }
+    if let Some(v) = cfg.back_gamma { back_cfg.gamma = v; }
+    if let Some(v) = cfg.back_fog_enabled { back_cfg.fog_enabled = v; }
+    let back_pitch = cfg.back_pitch_deg.unwrap_or(cfg.pitch_deg);
+    let back = raycast_view(&grid, back_cam_pos, back_yaw, back_pitch, assets, &back_cfg);
 
     DualPreview {
         seed,
@@ -302,8 +329,9 @@ fn raycast_view(
     let tan_half_fov = (cfg.fov_deg.clamp(45.0, 130.0).to_radians() * 0.5).tan();
     let aspect = (w as f32 / h as f32) * cfg.stretched_aspect.clamp(0.5, 2.5);
     let max_dist = cfg.max_dist.max(16.0);
-    let fog_start = max_dist * 0.52;
+    let fog_start = if cfg.fog_enabled { max_dist * 0.52 } else { max_dist * 10.0 };
     let fog_rgb = [186.0f32, 214.0, 245.0];
+    let gamma_boost = 0.72 + cfg.gamma.clamp(0.0, 1.0) * 0.52; // Moody (0.72x) .. Bright (1.24x)
 
     for py in 0..h {
         let ndc_y = 1.0 - 2.0 * ((py as f32 + 0.5) / h as f32);
@@ -312,7 +340,7 @@ fn raycast_view(
             let ndc_x = 2.0 * ((px as f32 + 0.5) / w as f32) - 1.0;
             let dir = (forward + right * (ndc_x * aspect * tan_half_fov) + up_term).normalize();
 
-            let rgb = trace_ray(grid, origin, dir, max_dist, fog_start, fog_rgb, assets);
+            let rgb = trace_ray(grid, origin, dir, max_dist, fog_start, fog_rgb, gamma_boost, assets);
             let idx = ((py * w + px) * 4) as usize;
             rgba[idx] = rgb[0];
             rgba[idx + 1] = rgb[1];
@@ -343,6 +371,7 @@ fn trace_ray(
     max_dist: f32,
     fog_start: f32,
     fog_rgb: [f32; 3],
+    gamma_boost: f32,
     assets: &AssetPack,
 ) -> [u8; 3] {
     let mut vx = origin.x.floor() as i32;
@@ -446,7 +475,7 @@ fn trace_ray(
             };
 
             let emit = b.light_emission() as f32 / 15.0;
-            let light = shade.max(0.5 + emit * 0.65);
+            let light = (shade * gamma_boost).max(0.5 + emit * 0.65).min(1.35);
 
             let mut cr = tex[0] as f32 * (tint[0] as f32 / 255.0) * light;
             let mut cg = tex[1] as f32 * (tint[1] as f32 / 255.0) * light;

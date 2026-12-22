@@ -611,6 +611,408 @@ pub struct DebugSettings {
     pub show_chunk_maps: bool,
 }
 
+/// Optional reset-on-world-join toggle matching StandardSettings' JSON shape `{ "enabled": bool, "value": T }`.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StandardToggle<T: Default> {
+    pub enabled: bool,
+    pub value: T,
+}
+
+impl<T: Default> Default for StandardToggle<T> {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            value: T::default(),
+        }
+    }
+}
+
+impl<T: Default> StandardToggle<T> {
+    pub fn new(enabled: bool, value: T) -> Self {
+        Self { enabled, value }
+    }
+}
+
+/// Complete **StandardSettings** (`standardsettings.json` v2.3+1.16-1.16.1) — controls
+/// how seed previews look and which vanilla/Sodium options reset on world join.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StandardSettings {
+    pub toggle_standard_settings: bool,
+    pub toggle_all: bool,
+
+    // Video Settings (drives preview FOV, brightness, render distance, etc.)
+    pub fov: f32,
+    pub render_distance: f32,
+    pub biome_blend_radius: f32,
+    /// `0` = Fast, `1` = Fancy, `2` = Fabulous!
+    pub graphics_mode: u8,
+    /// `0` = OFF, `1` = Minimum, `2` = Maximum
+    pub ao: u8,
+    pub max_fps: f32,
+    pub enable_vsync: bool,
+    pub bob_view: bool,
+    /// `0` = Auto, `1..=4`
+    pub gui_scale: u8,
+    /// `0` = OFF, `1` = Crosshair, `2` = Hotbar
+    pub attack_indicator: u8,
+    /// `0.0` = Moody .. `1.0` = Bright
+    pub gamma: f32,
+    /// `0` = OFF, `1` = Fast, `2` = Fancy
+    pub render_clouds: u8,
+    pub fullscreen: bool,
+    /// `0` = All, `1` = Decreased, `2` = Minimal
+    pub particles: u8,
+    pub mipmap_levels: f32,
+    pub entity_shadows: bool,
+    pub entity_distance_scaling: f32,
+    pub entity_culling: bool,
+
+    // Skin Customization
+    pub model_part_cape: bool,
+    pub model_part_jacket: bool,
+    pub model_part_left_sleeve: bool,
+    pub model_part_right_sleeve: bool,
+    pub model_part_left_pants_leg: bool,
+    pub model_part_right_pants_leg: bool,
+    pub model_part_hat: bool,
+    /// `0` = Left, `1` = Right
+    pub main_hand: u8,
+
+    // Music & Sounds
+    pub sound_master: f32,
+    pub sound_music: f32,
+    pub sound_record: f32,
+    pub sound_weather: f32,
+    pub sound_block: f32,
+    pub sound_hostile: f32,
+    pub sound_neutral: f32,
+    pub sound_player: f32,
+    pub sound_ambient: f32,
+    pub sound_voice: f32,
+    pub show_subtitles: bool,
+
+    // Controls
+    pub mouse_sensitivity: f32,
+    pub invert_y_mouse: bool,
+    pub mouse_wheel_sensitivity: f32,
+    pub discrete_mouse_scroll: bool,
+    pub touchscreen: bool,
+    pub raw_mouse_input: bool,
+    pub auto_jump: bool,
+    pub toggle_crouch: u8,
+    pub toggle_sprint: u8,
+
+    // Chat & Accessibility & Misc
+    pub chat_visibility: u8,
+    pub chat_colors: bool,
+    pub chat_links: bool,
+    pub chat_links_prompt: bool,
+    pub chat_opacity: f32,
+    pub text_background_opacity: f32,
+    pub chat_scale: f32,
+    pub chat_width: f32,
+    pub narrator: u8,
+    pub auto_suggestions: bool,
+    pub reduced_debug_info: bool,
+    pub background_for_chat_only: u8,
+    pub pause_on_lost_focus: bool,
+    pub advanced_item_tooltips: bool,
+    pub realms_notifications: bool,
+    pub language: String,
+    pub force_unicode_font: bool,
+
+    // StandardSettings-specific On-World-Join toggles:
+    pub hitboxes: StandardToggle<bool>,
+    pub chunkborders: StandardToggle<bool>,
+    pub pie_directory: StandardToggle<String>,
+    /// `0` = First Person, `1` = Third Person Back, `2` = Third Person Front
+    pub perspective: StandardToggle<u8>,
+    pub f1: StandardToggle<bool>,
+    pub sneaking: StandardToggle<bool>,
+    pub sprinting: StandardToggle<bool>,
+    pub fov_on_world_join: StandardToggle<f32>,
+    pub render_distance_on_world_join: StandardToggle<f32>,
+    pub entity_distance_scaling_on_world_join: StandardToggle<f32>,
+    pub gui_scale_on_world_join: StandardToggle<u8>,
+    pub auto_f3_esc: bool,
+    pub first_auto_f3_esc_delay: i32,
+    pub trigger_on_resize: bool,
+}
+
+impl Default for StandardSettings {
+    fn default() -> Self {
+        Self {
+            toggle_standard_settings: true,
+            toggle_all: true,
+            fov: QUAKE_PRO_FOV_DEG,
+            render_distance: 12.0,
+            biome_blend_radius: 2.0,
+            graphics_mode: 1,
+            ao: 2,
+            max_fps: 120.0,
+            enable_vsync: true,
+            bob_view: true,
+            gui_scale: 0,
+            attack_indicator: 1,
+            gamma: 0.75,
+            render_clouds: 2,
+            fullscreen: false,
+            particles: 0,
+            mipmap_levels: 4.0,
+            entity_shadows: true,
+            entity_distance_scaling: 1.0,
+            entity_culling: false,
+            model_part_cape: true,
+            model_part_jacket: true,
+            model_part_left_sleeve: true,
+            model_part_right_sleeve: true,
+            model_part_left_pants_leg: true,
+            model_part_right_pants_leg: true,
+            model_part_hat: true,
+            main_hand: 1,
+            sound_master: 1.0,
+            sound_music: 1.0,
+            sound_record: 1.0,
+            sound_weather: 1.0,
+            sound_block: 1.0,
+            sound_hostile: 1.0,
+            sound_neutral: 1.0,
+            sound_player: 1.0,
+            sound_ambient: 1.0,
+            sound_voice: 1.0,
+            show_subtitles: false,
+            mouse_sensitivity: 0.5,
+            invert_y_mouse: false,
+            mouse_wheel_sensitivity: 1.0,
+            discrete_mouse_scroll: false,
+            touchscreen: false,
+            raw_mouse_input: true,
+            auto_jump: false,
+            toggle_crouch: 0,
+            toggle_sprint: 0,
+            chat_visibility: 0,
+            chat_colors: true,
+            chat_links: true,
+            chat_links_prompt: true,
+            chat_opacity: 1.0,
+            text_background_opacity: 0.5,
+            chat_scale: 1.0,
+            chat_width: 1.0,
+            narrator: 0,
+            auto_suggestions: true,
+            reduced_debug_info: false,
+            background_for_chat_only: 1,
+            pause_on_lost_focus: true,
+            advanced_item_tooltips: false,
+            realms_notifications: false,
+            language: "en_us".to_string(),
+            force_unicode_font: false,
+            hitboxes: StandardToggle::new(false, false),
+            chunkborders: StandardToggle::new(false, false),
+            pie_directory: StandardToggle::new(false, "root".to_string()),
+            perspective: StandardToggle::new(false, 0),
+            f1: StandardToggle::new(false, false),
+            sneaking: StandardToggle::new(false, false),
+            sprinting: StandardToggle::new(false, false),
+            fov_on_world_join: StandardToggle::new(false, 70.0),
+            render_distance_on_world_join: StandardToggle::new(false, 12.0),
+            entity_distance_scaling_on_world_join: StandardToggle::new(false, 1.0),
+            gui_scale_on_world_join: StandardToggle::new(false, 0),
+            auto_f3_esc: false,
+            first_auto_f3_esc_delay: 22,
+            trigger_on_resize: false,
+        }
+    }
+}
+
+impl StandardSettings {
+    pub fn clamp(&mut self) {
+        self.fov = self.fov.clamp(30.0, 110.0);
+        self.render_distance = self.render_distance.clamp(2.0, 32.0);
+        self.biome_blend_radius = self.biome_blend_radius.clamp(0.0, 7.0);
+        self.graphics_mode = self.graphics_mode.min(2);
+        self.ao = self.ao.min(2);
+        self.max_fps = self.max_fps.clamp(10.0, 260.0);
+        self.gui_scale = self.gui_scale.min(4);
+        self.attack_indicator = self.attack_indicator.min(2);
+        self.gamma = self.gamma.clamp(0.0, 1.0);
+        self.render_clouds = self.render_clouds.min(2);
+        self.particles = self.particles.min(2);
+        self.mipmap_levels = self.mipmap_levels.clamp(0.0, 4.0);
+        self.entity_distance_scaling = self.entity_distance_scaling.clamp(0.5, 5.0);
+        self.main_hand = self.main_hand.min(1);
+        self.mouse_sensitivity = self.mouse_sensitivity.clamp(0.0, 1.0);
+        self.mouse_wheel_sensitivity = self.mouse_wheel_sensitivity.clamp(0.01, 10.0);
+        self.toggle_crouch = self.toggle_crouch.min(1);
+        self.toggle_sprint = self.toggle_sprint.min(1);
+        self.chat_visibility = self.chat_visibility.min(2);
+        self.chat_opacity = self.chat_opacity.clamp(0.0, 1.0);
+        self.text_background_opacity = self.text_background_opacity.clamp(0.0, 1.0);
+        self.chat_scale = self.chat_scale.clamp(0.0, 1.0);
+        self.chat_width = self.chat_width.clamp(0.0, 1.0);
+        self.narrator = self.narrator.min(3);
+        self.perspective.value = self.perspective.value.min(2);
+        self.fov_on_world_join.value = self.fov_on_world_join.value.clamp(30.0, 110.0);
+        self.render_distance_on_world_join.value =
+            self.render_distance_on_world_join.value.clamp(2.0, 32.0);
+        self.entity_distance_scaling_on_world_join.value =
+            self.entity_distance_scaling_on_world_join.value.clamp(0.5, 5.0);
+        self.gui_scale_on_world_join.value = self.gui_scale_on_world_join.value.min(4);
+        self.first_auto_f3_esc_delay = self.first_auto_f3_esc_delay.clamp(0, 200);
+    }
+
+    pub fn fov_label(fov: f32) -> String {
+        if fov <= 30.5 {
+            "Normal (30)".to_string()
+        } else if (fov - 70.0).abs() < 0.5 {
+            "Normal".to_string()
+        } else if fov >= 109.5 {
+            "Quake Pro".to_string()
+        } else {
+            format!("{:.0}", fov)
+        }
+    }
+
+    pub fn gamma_label(gamma: f32) -> String {
+        if gamma <= 0.01 {
+            "Moody".to_string()
+        } else if gamma >= 0.99 {
+            "Bright".to_string()
+        } else {
+            format!("+{:.0}%", gamma * 100.0)
+        }
+    }
+}
+
+/// **WorldPreview** mod settings (`worldpreview.json` v6.3.1+1.16-1.16.1 + preview camera controls).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WorldPreviewSettings {
+    pub chunk_distance: u32,
+    pub instant_render_distance: u32,
+    pub data_limit: u32,
+    // Preview camera & visual controls:
+    pub preview_width: u32,
+    pub preview_height: u32,
+    pub pitch_deg: f32,
+    pub eye_height: f32,
+    pub auto_aim_structure: bool,
+    pub front_yaw_deg: f32,
+    pub fog_enabled: bool,
+    pub show_chunk_map: bool,
+    /// PieQueue extension: render the Back view (yaw + 180°) alongside the Front preview.
+    pub show_back_preview: bool,
+    /// Mirror all Front preview camera/visual settings to the Back preview (toggle OFF to customize).
+    pub mirror_front_settings: bool,
+    pub back_fov_deg: f32,
+    pub back_pitch_deg: f32,
+    pub back_eye_height: f32,
+    pub back_gamma: f32,
+    pub back_fog_enabled: bool,
+}
+
+impl Default for WorldPreviewSettings {
+    fn default() -> Self {
+        Self {
+            chunk_distance: 16,
+            instant_render_distance: 3,
+            data_limit: 100,
+            preview_width: 240,
+            preview_height: 135,
+            pitch_deg: -9.0,
+            eye_height: 3.4,
+            auto_aim_structure: true,
+            front_yaw_deg: 0.0,
+            fog_enabled: true,
+            show_chunk_map: false,
+            show_back_preview: true,
+            mirror_front_settings: true,
+            back_fov_deg: QUAKE_PRO_FOV_DEG,
+            back_pitch_deg: -9.0,
+            back_eye_height: 3.4,
+            back_gamma: 0.75,
+            back_fog_enabled: true,
+        }
+    }
+}
+
+impl WorldPreviewSettings {
+    pub fn clamp(&mut self) {
+        self.chunk_distance = self.chunk_distance.clamp(2, 32);
+        self.instant_render_distance = self.instant_render_distance.clamp(1, 16);
+        self.data_limit = self.data_limit.clamp(1, 1000);
+        self.preview_width = self.preview_width.clamp(64, 640);
+        self.preview_height = self.preview_height.clamp(36, 360);
+        self.pitch_deg = self.pitch_deg.clamp(-60.0, 60.0);
+        self.eye_height = self.eye_height.clamp(1.6, 12.0);
+        self.front_yaw_deg = self.front_yaw_deg.clamp(-180.0, 180.0);
+        self.back_fov_deg = self.back_fov_deg.clamp(30.0, 110.0);
+        self.back_pitch_deg = self.back_pitch_deg.clamp(-60.0, 60.0);
+        self.back_eye_height = self.back_eye_height.clamp(1.6, 12.0);
+        self.back_gamma = self.back_gamma.clamp(0.0, 1.0);
+    }
+}
+
+/// **Sodium** mod settings (`sodium.json` v2.5.1+1.16.1).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SodiumSettings {
+    pub enable_vignette: bool,
+    pub use_chunk_multidraw: bool,
+    pub use_block_face_culling: bool,
+    pub use_compact_vertex_format: bool,
+    pub use_fog_occlusion: bool,
+    pub use_entity_culling: bool,
+    pub use_particle_culling: bool,
+    pub animate_only_visible_textures: bool,
+    pub use_planar_fog: bool,
+    pub show_entity_culling: bool,
+    pub show_fog_occlusion: bool,
+}
+
+impl Default for SodiumSettings {
+    fn default() -> Self {
+        Self {
+            enable_vignette: false,
+            use_chunk_multidraw: true,
+            use_block_face_culling: true,
+            use_compact_vertex_format: true,
+            use_fog_occlusion: true,
+            use_entity_culling: false,
+            use_particle_culling: true,
+            animate_only_visible_textures: true,
+            use_planar_fog: true,
+            show_entity_culling: true,
+            show_fog_occlusion: true,
+        }
+    }
+}
+
+/// **Fast Reset** mod settings (`fast_reset.json` v2.4.1+1.16.x).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FastResetSettings {
+    pub button_location: String,
+    pub always_save_after: u32,
+}
+
+impl Default for FastResetSettings {
+    fn default() -> Self {
+        Self {
+            button_location: "BOTTOM_RIGHT".to_string(),
+            always_save_after: 150,
+        }
+    }
+}
+
+impl FastResetSettings {
+    pub fn clamp(&mut self) {
+        self.always_save_after = self.always_save_after.min(10_000);
+    }
+}
+
 /// Complete PieQueue application settings persisted as JSON.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -625,6 +1027,12 @@ pub struct AppSettings {
     pub threading: ThreadingSettings,
     pub experimental: ExperimentalSettings,
     pub debug: DebugSettings,
+
+    // MCSR Mod Configs (Minecraft 1.16.1 Options -> Mod Configs):
+    pub standard: StandardSettings,
+    pub world_preview: WorldPreviewSettings,
+    pub sodium: SodiumSettings,
+    pub fast_reset: FastResetSettings,
 
     // PieChart / Scanner settings:
     pub rd_furnace: i32,
@@ -664,6 +1072,11 @@ impl Default for AppSettings {
             threading: ThreadingSettings::default(),
             experimental: ExperimentalSettings::default(),
             debug: DebugSettings::default(),
+
+            standard: StandardSettings::default(),
+            world_preview: WorldPreviewSettings::default(),
+            sodium: SodiumSettings::default(),
+            fast_reset: FastResetSettings::default(),
 
             rd_furnace: 2,
             rd_campfire: 2,
@@ -728,6 +1141,9 @@ impl AppSettings {
         self.performance.clamp();
         self.misc.clamp();
         self.threading.clamp();
+        self.standard.clamp();
+        self.world_preview.clamp();
+        self.fast_reset.clamp();
         self.rd_furnace = self.rd_furnace.clamp(1, 32);
         self.rd_campfire = self.rd_campfire.clamp(1, 32);
         self.rd_monument = self.rd_monument.clamp(1, 32);
@@ -832,6 +1248,96 @@ impl AppSettings {
             .max(self.rd_monument)
             .max(self.rd_particles)
             .max(self.rd_entities)
+    }
+
+    /// Import values from a real MCSR `config/mcsr/` directory (`standardsettings.json`,
+    /// `worldpreview.json`, `seedqueue.json`, `sodium.json`, `fast_reset.json`).
+    pub fn import_mcsr_dir(&mut self, dir: impl AsRef<Path>) -> Result<Vec<String>, String> {
+        let dir = dir.as_ref();
+        if !dir.exists() {
+            return Err(format!("MCSR config folder not found: {}", dir.display()));
+        }
+        let mut imported = Vec::new();
+
+        let std_path = dir.join("standardsettings.json");
+        if let Ok(txt) = fs::read_to_string(&std_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                let s = &mut self.standard;
+                if let Some(n) = v.get("fov").and_then(|x| x.as_f64()) { s.fov = n as f32; self.fov_deg = s.fov; }
+                if let Some(n) = v.get("renderDistance").and_then(|x| x.as_f64()) { s.render_distance = n as f32; }
+                if let Some(n) = v.get("biomeBlendRadius").and_then(|x| x.as_f64()) { s.biome_blend_radius = n as f32; }
+                if let Some(n) = v.get("graphicsMode").and_then(|x| x.as_u64()) { s.graphics_mode = n as u8; }
+                if let Some(n) = v.get("ao").and_then(|x| x.as_u64()) { s.ao = n as u8; }
+                if let Some(n) = v.get("maxFps").and_then(|x| x.as_f64()) { s.max_fps = n as f32; }
+                if let Some(b) = v.get("enableVsync").and_then(|x| x.as_bool()) { s.enable_vsync = b; }
+                if let Some(b) = v.get("bobView").and_then(|x| x.as_bool()) { s.bob_view = b; }
+                if let Some(n) = v.get("guiScale").and_then(|x| x.as_u64()) { s.gui_scale = n as u8; }
+                if let Some(n) = v.get("gamma").and_then(|x| x.as_f64()) { s.gamma = n as f32; }
+                if let Some(n) = v.get("renderClouds").and_then(|x| x.as_u64()) { s.render_clouds = n as u8; }
+                if let Some(n) = v.get("particles").and_then(|x| x.as_u64()) { s.particles = n as u8; }
+                if let Some(b) = v.get("entityCulling").and_then(|x| x.as_bool()) { s.entity_culling = b; }
+                if let Some(n) = v.get("mouseSensitivity").and_then(|x| x.as_f64()) { s.mouse_sensitivity = n as f32; }
+                if let Some(b) = v.get("autoJump").and_then(|x| x.as_bool()) { s.auto_jump = b; }
+                if let Some(b) = v.get("toggleStandardSettings").and_then(|x| x.as_bool()) { s.toggle_standard_settings = b; }
+                if let Some(b) = v.get("toggleAll").and_then(|x| x.as_bool()) { s.toggle_all = b; }
+                if let Some(b) = v.get("autoF3Esc").and_then(|x| x.as_bool()) { s.auto_f3_esc = b; }
+                if let Some(n) = v.get("firstAutoF3EscDelay").and_then(|x| x.as_i64()) { s.first_auto_f3_esc_delay = n as i32; }
+                imported.push("standardsettings.json".to_string());
+            }
+        }
+
+        let wp_path = dir.join("worldpreview.json");
+        if let Ok(txt) = fs::read_to_string(&wp_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                if let Some(n) = v.get("chunkDistance").and_then(|x| x.as_u64()) { self.world_preview.chunk_distance = n as u32; }
+                if let Some(n) = v.get("instantRenderDistance").and_then(|x| x.as_u64()) { self.world_preview.instant_render_distance = n as u32; }
+                if let Some(n) = v.get("dataLimit").and_then(|x| x.as_u64()) { self.world_preview.data_limit = n as u32; }
+                imported.push("worldpreview.json".to_string());
+            }
+        }
+
+        let sq_path = dir.join("seedqueue.json");
+        if let Ok(txt) = fs::read_to_string(&sq_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                if let Some(n) = v.get("maxCapacity").and_then(|x| x.as_u64()) { self.queue.max_capacity = n as u32; }
+                if let Some(n) = v.get("rows").and_then(|x| x.as_u64()) { self.wall.rows = n as u32; }
+                if let Some(n) = v.get("columns").and_then(|x| x.as_u64()) { self.wall.columns = n as u32; }
+                if let Some(n) = v.get("wallFPS").and_then(|x| x.as_u64()) { self.performance.wall_fps = n as u32; }
+                if let Some(n) = v.get("previewFPS").and_then(|x| x.as_u64()) { self.performance.preview_fps = n as u32; }
+                imported.push("seedqueue.json".to_string());
+            }
+        }
+
+        let sod_path = dir.join("sodium.json");
+        if let Ok(txt) = fs::read_to_string(&sod_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                let s = &mut self.sodium;
+                if let Some(b) = v.get("quality:enableVignette").and_then(|x| x.as_bool()) { s.enable_vignette = b; }
+                if let Some(b) = v.get("advanced:useChunkMultidraw").and_then(|x| x.as_bool()) { s.use_chunk_multidraw = b; }
+                if let Some(b) = v.get("advanced:useBlockFaceCulling").and_then(|x| x.as_bool()) { s.use_block_face_culling = b; }
+                if let Some(b) = v.get("advanced:useCompactVertexFormat").and_then(|x| x.as_bool()) { s.use_compact_vertex_format = b; }
+                if let Some(b) = v.get("advanced:useFogOcclusion").and_then(|x| x.as_bool()) { s.use_fog_occlusion = b; }
+                if let Some(b) = v.get("advanced:useEntityCulling").and_then(|x| x.as_bool()) { s.use_entity_culling = b; }
+                if let Some(b) = v.get("speedrun:usePlanarFog").and_then(|x| x.as_bool()) { s.use_planar_fog = b; }
+                imported.push("sodium.json".to_string());
+            }
+        }
+
+        let fr_path = dir.join("fast_reset.json");
+        if let Ok(txt) = fs::read_to_string(&fr_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                if let Some(s) = v.get("buttonLocation").and_then(|x| x.as_str()) { self.fast_reset.button_location = s.to_string(); }
+                if let Some(n) = v.get("alwaysSaveAfter").and_then(|x| x.as_u64()) { self.fast_reset.always_save_after = n as u32; }
+                imported.push("fast_reset.json".to_string());
+            }
+        }
+
+        self.clamp_all();
+        if imported.is_empty() {
+            Err("No recognized MCSR JSON config files found.".to_string())
+        } else {
+            Ok(imported)
+        }
     }
 
     /// Convert PieQueue settings into `mc116::ScanConfig` for the seed evaluator.
