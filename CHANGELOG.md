@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.06] - 2026-12-22 (`2982de3`)
+### Changed & Added
+- Removed `Skip Strongholds` & `Skip Decorations` toggles from **`PieQueue`** settings (now always-on default performance behavior).
+- Full **SpeedrunAPI `Mod Configs`** list matching the user's MCSR 1.16.1 modpack (real mod icons from `mods/*.jar`, versions, underlined `by Author`, 2-line descriptions) with separate tabs for **`PieQueue`**, **`Atum`**, **`FastReset`**, **`Force Port Mod`**, **`MCSR Fairplay`**, **`SeedQueue`**, **`SleepBackground`**, **`Sodium`**, **`SpeedRunIGT`**, **`StandardSettings`**, and **`WorldPreview`**.
+- **`1 MATRIX`** redesign: stripped entire top `VARS`/seed bar, added **3D isometric hotbar Furnace cube** (`FUR`), **real Elder Guardian entity face/eye** (`EG`), and `client.jar` icons above every column, continuous vertical column divider lines, and **`SPAWN BIOME`** showing only the spawn biome (no closest-structure distances).
+
+## [v1.05] - 2026-12-22 (`8530f94`)
+### Fixed
+- Aligned all pie-chart sliders flush right using explicit layout rects.
+- Removed redundant 1–12 banner and switched to clean Minecraft dot-notation routes (`root.tick.level.entities.blockEntities → furnace/campfire`, `root.gameRenderer.level.entities → entities → Elder Guardian`, `root.gameRenderer.level.entities` measuring `blockentities` spike %).
+- Cleaned up all 3 minor compiler warnings (`egui::Align2::CENTER_CENTER`).
+
+## [v1.04] - 2026-12-22 (`0819ce9`)
+### Changed & Added
+- Verified vanilla 1.16.1 `ClientWorld.doRandomBlockDisplayTicks` (`667×2` samples at hardcoded radius `16` & `32`); removed/locked `Particles RD` and `Particle Radius` sliders.
+- Added inline F3+Shift pie-chart route guides and renamed `Monument RD` → **`Elder Guardian RD`**.
+- Raised **`WorldPreview`** max resolution to **`1920×1080`** (default `480×270`) and replaced the `Simulated Window` cycle button with SeedQueue's editable **`[W] x [H]`** numeric boxes.
+
+## [v1.03] - 2026-12-22 (`6827982`)
+### Fixed
+- Pinned **`Options`** bottom `Done` / `Apply & Save` / `Reset Defaults` bar inside its own dedicated `egui::Panel::bottom` so it never clips at any DPI or window size.
+
+## [v1.02] - 2026-12-22 (`4657b4b`)
+### Added
+- Rebuilt **`4 OPTIONS`** as an authentic **Minecraft 1.16.1 `Options` → SpeedrunAPI `Mod Configs`** UI using `options_background.png`, `widgets.png`, and `writable_book.png` loaded directly from the user's `1.16.1` JAR.
+- Added **`StandardSettings`** (per-option ON/OFF world-join toggles, live preview FOV/gamma/RD wiring, Prism Launcher MCSR import) and **`WorldPreview`** (`Back Preview: ON/OFF` + `Mirror Front Settings: ON/OFF` with independent Back FOV/Brightness/Pitch/Eye Height/Fog when unmirrored).
+
+## [v1.01] - 2026-12-21 (`b9eb7fe`)
+### Changed
+- Removed **`LikelyBlacksmith` (`BS`)** tag/column (`20 → 19` raw checks) so `Furnace (FUR)` is strictly binary pie-chart presence.
+- Removed all filter presets and `QUICK PROFILES` in favor of individual variable toggles.
+
+## [v1.0] - 2026-12-21 (`536f29f`)
+
 ### Verified & Documented
 - **v2 live DX12 visual sign-off (`79ba6f5`)** on Windows 11 ARM64 (`Qualcomm(R) Adreno(TM) X1-45 GPU`): `piequeue-client.exe --seed 42 --rd 6 --fov 110 --dx12` runs at **60 fps (16.71 ms)** (`169 loaded | 82 drawn | 87 culled | 248,602 tris`, `391.00 MB WS`, exit 0, zero stderr); `piequeue.exe --tab wall` (`384.30 MB WS`, 1,094 sps, 8 workers) and `--tab matrix` (`383.89 MB WS`, 1,074 sps) verified clean in pixels. Full workspace: **0 warnings**, **16/16 tests**, **16,177/16,177** exact 1.16.1 oracle assertions.
 - **Agent handoffs & QC guide**: added `AGENTS.md` and `docs/handoffs/` (`README.md`, `mc116-core.md`, `scanner-core.md`, `client-core.md`, `app-ui.md`, `diff-verifier.md`, `perf-auditor.md`, `research-specs.md`, `toolchain.md`, `qa-verifier.md`) including honest vanilla 1.16.1 gaps and the Horizon-style Wandering QC loop.

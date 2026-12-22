@@ -41,11 +41,11 @@ On Windows 11 ARM64 (`aarch64-pc-windows-gnullvm`), ensure `C:\Users\X\.cargo\bi
 1. **Zero Mojang Asset Redistribution:** NEVER commit or embed `*.jar`, `*.png`, `*.mcmeta`, `*.mca`, Mojang JSONs, or decompiled Java source. Read assets at runtime from the user's own `1.16.1` `client.jar` and keep `.gitignore` intact.
 2. **Windows ARM64 DX12-First:** When graphics API is `Auto` / `prefer_dx12 = true`, prefer **`wgpu::Backends::DX12` before Vulkan** (observed Vulkan device-loss on Windows ARM64). Keep Vulkan selectable.
 3. **Single Unified Dependency Pins:** Keep `wgpu = "30.0"`, `winit = "0.30.13"`, `eframe = "0.38.1"`, and `egui = "0.38.1"` pinned in root `[workspace.dependencies]` so `Cargo.lock` never pulls duplicate graphics/windowing stacks.
-4. **Release Handoff Rule:** Whenever you complete a major milestone or release:
+4. **Release Handoff Rule & Per-Prompt Versioning (`v1.0`, `v1.01`, `v1.02`, …):** After **every user prompt** that changes UI or features, create a versioned Git tag & GitHub Release incrementing by `0.01` (`v1.0` → `v1.01` → `v1.02` → …) so anyone can inspect, compare, or fork any exact UI iteration:
    - Run `cargo test --workspace --release` and `cargo build --release --workspace` (target **0 warnings**).
-   - Update the relevant [`docs/handoffs/*.md`](docs/handoffs/README.md) with honest built state, design choices, and remaining gaps.
-   - Update [`CHANGELOG.md`](CHANGELOG.md).
-   - Commit with a clean conventional commit message and `git push origin main` to `https://github.com/WRHolderKuee/piequeue`.
+   - Update [`CHANGELOG.md`](CHANGELOG.md) (and the relevant [`docs/handoffs/*.md`](docs/handoffs/README.md) on major milestones).
+   - Commit with a clean conventional commit message and `git push origin main`.
+   - Tag the commit (`git tag -a v1.XX -m "..." && git push origin v1.XX`) and publish a GitHub Release (`gh release create v1.XX --title "PieQueue v1.XX — ..." --notes "..."`).
 5. **Differential Parity:** Any change to `crates/mc116` RNG, `BiomeLayers`, spawn, or structure start formulas MUST keep all **16,177/16,177** assertions in `crates/mc116/tests/diff_oracle.rs` passing.
 
 ## Horizon-Style Vanilla 1.16.1 QC ("Wandering QC") Loop
