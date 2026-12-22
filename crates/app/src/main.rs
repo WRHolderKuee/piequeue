@@ -424,6 +424,7 @@ impl eframe::App for PieQueueApp {
         match self.tab {
             ActiveTab::Matrix => {
                 let locked_or_banked = |seed: i64| self.queue.is_seed_locked_or_banked(seed);
+                let is_previewed = |seed: i64| self.preview_cache.has_seed(seed);
                 let action = matrix::show_matrix(
                     ui,
                     &self.matrix_icons,
@@ -432,6 +433,7 @@ impl eframe::App for PieQueueApp {
                     &mut self.settings,
                     &mut self.matrix_state,
                     locked_or_banked,
+                    is_previewed,
                 );
                 match action {
                     MatrixAction::None => {}

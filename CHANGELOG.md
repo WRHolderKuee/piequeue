@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.08] - 2026-12-22
+### Changed & Added
+- Treated **`PRT` (Particles)** and **`ENT` (Entities / `blockentities` spike)** as **PREVIEW-ONLY Front+Back checks** because they depend on FOV and F5 perspective (`FUR`, `CMP`, and `EG` remain pre-gen checks). Unpreviewed `PRT`/`ENT` Matrix cells now display a dimmed **`?`** until evaluated on `2 PREVIEW WALL`.
+- Added separate **Preview-Only Pie Chart Checks (`PRT` / `ENT`)** settings in `Mod Configs -> PieQueue`: `Front Check FOV`, `Front F5` (`1P` / `Third Person Back` / `Third Person Front`), `Mirror Front Settings` toggle, and independent `Back Check FOV` / `Back F5` when unmirrored.
+- Made **`PRT`** strictly **binary** (`PARTICLES: YES / NO` or `PREVIEW REQUIRED`) across Matrix tooltips and the Right Inspector — removed `Lava` / `Cry` counts and slice breakdown so it never spoils which block or entity emitted particles.
+- Added a collapsible **1.16.1 Particle Emitters Reference** inside `Mod Configs -> PieQueue` verified directly from decompiled 1.16.1 `client src/` (fluids, natural & conditional blocks, event blocks, block entities, hostile mobs & bosses, passive mobs, and projectiles/vehicles/misc entities).
+- Updated `AGENTS.md` release rule so every GitHub Release includes a **`## Prompt / Thinking`** section quoting the user's exact prompt verbatim.
+
 ## [v1.07] - 2026-12-22
 ### Changed
 - Reduced **`1 MATRIX`** strictly to the **5 F3+Shift pie-chart columns** only: **`FUR`** (Furnace isometric cube), **`CMP`** (Campfire), **`EG`** (Elder Guardian entity face), **`PRT`** (Particles), and **`ENT`** (Entities / `blockentities` spike).

@@ -890,7 +890,7 @@ fn show_mod_configs_list(
     ui.add_space(10.0);
 
     let mods: &[(&egui::TextureHandle, &str, &str, &str, &str, OptionsPage)] = &[
-        (&icons.piequeue, "PieQueue", "0.1.0", "WRHolderKuee", "Rust 1.16.1 pie-chart seed scanner, dual previews & native client.", OptionsPage::ModPieQueue),
+        (&icons.piequeue, "PieQueue", "1.08", "WRHolderKuee", "Rust 1.16.1 pie-chart seed scanner, dual previews & native client.", OptionsPage::ModPieQueue),
         (&icons.atum, "Atum", "2.7.2", "Void_X_Walker", "Mod to automatically reset Random and Set Seeds.", OptionsPage::ModAtum),
         (&icons.fast_reset, "FastReset", "2.4.1", "closet_witch", "Skips saving worlds to reset faster.", OptionsPage::ModFastReset),
         (&icons.force_port, "Force Port Mod", "1.3.0", "DuncanRuns", "Forces the port of open to lan to a set number.", OptionsPage::ModForcePort),
@@ -937,7 +937,7 @@ fn mc_pie_route_row(
     let row_w = ui.available_width().min(640.0);
     let ctrl_w = 240.0;
     let label_w = (row_w - ctrl_w - 16.0).max(160.0);
-    let row_h = 34.0;
+    let row_h = 44.0;
     let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
 
     let (full_rect, _) = ui.allocate_exact_size(Vec2::new(pad + row_w, row_h), egui::Sense::hover());
@@ -946,7 +946,7 @@ fn mc_pie_route_row(
         Vec2::new(label_w, row_h),
     );
     let right_rect = Rect::from_min_size(
-        Pos2::new(full_rect.min.x + pad + label_w + 16.0, full_rect.min.y + 3.0),
+        Pos2::new(full_rect.min.x + pad + label_w + 16.0, full_rect.min.y + 8.0),
         Vec2::new(ctrl_w, 28.0),
     );
 
@@ -1020,11 +1020,11 @@ fn show_mod_piequeue(
         },
     );
 
-    // 4. Entities pie chart (measures blockentities slice spike % vs total entities!)
+    // 4. Entities pie chart (PREVIEW-ONLY Front+Back check — measures blockentities spike % vs total entities!)
     mc_pie_route_row(
         ui,
-        "root.gameRenderer.level.entities",
-        "Measures blockentities slice spike % vs total entities (chests, spawners, etc.)",
+        "root.gameRenderer.level.entities  [PREVIEW-ONLY]",
+        "FOV + F5 dependent — blockentities spike % vs total entities in Front/Back view",
         |ui, sz| {
             mc_slider_i32_fmt(
                 ui,
@@ -1037,17 +1037,181 @@ fn show_mod_piequeue(
         },
     );
 
-    // 5. Particles (HARDCODED in vanilla ClientWorld.java:350-353 — NO settings!)
+    // 5. Particles (PREVIEW-ONLY binary check + HARDCODED in vanilla ClientWorld.java:350-353 — NO radius settings!)
     mc_pie_route_row(
         ui,
-        "root.tick.animateTick / root.gameRenderer.level.particles",
-        "Hardcoded in vanilla 1.16.1 (radius 16 & 32, 667×2/tick) — fixed",
+        "root.tick.animateTick / root.gameRenderer.level.particles  [PREVIEW-ONLY]",
+        "Binary only (no emitter spoilers) · FOV + F5 · hardcoded 16/32m (667×2/tick)",
         |ui, sz| {
             mc_button(ui, gui, "Particles: FIXED (16/32m)", sz, false);
         },
     );
 
+    // Preview-Only Pie Chart Checks (FOV & F5 perspective for Front & Back!)
+    ui.add_space(10.0);
+    mc_shadow_text(
+        ui,
+        Pos2::new(ui.max_rect().center().x, ui.cursor().min.y + 8.0),
+        Align2::CENTER_CENTER,
+        "Preview-Only Pie Chart Checks (PRT / ENT)",
+        12.5,
+        Color32::from_rgb(255, 255, 160),
+    );
+    ui.add_space(18.0);
+    ui.vertical_centered(|ui| {
+        ui.label(
+            RichText::new("FUR, CMP & EG are known pre-gen (tick BEs & exact monument chunks). PRT & ENT depend on FOV + F5 view.")
+                .monospace()
+                .size(9.5)
+                .color(Color32::from_rgb(185, 185, 195)),
+        );
+    });
     ui.add_space(6.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            mc_slider_f32_fmt(
+                ui,
+                gui,
+                &mut s.preview_check_front_fov,
+                30.0..=110.0,
+                |v| format!("Front Check FOV: {}", StandardSettings::fov_label(v)),
+                sz,
+            );
+        },
+        |ui, sz| {
+            let lbl = match s.preview_check_front_f5 {
+                0 => "First Person",
+                1 => "Third Person Back",
+                _ => "Third Person Front",
+            };
+            if mc_cycle(ui, gui, "Front F5", lbl, sz).clicked() {
+                s.preview_check_front_f5 = (s.preview_check_front_f5 + 1) % 3;
+            }
+        },
+    );
+    mc_single_centered(ui, 274.0, |ui, sz| {
+        mc_toggle(ui, gui, "Mirror Front Settings", &mut s.preview_check_mirror, sz);
+    });
+    if !s.preview_check_mirror {
+        mc_two_col(
+            ui,
+            |ui, sz| {
+                mc_slider_f32_fmt(
+                    ui,
+                    gui,
+                    &mut s.preview_check_back_fov,
+                    30.0..=110.0,
+                    |v| format!("Back Check FOV: {}", StandardSettings::fov_label(v)),
+                    sz,
+                );
+            },
+            |ui, sz| {
+                let lbl = match s.preview_check_back_f5 {
+                    0 => "First Person",
+                    1 => "Third Person Back",
+                    _ => "Third Person Front",
+                };
+                if mc_cycle(ui, gui, "Back F5", lbl, sz).clicked() {
+                    s.preview_check_back_f5 = (s.preview_check_back_f5 + 1) % 3;
+                }
+            },
+        );
+    } else {
+        ui.vertical_centered(|ui| {
+            ui.label(
+                RichText::new("Back check mirrors Front FOV and F5 perspective mode.")
+                    .monospace()
+                    .size(9.5)
+                    .color(Color32::from_rgb(175, 220, 185)),
+            );
+        });
+        ui.add_space(4.0);
+    }
+
+    // Verified 1.16.1 Particle Emitters Reference (for players resetting — PRT stays strictly binary!)
+    ui.add_space(8.0);
+    let ref_w = ui.available_width().min(640.0);
+    let ref_pad = ((ui.available_width() - ref_w) * 0.5).max(0.0);
+    ui.horizontal(|ui| {
+        ui.add_space(ref_pad);
+        ui.allocate_ui(Vec2::new(ref_w, 10.0), |ui| {
+            egui::CollapsingHeader::new(
+                RichText::new("1.16.1 Particle Emitters Reference (verified from client src/)")
+                    .monospace()
+                    .size(11.0)
+                    .strong()
+                    .color(Color32::from_rgb(125, 211, 252)),
+            )
+            .default_open(false)
+            .show(ui, |ui| {
+                egui::Frame::NONE
+                    .fill(Color32::from_rgba_unmultiplied(12, 12, 16, 220))
+                    .stroke(egui::Stroke::new(1.0, Color32::from_rgb(56, 56, 68)))
+                    .inner_margin(Margin::same(10))
+                    .show(ui, |ui| {
+                        ui.label(
+                            RichText::new("Note: The PRT check is strictly binary (particles YES / NO). It NEVER tells you which block or entity caused them — use this full 1.16.1 list when interpreting resets.")
+                                .monospace()
+                                .size(9.5)
+                                .color(Color32::from_rgb(250, 204, 21)),
+                        );
+                        ui.add_space(6.0);
+                        for (cat, items) in [
+                            (
+                                "Fluids (2 — randomDisplayTick)",
+                                "LavaFluid (LAVA, DRIPPING_LAVA), WaterFluid (DRIPPING_WATER, UNDERWATER)",
+                            ),
+                            (
+                                "Natural Overworld Blocks (10 — randomDisplayTick, r=16/32)",
+                                "CryingObsidianBlock, CampfireBlock, BubbleColumnBlock, LeavesBlock (rain drip), FallingBlock (sand/gravel dust), MyceliumBlock, TorchBlock, WallTorchBlock, AbstractFireBlock, BeehiveBlock",
+                            ),
+                            (
+                                "Conditional / Lit / Redstone / Structure / Other-Dim Blocks (20)",
+                                "FurnaceBlock, BlastFurnaceBlock, SmokerBlock, BrewingStandBlock (lit), RedstoneTorchBlock, WallRedstoneTorchBlock, RedstoneOreBlock, RedstoneWireBlock, RepeaterBlock, LeverBlock, EndPortalBlock, EndGatewayBlock, NetherPortalBlock, EnderChestBlock, EnchantingTableBlock, EndRodBlock, RespawnAnchorBlock, WetSpongeBlock, WitherRoseBlock, StairsBlock (delegates to baseBlock)",
+                            ),
+                            (
+                                "Event / Interaction Blocks (4)",
+                                "ComposterBlock, DragonEggBlock, HoneyBlock, NoteBlock",
+                            ),
+                            (
+                                "Block Entities (3)",
+                                "BellBlockEntity, CampfireBlockEntity, ConduitBlockEntity",
+                            ),
+                            (
+                                "Hostile Mobs & Bosses (15 + 3 dragon phases)",
+                                "BlazeEntity, EnderDragonEntity (Dying/Landing/SittingFlaming phases), EndermanEntity, EndermiteEntity, EvokerFangsEntity, GuardianEntity, IllusionerEntity, MagmaCubeEntity, MobEntity, PhantomEntity, RavagerEntity, SlimeEntity, SpellcastingIllagerEntity, WitchEntity, WitherEntity",
+                            ),
+                            (
+                                "Passive / Neutral Mobs (16)",
+                                "AbstractTraderEntity, AnimalEntity, BeeEntity, DolphinEntity, FoxEntity, HorseBaseEntity, IronGolemEntity, LlamaEntity, MooshroomEntity, OcelotEntity, PandaEntity, PassiveEntity, SquidEntity, TameableEntity, VillagerEntity, WolfEntity",
+                            ),
+                            (
+                                "Projectiles, Vehicles & Misc Entities (20)",
+                                "AreaEffectCloudEntity, ArrowEntity, BoatEntity, EggEntity, EnderPearlEntity, Entity (walk/swim/splash), ExplosiveProjectileEntity, EyeOfEnderEntity, FireworkRocketEntity, FurnaceMinecartEntity, LivingEntity, LlamaSpitEntity, PersistentProjectileEntity, PlayerEntity, ShulkerBulletEntity, SnowballEntity, SpectralArrowEntity, ThrownEntity, TntEntity, TntMinecartEntity",
+                            ),
+                        ] {
+                            ui.label(
+                                RichText::new(cat)
+                                    .monospace()
+                                    .size(10.0)
+                                    .strong()
+                                    .color(Color32::from_rgb(130, 255, 175)),
+                            );
+                            ui.label(
+                                RichText::new(items)
+                                    .monospace()
+                                    .size(9.5)
+                                    .color(Color32::from_rgb(215, 215, 224)),
+                            );
+                            ui.add_space(4.0);
+                        }
+                    });
+            });
+        });
+    });
+
+    ui.add_space(10.0);
     mc_two_col(
         ui,
         |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut s.entity_spike_threshold, 1.0..=80.0, |v| format!("blockentities Spike: {v:.0}%"), sz); },

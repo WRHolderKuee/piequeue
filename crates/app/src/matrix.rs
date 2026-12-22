@@ -75,6 +75,7 @@ pub fn show_matrix(
     settings: &mut AppSettings,
     state: &mut MatrixViewState,
     locked_or_banked: impl Fn(i64) -> bool,
+    is_previewed: impl Fn(i64) -> bool,
 ) -> MatrixAction {
     let mut action = MatrixAction::None;
 
@@ -99,7 +100,7 @@ pub fn show_matrix(
                     .inner_margin(Margin::same(10)),
             )
             .show(ui, |ui| {
-                let insp_action = show_inspector(ui, sel, settings, state);
+                let insp_action = show_inspector(ui, sel, settings, state, is_previewed(sel.seed));
                 if !matches!(insp_action, MatrixAction::None) {
                     action = insp_action;
                 }
@@ -147,6 +148,7 @@ pub fn show_matrix(
                     let row = &rows[idx];
                     let is_selected = state.selected_seed == Some(row.seed);
                     let is_protected = locked_or_banked(row.seed);
+                    let row_previewed = is_previewed(row.seed);
                     let (row_rect, resp) = ui.allocate_exact_size(
                         Vec2::new(row_pad + grid_w + 16.0, ROW_H),
                         Sense::click(),
@@ -208,20 +210,41 @@ pub fn show_matrix(
                             Stroke::new(1.0, sep_col),
                         );
                         let cell = Rect::from_min_size(Pos2::new(x, box_y), Vec2::splat(BOX_SIZE));
-                        let present = (row.feature_bits & def.id.bit()) != 0;
-                        let fill = if present {
-                            theme::box_color(def.id, true)
-                        } else {
-                            BG_BOX_ABSENT
-                        };
-                        painter.rect_filled(cell, CornerRadius::ZERO, fill);
-                        if !present {
+                        let is_preview_only = matches!(
+                            def.id,
+                            ColumnId::ParticlesLavaOrCrying | ColumnId::ChestEntitySpike
+                        );
+                        if is_preview_only && !row_previewed {
+                            painter.rect_filled(cell, CornerRadius::ZERO, Color32::from_rgb(16, 16, 22));
                             painter.rect_stroke(
                                 cell,
                                 CornerRadius::ZERO,
-                                Stroke::new(0.8, Color32::from_rgb(28, 28, 34)),
+                                Stroke::new(0.8, Color32::from_rgb(44, 44, 56)),
                                 StrokeKind::Inside,
                             );
+                            painter.text(
+                                cell.center(),
+                                Align2::CENTER_CENTER,
+                                "?",
+                                FontId::monospace(14.0),
+                                TEXT_DIM,
+                            );
+                        } else {
+                            let present = (row.feature_bits & def.id.bit()) != 0;
+                            let fill = if present {
+                                theme::box_color(def.id, true)
+                            } else {
+                                BG_BOX_ABSENT
+                            };
+                            painter.rect_filled(cell, CornerRadius::ZERO, fill);
+                            if !present {
+                                painter.rect_stroke(
+                                    cell,
+                                    CornerRadius::ZERO,
+                                    Stroke::new(0.8, Color32::from_rgb(28, 28, 34)),
+                                    StrokeKind::Inside,
+                                );
+                            }
                         }
                     }
                     let end_sep_x = start_x + COLUMNS.len() as f32 * CELL_STRIDE - (BOX_GAP * 0.5);
@@ -252,7 +275,20 @@ pub fn show_matrix(
                             ui.label(RichText::new("Double-click row to send to Preview Wall").size(10.0).color(TEXT_MUTED));
                             ui.separator();
                             for def in &COLUMNS {
-                                if column_value(&row.report, def.id) {
+                                let is_preview_only = matches!(
+                                    def.id,
+                                    ColumnId::ParticlesLavaOrCrying | ColumnId::ChestEntitySpike
+                                );
+                                if is_preview_only && !row_previewed {
+                                    ui.label(
+                                        RichText::new(format!(
+                                            "? {} — Preview required (send to 2 PREVIEW WALL for Front/Back FOV + F5)",
+                                            def.full_label
+                                        ))
+                                        .size(10.5)
+                                        .color(TEXT_DIM),
+                                    );
+                                } else if column_value(&row.report, def.id) {
                                     let [r, g, b] = def.active_rgb;
                                     ui.label(
                                         RichText::new(format!("■ {}", def.full_label))
@@ -413,11 +449,20 @@ fn draw_column_headers(ui: &mut Ui, icons: &MatrixIcons, filter: &mut SeedFilter
     action
 }
 
+fn f5_mode_label(mode: u8) -> &'static str {
+    match mode {
+        0 => "1P",
+        1 => "F5 Back",
+        _ => "F5 Front",
+    }
+}
+
 fn show_inspector(
     ui: &mut Ui,
     sel: &ScanResult,
     settings: &AppSettings,
     state: &mut MatrixViewState,
+    previewed: bool,
 ) -> MatrixAction {
     let mut action = MatrixAction::None;
     let r = &sel.report;
@@ -472,20 +517,42 @@ fn show_inspector(
                         ui.label(RichText::new(&r.spawn_biome_name).size(11.0).color(CYAN_BIOME));
                     });
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new("Hits:").size(11.0).color(TEXT_MUTED));
-                        ui.label(
-                            RichText::new(format!("{} / {}", sel.positive_count, ColumnId::COUNT))
-                                .monospace()
-                                .color(EMERALD),
-                        );
-                        ui.label(
-                            RichText::new(format!(
-                                "· vFOV {:.0}° / hFOV {:.0}°",
-                                r.pie_chart.fov_deg, r.pie_chart.horizontal_fov_deg
-                            ))
-                            .size(10.0)
-                            .color(TEXT_MUTED),
-                        );
+                        ui.label(RichText::new("Preview:").size(11.0).color(TEXT_MUTED));
+                        let (p_txt, p_col) = if previewed {
+                            ("EVALUATED", EMERALD_BRIGHT)
+                        } else {
+                            ("PENDING (send to Wall)", GOLD_LOCK)
+                        };
+                        ui.label(RichText::new(p_txt).monospace().size(10.5).color(p_col));
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label(RichText::new("Checks:").size(10.5).color(TEXT_MUTED));
+                        let back_fov = if settings.preview_check_mirror {
+                            settings.preview_check_front_fov
+                        } else {
+                            settings.preview_check_back_fov
+                        };
+                        let back_f5 = if settings.preview_check_mirror {
+                            settings.preview_check_front_f5
+                        } else {
+                            settings.preview_check_back_f5
+                        };
+                        let label = if settings.preview_check_mirror {
+                            format!(
+                                "F {:.0}° {} (mirrored)",
+                                settings.preview_check_front_fov,
+                                f5_mode_label(settings.preview_check_front_f5)
+                            )
+                        } else {
+                            format!(
+                                "F {:.0}° {} · B {:.0}° {}",
+                                settings.preview_check_front_fov,
+                                f5_mode_label(settings.preview_check_front_f5),
+                                back_fov,
+                                f5_mode_label(back_f5)
+                            )
+                        };
+                        ui.label(RichText::new(label).monospace().size(10.0).color(TEXT_PRIMARY));
                     });
                 });
 
@@ -553,81 +620,152 @@ fn show_inspector(
                 }
             });
 
-            let (slices, subtitle) = match state.pie_tab {
-                PieChartTab::TickBlockEntities => (
-                    &r.pie_chart.tick_block_entities,
-                    "tick.level.entities.blockEntities (FOV-independent, includes furnaces!)",
-                ),
-                PieChartTab::RenderBlockEntities => (
-                    &r.pie_chart.render_block_entities,
-                    "gameRenderer.level.entities.blockentities (frustum-culled, BER-only, NO furnaces)",
-                ),
-                PieChartTab::AnimateTickParticles => (
-                    &r.pie_chart.animate_tick_particles,
-                    "animateTick particles (lava / crying obsidian / campfire)",
-                ),
-                PieChartTab::RenderEntities => (
-                    &r.pie_chart.render_entities,
-                    "gameRenderer.level.entities (Elder Guardian & mobs)",
-                ),
-            };
-
-            ui.add_space(4.0);
-            ui.vertical_centered(|ui| {
-                theme::draw_pie_chart(ui, slices, 156.0, subtitle);
-            });
-            ui.label(RichText::new(subtitle).size(9.5).color(TEXT_MUTED));
-            ui.add_space(4.0);
-
-            // Slice breakdown legend
-            if slices.is_empty() {
-                ui.label(RichText::new("No matching entries in selected RD.").size(11.0).color(TEXT_DIM));
-            } else {
-                for (idx, s) in slices.iter().enumerate() {
-                    let c = theme::slice_color(idx, &s.name);
-                    ui.horizontal(|ui| {
-                        ui.colored_label(c, "■");
-                        ui.label(
-                            RichText::new(s.name.strip_prefix("minecraft:").unwrap_or(&s.name))
-                                .monospace()
-                                .size(11.0),
-                        );
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            ui.label(
-                                RichText::new(format!("{:5.1}% ({})", s.pct, s.count))
+            if state.pie_tab == PieChartTab::AnimateTickParticles {
+                ui.add_space(6.0);
+                let subtitle = "root.tick.animateTick / root.gameRenderer.level.particles (PREVIEW-ONLY binary check)";
+                egui::Frame::NONE
+                    .fill(BG_STONE)
+                    .stroke(Stroke::new(1.0, BORDER_SUBTLE))
+                    .corner_radius(CornerRadius::same(2))
+                    .inner_margin(Margin::same(12))
+                    .show(ui, |ui| {
+                        ui.vertical_centered(|ui| {
+                            if !previewed {
+                                ui.label(
+                                    RichText::new("PREVIEW REQUIRED")
+                                        .monospace()
+                                        .size(13.0)
+                                        .strong()
+                                        .color(GOLD_LOCK),
+                                );
+                                ui.label(
+                                    RichText::new("Send to 2 PREVIEW WALL to check in Front/Back FOV + F5 view.")
+                                        .size(10.5)
+                                        .color(TEXT_MUTED),
+                                );
+                            } else {
+                                let has_particles = r.features.particles_lava_or_crying;
+                                ui.label(
+                                    RichText::new(if has_particles {
+                                        "PARTICLES: YES"
+                                    } else {
+                                        "PARTICLES: NO"
+                                    })
                                     .monospace()
-                                    .size(10.5)
-                                    .color(c),
-                            );
+                                    .size(15.0)
+                                    .strong()
+                                    .color(if has_particles { EMERALD_BRIGHT } else { TEXT_MUTED }),
+                                );
+                                ui.label(
+                                    RichText::new("Binary only — emitter type is intentionally hidden (see Mod Configs → PieQueue for full 1.16.1 emitter list).")
+                                        .size(10.0)
+                                        .color(TEXT_DIM),
+                                );
+                            }
                         });
                     });
+                ui.add_space(4.0);
+                ui.label(RichText::new(subtitle).size(9.5).color(TEXT_MUTED));
+            } else {
+                let (slices, subtitle) = match state.pie_tab {
+                    PieChartTab::TickBlockEntities => (
+                        &r.pie_chart.tick_block_entities,
+                        "tick.level.entities.blockEntities (FOV-independent, includes furnaces!)",
+                    ),
+                    PieChartTab::RenderBlockEntities => (
+                        &r.pie_chart.render_block_entities,
+                        "gameRenderer.level.entities.blockentities (PREVIEW-ONLY FOV+F5, BER-only, NO furnaces)",
+                    ),
+                    PieChartTab::RenderEntities => (
+                        &r.pie_chart.render_entities,
+                        "gameRenderer.level.entities (Elder Guardian & mobs)",
+                    ),
+                    PieChartTab::AnimateTickParticles => unreachable!(),
+                };
+
+                if matches!(state.pie_tab, PieChartTab::RenderBlockEntities) && !previewed {
+                    ui.add_space(4.0);
+                    ui.label(
+                        RichText::new("? Preview required for exact Front/Back FOV + F5 spike evaluation.")
+                            .size(10.0)
+                            .color(GOLD_LOCK),
+                    );
+                }
+
+                ui.add_space(4.0);
+                ui.vertical_centered(|ui| {
+                    theme::draw_pie_chart(ui, slices, 156.0, subtitle);
+                });
+                ui.label(RichText::new(subtitle).size(9.5).color(TEXT_MUTED));
+                ui.add_space(4.0);
+
+                // Slice breakdown legend
+                if slices.is_empty() {
+                    ui.label(RichText::new("No matching entries in selected RD.").size(11.0).color(TEXT_DIM));
+                } else {
+                    for (idx, s) in slices.iter().enumerate() {
+                        let c = theme::slice_color(idx, &s.name);
+                        ui.horizontal(|ui| {
+                            ui.colored_label(c, "■");
+                            ui.label(
+                                RichText::new(s.name.strip_prefix("minecraft:").unwrap_or(&s.name))
+                                    .monospace()
+                                    .size(11.0),
+                            );
+                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                ui.label(
+                                    RichText::new(format!("{:5.1}% ({})", s.pct, s.count))
+                                        .monospace()
+                                        .size(10.5)
+                                        .color(c),
+                                );
+                            });
+                        });
+                    }
                 }
             }
 
             ui.add_space(8.0);
             ui.separator();
 
-            // Key counts & nearby structures
+            // Key counts & nearby structures (NO emitter spoilers — particles stay strictly binary!)
+            let prt_status = if !previewed {
+                "?"
+            } else if r.features.particles_lava_or_crying {
+                "YES"
+            } else {
+                "NO"
+            };
+            if previewed {
+                ui.label(
+                    RichText::new(format!(
+                        "BE Total: {} · Render BE (FOV): {} · Spike: {:.1}% (thr {:.0}%)",
+                        r.pie_chart.block_entity_count_total,
+                        r.pie_chart.render_be_count_fov,
+                        r.pie_chart.entity_spike_pct,
+                        settings.entity_spike_threshold
+                    ))
+                    .size(10.0)
+                    .color(TEXT_MUTED),
+                );
+            } else {
+                ui.label(
+                    RichText::new(format!(
+                        "BE Total: {} · ENT Spike: Preview req. (thr {:.0}%)",
+                        r.pie_chart.block_entity_count_total,
+                        settings.entity_spike_threshold
+                    ))
+                    .size(10.0)
+                    .color(TEXT_MUTED),
+                );
+            }
             ui.label(
                 RichText::new(format!(
-                    "BE Total: {} · Render BE (FOV): {} · Spike: {:.1}% (thr {:.0}%)",
-                    r.pie_chart.block_entity_count_total,
-                    r.pie_chart.render_be_count_fov,
-                    r.pie_chart.entity_spike_pct,
-                    settings.entity_spike_threshold
-                ))
-                .size(10.0)
-                .color(TEXT_MUTED),
-            );
-            ui.label(
-                RichText::new(format!(
-                    "Fur: {} · Cmp: {} · Chs: {} · Lava: {} · Cry: {} · EG: {}",
+                    "Fur: {} · Cmp: {} · EG: {} · PRT: {}",
                     r.furnace_count,
                     r.campfire_count,
-                    r.chest_count,
-                    r.lava_count,
-                    r.crying_obsidian_count,
-                    r.elder_guardian_count
+                    r.elder_guardian_count,
+                    prt_status
                 ))
                 .monospace()
                 .size(10.5)

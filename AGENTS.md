@@ -45,7 +45,7 @@ On Windows 11 ARM64 (`aarch64-pc-windows-gnullvm`), ensure `C:\Users\X\.cargo\bi
    - Run `cargo test --workspace --release` and `cargo build --release --workspace` (target **0 warnings**).
    - Update [`CHANGELOG.md`](CHANGELOG.md) (and the relevant [`docs/handoffs/*.md`](docs/handoffs/README.md) on major milestones).
    - Commit with a clean conventional commit message and `git push origin main`.
-   - Tag the commit (`git tag -a v1.XX -m "..." && git push origin v1.XX`) and publish a GitHub Release (`gh release create v1.XX --title "PieQueue v1.XX — ..." --notes "..."`).
+   - Tag the commit (`git tag -a v1.XX -m "..." && git push origin v1.XX`) and publish a GitHub Release (`gh release create v1.XX --title "PieQueue v1.XX — ..." --notes "..."`) that **always includes a `## Prompt / Thinking` section quoting the user's exact prompt verbatim** so future contributors see the reasoning behind every UI & design iteration.
 5. **Differential Parity:** Any change to `crates/mc116` RNG, `BiomeLayers`, spawn, or structure start formulas MUST keep all **16,177/16,177** assertions in `crates/mc116/tests/diff_oracle.rs` passing.
 
 ## Horizon-Style Vanilla 1.16.1 QC ("Wandering QC") Loop

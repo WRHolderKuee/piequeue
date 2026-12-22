@@ -212,6 +212,10 @@ impl PreviewCache {
         self.textures.get(&seed)
     }
 
+    pub fn has_seed(&self, seed: i64) -> bool {
+        self.textures.contains_key(&seed)
+    }
+
     pub fn has_inflight(&self) -> bool {
         !self.inflight.is_empty()
     }

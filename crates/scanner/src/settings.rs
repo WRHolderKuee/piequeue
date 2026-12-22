@@ -1219,6 +1219,14 @@ pub struct AppSettings {
     pub start_seed: i64,
     pub max_matrix_rows: usize,
     pub auto_scroll_matrix: bool,
+
+    // Preview-only Pie Chart settings (Particles & Entities blockentities spike are FOV + F5 dependent!):
+    pub preview_check_front_fov: f32,
+    /// `0` = First Person, `1` = Third Person Back (F5), `2` = Third Person Front (F5x2)
+    pub preview_check_front_f5: u8,
+    pub preview_check_mirror: bool,
+    pub preview_check_back_fov: f32,
+    pub preview_check_back_f5: u8,
 }
 
 impl Default for AppSettings {
@@ -1265,6 +1273,12 @@ impl Default for AppSettings {
             start_seed: 0,
             max_matrix_rows: 5000,
             auto_scroll_matrix: true,
+
+            preview_check_front_fov: QUAKE_PRO_FOV_DEG,
+            preview_check_front_f5: 0,
+            preview_check_mirror: true,
+            preview_check_back_fov: QUAKE_PRO_FOV_DEG,
+            preview_check_back_f5: 0,
         }
     }
 }
@@ -1324,6 +1338,10 @@ impl AppSettings {
         self.ram_cap_mb = self.ram_cap_mb.clamp(64, 131_072);
         self.threads = self.threads.min(128);
         self.max_matrix_rows = self.max_matrix_rows.clamp(100, 250_000);
+        self.preview_check_front_fov = self.preview_check_front_fov.clamp(30.0, 110.0);
+        self.preview_check_front_f5 = self.preview_check_front_f5.min(2);
+        self.preview_check_back_fov = self.preview_check_back_fov.clamp(30.0, 110.0);
+        self.preview_check_back_f5 = self.preview_check_back_f5.min(2);
     }
 
     /// Effective scanner worker thread count (`0` -> available CPU parallelism).
