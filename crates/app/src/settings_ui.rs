@@ -10,8 +10,9 @@
 //!   (toggle OFF to customize independent Back FOV, Pitch, Eye Height, Gamma, and Fog!)
 
 use crate::mc_ui::{
-    draw_dirt_bg, draw_recessed_list_bg, mc_book_button, mc_button, mc_cycle, mc_shadow_text,
-    mc_slider_f32, mc_slider_i32, mc_slider_u32, mc_toggle, McGuiTextures,
+    draw_dirt_bg, draw_recessed_list_bg, mc_book_button, mc_button, mc_cycle, mc_mod_list_row,
+    mc_shadow_text, mc_slider_f32, mc_slider_i32, mc_slider_u32, mc_toggle, McGuiTextures,
+    ModIcons,
 };
 use crate::wall::key_to_name;
 use egui::{
@@ -37,11 +38,16 @@ pub enum OptionsPage {
     ResourcePacks,
     ModConfigsList,
     ModPieQueue,
+    ModAtum,
+    ModFastReset,
+    ModForcePort,
+    ModMcsrFairplay,
+    ModSeedQueue,
+    ModSleepBackground,
+    ModSodium,
+    ModSpeedRunIgt,
     ModStandardSettings,
     ModWorldPreview,
-    ModSeedQueue,
-    ModSodium,
-    ModFastReset,
 }
 
 impl OptionsPage {
@@ -58,11 +64,16 @@ impl OptionsPage {
             Self::ResourcePacks => "Resource Packs",
             Self::ModConfigsList => "Mod Configs",
             Self::ModPieQueue => "PieQueue",
+            Self::ModAtum => "Atum",
+            Self::ModFastReset => "FastReset",
+            Self::ModForcePort => "Force Port Mod",
+            Self::ModMcsrFairplay => "MCSR Fairplay",
+            Self::ModSeedQueue => "SeedQueue",
+            Self::ModSleepBackground => "SleepBackground",
+            Self::ModSodium => "Sodium",
+            Self::ModSpeedRunIgt => "SpeedRunIGT",
             Self::ModStandardSettings => "StandardSettings",
             Self::ModWorldPreview => "WorldPreview",
-            Self::ModSeedQueue => "SeedQueue",
-            Self::ModSodium => "Sodium",
-            Self::ModFastReset => "Fast Reset",
         }
     }
 
@@ -79,11 +90,16 @@ impl OptionsPage {
             | Self::ResourcePacks
             | Self::ModConfigsList => Self::OptionsHub,
             Self::ModPieQueue
-            | Self::ModStandardSettings
-            | Self::ModWorldPreview
+            | Self::ModAtum
+            | Self::ModFastReset
+            | Self::ModForcePort
+            | Self::ModMcsrFairplay
             | Self::ModSeedQueue
+            | Self::ModSleepBackground
             | Self::ModSodium
-            | Self::ModFastReset => Self::ModConfigsList,
+            | Self::ModSpeedRunIgt
+            | Self::ModStandardSettings
+            | Self::ModWorldPreview => Self::ModConfigsList,
         }
     }
 }
@@ -155,6 +171,7 @@ impl Default for SettingsViewState {
 pub fn show_settings(
     ui: &mut Ui,
     gui: &McGuiTextures,
+    mod_icons: &ModIcons,
     settings: &mut AppSettings,
     state: &mut SettingsViewState,
 ) -> SettingsAction {
@@ -288,15 +305,20 @@ pub fn show_settings(
                         OptionsPage::AccessibilitySettings => show_accessibility(ui, gui, settings),
                         OptionsPage::Language => show_language(ui, gui, settings),
                         OptionsPage::ResourcePacks => show_resource_packs(ui, gui, settings),
-                        OptionsPage::ModConfigsList => show_mod_configs_list(ui, gui, state, &mut action),
+                        OptionsPage::ModConfigsList => show_mod_configs_list(ui, gui, mod_icons, state, &mut action),
                         OptionsPage::ModPieQueue => show_mod_piequeue(ui, gui, settings, &mut action),
+                        OptionsPage::ModAtum => show_mod_atum(ui, gui, settings),
+                        OptionsPage::ModFastReset => show_mod_fast_reset(ui, gui, settings),
+                        OptionsPage::ModForcePort => show_mod_force_port(ui, gui, settings),
+                        OptionsPage::ModMcsrFairplay => show_mod_fairplay(ui, gui, settings),
+                        OptionsPage::ModSeedQueue => show_mod_seedqueue(ui, gui, settings, state),
+                        OptionsPage::ModSleepBackground => show_mod_sleep_bg(ui, gui, settings),
+                        OptionsPage::ModSodium => show_mod_sodium(ui, gui, settings),
+                        OptionsPage::ModSpeedRunIgt => show_mod_speedrun_igt(ui, gui, settings),
                         OptionsPage::ModStandardSettings => {
                             show_mod_standard_settings(ui, gui, settings, state, &mut action)
                         }
                         OptionsPage::ModWorldPreview => show_mod_world_preview(ui, gui, settings),
-                        OptionsPage::ModSeedQueue => show_mod_seedqueue(ui, gui, settings, state),
-                        OptionsPage::ModSodium => show_mod_sodium(ui, gui, settings),
-                        OptionsPage::ModFastReset => show_mod_fast_reset(ui, gui, settings),
                     }
                 });
         });
@@ -847,58 +869,57 @@ fn show_resource_packs(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
     });
 }
 
-/// SpeedrunAPI **Mod Configs** list screen (opened by Book & Quill icon).
+/// SpeedrunAPI **Mod Configs** list screen matching the user's screenshot (icons, versions, authors, 2-line descriptions).
 fn show_mod_configs_list(
     ui: &mut Ui,
     gui: &McGuiTextures,
+    icons: &ModIcons,
     state: &mut SettingsViewState,
     action: &mut SettingsAction,
 ) {
     ui.add_space(6.0);
     ui.horizontal(|ui| {
-        let pad = ((ui.available_width() - 320.0) * 0.5).max(0.0);
+        let pad = ((ui.available_width() - 360.0) * 0.5).max(0.0);
         ui.add_space(pad);
         ui.add(
             egui::TextEdit::singleline(&mut state.mod_search)
-                .desired_width(320.0)
+                .desired_width(360.0)
                 .hint_text("Search mods..."),
         );
     });
     ui.add_space(10.0);
 
-    let mods = [
-        ("PieQueue", "Scanner RDs, pie-chart thresholds, RAM cap, DX12", OptionsPage::ModPieQueue),
-        ("StandardSettings", "StandardSettings 2.3 — preview FOV, gamma & join resets", OptionsPage::ModStandardSettings),
-        ("WorldPreview", "WorldPreview 6.3 — Front + Back preview toggle & camera", OptionsPage::ModWorldPreview),
-        ("SeedQueue", "SeedQueue 1.8 — Wall grid, queue, threads & 14 keybinds", OptionsPage::ModSeedQueue),
-        ("Sodium", "Sodium 2.5 — culling, fog occlusion & compact format", OptionsPage::ModSodium),
-        ("Fast Reset", "Fast Reset 2.4 — reset button & save delay", OptionsPage::ModFastReset),
+    let mods: &[(&egui::TextureHandle, &str, &str, &str, &str, OptionsPage)] = &[
+        (&icons.piequeue, "PieQueue", "0.1.0", "WRHolderKuee", "Rust 1.16.1 pie-chart seed scanner, dual previews & native client.", OptionsPage::ModPieQueue),
+        (&icons.atum, "Atum", "2.7.2", "Void_X_Walker", "Mod to automatically reset Random and Set Seeds.", OptionsPage::ModAtum),
+        (&icons.fast_reset, "FastReset", "2.4.1", "closet_witch", "Skips saving worlds to reset faster.", OptionsPage::ModFastReset),
+        (&icons.force_port, "Force Port Mod", "1.3.0", "DuncanRuns", "Forces the port of open to lan to a set number.", OptionsPage::ModForcePort),
+        (&icons.mcsr_fairplay, "MCSR Fairplay", "1.2.1", "ExeRSolver", "Provides verification and anti-cheat functionality for MCSR.", OptionsPage::ModMcsrFairplay),
+        (&icons.seedqueue, "SeedQueue", "1.8.2", "contaria", "Generates worlds in the background for faster resetting.", OptionsPage::ModSeedQueue),
+        (&icons.sleep_background, "SleepBackground", "4.1", "RedLime", "Puts the instance to sleep by reducing framerate in background.", OptionsPage::ModSleepBackground),
+        (&icons.sodium, "Sodium", "2.5.1", "jellysquid3", "Free and open-source optimization mod for better FPS.", OptionsPage::ModSodium),
+        (&icons.speedrun_igt, "SpeedRunIGT", "16.0", "RedLime", "Displays the timer with RTA, IGT in Minecraft.", OptionsPage::ModSpeedRunIgt),
+        (&icons.standard_settings, "StandardSettings", "2.3", "contaria", "Resets settings to a configured default at run start.", OptionsPage::ModStandardSettings),
+        (&icons.world_preview, "WorldPreview", "6.3.1", "Void_X_Walker", "Shows Front (and optional Back) preview while generating.", OptionsPage::ModWorldPreview),
     ];
 
+    let row_w = ui.available_width().min(560.0);
+    let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
     let q = state.mod_search.trim().to_lowercase();
-    for (name, desc, page) in mods {
+    for &(icon, name, ver, author, desc, page) in mods {
         if !q.is_empty() && !name.to_lowercase().contains(&q) && !desc.to_lowercase().contains(&q) {
             continue;
         }
-        let row_w = ui.available_width().min(560.0);
-        let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
         ui.horizontal(|ui| {
             ui.add_space(pad);
-            if mc_button(ui, gui, name, Vec2::new(200.0, 28.0), true).clicked() {
+            if mc_mod_list_row(ui, icon, name, ver, author, desc, row_w).clicked() {
                 state.page = page;
             }
-            ui.add_space(8.0);
-            ui.label(
-                RichText::new(desc)
-                    .monospace()
-                    .size(10.5)
-                    .color(Color32::from_rgb(190, 190, 190)),
-            );
         });
-        ui.add_space(5.0);
+        ui.add_space(2.0);
     }
 
-    ui.add_space(16.0);
+    ui.add_space(12.0);
     mc_single_centered(ui, 320.0, |ui, sz| {
         if mc_button(ui, gui, "Import Prism MCSR Configs...", sz, true).clicked() {
             *action = SettingsAction::ImportMcsr(state.mcsr_dir.clone());
@@ -1036,11 +1057,6 @@ fn show_mod_piequeue(
                 s.ram_cap_mb = ram as u64;
             }
         },
-    );
-    mc_two_col(
-        ui,
-        |ui, sz| { mc_toggle(ui, gui, "Skip Strongholds", &mut s.skip_strongholds, sz); },
-        |ui, sz| { mc_toggle(ui, gui, "Skip Decorations", &mut s.skip_decorations, sz); },
     );
     mc_two_col(
         ui,
@@ -1796,7 +1812,7 @@ fn show_mod_sodium(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
     });
 }
 
-/// Separate **Fast Reset** mod config tab.
+/// Separate **FastReset** mod config tab (`fast_reset.json`).
 fn show_mod_fast_reset(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
     let fr = &mut s.fast_reset;
     ui.add_space(10.0);
@@ -1822,5 +1838,174 @@ fn show_mod_fast_reset(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
                 sz,
             );
         },
+    );
+}
+
+/// Separate **Atum** mod config tab (`atum.json`).
+fn show_mod_atum(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let a = &mut s.atum;
+    ui.add_space(10.0);
+    mc_two_col(
+        ui,
+        |ui, sz| {
+            if mc_cycle(ui, gui, "Game Mode", &a.game_mode, sz).clicked() {
+                a.game_mode = match a.game_mode.as_str() {
+                    "SURVIVAL" => "HARDCORE".to_string(),
+                    "HARDCORE" => "CREATIVE".to_string(),
+                    _ => "SURVIVAL".to_string(),
+                };
+            }
+        },
+        |ui, sz| {
+            if mc_cycle(ui, gui, "Difficulty", &a.difficulty, sz).clicked() {
+                a.difficulty = match a.difficulty.as_str() {
+                    "PEACEFUL" => "EASY".to_string(),
+                    "EASY" => "NORMAL".to_string(),
+                    "NORMAL" => "HARD".to_string(),
+                    _ => "PEACEFUL".to_string(),
+                };
+            }
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Generate Structures", &mut a.structures, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Bonus Chest", &mut a.bonus_chest, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Allow Cheats", &mut a.cheats_enabled, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Demo Mode", &mut a.demo_mode, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Hotkey Only", &mut a.hotkey_only, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Safe Hotkey", &mut a.safe_hotkey, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Illegal Settings Warning", &mut a.illegal_settings_warning, sz); },
+        |ui, sz| {
+            if mc_cycle(ui, gui, "World Type", &a.generator_type, sz).clicked() {
+                a.generator_type = match a.generator_type.as_str() {
+                    "DEFAULT" => "FLAT".to_string(),
+                    "FLAT" => "LARGE_BIOMES".to_string(),
+                    "LARGE_BIOMES" => "AMPLIFIED".to_string(),
+                    _ => "DEFAULT".to_string(),
+                };
+            }
+        },
+    );
+    let row_w = ui.available_width().min(560.0);
+    let pad = ((ui.available_width() - row_w) * 0.5).max(0.0);
+    ui.horizontal(|ui| {
+        ui.add_space(pad);
+        ui.label(RichText::new("Set Seed (blank = random):").monospace().size(11.0).color(Color32::WHITE));
+        ui.add(egui::TextEdit::singleline(&mut a.seed).desired_width((row_w - 200.0).max(160.0)));
+    });
+}
+
+/// Separate **Force Port Mod** config tab (`forceport.json`).
+fn show_mod_force_port(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let mut port = s.force_port.port as u32;
+    ui.add_space(16.0);
+    mc_single_centered(ui, 320.0, |ui, sz| {
+        if mc_slider_u32_fmt(ui, gui, &mut port, 1024..=65535, |v| format!("LAN Port: {v}"), sz) {
+            s.force_port.port = port as u16;
+        }
+    });
+}
+
+/// Separate **MCSR Fairplay** config tab (`mcsrfairplay.json`).
+fn show_mod_fairplay(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    ui.add_space(16.0);
+    mc_single_centered(ui, 340.0, |ui, sz| {
+        mc_toggle(ui, gui, "Save Reversion Mode", &mut s.mcsr_fairplay.save_reversion_mode, sz);
+    });
+}
+
+/// Separate **SleepBackground** mod config tab (`sleepbackground.json`).
+fn show_mod_sleep_bg(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let sb = &mut s.sleep_background;
+    ui.add_space(8.0);
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Background FPS", &mut sb.background_enabled, sz); },
+        |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut sb.background_frame_limit, 1..=260, |v| format!("BG Limit: {v} fps"), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Loading Screen FPS", &mut sb.loading_screen_enabled, sz); },
+        |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut sb.loading_screen_frame_limit, 1..=260, |v| format!("Loading Limit: {v} fps"), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "World Setup FPS", &mut sb.world_setup_enabled, sz); },
+        |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut sb.world_setup_frame_limit, 1..=260, |v| format!("Setup Limit: {v} fps"), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut sb.world_setup_max_ticks, 1..=600, |v| format!("Setup Max Ticks: {v}"), sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Locked Instance FPS", &mut sb.locked_instance_enabled, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut sb.locked_instance_frame_limit, 1..=260, |v| format!("Locked Limit: {v} fps"), sz); },
+        |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut sb.locked_instance_tick_interval, 1..=200, |v| format!("Locked Tick Int: {v}"), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Loading Tick Interval", &mut sb.loading_tick_enabled, sz); },
+        |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut sb.loading_tick_interval, 1..=100, |v| format!("Loading Tick: {v}"), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Log Interval", &mut sb.log_enabled, sz); },
+        |ui, sz| { mc_slider_u32_fmt(ui, gui, &mut sb.log_interval, 50..=5000, |v| format!("Log Int: {v}ms"), sz); },
+    );
+}
+
+/// Separate **SpeedRunIGT** mod config tab (timer RTA/IGT shown when playing).
+fn show_mod_speedrun_igt(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings) {
+    let igt = &mut s.speedrun_igt;
+    ui.add_space(10.0);
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Timer Enabled", &mut igt.enabled, sz); },
+        |ui, sz| {
+            if mc_cycle(ui, gui, "Category", &igt.category, sz).clicked() {
+                igt.category = match igt.category.as_str() {
+                    "ANY" => "ALL_ADVANCEMENTS".to_string(),
+                    "ALL_ADVANCEMENTS" => "ALL_ACHIEVEMENTS".to_string(),
+                    "ALL_ACHIEVEMENTS" => "HALF".to_string(),
+                    _ => "ANY".to_string(),
+                };
+            }
+        },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Show IGT", &mut igt.show_igt, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Show RTA", &mut igt.show_rta, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_toggle(ui, gui, "Show Milliseconds", &mut igt.show_millis, sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Hide Until Start", &mut igt.hide_until_start, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut igt.timer_scale, 0.5..=3.0, |v| format!("Timer Scale: {v:.1}x"), sz); },
+        |ui, sz| { mc_toggle(ui, gui, "Lock On Pause", &mut igt.lock_timer_on_pause, sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut igt.igt_x, 0.0..=1.0, |v| format!("IGT X: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut igt.igt_y, 0.0..=1.0, |v| format!("IGT Y: {:.0}%", v * 100.0), sz); },
+    );
+    mc_two_col(
+        ui,
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut igt.rta_x, 0.0..=1.0, |v| format!("RTA X: {:.0}%", v * 100.0), sz); },
+        |ui, sz| { mc_slider_f32_fmt(ui, gui, &mut igt.rta_y, 0.0..=1.0, |v| format!("RTA Y: {:.0}%", v * 100.0), sz); },
     );
 }

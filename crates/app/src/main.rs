@@ -46,6 +46,8 @@ struct PieQueueApp {
     rows: Vec<ScanResult>,
     preview_cache: PreviewCache,
     mc_gui: mc_ui::McGuiTextures,
+    mod_icons: mc_ui::ModIcons,
+    matrix_icons: mc_ui::MatrixIcons,
     jar_ok: bool,
     jar_tex_count: usize,
 
@@ -85,6 +87,9 @@ impl PieQueueApp {
         let jar_ok = assets.loaded_from_jar;
         let jar_tex_count = assets.jar_block_textures;
         let mc_gui = mc_ui::McGuiTextures::load(&cc.egui_ctx, &settings.minecraft_jar_path);
+        let mods_dir = Path::new(r"C:\Users\X\AppData\Roaming\PrismLauncher\instances\1.16.1-random_seed\minecraft\mods");
+        let mod_icons = mc_ui::ModIcons::load(&cc.egui_ctx, mods_dir);
+        let matrix_icons = mc_ui::MatrixIcons::load(&cc.egui_ctx, &settings.minecraft_jar_path);
 
         let preview_workers = settings.effective_threads().clamp(2, 8);
         let preview_cache = PreviewCache::new(assets, preview_workers);
@@ -128,6 +133,8 @@ impl PieQueueApp {
             rows,
             preview_cache,
             mc_gui,
+            mod_icons,
+            matrix_icons,
             jar_ok,
             jar_tex_count,
             matrix_state,
@@ -419,6 +426,7 @@ impl eframe::App for PieQueueApp {
                 let locked_or_banked = |seed: i64| self.queue.is_seed_locked_or_banked(seed);
                 let action = matrix::show_matrix(
                     ui,
+                    &self.matrix_icons,
                     &self.rows,
                     &mut self.filter,
                     &mut self.settings,
@@ -538,6 +546,7 @@ impl eframe::App for PieQueueApp {
                 let action = settings_ui::show_settings(
                     ui,
                     &self.mc_gui,
+                    &self.mod_icons,
                     &mut self.settings,
                     &mut self.settings_state,
                 );

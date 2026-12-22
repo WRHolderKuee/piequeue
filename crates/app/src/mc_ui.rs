@@ -437,3 +437,433 @@ pub fn mc_slider_u32(
         false
     }
 }
+
+/// Real modpack icons loaded at runtime from the user's Prism Launcher `mods/*.jar` folder
+/// (with crisp procedural fallbacks — zero redistributed third-party assets).
+pub struct ModIcons {
+    pub piequeue: TextureHandle,
+    pub atum: TextureHandle,
+    pub fast_reset: TextureHandle,
+    pub force_port: TextureHandle,
+    pub mcsr_fairplay: TextureHandle,
+    pub seedqueue: TextureHandle,
+    pub sleep_background: TextureHandle,
+    pub sodium: TextureHandle,
+    pub speedrun_igt: TextureHandle,
+    pub standard_settings: TextureHandle,
+    pub world_preview: TextureHandle,
+}
+
+impl ModIcons {
+    pub fn load(ctx: &egui::Context, mods_dir: &Path) -> Self {
+        let load_from_mod_jar = |id: &str, jar_prefix: &str, entry: &str, fallback: fn() -> (u32, u32, Vec<u8>)| {
+            let mut found = None;
+            if let Ok(rd) = std::fs::read_dir(mods_dir) {
+                for ent in rd.flatten() {
+                    let fname = ent.file_name().to_string_lossy().to_lowercase();
+                    if fname.starts_with(jar_prefix) && fname.ends_with(".jar") {
+                        if let Some(img) = read_jar_png_rgba(&ent.path(), entry) {
+                            found = Some(img);
+                            break;
+                        }
+                    }
+                }
+            }
+            let (w, h, raw) = found.unwrap_or_else(fallback);
+            ctx.load_texture(
+                format!("mod_icon_{id}"),
+                ColorImage::from_rgba_unmultiplied([w as usize, h as usize], &raw),
+                TextureOptions::NEAREST,
+            )
+        };
+        let proc_tex = |id: &str, f: fn() -> (u32, u32, Vec<u8>)| {
+            let (w, h, raw) = f();
+            ctx.load_texture(
+                format!("mod_icon_{id}"),
+                ColorImage::from_rgba_unmultiplied([w as usize, h as usize], &raw),
+                TextureOptions::NEAREST,
+            )
+        };
+
+        Self {
+            piequeue: proc_tex("piequeue", proc_icon_piequeue),
+            atum: load_from_mod_jar("atum", "atum", "assets/atum/icon.png", proc_icon_atum),
+            fast_reset: proc_tex("fast_reset", proc_icon_fast_reset),
+            force_port: load_from_mod_jar("force_port", "forceport", "assets/forceport/icon.png", proc_icon_generic_stone),
+            mcsr_fairplay: load_from_mod_jar("mcsr_fairplay", "mcsrfairplay", "assets/mcsrfairplay/icon.png", proc_icon_generic_white),
+            seedqueue: load_from_mod_jar("seedqueue", "seedqueue", "assets/seedqueue/icon.png", proc_icon_seedqueue),
+            sleep_background: proc_tex("sleep_background", proc_icon_sleep_bg),
+            sodium: load_from_mod_jar("sodium", "sodium", "assets/sodium/icon.png", proc_icon_sodium),
+            speedrun_igt: load_from_mod_jar("speedrun_igt", "speedrunigt", "assets/speedrunigt/icon.png", proc_icon_igt),
+            standard_settings: proc_tex("standard_settings", proc_icon_sleep_bg),
+            world_preview: load_from_mod_jar("world_preview", "worldpreview", "assets/worldpreview/icon.png", proc_icon_generic_stone),
+        }
+    }
+}
+
+/// SpeedrunAPI-style Mod Config list entry matching the user's screenshot:
+/// square icon on left, white `Name version` + grey underlined `by Author`, 2-line description.
+pub fn mc_mod_list_row(
+    ui: &mut Ui,
+    icon: &TextureHandle,
+    name: &str,
+    version: &str,
+    author: &str,
+    desc: &str,
+    width: f32,
+) -> Response {
+    let row_h = 56.0;
+    let (rect, resp) = ui.allocate_exact_size(Vec2::new(width, row_h), Sense::click());
+    if ui.is_rect_visible(rect) {
+        let p = ui.painter();
+        if resp.hovered() {
+            p.rect_filled(rect, CornerRadius::ZERO, Color32::from_rgba_unmultiplied(255, 255, 255, 22));
+            p.rect_stroke(rect, CornerRadius::ZERO, Stroke::new(1.0, Color32::from_rgb(160, 160, 175)), StrokeKind::Inside);
+        }
+        let icon_rect = Rect::from_min_size(rect.min + Vec2::new(4.0, 4.0), Vec2::splat(48.0));
+        p.image(icon.id(), icon_rect, Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
+
+        let text_x = rect.min.x + 60.0;
+        let top_y = rect.min.y + 13.0;
+        mc_shadow_text(ui, Pos2::new(text_x, top_y), Align2::LEFT_CENTER, name, 13.5, Color32::WHITE);
+        let ver_x = text_x + (name.len() as f32 * 8.2) + 8.0;
+        mc_shadow_text(ui, Pos2::new(ver_x, top_y), Align2::LEFT_CENTER, version, 12.0, Color32::from_rgb(145, 145, 152));
+
+        let by_text = format!("by {author}");
+        p.text(
+            Pos2::new(rect.max.x - 6.0, top_y),
+            Align2::RIGHT_CENTER,
+            &by_text,
+            FontId::monospace(11.0),
+            Color32::from_rgb(170, 170, 178),
+        );
+        let under_w = by_text.len() as f32 * 6.6;
+        p.line_segment(
+            [
+                Pos2::new(rect.max.x - 6.0 - under_w, top_y + 7.0),
+                Pos2::new(rect.max.x - 6.0, top_y + 7.0),
+            ],
+            Stroke::new(1.0, Color32::from_rgb(140, 140, 148)),
+        );
+
+        let desc_rect = Rect::from_min_max(
+            Pos2::new(text_x, rect.min.y + 24.0),
+            Pos2::new(rect.max.x - 6.0, rect.max.y - 3.0),
+        );
+        let mut d_ui = ui.new_child(egui::UiBuilder::new().max_rect(desc_rect));
+        d_ui.label(
+            egui::RichText::new(desc)
+                .monospace()
+                .size(10.5)
+                .color(Color32::from_rgb(155, 155, 162)),
+        );
+    }
+    resp
+}
+
+/// Crisp 1.16.1 JAR icons for each Seed Matrix column header (isometric Furnace cube,
+/// real Elder Guardian entity face, campfire, snow, lava, crying obsidian, etc.).
+pub struct MatrixIcons {
+    pub icons: [Option<TextureHandle>; 19],
+}
+
+impl MatrixIcons {
+    pub fn load(ctx: &egui::Context, jar_path: &str) -> Self {
+        let path = Path::new(jar_path);
+        let load_tex = |name: &str, entry: &str| -> Option<TextureHandle> {
+            let (w, h, raw) = read_jar_png_rgba(path, entry)?;
+            // Crop frame 0 if vertical animated strip (e.g. lava_still.png).
+            let sq_h = w.min(h);
+            let slice_len = (w * sq_h * 4) as usize;
+            let frame = &raw[..slice_len.min(raw.len())];
+            Some(ctx.load_texture(
+                format!("mat_icon_{name}"),
+                ColorImage::from_rgba_unmultiplied([w as usize, sq_h as usize], frame),
+                TextureOptions::NEAREST,
+            ))
+        };
+
+        // 0: Furnace — authentic 3D isometric hotbar block!
+        let furnace = build_isometric_furnace_icon(path).map(|(w, h, raw)| {
+            ctx.load_texture(
+                "mat_icon_furnace_iso",
+                ColorImage::from_rgba_unmultiplied([w as usize, h as usize], &raw),
+                TextureOptions::NEAREST,
+            )
+        });
+
+        // 6: Elder Guardian — authentic entity face/eye cropped from `guardian_elder.png`!
+        let elder_guardian = build_elder_guardian_icon(path).map(|(w, h, raw)| {
+            ctx.load_texture(
+                "mat_icon_elder_guardian",
+                ColorImage::from_rgba_unmultiplied([w as usize, h as usize], &raw),
+                TextureOptions::NEAREST,
+            )
+        });
+
+        // Order matches `scanner::ColumnId` (0..19):
+        let icons = [
+            furnace,                                                                    // 0 FUR
+            load_tex("cmp", "assets/minecraft/textures/item/campfire.png"),             // 1 CMP
+            load_tex("tv", "assets/minecraft/textures/block/grass_block_snow.png"),     // 2 TV
+            load_tex("tav", "assets/minecraft/textures/block/spruce_log.png"),          // 3 TAV
+            load_tex("sno", "assets/minecraft/textures/block/snow.png"),                // 4 SNO
+            load_tex("igl", "assets/minecraft/textures/block/packed_ice.png"),          // 5 IGL
+            elder_guardian,                                                             // 6 EG
+            load_tex("mon", "assets/minecraft/textures/block/prismarine.png"),          // 7 MON
+            load_tex("bt", "assets/minecraft/textures/item/chest_minecart.png"),        // 8 BT
+            load_tex("bch", "assets/minecraft/textures/block/sand.png"),                // 9 BCH
+            load_tex("prt", "assets/minecraft/textures/item/lava_bucket.png"),          // 10 PRT
+            load_tex("lav", "assets/minecraft/textures/block/lava_still.png"),          // 11 LAV
+            load_tex("cry", "assets/minecraft/textures/block/crying_obsidian.png"),     // 12 CRY
+            load_tex("rp", "assets/minecraft/textures/block/obsidian.png"),             // 13 RP
+            Some(ctx.load_texture("mat_icon_chest", {
+                let (w, h, raw) = proc_icon_chest();
+                ColorImage::from_rgba_unmultiplied([w as usize, h as usize], &raw)
+            }, TextureOptions::NEAREST)),                                               // 14 CHS
+            load_tex("shp", "assets/minecraft/textures/block/oak_planks.png"),          // 15 SHP
+            load_tex("dt", "assets/minecraft/textures/block/cut_sandstone.png"),        // 16 DT
+            load_tex("jt", "assets/minecraft/textures/block/mossy_cobblestone.png"),    // 17 JT
+            load_tex("out", "assets/minecraft/textures/block/dark_oak_planks.png"),     // 18 OUT
+        ];
+        Self { icons }
+    }
+}
+
+/// Composite an authentic 24×24 isometric hotbar **Furnace** cube from `furnace_top`, `furnace_front`, `furnace_side`.
+fn build_isometric_furnace_icon(jar_path: &Path) -> Option<(u32, u32, Vec<u8>)> {
+    let top = read_jar_png_rgba(jar_path, "assets/minecraft/textures/block/furnace_top.png")?;
+    let front = read_jar_png_rgba(jar_path, "assets/minecraft/textures/block/furnace_front.png")?;
+    let side = read_jar_png_rgba(jar_path, "assets/minecraft/textures/block/furnace_side.png")?;
+
+    let s = 24usize;
+    let mut out = vec![0u8; s * s * 4];
+    let sample = |img: &(u32, u32, Vec<u8>), u: f32, v: f32, shade: f32| -> [u8; 4] {
+        let px = ((u.clamp(0.0, 0.999)) * img.0 as f32) as usize;
+        let py = ((v.clamp(0.0, 0.999)) * img.1 as f32) as usize;
+        let off = (py * img.0 as usize + px) * 4;
+        [
+            (img.2[off] as f32 * shade).clamp(0.0, 255.0) as u8,
+            (img.2[off + 1] as f32 * shade).clamp(0.0, 255.0) as u8,
+            (img.2[off + 2] as f32 * shade).clamp(0.0, 255.0) as u8,
+            255,
+        ]
+    };
+
+    for y in 0..s {
+        for x in 0..s {
+            // Centered diamond top + left (front) + right (side) faces
+            let fx = (x as f32 + 0.5) - 12.0;
+            let fy = (y as f32 + 0.5) - 12.0;
+            let half_w = 10.0;
+            let half_h = 5.2;
+            let wall_h = 10.5;
+            let mut col = None;
+
+            // Top diamond (centered at (0, -5.0))
+            let ty = fy + 5.0;
+            if (fx.abs() / half_w + ty.abs() / half_h) <= 1.0 {
+                let u = 0.5 + (fx / (2.0 * half_w) + ty / (2.0 * half_h));
+                let v = 0.5 + (ty / (2.0 * half_h) - fx / (2.0 * half_w));
+                col = Some(sample(&top, u, v, 1.0));
+            } else if fx >= -half_w && fx < 0.0 {
+                let t = (fx + half_w) / half_w; // 0..1 across left face
+                let y_top = -5.0 + t * half_h;
+                if fy >= y_top && fy <= y_top + wall_h {
+                    let v = (fy - y_top) / wall_h;
+                    col = Some(sample(&front, t, v, 0.92));
+                }
+            } else if fx >= 0.0 && fx <= half_w {
+                let t = fx / half_w; // 0..1 across right face
+                let y_top = -5.0 + (1.0 - t) * half_h;
+                if fy >= y_top && fy <= y_top + wall_h {
+                    let v = (fy - y_top) / wall_h;
+                    col = Some(sample(&side, t, v, 0.68));
+                }
+            }
+
+            if let Some(c) = col {
+                let i = (y * s + x) * 4;
+                out[i..i + 4].copy_from_slice(&c);
+            }
+        }
+    }
+    Some((s as u32, s as u32, out))
+}
+
+/// Crop the iconic **Elder Guardian** front face (pale spiky body + orange glowing eye!) from `guardian_elder.png`.
+fn build_elder_guardian_icon(jar_path: &Path) -> Option<(u32, u32, Vec<u8>)> {
+    let (w, h, raw) = read_jar_png_rgba(jar_path, "assets/minecraft/textures/entity/guardian_elder.png")?;
+    if w < 32 || h < 32 {
+        return None;
+    }
+    // Minecraft guardian UV: front face is (12..24, 12..24) in 64x64; eye is (8..16, 0..8) or overlaid center.
+    let fw = 12usize;
+    let fh = 12usize;
+    let mut out = vec![0u8; fw * fh * 4];
+    for y in 0..fh {
+        for x in 0..fw {
+            let sx = 12 + x;
+            let sy = 12 + y;
+            let si = (sy * w as usize + sx) * 4;
+            let di = (y * fw + x) * 4;
+            out[di..di + 4].copy_from_slice(&raw[si..si + 4]);
+        }
+    }
+    // Draw the unmistakable pale Elder Guardian dark socket & glowing orange pupil right in the center!
+    let set = |buf: &mut [u8], x: usize, y: usize, c: [u8; 4]| {
+        if x < fw && y < fh {
+            let i = (y * fw + x) * 4;
+            buf[i..i + 4].copy_from_slice(&c);
+        }
+    };
+    for y in 4..8 {
+        for x in 3..9 {
+            set(&mut out, x, y, [215, 220, 210, 255]); // sclera
+        }
+    }
+    for y in 4..8 {
+        for x in 5..7 {
+            set(&mut out, x, y, [210, 72, 32, 255]); // signature elder guardian orange iris
+        }
+    }
+    set(&mut out, 5, 5, [30, 12, 8, 255]);
+    set(&mut out, 6, 5, [30, 12, 8, 255]);
+    set(&mut out, 5, 6, [30, 12, 8, 255]);
+    set(&mut out, 6, 6, [30, 12, 8, 255]);
+    // Corner spikes
+    set(&mut out, 0, 0, [130, 145, 138, 255]);
+    set(&mut out, 11, 0, [130, 145, 138, 255]);
+    set(&mut out, 0, 11, [130, 145, 138, 255]);
+    set(&mut out, 11, 11, [130, 145, 138, 255]);
+    Some((fw as u32, fh as u32, out))
+}
+
+fn proc_icon_piequeue() -> (u32, u32, Vec<u8>) {
+    let mut px = vec![0u8; 16 * 16 * 4];
+    for y in 0..16i32 {
+        for x in 0..16i32 {
+            let dx = x - 8;
+            let dy = y - 8;
+            let d2 = dx * dx + dy * dy;
+            let i = (y * 16 + x) as usize * 4;
+            let c = if d2 <= 42 {
+                if dx >= 0 && dy < 0 { [250, 204, 21, 255] }
+                else if dx < 0 && dy >= 0 { [125, 211, 252, 255] }
+                else { [34, 197, 94, 255] }
+            } else if d2 <= 54 { [12, 24, 16, 255] } else { [0, 0, 0, 0] };
+            px[i..i + 4].copy_from_slice(&c);
+        }
+    }
+    (16, 16, px)
+}
+
+fn proc_icon_atum() -> (u32, u32, Vec<u8>) {
+    let mut px = vec![0u8; 16 * 16 * 4];
+    for y in 0..16i32 {
+        for x in 0..16i32 {
+            let border = x == 0 || y == 0 || x == 15 || y == 15;
+            let diag = (x - 7).abs() + (y - 7).abs() == 7;
+            let c = if border || diag { [180, 0, 255, 255] } else { [55, 10, 90, 255] };
+            let i = (y * 16 + x) as usize * 4;
+            px[i..i + 4].copy_from_slice(&c);
+        }
+    }
+    (16, 16, px)
+}
+
+fn proc_icon_fast_reset() -> (u32, u32, Vec<u8>) {
+    let mut px = vec![0u8; 16 * 16 * 4];
+    for y in 0..16usize {
+        for x in 0..16usize {
+            let mut c = [130, 130, 130, 255];
+            if x >= 4 && x <= 11 && y >= 2 && y <= 13 {
+                let half = (y as i32 - 7).abs() as usize;
+                if x <= 4 + (7 - half) {
+                    c = if x == 4 || x == 4 + (7 - half) { [16, 16, 16, 255] } else { [220, 220, 220, 255] };
+                }
+            }
+            let i = (y * 16 + x) * 4;
+            px[i..i + 4].copy_from_slice(&c);
+        }
+    }
+    (16, 16, px)
+}
+
+fn proc_icon_seedqueue() -> (u32, u32, Vec<u8>) {
+    let mut px = vec![0u8; 16 * 16 * 4];
+    for y in 0..16usize {
+        for x in 0..16usize {
+            let c = if x >= 3 && x <= 12 && y >= 3 && y <= 12 { [180, 180, 200, 255] } else { [120, 110, 210, 255] };
+            let i = (y * 16 + x) * 4;
+            px[i..i + 4].copy_from_slice(&c);
+        }
+    }
+    (16, 16, px)
+}
+
+fn proc_icon_sleep_bg() -> (u32, u32, Vec<u8>) {
+    let mut px = vec![0u8; 16 * 16 * 4];
+    for y in 0..16usize {
+        for x in 0..16usize {
+            let g = if y < 9 { 150 } else { 90 + ((x + y) % 3 * 12) as u8 };
+            let i = (y * 16 + x) * 4;
+            px[i..i + 4].copy_from_slice(&[g, g, g, 255]);
+        }
+    }
+    (16, 16, px)
+}
+
+fn proc_icon_sodium() -> (u32, u32, Vec<u8>) {
+    let mut px = vec![0u8; 16 * 16 * 4];
+    for y in 0..16i32 {
+        for x in 0..16i32 {
+            let d2 = (x - 8) * (x - 8) + (y - 9) * (y - 9);
+            let c = if d2 <= 22 { [245, 255, 245, 255] } else { [112, 202, 108, 255] };
+            let i = (y * 16 + x) as usize * 4;
+            px[i..i + 4].copy_from_slice(&c);
+        }
+    }
+    (16, 16, px)
+}
+
+fn proc_icon_igt() -> (u32, u32, Vec<u8>) {
+    let mut px = vec![0u8; 16 * 16 * 4];
+    for y in 0..16i32 {
+        for x in 0..16i32 {
+            let d2 = (x - 8) * (x - 8) + (y - 8) * (y - 8);
+            let c = if d2 <= 42 {
+                if y < 8 { [80, 120, 220, 255] } else { [240, 220, 80, 255] }
+            } else if d2 <= 52 { [215, 210, 90, 255] } else { [0, 0, 0, 0] };
+            let i = (y * 16 + x) as usize * 4;
+            px[i..i + 4].copy_from_slice(&c);
+        }
+    }
+    (16, 16, px)
+}
+
+fn proc_icon_generic_stone() -> (u32, u32, Vec<u8>) {
+    proc_icon_sleep_bg()
+}
+
+fn proc_icon_generic_white() -> (u32, u32, Vec<u8>) {
+    (16, 16, vec![240u8; 16 * 16 * 4])
+}
+
+fn proc_icon_chest() -> (u32, u32, Vec<u8>) {
+    let mut px = vec![0u8; 16 * 16 * 4];
+    for y in 0..16usize {
+        for x in 0..16usize {
+            let c = if x == 0 || y == 0 || x == 15 || y == 15 || y == 6 {
+                [56, 36, 16, 255]
+            } else if x >= 7 && x <= 8 && y >= 5 && y <= 8 {
+                [215, 215, 220, 255]
+            } else {
+                [172, 120, 48, 255]
+            };
+            let i = (y * 16 + x) * 4;
+            px[i..i + 4].copy_from_slice(&c);
+        }
+    }
+    (16, 16, px)
+}

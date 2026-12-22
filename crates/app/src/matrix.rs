@@ -1,5 +1,6 @@
 //! Screen 1 — Seed Matrix (Pure `#000000` black horizontal box grid + live F3 Pie Chart Inspector).
 
+use crate::mc_ui::MatrixIcons;
 use crate::theme::{
     self, BG_BLACK, BG_BOX_ABSENT, BG_CHARCOAL, BG_STONE, BORDER_STRONG, BORDER_SUBTLE,
     CYAN_BIOME, EMERALD, EMERALD_BRIGHT, EMERALD_DARK, GOLD_LOCK, RED_DARK, RED_EXCLUDE,
@@ -61,15 +62,16 @@ impl Default for MatrixViewState {
     }
 }
 
-const BOX_SIZE: f32 = 17.0;
-const BOX_GAP: f32 = 2.0;
+const BOX_SIZE: f32 = 20.0;
+const BOX_GAP: f32 = 4.0;
 const CELL_STRIDE: f32 = BOX_SIZE + BOX_GAP;
 const SEED_COL_W: f32 = 152.0;
 const HITS_COL_W: f32 = 34.0;
-const ROW_H: f32 = 21.0;
+const ROW_H: f32 = 24.0;
 
 pub fn show_matrix(
     ui: &mut Ui,
+    icons: &MatrixIcons,
     rows: &[ScanResult],
     filter: &mut SeedFilter,
     settings: &mut AppSettings,
@@ -106,7 +108,7 @@ pub fn show_matrix(
             });
     }
 
-    // Main Pure Black Matrix Canvas
+    // Main Pure Black Matrix Canvas — starts cleanly right at the hotbar/entity icon headers!
     egui::CentralPanel::default()
         .frame(
             egui::Frame::NONE
@@ -114,128 +116,22 @@ pub fn show_matrix(
                 .inner_margin(Margin::symmetric(10, 6)),
         )
         .show(ui, |ui| {
-            // Row 1: Individual variable filters (click to cycle Any -> REQ -> EXC)
-            ui.horizontal_wrapped(|ui| {
-                ui.spacing_mut().item_spacing = Vec2::new(4.0, 4.0);
-                ui.label(RichText::new("VARS").size(10.0).strong().color(TEXT_MUTED));
-                for def in &COLUMNS {
-                    let mode = filter.get(def.id);
-                    let (fill, stroke, text_col, prefix) = match mode {
-                        FilterMode::Any => (
-                            BG_STONE,
-                            Stroke::new(1.0, BORDER_SUBTLE),
-                            TEXT_MUTED,
-                            "",
-                        ),
-                        FilterMode::Require => (
-                            EMERALD_DARK,
-                            Stroke::new(1.0, EMERALD),
-                            EMERALD_BRIGHT,
-                            "+",
-                        ),
-                        FilterMode::Exclude => (
-                            RED_DARK,
-                            Stroke::new(1.0, RED_EXCLUDE),
-                            Color32::from_rgb(252, 165, 165),
-                            "−",
-                        ),
-                    };
-                    let label = format!("{}{}", prefix, def.short_header);
-                    if ui
-                        .add(
-                            egui::Button::new(RichText::new(label).size(10.5).strong().color(text_col))
-                                .fill(fill)
-                                .stroke(stroke)
-                                .corner_radius(CornerRadius::same(2)),
-                        )
-                        .on_hover_text(format!(
-                            "{}\n{}\nClick to cycle: Any → Require (+) → Exclude (−)",
-                            def.full_label, def.tooltip
-                        ))
-                        .clicked()
-                    {
-                        filter.cycle(def.id);
-                        action = MatrixAction::FilterChanged;
-                    }
-                }
-            });
-
-            ui.add_space(4.0);
-
-            // Row 2: Scan Specific Seed + Matrix controls
-            ui.horizontal_wrapped(|ui| {
-                ui.label(RichText::new("SEED").size(10.0).strong().color(TEXT_MUTED));
-                let edit = ui.add(
-                    egui::TextEdit::singleline(&mut state.specific_seed_input)
-                        .desired_width(165.0)
-                        .hint_text("Numeric or text seed...")
-                        .font(FontId::monospace(11.5)),
-                );
-                let enter_pressed =
-                    edit.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                if (ui.button(RichText::new("Scan Seed").size(11.0)).clicked() || enter_pressed)
-                    && !state.specific_seed_input.trim().is_empty()
-                {
-                    action = MatrixAction::ScanSpecific(state.specific_seed_input.clone());
-                }
-
-                ui.separator();
-
-                if ui
-                    .checkbox(&mut filter.only_matches, RichText::new("Only Matches").size(11.0))
-                    .changed()
-                {
-                    action = MatrixAction::FilterChanged;
-                }
-                ui.checkbox(
-                    &mut settings.auto_scroll_matrix,
-                    RichText::new("Auto-Scroll").size(11.0),
-                );
-
-                ui.separator();
-
-                if ui
-                    .button(RichText::new("Queue Top 4 → Wall").size(11.0).color(EMERALD_BRIGHT))
-                    .clicked()
-                {
-                    action = MatrixAction::QueueTopN(4);
-                }
-                if ui
-                    .button(RichText::new("Queue Top 8").size(11.0))
-                    .clicked()
-                {
-                    action = MatrixAction::QueueTopN(8);
-                }
-                if ui.button(RichText::new("Clear Rules").size(11.0)).clicked() {
-                    filter.clear_all();
-                    action = MatrixAction::FilterChanged;
-                }
-                if ui
-                    .button(RichText::new("Clear List").size(11.0).color(TEXT_MUTED))
-                    .clicked()
-                {
-                    action = MatrixAction::ClearRows;
-                }
-            });
-
-            ui.add_space(6.0);
-
-            // Sticky Header Strip (clickable columns cycle Any -> REQ -> EXC)
-            let header_action = draw_column_headers(ui, filter);
+            // Sticky Icon Column Header Strip (clickable icons cycle Any -> REQ -> EXC)
+            let header_action = draw_column_headers(ui, icons, filter);
             if !matches!(header_action, MatrixAction::None) {
                 action = header_action;
             }
 
             // Thin emerald rule under header
             let (line_rect, _) = ui.allocate_exact_size(
-                Vec2::new(ui.available_width().max(600.0), 1.0),
+                Vec2::new(ui.available_width().max(640.0), 1.0),
                 Sense::hover(),
             );
             ui.painter().rect_filled(line_rect, CornerRadius::ZERO, BORDER_STRONG);
             ui.add_space(4.0);
 
             // Virtualized pure-black matrix body
-            let available_h = (ui.available_height() - 26.0).max(120.0);
+            let available_h = (ui.available_height() - 32.0).max(120.0);
             let mut scroll = ScrollArea::vertical()
                 .id_salt("seed_matrix_scroll")
                 .max_height(available_h)
@@ -330,11 +226,18 @@ pub fn show_matrix(
                         hits_color,
                     );
 
-                    // Horizontal pixel squares! (Pure black when absent, bright green/white/cyan/amber when hit)
+                    // Horizontal pixel squares with crisp vertical separator lines between columns!
                     let box_y = row_rect.min.y + (ROW_H - BOX_SIZE) * 0.5;
                     let start_x = row_rect.min.x + SEED_COL_W + HITS_COL_W;
+                    let sep_col = Color32::from_rgb(38, 38, 46);
                     for (ci, def) in COLUMNS.iter().enumerate() {
                         let x = start_x + ci as f32 * CELL_STRIDE;
+                        // Continuous vertical column divider on the left edge of each box column
+                        let sep_x = x - (BOX_GAP * 0.5);
+                        painter.line_segment(
+                            [Pos2::new(sep_x, row_rect.min.y), Pos2::new(sep_x, row_rect.max.y)],
+                            Stroke::new(1.0, sep_col),
+                        );
                         let cell = Rect::from_min_size(Pos2::new(x, box_y), Vec2::splat(BOX_SIZE));
                         let present = (row.feature_bits & def.id.bit()) != 0;
                         let fill = if present {
@@ -352,22 +255,19 @@ pub fn show_matrix(
                             );
                         }
                     }
+                    // Final vertical divider after last box column
+                    let end_sep_x = start_x + COLUMNS.len() as f32 * CELL_STRIDE - (BOX_GAP * 0.5);
+                    painter.line_segment(
+                        [Pos2::new(end_sep_x, row_rect.min.y), Pos2::new(end_sep_x, row_rect.max.y)],
+                        Stroke::new(1.0, sep_col),
+                    );
 
-                    // Compact biome + closest distance summary trailing the boxes
+                    // Spawn biome ONLY (no closest structure distance)
                     let info_x = start_x + COLUMNS.len() as f32 * CELL_STRIDE + 8.0;
-                    let dist_txt = if let Some(d) = row.report.closest_village_dist {
-                        format!("{} · Vil {:.0}m", row.report.spawn_biome_name, d)
-                    } else if let Some(d) = row.report.closest_bt_dist {
-                        format!("{} · BT {:.0}m", row.report.spawn_biome_name, d)
-                    } else if let Some(d) = row.report.closest_monument_dist {
-                        format!("{} · Mon {:.0}m", row.report.spawn_biome_name, d)
-                    } else {
-                        row.report.spawn_biome_name.clone()
-                    };
                     painter.text(
                         Pos2::new(info_x, row_rect.center().y),
                         Align2::LEFT_CENTER,
-                        dist_txt,
+                        &row.report.spawn_biome_name,
                         FontId::proportional(10.5),
                         TEXT_MUTED,
                     );
@@ -408,26 +308,53 @@ pub fn show_matrix(
                 }
             });
 
-            // Footer hint strip
-            ui.add_space(3.0);
+            // Compact bottom utility bar (keeps the top pure & clean!)
+            ui.add_space(4.0);
             ui.horizontal(|ui| {
-                ui.label(
-                    RichText::new(format!(
-                        "Rows: {}  ·  Click header to cycle Any → REQ → EXC  ·  Green = Feature  ·  White/Cyan/Amber = Biome/Tag  ·  Double-click row → Wall",
-                        rows.len()
-                    ))
-                    .size(10.0)
-                    .color(TEXT_MUTED),
+                ui.spacing_mut().item_spacing.x = 6.0;
+                let edit = ui.add(
+                    egui::TextEdit::singleline(&mut state.specific_seed_input)
+                        .desired_width(140.0)
+                        .hint_text("Scan seed...")
+                        .font(FontId::monospace(10.5)),
                 );
+                let enter_pressed =
+                    edit.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                if (ui.button(RichText::new("Scan").size(10.5)).clicked() || enter_pressed)
+                    && !state.specific_seed_input.trim().is_empty()
+                {
+                    action = MatrixAction::ScanSpecific(state.specific_seed_input.clone());
+                }
+                if ui
+                    .checkbox(&mut filter.only_matches, RichText::new("Only Matches").size(10.5))
+                    .changed()
+                {
+                    action = MatrixAction::FilterChanged;
+                }
+                ui.checkbox(&mut settings.auto_scroll_matrix, RichText::new("Auto-Scroll").size(10.5));
+                if ui
+                    .button(RichText::new("Queue 4 → Wall").size(10.5).color(EMERALD_BRIGHT))
+                    .clicked()
+                {
+                    action = MatrixAction::QueueTopN(4);
+                }
+                if ui.button(RichText::new("Clear Rules").size(10.5)).clicked() {
+                    filter.clear_all();
+                    action = MatrixAction::FilterChanged;
+                }
+                if ui.button(RichText::new("Clear List").size(10.5).color(TEXT_MUTED)).clicked() {
+                    action = MatrixAction::ClearRows;
+                }
+                ui.label(RichText::new(format!("Rows: {}", rows.len())).size(10.0).color(TEXT_DIM));
             });
         });
 
     action
 }
 
-fn draw_column_headers(ui: &mut Ui, filter: &mut SeedFilter) -> MatrixAction {
+fn draw_column_headers(ui: &mut Ui, icons: &MatrixIcons, filter: &mut SeedFilter) -> MatrixAction {
     let mut action = MatrixAction::None;
-    let header_h = 46.0;
+    let header_h = 54.0;
     let total_w = SEED_COL_W + HITS_COL_W + COLUMNS.len() as f32 * CELL_STRIDE + 180.0;
     let (rect, _) = ui.allocate_exact_size(Vec2::new(total_w, header_h), Sense::hover());
     let painter = ui.painter();
@@ -447,9 +374,15 @@ fn draw_column_headers(ui: &mut Ui, filter: &mut SeedFilter) -> MatrixAction {
         TEXT_MUTED,
     );
 
+    let sep_col = Color32::from_rgb(38, 38, 46);
     let start_x = rect.min.x + SEED_COL_W + HITS_COL_W;
     for (ci, def) in COLUMNS.iter().enumerate() {
         let x = start_x + ci as f32 * CELL_STRIDE;
+        let sep_x = x - (BOX_GAP * 0.5);
+        painter.line_segment(
+            [Pos2::new(sep_x, rect.min.y), Pos2::new(sep_x, rect.max.y)],
+            Stroke::new(1.0, sep_col),
+        );
         let col_rect = Rect::from_min_size(Pos2::new(x, rect.min.y), Vec2::new(BOX_SIZE, header_h));
         let id = ui.scope_id().with(("matrix_hdr", ci));
         let resp = ui.interact(col_rect, id, Sense::click());
@@ -467,8 +400,8 @@ fn draw_column_headers(ui: &mut Ui, filter: &mut SeedFilter) -> MatrixAction {
                 "·",
                 TEXT_DIM,
             ),
-            FilterMode::Require => (EMERALD_DARK, EMERALD, "REQ", EMERALD_BRIGHT),
-            FilterMode::Exclude => (RED_DARK, RED_EXCLUDE, "EXC", RED_EXCLUDE),
+            FilterMode::Require => (EMERALD_DARK, EMERALD, "+", EMERALD_BRIGHT),
+            FilterMode::Exclude => (RED_DARK, RED_EXCLUDE, "−", RED_EXCLUDE),
         };
 
         painter.rect_filled(col_rect, CornerRadius::same(1), bg);
@@ -476,7 +409,20 @@ fn draw_column_headers(ui: &mut Ui, filter: &mut SeedFilter) -> MatrixAction {
             painter.rect_stroke(col_rect, CornerRadius::same(1), Stroke::new(1.0, border), StrokeKind::Inside);
         }
 
-        // Stacked compact vertical header label (uniform neutral styling when Any so all headers align cleanly)
+        // Authentic Minecraft hotbar/entity icon right above the column box!
+        let icon_rect = Rect::from_center_size(
+            Pos2::new(col_rect.center().x, col_rect.min.y + 13.0),
+            Vec2::splat(20.0),
+        );
+        if let Some(Some(tex)) = icons.icons.get(ci) {
+            painter.image(
+                tex.id(),
+                icon_rect,
+                Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
+                Color32::WHITE,
+            );
+        }
+
         let [r, g, b] = def.active_rgb;
         let hdr_color = match mode {
             FilterMode::Exclude => RED_EXCLUDE,
@@ -490,17 +436,17 @@ fn draw_column_headers(ui: &mut Ui, filter: &mut SeedFilter) -> MatrixAction {
             }
         };
         painter.text(
-            Pos2::new(col_rect.center().x, col_rect.min.y + 15.0),
+            Pos2::new(col_rect.center().x, col_rect.min.y + 32.0),
             Align2::CENTER_CENTER,
             def.short_header,
             FontId::monospace(8.0),
             hdr_color,
         );
         painter.text(
-            Pos2::new(col_rect.center().x, col_rect.max.y - 10.0),
+            Pos2::new(col_rect.center().x, col_rect.max.y - 8.0),
             Align2::CENTER_CENTER,
             badge_txt,
-            FontId::monospace(7.5),
+            FontId::monospace(9.0),
             badge_color,
         );
 
@@ -514,11 +460,16 @@ fn draw_column_headers(ui: &mut Ui, filter: &mut SeedFilter) -> MatrixAction {
             );
         });
     }
+    let end_sep_x = start_x + COLUMNS.len() as f32 * CELL_STRIDE - (BOX_GAP * 0.5);
+    painter.line_segment(
+        [Pos2::new(end_sep_x, rect.min.y), Pos2::new(end_sep_x, rect.max.y)],
+        Stroke::new(1.0, sep_col),
+    );
 
     painter.text(
         Pos2::new(start_x + COLUMNS.len() as f32 * CELL_STRIDE + 8.0, rect.max.y - 12.0),
         Align2::LEFT_CENTER,
-        "BIOME / CLOSEST",
+        "SPAWN BIOME",
         FontId::monospace(9.5),
         TEXT_MUTED,
     );

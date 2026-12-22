@@ -1013,6 +1013,162 @@ impl FastResetSettings {
     }
 }
 
+/// **Atum** mod settings (`atum.json` v2.7.2+1.16-1.16.1).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AtumSettings {
+    pub game_mode: String,
+    pub structures: bool,
+    pub difficulty: String,
+    pub seed: String,
+    pub bonus_chest: bool,
+    pub cheats_enabled: bool,
+    pub generator_type: String,
+    pub demo_mode: bool,
+    pub hotkey_only: bool,
+    pub safe_hotkey: bool,
+    pub illegal_settings_warning: bool,
+}
+
+impl Default for AtumSettings {
+    fn default() -> Self {
+        Self {
+            game_mode: "SURVIVAL".to_string(),
+            structures: true,
+            difficulty: "EASY".to_string(),
+            seed: String::new(),
+            bonus_chest: false,
+            cheats_enabled: false,
+            generator_type: "DEFAULT".to_string(),
+            demo_mode: false,
+            hotkey_only: false,
+            safe_hotkey: true,
+            illegal_settings_warning: true,
+        }
+    }
+}
+
+/// **Force Port Mod** settings (`forceport.json` v1.3.0).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ForcePortSettings {
+    pub port: u16,
+}
+
+impl Default for ForcePortSettings {
+    fn default() -> Self {
+        Self { port: 25565 }
+    }
+}
+
+/// **MCSR Fairplay** mod settings (`mcsrfairplay.json` v1.2.1+1.16.1).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct McsrFairplaySettings {
+    pub save_reversion_mode: bool,
+}
+
+/// **SleepBackground** mod settings (`sleepbackground.json` v4.1+1.16.1).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SleepBackgroundSettings {
+    pub background_enabled: bool,
+    pub background_frame_limit: u32,
+    pub loading_screen_enabled: bool,
+    pub loading_screen_frame_limit: u32,
+    pub world_setup_enabled: bool,
+    pub world_setup_frame_limit: u32,
+    pub world_setup_max_ticks: u32,
+    pub locked_instance_enabled: bool,
+    pub locked_instance_frame_limit: u32,
+    pub locked_instance_tick_interval: u32,
+    pub loading_tick_enabled: bool,
+    pub loading_tick_interval: u32,
+    pub log_enabled: bool,
+    pub log_interval: u32,
+}
+
+impl Default for SleepBackgroundSettings {
+    fn default() -> Self {
+        Self {
+            background_enabled: true,
+            background_frame_limit: 1,
+            loading_screen_enabled: true,
+            loading_screen_frame_limit: 30,
+            world_setup_enabled: true,
+            world_setup_frame_limit: 10,
+            world_setup_max_ticks: 30,
+            locked_instance_enabled: true,
+            locked_instance_frame_limit: 1,
+            locked_instance_tick_interval: 20,
+            loading_tick_enabled: true,
+            loading_tick_interval: 1,
+            log_enabled: true,
+            log_interval: 500,
+        }
+    }
+}
+
+impl SleepBackgroundSettings {
+    pub fn clamp(&mut self) {
+        self.background_frame_limit = self.background_frame_limit.clamp(1, 260);
+        self.loading_screen_frame_limit = self.loading_screen_frame_limit.clamp(1, 260);
+        self.world_setup_frame_limit = self.world_setup_frame_limit.clamp(1, 260);
+        self.world_setup_max_ticks = self.world_setup_max_ticks.clamp(1, 600);
+        self.locked_instance_frame_limit = self.locked_instance_frame_limit.clamp(1, 260);
+        self.locked_instance_tick_interval = self.locked_instance_tick_interval.clamp(1, 200);
+        self.loading_tick_interval = self.loading_tick_interval.clamp(1, 100);
+        self.log_interval = self.log_interval.clamp(50, 10_000);
+    }
+}
+
+/// **SpeedRunIGT** mod settings (v16.0+1.16.1).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SpeedRunIgtSettings {
+    pub enabled: bool,
+    pub category: String,
+    pub show_igt: bool,
+    pub show_rta: bool,
+    pub show_millis: bool,
+    pub hide_until_start: bool,
+    pub timer_scale: f32,
+    pub igt_x: f32,
+    pub igt_y: f32,
+    pub rta_x: f32,
+    pub rta_y: f32,
+    pub lock_timer_on_pause: bool,
+}
+
+impl Default for SpeedRunIgtSettings {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            category: "ANY".to_string(),
+            show_igt: true,
+            show_rta: true,
+            show_millis: true,
+            hide_until_start: false,
+            timer_scale: 1.0,
+            igt_x: 0.99,
+            igt_y: 0.01,
+            rta_x: 0.99,
+            rta_y: 0.06,
+            lock_timer_on_pause: true,
+        }
+    }
+}
+
+impl SpeedRunIgtSettings {
+    pub fn clamp(&mut self) {
+        self.timer_scale = self.timer_scale.clamp(0.5, 3.0);
+        self.igt_x = self.igt_x.clamp(0.0, 1.0);
+        self.igt_y = self.igt_y.clamp(0.0, 1.0);
+        self.rta_x = self.rta_x.clamp(0.0, 1.0);
+        self.rta_y = self.rta_y.clamp(0.0, 1.0);
+    }
+}
+
 /// Complete PieQueue application settings persisted as JSON.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -1033,6 +1189,11 @@ pub struct AppSettings {
     pub world_preview: WorldPreviewSettings,
     pub sodium: SodiumSettings,
     pub fast_reset: FastResetSettings,
+    pub atum: AtumSettings,
+    pub force_port: ForcePortSettings,
+    pub mcsr_fairplay: McsrFairplaySettings,
+    pub sleep_background: SleepBackgroundSettings,
+    pub speedrun_igt: SpeedRunIgtSettings,
 
     // PieChart / Scanner settings:
     pub rd_furnace: i32,
@@ -1077,6 +1238,11 @@ impl Default for AppSettings {
             world_preview: WorldPreviewSettings::default(),
             sodium: SodiumSettings::default(),
             fast_reset: FastResetSettings::default(),
+            atum: AtumSettings::default(),
+            force_port: ForcePortSettings::default(),
+            mcsr_fairplay: McsrFairplaySettings::default(),
+            sleep_background: SleepBackgroundSettings::default(),
+            speedrun_igt: SpeedRunIgtSettings::default(),
 
             rd_furnace: 2,
             rd_campfire: 2,
@@ -1144,6 +1310,8 @@ impl AppSettings {
         self.standard.clamp();
         self.world_preview.clamp();
         self.fast_reset.clamp();
+        self.sleep_background.clamp();
+        self.speedrun_igt.clamp();
         self.rd_furnace = self.rd_furnace.clamp(1, 32);
         self.rd_campfire = self.rd_campfire.clamp(1, 32);
         self.rd_monument = self.rd_monument.clamp(1, 32);
@@ -1332,6 +1500,63 @@ impl AppSettings {
             }
         }
 
+        let atum_path = dir.join("atum.json");
+        if let Ok(txt) = fs::read_to_string(&atum_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                let a = &mut self.atum;
+                if let Some(s) = v.get("gameMode").and_then(|x| x.as_str()) { a.game_mode = s.to_string(); }
+                if let Some(b) = v.get("structures").and_then(|x| x.as_bool()) { a.structures = b; }
+                if let Some(s) = v.get("difficulty").and_then(|x| x.as_str()) { a.difficulty = s.to_string(); }
+                if let Some(s) = v.get("seed").and_then(|x| x.as_str()) { a.seed = s.to_string(); }
+                if let Some(b) = v.get("bonusChest").and_then(|x| x.as_bool()) { a.bonus_chest = b; }
+                if let Some(b) = v.get("cheatsEnabled").and_then(|x| x.as_bool()) { a.cheats_enabled = b; }
+                if let Some(s) = v.get("generatorType").and_then(|x| x.as_str()) { a.generator_type = s.to_string(); }
+                if let Some(b) = v.get("demoMode").and_then(|x| x.as_bool()) { a.demo_mode = b; }
+                if let Some(b) = v.get("hotkeyOnly").and_then(|x| x.as_bool()) { a.hotkey_only = b; }
+                if let Some(b) = v.get("safeHotkey").and_then(|x| x.as_bool()) { a.safe_hotkey = b; }
+                if let Some(b) = v.get("illegalSettingsWarning").and_then(|x| x.as_bool()) { a.illegal_settings_warning = b; }
+                imported.push("atum.json".to_string());
+            }
+        }
+
+        let fp_path = dir.join("forceport.json");
+        if let Ok(txt) = fs::read_to_string(&fp_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                if let Some(n) = v.get("port").and_then(|x| x.as_u64()) { self.force_port.port = n.clamp(1, 65535) as u16; }
+                imported.push("forceport.json".to_string());
+            }
+        }
+
+        let fair_path = dir.join("mcsrfairplay.json");
+        if let Ok(txt) = fs::read_to_string(&fair_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                if let Some(b) = v.get("saveReversionMode").and_then(|x| x.as_bool()) { self.mcsr_fairplay.save_reversion_mode = b; }
+                imported.push("mcsrfairplay.json".to_string());
+            }
+        }
+
+        let sb_path = dir.join("sleepbackground.json");
+        if let Ok(txt) = fs::read_to_string(&sb_path) {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&txt) {
+                let s = &mut self.sleep_background;
+                if let Some(b) = v.get("BACKGROUND_FRAME_RATE:enabled").and_then(|x| x.as_bool()) { s.background_enabled = b; }
+                if let Some(n) = v.get("BACKGROUND_FRAME_RATE:frameLimit").and_then(|x| x.as_u64()) { s.background_frame_limit = n as u32; }
+                if let Some(b) = v.get("LOADING_SCREEN_FRAME_RATE:enabled").and_then(|x| x.as_bool()) { s.loading_screen_enabled = b; }
+                if let Some(n) = v.get("LOADING_SCREEN_FRAME_RATE:frameLimit").and_then(|x| x.as_u64()) { s.loading_screen_frame_limit = n as u32; }
+                if let Some(b) = v.get("WORLD_SETUP_FRAME_RATE:enabled").and_then(|x| x.as_bool()) { s.world_setup_enabled = b; }
+                if let Some(n) = v.get("WORLD_SETUP_FRAME_RATE:frameLimit").and_then(|x| x.as_u64()) { s.world_setup_frame_limit = n as u32; }
+                if let Some(n) = v.get("WORLD_SETUP_FRAME_RATE:maxTicks").and_then(|x| x.as_u64()) { s.world_setup_max_ticks = n as u32; }
+                if let Some(b) = v.get("LOCKED_INSTANCE_FRAME_RATE:enabled").and_then(|x| x.as_bool()) { s.locked_instance_enabled = b; }
+                if let Some(n) = v.get("LOCKED_INSTANCE_FRAME_RATE:frameLimit").and_then(|x| x.as_u64()) { s.locked_instance_frame_limit = n as u32; }
+                if let Some(n) = v.get("LOCKED_INSTANCE_FRAME_RATE:tickInterval").and_then(|x| x.as_u64()) { s.locked_instance_tick_interval = n as u32; }
+                if let Some(b) = v.get("LOADING_SCREEN_TICK_INTERVAL:enabled").and_then(|x| x.as_bool()) { s.loading_tick_enabled = b; }
+                if let Some(n) = v.get("LOADING_SCREEN_TICK_INTERVAL:tickInterval").and_then(|x| x.as_u64()) { s.loading_tick_interval = n as u32; }
+                if let Some(b) = v.get("LOG_INTERVAL:enabled").and_then(|x| x.as_bool()) { s.log_enabled = b; }
+                if let Some(n) = v.get("LOG_INTERVAL:logInterval").and_then(|x| x.as_u64()) { s.log_interval = n as u32; }
+                imported.push("sleepbackground.json".to_string());
+            }
+        }
+
         self.clamp_all();
         if imported.is_empty() {
             Err("No recognized MCSR JSON config files found.".to_string())
@@ -1341,8 +1566,8 @@ impl AppSettings {
     }
 
     /// Convert PieQueue settings into `mc116::ScanConfig` for the seed evaluator.
-    /// Note: `rd_particles` / `particle_radius` are fixed to vanilla 1.16.1's hardcoded
-    /// `ClientWorld.doRandomBlockDisplayTicks` bounds (radius 16 & 32, 667 samples/tick).
+    /// Stronghold/decoration skipping are always-on default performance optimizations (not exposed settings).
+    /// `rd_particles` / `particle_radius` are fixed to vanilla 1.16.1 `ClientWorld.doRandomBlockDisplayTicks`.
     pub fn to_scan_config(&self) -> mc116::ScanConfig {
         mc116::ScanConfig {
             rd_furnace: self.rd_furnace,
@@ -1354,8 +1579,8 @@ impl AppSettings {
             stretched_aspect: self.effective_preview_aspect(),
             particle_radius: 16,
             entity_spike_threshold: self.entity_spike_threshold,
-            skip_strongholds: self.skip_strongholds || self.performance.lazy_stronghold,
-            skip_decorations: self.skip_decorations,
+            skip_strongholds: true,
+            skip_decorations: true,
         }
     }
 }
