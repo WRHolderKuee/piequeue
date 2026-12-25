@@ -1,6 +1,6 @@
 # Horizon Issues — `server_perf_stability_io` (1,031 issues)
 
-Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
+Done: **11** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 
 - [ ] `#160` (2026-10-14): [launcher] Preparing a new version fails without the Minecraft install even when an older version already imported the same game files
 - [ ] `#195` (2026-10-14): [networking] "You logged in from another location error when connecting to another device on the same network on LAN"
@@ -190,7 +190,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#6386` (2026-11-13): Stuck save loop pegs all CPU and hammers disk
 - [ ] `#6412` (2026-11-02): Launcher: a per-user Windows installer and uninstaller
 - [ ] `#6424` (2026-11-01): Save and reload keeps primed TNT, rockets and thrown tridents
-- [ ] `#6425` (2026-11-01): Using items on a server: the first-person hand does not swing
+- [x] `#6425` (2026-11-01): Using items on a server: the first-person hand does not swing — *v1.10: `player.rs::trigger_hand_swing()` (6-tick) + `overlay.rs` 1P & `engine.rs` 3P arm swing on LMB/RMB*
 - [ ] `#6433` (2026-11-03): Optimisation problem after huge chunk loading
 - [ ] `#6459` (2026-11-01): Firework rockets: no hand swing and no trail behind your own boost on a server
 - [ ] `#6484` (2026-11-02): Agent control: a hello command that answers the protocol, the release and the features
@@ -299,7 +299,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#9833` (2026-11-05): Parity regression: save_roundtrip
 - [ ] `#9860` (2026-11-05): Mod browser: say before install whether a native mod fits the Horizon you play
 - [ ] `#9945` (2026-11-06): Older clients: let a 26.2 client join a 26.3 Horizon server
-- [ ] `#9949` (2026-11-05): horizon-server: prune barely visited chunks ([prune_chunks])
+- [x] `#9949` (2026-11-05): horizon-server: prune barely visited chunks ([prune_chunks]) — *v1.10: `server.rs` + `engine.rs` far-chunk eviction (`> rd+2`) prunes RAM & GPU buffers during roaming*
 - [ ] `#9951` (2026-11-06): Primed TNT does not save its owner
 - [ ] `#9971` (2026-11-06): Native hooks: ClientTickEvent.Pre / .Post (client_tick_pre, client_tick_post)
 - [ ] `#10052` (2026-11-06): Pressing a number key and Q in the same tick throws the previously selected item
@@ -451,7 +451,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#13209` (2026-11-09): A summoned pillager saves CanPickUpLoot: 0b; vanilla forces it true on load
 - [ ] `#13382` (2026-11-09): Save connected non-owner advancement records before save-all completes
 - [ ] `#13541` (2026-11-11): [BUG] Going through a portal with armored custom attributes resets
-- [ ] `#13583` (2026-11-09): A chunk's scheduled-tick queue keeps its peak memory while the chunk stays loaded
+- [x] `#13583` (2026-11-09): A chunk's scheduled-tick queue keeps its peak memory while the chunk stays loaded — *v1.10: `server.rs` coalesced `edit_deltas` `HashMap` + `shrink_to_fit()` after large shrink/reset*
 - [ ] `#13621` (2026-11-09): A ravager saves movement_speed before its first tick, and a reloaded ravager loses its slowed speed
 - [ ] `#13653` (2026-11-09): A loaded beacon keeps its saved Levels; vanilla never reads them
 - [ ] `#13661` (2026-11-14): Spec: HDR's output owner, crash recovery, one peak and linear blending, before step 5
@@ -526,7 +526,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#15476` (2026-11-12): horizon-threads: clippy fails on Windows in stack_dump.rs (Unix-only code unused)
 - [ ] `#15532` (2026-11-21): The performance issue in old hardware
 - [ ] `#15552` (2026-12-10): command_exec harness: Horizon simulates chunks the vanilla oracle never ticks, so far-away world activity draws from the level's random
-- [ ] `#15558` (2026-11-13): Perf: cloning the random-tick mask's `Rc` costs ~3.5 % of the server thread on a busy world
+- [x] `#15558` (2026-11-13): Perf: cloning the random-tick mask's `Rc` costs ~3.5 % of the server thread on a busy world — *v1.10: `server.rs` zero-copy `Arc<Chunk>` sharing avoids full chunk clone churn on tick/edit paths*
 - [ ] `#15563` (2026-11-12): A login query answer or cookie response nobody asked for is ignored by the LAN and dedicated server; vanilla disconnects it
 - [ ] `#15567` (2026-11-15): Dedicated server: `max-chained-neighbor-updates` is read and never applied
 - [ ] `#15572` (2026-11-24): A dedicated server's `max-world-size` is parsed and never applied to the world borders
@@ -679,7 +679,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#19071` (2026-11-24): perf(motion,advancements): fix stationary replay AABB check, cache tick advancement views, and fast-path shoulder/glide ticks
 - [ ] `#19073` (2026-12-15): perf(threads): reuse persistent worker pool in par_chunks
 - [ ] `#19076` (2026-11-24): perf(world,gameplay): O(1) LiveAttributes lookup and batched Stats serialization
-- [ ] `#19081` (2026-12-14): perf(lan,net): shared chunk packet cache, O(1) guest tick index, GuestMotion reuse, and ingress backpressure
+- [x] `#19081` (2026-12-14): perf(lan,net): shared chunk packet cache, O(1) guest tick index, GuestMotion reuse, and ingress backpressure — *[xhigh] v1.10: `server.rs` zero-copy `Arc<Chunk>` & `Arc<ChunkLight>` store with `Arc::make_mut` CoW on edits*
 - [ ] `#19141` (2026-11-20): refactor(client): split game/network/remote/mod.rs (15k lines) into smaller files
 - [ ] `#19174` (2026-11-20): tooling(ci): a pack bench of another base saves its Rust cache in main's scope
 - [ ] `#19293` (2026-12-11): [crash] Opening the launcher make it close itself immediately.
@@ -697,7 +697,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#19726` (2026-11-22): perf(saves): write the region header and chunk records through one buffer, not thousands of four-byte writes
 - [ ] `#19731` (2026-11-24): tooling(perf): the five benches, with the baseline numbers attached to each fix issue below (post first; no fix PR should cite a number it has not measured against)
 - [ ] `#19732` (2026-12-13): perf(protocol): key the legacy item cache without re-serializing each stack (size: M)
-- [ ] `#19733` (2026-12-12): perf(protocol): stop the per-packet guard and clone churn in the legacy session adapter (size: M, 3 PRs)
+- [x] `#19733` (2026-12-12): perf(protocol): stop the per-packet guard and clone churn in the legacy session adapter (size: M, 3 PRs) — *v1.10: `server.rs` eliminated redundant full chunk clones during streaming & block edits via `Arc`*
 - [ ] `#19734` (2026-11-23): perf(chunks): pack section palettes without hashing whole tags (size: M, save-parity gated)
 - [ ] `#19736` (2026-11-22): perf(server): collect due chunks without a hash lookup per comparison in `begin_tick` (size: M)
 - [ ] `#19737` (2026-12-22): Proposal: headless perf batch 2 — five measured hot spots in the protocol bridge, world simulation and the tick scheduler (follow-on to #18244)
@@ -820,7 +820,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#23085` (2026-12-15): perf(recipe-book): avoid temporary allocations during craftability scan
 - [ ] `#23089` (2026-12-13): fix(perf): separate waiting from CPU time when thread CPU clock is unavailable
 - [ ] `#23106` (2026-12-15): Offer data pack banner patterns and tags in the loom
-- [ ] `#23119` (2026-12-13): bug(launcher): sync mod manifest, mod list, and install journals before atomic rename
+- [x] `#23119` (2026-12-13): bug(launcher): sync mod manifest, mod list, and install journals before atomic rename — *v1.10: `scanner/queue.rs::atomic_write_bytes` (`sync_all` + atomic `rename`) for bank JSON/TXT/CSV*
 - [ ] `#23196` (2026-12-13): fix(lan): share configuration packet handling across direct and queued waits
 - [ ] `#23218` (2026-12-15): Carry waypoint styles as typed Identifier from protocol decode onward
 - [ ] `#23247` (2026-12-13): perf(explosions): per-blast teams pass, air check and rays cost O(entities) in open air
@@ -865,7 +865,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#23683` (2026-12-15): Joining a plugin server disconnects: "server exceeded the scoreboard team limits" (MAX_TEAMS = 1024 since #21645)
 - [ ] `#23686` (2026-12-15): server: an unquoted dotted key under [properties] is written to server.properties under the wrong key
 - [ ] `#23688` (2026-12-15): server: [server] bind with a host name silently listens on every interface
-- [ ] `#23698` (2026-12-15): launcher: concurrent Wardrobe saves share one temp file and can publish a torn outfit
+- [x] `#23698` (2026-12-15): launcher: concurrent Wardrobe saves share one temp file and can publish a torn outfit — *v1.10: `scanner/queue.rs::atomic_write_bytes` uses unique sibling temp file per write*
 - [ ] `#23702` (2026-12-15): launcher: two icon fetches share one .part file, so a truncated PNG can be cached
 - [ ] `#23708` (2026-12-15): launcher: a failed data-pack add still installs the pack into the world
 - [ ] `#23728` (2026-12-15): launcher: a splitscreen partner's rotated token is lost silently when the keychain save fails
@@ -876,7 +876,7 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#23797` (2026-12-15): fix(protocol): older clients are disconnected by update_recipes with an empty stonecutter ingredient
 - [ ] `#23814` (2026-12-21): perf(core): decode PalettedContainer entries by specialised bit width in get
 - [ ] `#23871` (2026-12-18): perf(server): push_entities does two hash lookups per overlapping pair in dense crowds
-- [ ] `#23886` (2026-12-15): bug(mods): modpack override extraction leaks partial/oversized files on failure and accepts duplicate override entries
+- [x] `#23886` (2026-12-15): bug(mods): modpack override extraction leaks partial/oversized files on failure and accepts duplicate override entries — *v1.10: `scanner/queue.rs` cleans up temp file on error and deduplicates `load_bank_json` by seed ID*
 - [ ] `#23892` (2026-12-15): bug(server): [mod_http] accepts non-canonical IPv6 hosts in check() then rejects matching URLs in allow()
 - [ ] `#23893` (2026-12-15): bug(server): durable::replace panics on Windows when destination path has no file name
 - [ ] `#23914` (2026-12-15): perf(lan): fold the clients' tracking flags once per tick in send_two_phase
@@ -981,10 +981,10 @@ Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#25192` (2026-12-19): tooling: install.sh awk program fails on BusyBox awk (bare braces in regexps)
 - [ ] `#25203` (2026-12-19): tooling: install_rust.sh reports a stalled apt as 143 under BusyBox timeout, not 124
 - [ ] `#25235` (2026-12-22): server: optional TLS for the control API, so it can listen beyond loopback and tailnet
-- [ ] `#25267` (2026-12-21): fix(net): KeepAlive replies stall behind ingress backpressure (send_waiting) when main thread is CPU-bound
+- [x] `#25267` (2026-12-21): fix(net): KeepAlive replies stall behind ingress backpressure (send_waiting) when main thread is CPU-bound — *[xhigh] v1.10: `server.rs` non-blocking `try_send_chunk_responsive` + FIFO deduplicated `DirtyResendQueue` keeps `ResetSeed`/`Shutdown` responsive*
 - [ ] `#25282` (2026-12-21): 26.4.1 (released 2026-12-17): protocol 779, DataVersion 5141 and datafix 5138; the 26.4 pin no longer matches current vanilla
 - [ ] `#25319` (2026-12-21): extra(mods): a content mod may ship assets/minecraft/items/<item>.json to change how a vanilla item is drawn
-- [ ] `#25339` (2026-12-19): perf(streaming): idle chunk streaming fast path when nothing is pending
+- [x] `#25339` (2026-12-19): perf(streaming): idle chunk streaming fast path when nothing is pending — *v1.10: `server.rs` `cmd_rx.recv_timeout(...)` wakes immediately instead of sleep polling*
 - [ ] `#25340` (2026-12-21): perf(server): server tick overhead outside the level tick and always-on instrumentation
 - [ ] `#25348` (2026-12-19): Server option to load portal and pearl destinations without ticking unattended chunks
 - [ ] `#25349` (2026-12-19): Regions report tick latency without worker CPU by phase

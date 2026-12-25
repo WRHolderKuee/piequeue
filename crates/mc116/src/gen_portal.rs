@@ -786,15 +786,67 @@ fn is_full_cube_block_name(name: &str) -> bool {
         || n == "void_air"
         || n == "water"
         || n == "lava"
+        || n == "fire"
+        || n == "soul_fire"
         || n == "iron_bars"
         || n == "chain"
         || n == "vine"
         || n == "chest"
+        || n == "trapped_chest"
+        || n == "ender_chest"
+        || n == "torch"
+        || n == "wall_torch"
+        || n == "redstone_torch"
+        || n == "redstone_wall_torch"
+        || n == "soul_torch"
+        || n == "soul_wall_torch"
+        || n == "lantern"
+        || n == "soul_lantern"
+        || n == "campfire"
+        || n == "soul_campfire"
+        || n == "bell"
+        || n == "lever"
+        || n == "ladder"
+        || n == "snow"
+        || n == "farmland"
+        || n == "grass_path"
+        || n == "cobweb"
+        || n == "flower_pot"
+        || n == "sugar_cane"
+        || n == "cactus"
+        || n == "rail"
+        || n == "powered_rail"
+        || n == "detector_rail"
+        || n == "activator_rail"
+        || n == "tripwire"
+        || n == "tripwire_hook"
+        || n == "redstone_wire"
+        || n == "repeater"
+        || n == "comparator"
+        || n == "brewing_stand"
+        || n == "cauldron"
+        || n == "lectern"
+        || n == "stonecutter"
+        || n == "grindstone"
+        || n == "anvil"
+        || n == "chipped_anvil"
+        || n == "damaged_anvil"
+        || n == "enchanting_table"
+        || n == "end_portal_frame"
         || n.ends_with("_stairs")
         || n.ends_with("_slab")
         || n.ends_with("_wall")
         || n.ends_with("_fence")
+        || n.ends_with("_fence_gate")
         || n.ends_with("_pane")
+        || n.ends_with("_door")
+        || n.ends_with("_trapdoor")
+        || n.ends_with("_sign")
+        || n.ends_with("_wall_sign")
+        || n.ends_with("_banner")
+        || n.ends_with("_wall_banner")
+        || n.ends_with("_carpet")
+        || n.ends_with("_bed")
         || n.ends_with("_pressure_plate")
         || n.ends_with("_button"))
 }
@@ -830,11 +882,11 @@ pub fn place_ruined_portal(
         }
         let raw_entry = palette.get(block.state).unwrap_or(&fallback_air);
         let transformed = transform_block_name_and_props(raw_entry, plan.mirror, plan.rotation);
-        let existing_name = world.get_block_name(world_pos).to_string();
+        let existing_name = world.get_block_name(world_pos);
         let existing_full = world.is_full_cube(world_pos);
         if let Some(processed) = process_portal_block(
             world_pos,
-            &existing_name,
+            existing_name,
             existing_full,
             &transformed,
             &plan.rules,
@@ -1235,5 +1287,42 @@ mod tests {
         let placed = place_ruined_portal(&plan, tpl, &mut world, &clip, &mut rng);
         assert!(placed > 0);
         assert!(!world.blocks.is_empty());
+    }
+
+    #[test]
+    fn full_cube_classification_matches_vanilla_1_16_1() {
+        for non_full in [
+            "minecraft:air",
+            "minecraft:lava",
+            "minecraft:water",
+            "minecraft:iron_bars",
+            "minecraft:chain",
+            "minecraft:bell",
+            "minecraft:lantern",
+            "minecraft:torch",
+            "minecraft:campfire",
+            "minecraft:snow",
+            "minecraft:farmland",
+            "minecraft:grass_path",
+            "minecraft:cobweb",
+            "minecraft:oak_door",
+            "minecraft:oak_trapdoor",
+            "minecraft:stone_brick_stairs",
+            "minecraft:stone_brick_slab",
+            "minecraft:stone_brick_wall",
+            "minecraft:oak_fence_gate",
+        ] {
+            assert!(!is_full_cube_block_name(non_full), "{non_full} should not be full cube");
+        }
+        for full in [
+            "minecraft:stone",
+            "minecraft:obsidian",
+            "minecraft:crying_obsidian",
+            "minecraft:netherrack",
+            "minecraft:gold_block",
+            "minecraft:stone_bricks",
+        ] {
+            assert!(is_full_cube_block_name(full), "{full} should be full cube");
+        }
     }
 }

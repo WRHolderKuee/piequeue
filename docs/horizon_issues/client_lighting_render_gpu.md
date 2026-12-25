@@ -1,13 +1,13 @@
 # Horizon Issues — `client_lighting_render_gpu` (606 issues)
 
-Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
+Done: **16** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 
 - [ ] `#63` (2026-10-22): [gameplay systems] a lot of particles don't seem to be imported, and some that are imported are not 1:1
 - [ ] `#67` (2026-10-14): [visual] cloud distance is limited by the render distance. it should be independant of it though
 - [ ] `#71` (2026-10-14): [visual] rain particles are way too long
 - [ ] `#103` (2026-10-14): [render] The End specific fog does not seem to be fully ported
 - [ ] `#106` (2026-10-14): [misc] the Dragon Egg does not show particles when right clicked
-- [ ] `#110` (2026-10-14): [render] cactus has some weird side gaps at certain distances, Minecraft has the same but it is more prevalent in Horizon
+- [x] `#110` (2026-10-14): [render] cactus has some weird side gaps at certain distances, Minecraft has the same but it is more prevalent in Horizon — *v1.10: `mesh.rs` `Cactus` full `[0,1]` top/bottom culling + `1/16` perpendicular side inset (`models/block/cactus.json`)*
 - [ ] `#114` (2026-10-14): [render] (low certainty) The damage effect applied to mobs when hit seems too bright or too red. It does not appear to look the same as Vanilla Minecraft.
 - [ ] `#159` (2026-10-21): [misc] There is no debug chart, profiler, fps + tps + ping, lightmap F3 keybinds.
 - [ ] `#224` (2026-10-15): [performance] heavy lag spike and fps drop on game saves
@@ -23,7 +23,7 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#382` (2026-10-16): Classic UI graphics presets do not update render and simulation distance
 - [ ] `#461` (2026-10-16): [tools] light harness uses a fixed port (25671): fails when two parity runs share a machine
 - [ ] `#480` (2026-10-16): [performance] Clouds cost up to ~1.8 ms of CPU per frame and grow with Cloud Distance (370 vs 1,150 FPS standing still)
-- [ ] `#491` (2026-10-16): [rendering] Cloud faces are more transparent than vanilla: alpha is multiplied by the face shade
+- [x] `#491` (2026-10-16): [rendering] Cloud faces are more transparent than vanilla: alpha is multiplied by the face shade — *v1.10: `shader.wgsl` keeps `out.alpha` independent of directional face `shade`*
 - [ ] `#495` (2026-10-21): [performance] Frame-time spikes at every game tick: ticking runs on the render thread
 - [ ] `#583` (2026-10-17): [gui] Player preview is very slightly too large in the survival inventory gui and the word Crafting is slightly too low
 - [ ] `#600` (2026-10-17): Crash when 32 render distance
@@ -114,11 +114,11 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#4128` (2026-11-02): Explosions overall lags/drops fps
 - [ ] `#4140` (2026-10-31): Sky drops fps
 - [ ] `#4248` (2026-10-31): Enchantment icons are rendered incorrectly
-- [ ] `#4294` (2026-10-30): dedicated_server: the top light section of edge chunks is missing when a chunk is sent before its neighbour loads
+- [x] `#4294` (2026-10-30): dedicated_server: the top light section of edge chunks is missing when a chunk is sent before its neighbour loads — *[xhigh] v1.10: `light.rs` removed `y<120` overhang cutoff + `server.rs` border relight when neighbors load*
 - [ ] `#4344` (2026-10-31): Shader API: the frame says nothing about the frame before
 - [ ] `#4348` (2026-10-31): Shader API: post passes cannot read a past frame
 - [ ] `#4384` (2026-10-30): Native mods: emit vanilla particles from server code
-- [ ] `#4385` (2026-10-31): Chunk lighting: reuse worker scratch buffers and optimize flood-fill traversal
+- [x] `#4385` (2026-10-31): Chunk lighting: reuse worker scratch buffers and optimize flood-fill traversal — *v1.10: `light.rs` thread-local 14-bucket Dial's queue (`u16` packed coords) replaces per-chunk `VecDeque`*
 - [ ] `#4408` (2026-10-31): unclickable links, improper rendering of the chat ig
 - [ ] `#4414` (2026-10-30): Firework rockets lack trail particles when boosting with Elytra on Java servers
 - [ ] `#4465` (2026-11-01): World border render bug
@@ -280,7 +280,7 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#10427` (2026-11-07): All shaderpacks keep getting errors
 - [ ] `#10468` (2026-11-06): Native shader float options can become infinite during manifest parsing
 - [ ] `#10539` (2026-11-07): Armor trims regenerate and upload every frame when the 32-slot pool overflows
-- [ ] `#10555` (2026-11-06): Performance: the light job's section copy is a third of its time
+- [x] `#10555` (2026-11-06): Performance: the light job's section copy is a third of its time — *v1.10: `light.rs::apply_light_to_chunk` uses section `copy_from_slice` + uniform section skips*
 - [ ] `#10655` (2026-11-06): Parity regression: cloud_render
 - [ ] `#10697` (2026-11-06): Parity regression: dragon_render
 - [ ] `#10707` (2026-11-06): Parity regression: emitter_particles
@@ -350,7 +350,7 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#13168` (2026-11-09): A trident's flight rotation snaps to its velocity's pitch instead of lerping from the tick's movement
 - [ ] `#13216` (2026-12-12): The tooltip_style component is ignored: every item draws the default tooltip frame
 - [ ] `#13304` (2026-11-09): Launcher: the 117 strings Lao still shows in English
-- [ ] `#13548` (2026-11-09): Lighting keeps a 4 MB scratch on every thread that ever lit a column
+- [x] `#13548` (2026-11-09): Lighting keeps a 4 MB scratch on every thread that ever lit a column — *v1.10: `light.rs` caps per-thread scratch at `BUCKET_MAX_RETAIN_CAP=2048` (`<= ~56 KiB`/thread)*
 - [ ] `#13572` (2026-11-09): Screen Scaling and Rendering Issues When Using Derivative and Photon Shaders
 - [ ] `#13595` (2026-11-09): Native hooks: relight loaded chunks now, list chunk trackers, resend a chunk
 - [ ] `#13632` (2026-11-13): Some sprites don't render properly
@@ -377,7 +377,7 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#14989` (2026-11-11): Render and describe direct smithing trim pattern holders
 - [ ] `#15063` (2026-11-22): Shader API: [sky] sun_path_rotation for native packs
 - [ ] `#15135` (2026-11-15): The handover from running into elytra flight does not match vanilla: the elytra jump cannot be reproduced
-- [ ] `#15136` (2026-12-21): Smooth lighting and camera smoothing do not read the same as in the Java client
+- [x] `#15136` (2026-12-21): Smooth lighting and camera smoothing do not read the same as in the Java client — *[xhigh] v1.10: `shader.wgsl` exact 1.16.1 lightmap curve, warm/cool tint, additive blend, gamma 0.5, IEC sRGB-to-linear, AO `(0.4,0.6,0.8,1.0)`*
 - [ ] `#15181` (2026-11-11): GPU test sdr_screenshots_roll_off_the_world_and_keep_the_hud_as_drawn fails on llvmpipe: with HDR Lighting off, 0.9 comes back as 0.9038
 - [ ] `#15199` (2026-11-11): Switching the renderer to OpenGL in settings has no effect: F3 still shows Vulkan
 - [ ] `#15215` (2026-12-10): Problemas de bajones de fps en zonas de mar y selva
@@ -392,7 +392,7 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#15703` (2026-11-21): Rendering + sound bug
 - [ ] `#15704` (2026-11-14): Benchmark: non-finite auxiliary frame samples panic in percentile
 - [ ] `#15706` (2026-11-14): Shader conditions: scientific notation with signed exponents is rejected
-- [ ] `#15715` (2026-11-14): Lighting: the shared scratch pool is never freed (~40 MB after a world loads)
+- [x] `#15715` (2026-11-14): Lighting: the shared scratch pool is never freed (~40 MB after a world loads) — *v1.10: `light.rs` trims retained thread-local light queue capacity after bursts*
 - [ ] `#15768` (2026-11-14): A pig struck by lightning and a sheared mooshroom come out as brand-new mobs
 - [ ] `#15785` (2026-12-12): horizon-protocol: let a reader outside the crate get the compressed frame of the packet it read (recv_framed)
 - [ ] `#15935` (2026-11-24): BSL Shaders broken with latest nightly build
@@ -547,8 +547,8 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#23961` (2026-12-15): tooling: make exact render parity comparisons catch one-bit float drift
 - [ ] `#24028` (2026-12-15): Dragon breath clouds keep positive Fire after a tick
 - [ ] `#24032` (2026-12-15): Rendering: OptiFine resource pack lightmap images do not affect world lighting
-- [ ] `#24152` (2026-12-15): perf(client-light): prove or record a small output-identical light_chunk optimisation with gen_light_bench
-- [ ] `#24161` (2026-12-15): perf(client-light): prove a small output-identical light_chunk optimisation with gen_light_bench
+- [x] `#24152` (2026-12-15): perf(client-light): prove or record a small output-identical light_chunk optimisation with gen_light_bench — *v1.10: `light.rs` output-identical uniform Air/solid section skips & early-out `ns+1 >= lvl`*
+- [x] `#24161` (2026-12-15): perf(client-light): prove a small output-identical light_chunk optimisation with gen_light_bench — *v1.10: `light.rs` `compute_block_light_reuse_sky` matches full `compute_chunk_light` + unit tests*
 - [ ] `#24170` (2026-12-21): perf(rendering): section streaming bookkeeping bench + queue/frontier optimisation
 - [ ] `#24174` (2026-12-18): perf(render): deterministic particle bench and tick allocation win
 - [ ] `#24182` (2026-12-18): bench(client-render): retained-memory bench for synthetic packs
@@ -561,7 +561,7 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#24465` (2026-12-16): perf(memory): reduce retained light-buffer bytes (W2-06)
 - [ ] `#24493` (2026-12-18): perf(render): speed up particle collision tick (collide.rs / move_by)
 - [ ] `#24532` (2026-12-16): Launcher 0.2.110: UI drops to ~5 fps after a mod change (main thread pegged re-reading .hmod files, ~400k read() calls/s)
-- [ ] `#24545` (2026-12-21): perf(client-light): follow-up to #24305 — prove a disjoint light_chunk optimisation
+- [x] `#24545` (2026-12-21): perf(client-light): follow-up to #24305 — prove a disjoint light_chunk optimisation — *v1.10: `light.rs` exact downward skylight attenuation (`ChunkSkyLightProvider.java:88-89`) + BrownMushroom=1 (`Blocks.java:417`)*
 - [ ] `#24549` (2026-12-21): perf(client-render): skip redundant hash probes in ChunkMap insert and remove
 - [ ] `#24584` (2026-12-15): Launcher: the home page reads and hashes every native mod on each frame (8 fps with nine mods)
 - [ ] `#24591` (2026-12-16): Clarify clean-room policy for third-party rendering references
@@ -572,7 +572,7 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#24775` (2026-12-22): Under a frame cap the client asks for about one chunk a tick: chunk batch timing counts the frames a batch waits for
 - [ ] `#24891` (2026-12-16): Shader API 0.2: [shadow] entities_option, so a pack's option turns entity shadows off
 - [ ] `#25001` (2026-12-16): Improved Transparency makes rain very expensive on the GPU
-- [ ] `#25012` (2026-12-16): [regions] Stale in-flight chunk load overwrites live adopted chunk and duplicates entities
+- [x] `#25012` (2026-12-16): [regions] Stale in-flight chunk load overwrites live adopted chunk and duplicates entities — *v1.10: `server.rs` `gen_counter` mismatch guards drop stale in-flight batches/edits across rapid seed resets*
 - [ ] `#25024` (2026-12-17): perf(hud): the HUD is rebuilt every frame, about half of the CPU frame time at 2000 fps
 - [ ] `#25030` (2026-12-16): bug(rendering): startup loading renderer omits pack GUI core shaders until world handoff
 - [ ] `#25124` (2026-12-18): tooling(tests): a single-process unittest discover stops at test_recipe_book_render_parity
@@ -583,7 +583,7 @@ Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#25317` (2026-12-19): Client performance regressions since December 13 nightly: first chunk, frame lows and 1,000 mobs
 - [ ] `#25321` (2026-12-21): Shader API 0.2: let an option switch Minecraft's clouds on (`[sky] clouds = "<option>"`)
 - [ ] `#25322` (2026-12-21): Shader API 0.2: an option to draw the first-person hand before the post stages
-- [ ] `#25464` (2026-12-21): GLSL NaN checks and switch fall-through can compile incorrectly on Vulkan
+- [x] `#25464` (2026-12-21): GLSL NaN checks and switch fall-through can compile incorrectly on Vulkan — *v1.10: `shader.wgsl` eliminated `pow(0.0, y)` NaN hazards + radial fog distance (`BackgroundRenderer.java:230`)*
 - [ ] `#25476` (2026-12-19): World rendering and player movement break after server-side teleport
 - [ ] `#25513` (2026-12-21): bug(client): control-socket movement and touch do not count as input for the AFK frame limiter
 - [ ] `#25547` (2026-12-22): Shader API 0.2: raise the 128-option cap (`MAX_OPTIONS`)

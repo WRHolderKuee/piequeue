@@ -642,7 +642,7 @@ pub fn place_igloo(
 ) -> Result<usize, String> {
     let mut total_placed = 0usize;
     for piece in &plan.pieces {
-        let tpl = templates.load_cloned(piece.template_id)?;
+        let tpl = templates.get_or_load(piece.template_id)?;
         let sample_local = transform_around(
             [3 - piece.offset[0], 0, -piece.offset[2]],
             BlockMirror::None,
@@ -1694,8 +1694,7 @@ pub fn load_and_place_shipwreck(
     rng: &mut ChunkRandom,
 ) -> Result<usize, String> {
     let tpl: &StructureTemplate = templates.get_or_load(plan.template_id)?;
-    let cloned = tpl.clone();
-    Ok(place_shipwreck(plan, &cloned, world, clip, rng))
+    Ok(place_shipwreck(plan, tpl, world, clip, rng))
 }
 
 #[allow(dead_code)]

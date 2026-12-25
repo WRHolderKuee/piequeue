@@ -1,6 +1,6 @@
 # Horizon Issues — `worldgen_structures` (254 issues)
 
-Done: **3** / In-scope: **254** · Back to [`INDEX.md`](INDEX.md)
+Done: **5** / In-scope: **254** · Back to [`INDEX.md`](INDEX.md)
 
 - [ ] `#147` (2026-10-14): [gameplay] abandoned camp maps and buried treasure maps do not have functionality
 - [ ] `#334` (2026-10-16): Villager hats: honour the villager metadata (hat: full/partial)
@@ -131,7 +131,7 @@ Done: **3** / In-scope: **254** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#13208` (2026-11-09): A summoned zombie villager has profession minecraft:none and saves VillagerDataFinalized: 1b
 - [ ] `#13221` (2026-11-09): docs/resource-packs.md is stale: TTF fonts, interpolated animation, worn trims, villager hats, locator styles, post effects and credits are listed as missing
 - [ ] `#13619` (2026-11-09): NoAI villagers never decay their gossip: LastGossipDecay stays 0
-- [x] `#13654` (2026-11-09): A jigsaw loaded without joint defaults to rollable; vanilla picks it from the facing — *v1.09: jigsaw.rs exact joint/facing/range/size parity*
+- [x] `#13654` (2026-11-09): A jigsaw loaded without joint defaults to rollable; vanilla picks it from the facing — *v1.09: jigsaw.rs exact joint/facing/range/size parity* · *[xhigh] v1.10: fixed `jigsaw.rs` + `structure_template.rs` (`Option<String>`) so absent/empty `joint` defaults from facing (`JigsawBlockEntity.java:104-105`)*
 - [ ] `#13673` (2026-11-09): A cured zombie villager keeps the zombie's armour and held items instead of dropping them
 - [ ] `#13717` (2026-11-09): Startup: the mod content root's tables wait for the mods' tags, worldgen and structure files to be read first
 - [ ] `#13902` (2026-11-09): Structure templates: every block pays 24 bytes for NBT it rarely has
@@ -155,7 +155,7 @@ Done: **3** / In-scope: **254** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#16407` (2026-11-14): Villagers leave minecarts and boats after zombification
 - [ ] `#16530` (2026-11-15): Imported swamp huts lose witch-only spawning when saved hut pieces are not loaded
 - [ ] `#16548` (2026-11-15): Ravagers crush template crops and leaves by name instead of class
-- [x] `#16682` (2026-11-15): The jigsaw screen defaults to replacing jigsaws and placement overwrites the joint — *v1.09: jigsaw.rs exact joint/facing/range/size parity*
+- [x] `#16682` (2026-11-15): The jigsaw screen defaults to replacing jigsaws and placement overwrites the joint — *v1.09: jigsaw.rs exact joint/facing/range/size parity* · *[xhigh] v1.10: `vanilla_world.rs::place_jigsaw_piece` applies `RuleStructureProcessor`, legacy ignore-air ordering & `final_state`*
 - [ ] `#16968` (2026-12-22): Breaking a barrier or a structure void sprays particles vanilla never shows
 - [ ] `#17176` (2026-11-16): Native mods: read a mob's health, max health, baby, owner, gravity, invulnerability and frozen ticks without its NBT (entity_state_reads)
 - [ ] `#17289` (2026-11-17): tooling(nbt): saved-world readers corrupt Java modified UTF-8 strings
@@ -206,10 +206,10 @@ Done: **3** / In-scope: **254** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#22100` (2026-12-15): Villager hurt gossip should record each hit's own attacker
 - [ ] `#22317` (2026-12-12): fix(protocol): read vanilla trusted clientbound NBT fields under unlimited-heap limits
 - [ ] `#22370` (2026-12-14): Network NBT has no accounted 2 MiB quota (vanilla NbtAccounter): oversized tags are accepted and relayed
-- [ ] `#22372` (2026-12-14): Template pool element weight is not range-checked: a data pack weight of 2e9 allocates ~32 GB on a worldgen worker
+- [x] `#22372` (2026-12-14): Template pool element weight is not range-checked: a data pack weight of 2e9 allocates ~32 GB on a worldgen worker — *v1.10: `jigsaw.rs::MAX_POOL_ELEMENT_WEIGHT=150` clamp + deduplicated index-based pool shuffle*
 - [ ] `#22493` (2026-12-13): fix(containers): stock container behaviour only for vanilla blocks and declared vanilla templates
 - [ ] `#22586` (2026-12-13): /summon minecraft:lightning_bolt with NBT spawns a permanent entity instead of a transient bolt
-- [x] `#22645` (2026-12-13): Jigsaw structures: require size and enforce the total-range limit — *v1.09: jigsaw.rs exact joint/facing/range/size parity*
+- [x] `#22645` (2026-12-13): Jigsaw structures: require size and enforce the total-range limit — *v1.09: jigsaw.rs exact joint/facing/range/size parity* · *[xhigh] v1.10: verified `jigsaw.rs::MAX_JIGSAW_RANGE=80` & `current_size==max_size` terminator cap (`StructurePoolBasedGenerator.java:72-94,199-297`)*
 - [ ] `#22738` (2026-12-14): feature(mods): add skeleton and drowned living entity templates for content mods
 - [ ] `#22900` (2026-12-15): feature(mods): expose pending block-entity NBT and biome creation to chunk generators
 - [ ] `#23105` (2026-12-15): parity(saves): upgrade older structure templates before placement
@@ -234,7 +234,7 @@ Done: **3** / In-scope: **254** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#24208` (2026-12-15): perf(core): single-pass ASCII fast path for NBT string write
 - [ ] `#24225` (2026-12-21): perf(memory): cut wide NBT clone/roundtrip allocations (P1-3)
 - [ ] `#24243` (2026-12-18): perf(save): speed up entity NBT encode/decode for mobs, items and projectiles
-- [ ] `#24254` (2026-12-15): perf(worldgen): structures stage scales poorly with threads (shared cache contention)
+- [x] `#24254` (2026-12-15): perf(worldgen): structures stage scales poorly with threads (shared cache contention) — *v1.10: `vanilla_world.rs`/`jigsaw.rs`/`gen_village.rs`/`gen_small_structs.rs` zero-clone `get_or_load`, `CachedTemplates`, `OnceLock` pools, `BuildScratch` (`~2.2s -> 88.95ms warm / 536.38ms cold`)*
 - [ ] `#24397` (2026-12-16): perf(core): faster NBT Reader parse with exact semantics
 - [ ] `#24441` (2026-12-15): perf(worldgen): avoid RwLock read on structure_terrain provider check in chunk structures step
 - [ ] `#24459` (2026-12-21): perf(worldgen): tune structure-start halo helping gate/cap in generator_structures

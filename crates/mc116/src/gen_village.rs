@@ -16,6 +16,7 @@ use crate::jigsaw::{
 };
 use crate::rng::JavaRandom;
 use crate::structures::VillageVariant;
+use std::sync::OnceLock;
 
 /// Vanilla 1.16.1 `VillageFeature` default config `size` (max Jigsaw depth).
 pub const VILLAGE_MAX_SIZE: usize = 6;
@@ -60,6 +61,11 @@ pub fn build_all_village_pools() -> StructurePoolRegistry {
     reg
 }
 
+fn cached_village_pools() -> &'static StructurePoolRegistry {
+    static POOLS: OnceLock<StructurePoolRegistry> = OnceLock::new();
+    POOLS.get_or_init(build_all_village_pools)
+}
+
 /// Generate a complete Vanilla 1.16.1 village piece layout using exact Jigsaw pool assembly.
 ///
 /// - `chunk_x`, `chunk_z`: structure start chunk coordinates
@@ -75,7 +81,7 @@ pub fn generate_village_pieces<H>(
 where
     H: FnMut(i32, i32) -> i32,
 {
-    let mut reg = build_all_village_pools();
+    let mut reg = cached_village_pools().clone();
     generate_jigsaw(
         &mut reg,
         templates,

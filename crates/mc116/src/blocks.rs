@@ -1648,7 +1648,7 @@ impl BlockId {
             BlockId::RedstoneTorch => 7,
             BlockId::SeaPickle => 6,
             BlockId::MagmaBlock => 3,
-            BlockId::BrewingStand => 1,
+            BlockId::BrewingStand | BlockId::BrownMushroom => 1,
             _ => 0,
         }
     }
@@ -2584,18 +2584,17 @@ impl BlockId {
             | BlockId::TallGrass
             | BlockId::Fern
             | BlockId::LargeFern
-            | BlockId::SugarCane
-            | BlockId::Vine
-            | BlockId::LilyPad
-            | BlockId::MelonStem
-            | BlockId::PumpkinStem => TintKind::Grass,
+            | BlockId::SugarCane => TintKind::Grass,
             BlockId::OakLeaves
             | BlockId::SpruceLeaves
             | BlockId::BirchLeaves
             | BlockId::JungleLeaves
             | BlockId::AcaciaLeaves
-            | BlockId::DarkOakLeaves => TintKind::Foliage,
+            | BlockId::DarkOakLeaves
+            | BlockId::Vine => TintKind::Foliage,
             BlockId::Water => TintKind::Water,
+            // LilyPad (0x208030) and mature Melon/Pumpkin stems (0xE0C71C) use constant
+            // BlockColors.java tints rather than biome grass colormaps in 1.16.1.
             _ => TintKind::None,
         }
     }
@@ -2798,5 +2797,76 @@ impl BlockId {
             BlockId::SpruceSapling | BlockId::PottedSpruceSapling => [48, 78, 48],
             BlockId::FlowerPot | BlockId::PottedCactus => [142, 86, 62],
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn block_tints_match_vanilla_1161() {
+        assert_eq!(BlockId::GrassBlock.tint(Face::Top), TintKind::Grass);
+        assert_eq!(BlockId::GrassBlock.tint(Face::North), TintKind::None);
+        assert_eq!(BlockId::Vine.tint(Face::North), TintKind::Foliage);
+        assert_eq!(BlockId::LilyPad.tint(Face::Top), TintKind::None);
+        assert_eq!(BlockId::MelonStem.tint(Face::North), TintKind::None);
+        assert_eq!(BlockId::PumpkinStem.tint(Face::North), TintKind::None);
+        assert_eq!(BlockId::Water.tint(Face::Top), TintKind::Water);
+        assert_eq!(BlockId::GrassPath.tint(Face::Top), TintKind::None);
+    }
+
+    #[test]
+    fn light_emission_and_opacity_match_vanilla_1161() {
+        assert_eq!(BlockId::Lava.light_emission(), 15);
+        assert_eq!(BlockId::Glowstone.light_emission(), 15);
+        assert_eq!(BlockId::SeaLantern.light_emission(), 15);
+        assert_eq!(BlockId::Campfire.light_emission(), 15);
+        assert_eq!(BlockId::Lantern.light_emission(), 15);
+        assert_eq!(BlockId::JackOLantern.light_emission(), 15);
+        assert_eq!(BlockId::Torch.light_emission(), 14);
+        assert_eq!(BlockId::Furnace.light_emission(), 13);
+        assert_eq!(BlockId::CryingObsidian.light_emission(), 10);
+        assert_eq!(BlockId::SoulLantern.light_emission(), 10);
+        assert_eq!(BlockId::SoulTorch.light_emission(), 10);
+        assert_eq!(BlockId::RedstoneTorch.light_emission(), 7);
+        assert_eq!(BlockId::MagmaBlock.light_emission(), 3);
+        assert_eq!(BlockId::BrewingStand.light_emission(), 1);
+        assert_eq!(BlockId::BrownMushroom.light_emission(), 1);
+        assert_eq!(BlockId::Stone.light_emission(), 0);
+
+        // Non-full and transparent/cutout blocks must never cull opaque neighbors.
+        for b in [
+            BlockId::Air,
+            BlockId::Water,
+            BlockId::Lava,
+            BlockId::Ice,
+            BlockId::Glass,
+            BlockId::GlassPane,
+            BlockId::OakLeaves,
+            BlockId::CobblestoneSlab,
+            BlockId::OakStairs,
+            BlockId::OakFence,
+            BlockId::CobblestoneWall,
+            BlockId::GrassPath,
+            BlockId::Farmland,
+            BlockId::Snow,
+            BlockId::WhiteCarpet,
+            BlockId::RedBed,
+            BlockId::Chest,
+            BlockId::Bell,
+            BlockId::Cactus,
+            BlockId::Cauldron,
+            BlockId::Lectern,
+            BlockId::IronBars,
+            BlockId::Chain,
+            BlockId::Lantern,
+        ] {
+            assert!(!b.is_opaque(), "{b:?} should not be opaque");
+        }
+        assert!(BlockId::Stone.is_opaque());
+        assert!(BlockId::GrassBlock.is_opaque());
+        assert!(BlockId::Obsidian.is_opaque());
+        assert!(BlockId::GoldBlock.is_opaque());
     }
 }

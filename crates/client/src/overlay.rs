@@ -49,6 +49,8 @@ pub struct DebugHudState {
     pub show_hotbar: bool,
     pub show_hand: bool,
     pub time_secs: f32,
+    pub hand_swing_progress: f32,
+    pub hand_sway_deg: [f32; 2],
     pub pointer_locked: bool,
     pub pie_path: Vec<usize>,
     pub pie_report: Option<PieChartReport>,
@@ -235,59 +237,25 @@ pub fn build_overlay(
     b.rect(cx - ch_len, cy - ch_t * 0.5, ch_len * 2.0, ch_t, [1.0, 1.0, 1.0, 0.85]);
     b.rect(cx - ch_t * 0.5, cy - ch_len, ch_t, ch_len * 2.0, [1.0, 1.0, 1.0, 0.85]);
 
-    // 1b. First-person right hand sampled pixel-exact from Vanilla `entity/steve.png` (with subtle sway — Horizon #66!).
+    // 1b. First-person right hand sampled pixel-exact from Vanilla `entity/steve.png`
+    //     with Vanilla 1.16.1 idle sway, inertia sway, and HeldItemRenderer swing curve (Horizon #66 / #6708 / #6425).
     if state.show_hand {
-        let sway_x = (state.time_secs * 1.4).sin() * 2.5 * scale;
-        let sway_y = (state.time_secs * 2.8).cos() * 1.8 * scale;
-        let arm_w = 88.0 * scale;
-        let arm_h = 220.0 * scale;
-        let ax = w - arm_w * 0.96 + sway_x;
-        let ay = h - arm_h * 0.90 + sway_y;
-        let angle = -0.38f32;
-        let (sa, ca) = angle.sin_cos();
-        let rot = |b: &OverlayBuilder, lx: f32, ly: f32| -> [f32; 2] {
-            let rx = lx * ca - ly * sa;
-            let ry = lx * sa + ly * ca;
-            b.px_to_ndc(ax + rx, ay + ry)
-        };
-        let light_scale = (state.sky_light.max(state.block_light) as f32 / 15.0).max(0.28);
-        let draw_arm_grid = |b: &mut OverlayBuilder,
-                             x0: f32,
-                             x1: f32,
-                             u0: u32,
-                             v0: u32,
-                             shade: f32| {
-            let cols = 4u32;
-            let rows = 12u32;
-            for py in 0..rows {
-                let y0 = arm_h * (py as f32 / rows as f32);
-                let y1 = arm_h * ((py + 1) as f32 / rows as f32);
-                for px in 0..cols {
-                    let c = assets.sample_steve_pixel(u0 + px, v0 + py);
-                    let lx0 = x0 + (x1 - x0) * (px as f32 / cols as f32);
-                    let lx1 = x0 + (x1 - x0) * ((px + 1) as f32 / cols as f32);
-                    let col = [
-                        (c[0] as f32 / 255.0) * light_scale * shade,
-                        (c[1] as f32 / 255.0) * light_scale * shade,
-                        (c[2] as f32 / 255.0) * light_scale * shade,
-                        1.0,
-                    ];
-                    let base = b.verts.len() as u32;
-                    let p0 = rot(b, lx0, y0);
-                    let p1 = rot(b, lx1, y0);
-                    let p2 = rot(b, lx1, y1);
-                    let p3 = rot(b, lx0, y1);
-                    b.verts.push(OverlayVertex { pos: p0, uv: [0.0, 0.0], color: col, mode: 0 });
-                    b.verts.push(OverlayVertex { pos: p1, uv: [0.0, 0.0], color: col, mode: 0 });
-                    b.verts.push(OverlayVertex { pos: p2, uv: [0.0, 0.0], color: col, mode: 0 });
-                    b.verts.push(OverlayVertex { pos: p3, uv: [0.0, 0.0], color: col, mode: 0 });
-                    b.indices.extend_from_slice(&[base, base + 2, base + 1, base, base + 3, base + 2]);
-                }
-            }
-        };
-        // Exact Steve right arm UVs: outer-side (40,20) shaded + front (44,20) lit!
-        draw_arm_grid(&mut b, -14.0 * scale, 0.0, 40, 20, 0.80);
-        draw_arm_grid(&mut b, 0.0, arm_w, 44, 20, 1.00);
+        let (sway_x, sway_y, swing_angle, swing_tx, swing_ty) =
+            compute_first_person_hand_transform(state.time_secs, state.hand_swing_progress, scale);
+        // Apply HeldItemRenderer.java:249-250 look inertia lag ((yaw - renderYaw) * 0.1F).
+        let inertia_x = state.hand_sway_deg[0] * 3.8 * scale;
+        let inertia_y = state.hand_sway_deg[1] * 3.8 * scale;
+        draw_first_person_right_hand(
+            &mut b,
+            assets,
+            w,
+            h,
+            scale,
+            state.sky_light.max(state.block_light),
+            sway_x + swing_tx - inertia_x,
+            sway_y + swing_ty + inertia_y,
+            -0.38 + swing_angle,
+        );
     }
 
     // 2. Hotbar (hidden until you enter the seed; Survival Easy starts completely empty).
@@ -448,6 +416,95 @@ pub fn build_overlay(
     }
 
     (b.verts, b.indices)
+}
+
+/// Compute Vanilla 1.16.1 first-person hand sway + `HeldItemRenderer.renderArmHoldingItem`
+/// swing offsets `(idle_x, idle_y, swing_angle_rad, swing_tx, swing_ty)`.
+/// References `HeldItemRenderer.java:158-167` (`sqrt(swingProgress)`, `sin(j*PI)`, `sin(j*2*PI)`).
+#[inline]
+pub fn compute_first_person_hand_transform(
+    time_secs: f32,
+    swing_progress: f32,
+    scale: f32,
+) -> (f32, f32, f32, f32, f32) {
+    let sp = swing_progress.clamp(0.0, 1.0);
+    let idle_x = (time_secs * 1.4).sin() * 2.5 * scale;
+    let idle_y = (time_secs * 2.8).cos() * 1.8 * scale;
+    if sp <= 0.0 {
+        return (idle_x, idle_y, 0.0, 0.0, 0.0);
+    }
+    let j = sp.sqrt();
+    let pi = std::f32::consts::PI;
+    let k = -0.3 * (j * pi).sin();
+    let l = 0.4 * (j * std::f32::consts::TAU).sin();
+    let n = (sp * sp * pi).sin();
+    let swing_tx = k * 210.0 * scale;
+    let swing_ty = -l * 95.0 * scale;
+    let swing_angle = -0.55 * (j * pi).sin() - 0.35 * n;
+    (idle_x, idle_y, swing_angle, swing_tx, swing_ty)
+}
+
+/// Emit the crisp pixel-exact Steve first-person right arm (`(40,20)` outer side + `(44,20)` front).
+#[allow(clippy::too_many_arguments)]
+pub fn draw_first_person_right_hand(
+    b: &mut OverlayBuilder,
+    assets: &crate::assets::AssetPack,
+    w: f32,
+    h: f32,
+    scale: f32,
+    light_level: u8,
+    offset_x: f32,
+    offset_y: f32,
+    angle: f32,
+) {
+    let arm_w = 88.0 * scale;
+    let arm_h = 220.0 * scale;
+    let ax = w - arm_w * 0.96 + offset_x;
+    let ay = h - arm_h * 0.90 + offset_y;
+    let (sa, ca) = angle.sin_cos();
+    let rot = |b: &OverlayBuilder, lx: f32, ly: f32| -> [f32; 2] {
+        let rx = lx * ca - ly * sa;
+        let ry = lx * sa + ly * ca;
+        b.px_to_ndc(ax + rx, ay + ry)
+    };
+    let light_scale = (light_level as f32 / 15.0).max(0.28);
+    let draw_arm_grid = |b: &mut OverlayBuilder,
+                         x0: f32,
+                         x1: f32,
+                         u0: u32,
+                         v0: u32,
+                         shade: f32| {
+        let cols = 4u32;
+        let rows = 12u32;
+        for py in 0..rows {
+            let y0 = arm_h * (py as f32 / rows as f32);
+            let y1 = arm_h * ((py + 1) as f32 / rows as f32);
+            for px in 0..cols {
+                let c = assets.sample_steve_pixel(u0 + px, v0 + py);
+                let lx0 = x0 + (x1 - x0) * (px as f32 / cols as f32);
+                let lx1 = x0 + (x1 - x0) * ((px + 1) as f32 / cols as f32);
+                let col = [
+                    (c[0] as f32 / 255.0) * light_scale * shade,
+                    (c[1] as f32 / 255.0) * light_scale * shade,
+                    (c[2] as f32 / 255.0) * light_scale * shade,
+                    1.0,
+                ];
+                let base = b.verts.len() as u32;
+                let p0 = rot(b, lx0, y0);
+                let p1 = rot(b, lx1, y0);
+                let p2 = rot(b, lx1, y1);
+                let p3 = rot(b, lx0, y1);
+                b.verts.push(OverlayVertex { pos: p0, uv: [0.0, 0.0], color: col, mode: 0 });
+                b.verts.push(OverlayVertex { pos: p1, uv: [0.0, 0.0], color: col, mode: 0 });
+                b.verts.push(OverlayVertex { pos: p2, uv: [0.0, 0.0], color: col, mode: 0 });
+                b.verts.push(OverlayVertex { pos: p3, uv: [0.0, 0.0], color: col, mode: 0 });
+                b.indices.extend_from_slice(&[base, base + 2, base + 1, base, base + 3, base + 2]);
+            }
+        }
+    };
+    // Exact Steve right arm UVs: outer-side (40,20) shaded + front (44,20) lit!
+    draw_arm_grid(b, -14.0 * scale, 0.0, 40, 20, 0.80);
+    draw_arm_grid(b, 0.0, arm_w, 44, 20, 1.00);
 }
 
 fn yaw_to_facing(yaw_deg: f32) -> &'static str {
@@ -640,4 +697,98 @@ fn resolve_pie_path<'a>(root: &'a PieDisplaySlice, path: &[usize]) -> (String, &
         }
     }
     (label, &cur.children)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_first_person_hand_swing_transform() {
+        let (ix0, iy0, ang0, tx0, ty0) = compute_first_person_hand_transform(0.5, 0.0, 1.0);
+        assert_eq!(ang0, 0.0);
+        assert_eq!(tx0, 0.0);
+        assert_eq!(ty0, 0.0);
+        assert!(ix0.abs() > 0.0 || iy0.abs() > 0.0);
+
+        let (_ixm, _iym, angm, txm, _tym) = compute_first_person_hand_transform(0.5, 0.25, 1.0);
+        // At swing_progress = 0.25, sqrt(0.25) = 0.5 -> sin(0.5*PI) = 1.0 -> peak inward swipe.
+        assert!(txm < -60.0, "expected strong inward swipe at sp=0.25, got {txm}");
+        assert!(angm < -0.5, "expected downward/inward swing angle at sp=0.25, got {angm}");
+
+        let (_ix1, _iy1, ang1, tx1, ty1) = compute_first_person_hand_transform(0.5, 1.0, 1.0);
+        assert!(ang1.abs() < 1e-4);
+        assert!(tx1.abs() < 1e-4);
+        assert!(ty1.abs() < 1e-4);
+    }
+
+    #[test]
+    fn test_draw_first_person_right_hand_geometry() {
+        let assets = crate::assets::AssetPack::fallback_only();
+        let mut b = OverlayBuilder::new(1280, 720);
+        draw_first_person_right_hand(&mut b, &assets, 1280.0, 720.0, 1.33, 15, 0.0, 0.0, -0.38);
+        // Two 4x12 grids = 96 quads = 384 vertices, 576 indices.
+        assert_eq!(b.verts.len(), 96 * 4);
+        assert_eq!(b.indices.len(), 96 * 6);
+    }
+
+    #[test]
+    fn test_overlay_hand_visibility_and_empty_hotbar() {
+        let assets = crate::assets::AssetPack::fallback_only();
+        let state = DebugHudState {
+            fps: 60.0,
+            frame_ms: 16.6,
+            chunks_loaded: 1,
+            chunks_drawn: 1,
+            chunks_culled: 0,
+            triangles_drawn: 100,
+            ram_mb: 32.0,
+            pos: [0.5, 65.0, 0.5],
+            yaw_deg: 0.0,
+            pitch_deg: 0.0,
+            biome_name: "plains".into(),
+            biome_id: 1,
+            sky_light: 15,
+            block_light: 0,
+            seed: 42,
+            backend_name: "Dx12".into(),
+            adapter_name: "Test".into(),
+            render_distance: 8,
+            fov_deg: 90.0,
+            flying: false,
+            target_block: None,
+            hotbar: [BlockId::Air; 9],
+            selected_slot: 0,
+            show_f3: false,
+            show_pie: false,
+            show_hotbar: true,
+            show_hand: true,
+            time_secs: 1.0,
+            hand_swing_progress: 0.0,
+            hand_sway_deg: [0.0, 0.0],
+            pointer_locked: false,
+            pie_path: vec![],
+            pie_report: None,
+            live_block_entities: 0,
+            live_furnaces: 0,
+            live_chests: 0,
+            live_campfires: 0,
+            live_spawners: 0,
+            live_lava_blocks: 0,
+            live_crying_obs: 0,
+        };
+        let (verts_with_hand, idx_with_hand) = build_overlay(1280, 720, &assets, &state);
+        assert!(!verts_with_hand.is_empty());
+
+        let mut no_hand = state;
+        no_hand.show_hand = false;
+        let (verts_no_hand, idx_no_hand) = build_overlay(1280, 720, &assets, &no_hand);
+        assert_eq!(verts_with_hand.len() - verts_no_hand.len(), 96 * 4);
+        assert_eq!(idx_with_hand.len() - idx_no_hand.len(), 96 * 6);
+
+        let mut no_hotbar = no_hand;
+        no_hotbar.show_hotbar = false;
+        let (verts_no_hotbar, _) = build_overlay(1280, 720, &assets, &no_hotbar);
+        assert!(verts_no_hand.len() > verts_no_hotbar.len());
+    }
 }

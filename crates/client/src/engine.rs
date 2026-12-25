@@ -816,6 +816,26 @@ impl ClientApp {
         self.gpu_chunks.clear();
     }
 
+    fn evict_far_chunks(&mut self, center_cx: i32, center_cz: i32) {
+        // Mirror `server.rs` eviction radius (Chebyshev > rd + 2) so GPU buffers & client `Arc<Chunk>`
+        // clones are released promptly and server `Arc::make_mut` edits mutate in place!
+        let max_dist = self.client_cfg.render_distance.max(2) + 2;
+        let in_range = |cx: i32, cz: i32| {
+            (cx - center_cx).abs() <= max_dist && (cz - center_cz).abs() <= max_dist
+        };
+        let prev_chunks = self.chunks.len();
+        self.chunks.retain(|&(cx, cz), _| in_range(cx, cz));
+        self.lights.retain(|&(cx, cz), _| in_range(cx, cz));
+        self.dirty_mesh.retain(|&(cx, cz)| in_range(cx, cz));
+        self.gpu_chunks.retain(|&(cx, cz), _| in_range(cx, cz));
+        if self.chunks.len() * 2 < prev_chunks && prev_chunks > 64 {
+            self.chunks.shrink_to_fit();
+            self.lights.shrink_to_fit();
+            self.dirty_mesh.shrink_to_fit();
+            self.gpu_chunks.shrink_to_fit();
+        }
+    }
+
     fn update_and_render(&mut self) {
         let now = Instant::now();
         let dt = (now - self.last_frame).as_secs_f32().clamp(0.0005, 0.05);
@@ -859,6 +879,7 @@ impl ClientApp {
 
         if self.seed_ready && chunk_coord != self.last_sent_chunk {
             self.last_sent_chunk = chunk_coord;
+            self.evict_far_chunks(chunk_coord.0, chunk_coord.1);
             self.server
                 .update_player(chunk_coord.0, chunk_coord.1, self.client_cfg.render_distance);
         }
@@ -888,7 +909,15 @@ impl ClientApp {
         let far = (self.client_cfg.render_distance.max(2) * 16 + 32) as f32;
         let eye = self.player.eye_pos();
         let (cam_pos, cam_dir) = self.player.camera_state(|x, y, z| self.get_block(x, y, z).is_solid());
-        let view = self.player.view_matrix_from(cam_pos, cam_dir);
+        let mut view = self.player.view_matrix_from(cam_pos, cam_dir);
+        // Vanilla 1.16.1 `GameRenderer.bobView` applied in 1P when `player.bob_view` is enabled.
+        if self.player.perspective == Perspective::FirstPerson && self.player.bob_view {
+            let (bx, by, broll, bpitch) = self.player.view_bob_offsets();
+            let bob_xf = Mat4::from_translation(glam::Vec3::new(bx * 0.45, by * 0.45, 0.0))
+                * Mat4::from_rotation_z(broll * 0.5)
+                * Mat4::from_rotation_x(bpitch * 0.5);
+            view = bob_xf * view;
+        }
         let proj = self.player.proj_matrix(self.client_cfg.fov_deg, aspect, far);
         let view_proj = proj * view;
         let frustum = Frustum::from_view_proj(view_proj);
@@ -1007,6 +1036,11 @@ impl ClientApp {
                 && self.player.perspective == Perspective::FirstPerson
                 && self.player.hotbar[self.player.selected_slot] == BlockId::Air,
             time_secs: self.start_time.elapsed().as_secs_f32(),
+            hand_swing_progress: self.player.hand_swing_progress,
+            hand_sway_deg: {
+                let (sy, sp) = self.player.hand_sway_deg();
+                [sy, sp]
+            },
             pointer_locked: self.pointer_locked,
             pie_path: self.pie_path.clone(),
             pie_report: self.pie_report.clone(),
@@ -1231,6 +1265,7 @@ impl ApplicationHandler for ClientApp {
                 if let Some(h) = hit {
                     match button {
                         MouseButton::Left => {
+                            self.player.trigger_hand_swing();
                             if h.block.is_breakable() {
                                 self.server
                                     .edit_block(h.pos[0], h.pos[1], h.pos[2], BlockId::Air);
@@ -1240,11 +1275,16 @@ impl ApplicationHandler for ClientApp {
                             let [px, py, pz] = h.prev_pos;
                             if (0..256).contains(&py) && !self.player.overlaps_block(px, py, pz) {
                                 let blk = self.player.active_block();
+                                if blk != BlockId::Air {
+                                    self.player.trigger_hand_swing();
+                                }
                                 self.server.edit_block(px, py, pz, blk);
                             }
                         }
                         _ => {}
                     }
+                } else if button == MouseButton::Left {
+                    self.player.trigger_hand_swing();
                 }
             }
             WindowEvent::MouseWheel { delta, .. } => {
@@ -1498,7 +1538,14 @@ fn build_player_mesh(
     let swing_amp = (horiz_speed / 5.5).clamp(0.0, 1.0) * 0.72;
     let walk_phase = time_secs * 9.5;
     let leg_swing = walk_phase.sin() * swing_amp;
+    let attack_swing = if player.hand_swinging {
+        let j = player.hand_swing_progress.clamp(0.0, 1.0).sqrt();
+        -(j * std::f32::consts::PI).sin() * 1.45
+    } else {
+        0.0
+    };
     let arm_swing = -walk_phase.sin() * swing_amp + (time_secs * 1.4).sin() * 0.035;
+    let r_arm_swing = arm_swing + attack_swing;
     let head_pitch = (-player.pitch_deg).clamp(-75.0, 75.0).to_radians();
 
     // Rotate local offset `(lx, ly, lz)` around pivot `(px, py, pz)` by X-axis angle `rx`, then yaw to world.
@@ -1631,8 +1678,8 @@ fn build_player_mesh(
 
     // Right Arm (4x12x4, UV 40,16) + Right Sleeve (UV 40,32)
     let r_arm_piv = [-0.375, torso_y + 0.625, 0.0];
-    add_skin_box(-0.50, torso_y, -0.125, -0.25, torso_y + 0.75, 0.125, r_arm_piv, arm_swing, 4, 12, 4, 40, 16);
-    add_skin_box(-0.50 - pad, torso_y - pad, -0.125 - pad, -0.25 + pad, torso_y + 0.75 + pad, 0.125 + pad, r_arm_piv, arm_swing, 4, 12, 4, 40, 32);
+    add_skin_box(-0.50, torso_y, -0.125, -0.25, torso_y + 0.75, 0.125, r_arm_piv, r_arm_swing, 4, 12, 4, 40, 16);
+    add_skin_box(-0.50 - pad, torso_y - pad, -0.125 - pad, -0.25 + pad, torso_y + 0.75 + pad, 0.125 + pad, r_arm_piv, r_arm_swing, 4, 12, 4, 40, 32);
 
     // Left Arm (4x12x4, UV 32,48) + Left Sleeve (UV 48,48)
     let l_arm_piv = [0.375, torso_y + 0.625, 0.0];

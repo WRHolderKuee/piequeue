@@ -494,25 +494,15 @@ pub fn mesh_chunk(
                 let col_idx = z * 16 + x;
                 let is_trans = is_translucent_block(block);
                 let is_cutout = is_cutout_block(block);
-                let alpha: u8 = match block {
-                    BlockId::Water => 176,
-                    BlockId::Ice => 185,
-                    BlockId::Glass
-                    | BlockId::GlassPane
-                    | BlockId::WhiteStainedGlass
-                    | BlockId::OrangeStainedGlass
-                    | BlockId::YellowStainedGlass
-                    | BlockId::WhiteStainedGlassPane
-                    | BlockId::OrangeStainedGlassPane
-                    | BlockId::YellowStainedGlassPane => 115,
-                    _ => 255,
-                };
+                let alpha: u8 = 255;
 
                 let tint_for = |face: Face| -> [u8; 3] {
                     match block {
-                        // Exact vanilla 1.16.1 constant foliage tints for spruce/birch leaves.
+                        // Exact vanilla 1.16.1 BlockColors.java constant tints.
                         BlockId::SpruceLeaves => [97, 153, 97],
                         BlockId::BirchLeaves => [128, 167, 85],
+                        BlockId::LilyPad => [32, 128, 48],
+                        BlockId::MelonStem | BlockId::PumpkinStem => [224, 199, 28],
                         _ => match block.tint(face) {
                             TintKind::Grass => grass_tints[col_idx],
                             TintKind::Foliage => foliage_tints[col_idx],
@@ -550,7 +540,19 @@ pub fn mesh_chunk(
                     match shape {
                         BlockShape::CrossPlant => {
                             let layer = assets.layer_for(block, Face::North);
-                            emit_cross(ctx.verts, ctx.indices, [wx, fy, wz], layer, sl, bl, ctx.tint);
+                            if matches!(
+                                block,
+                                BlockId::Wheat
+                                    | BlockId::Carrots
+                                    | BlockId::Potatoes
+                                    | BlockId::Beetroots
+                            ) {
+                                // Vanilla 1.16.1 models/block/crop.json: 4 orthogonal planes
+                                // at x/z = 4/16 & 12/16, shifted -1/16 Y to sit on Farmland.
+                                emit_crop(&mut ctx, layer);
+                            } else {
+                                emit_cross(ctx.verts, ctx.indices, [wx, fy, wz], layer, sl, bl, ctx.tint);
+                            }
                         }
                         BlockShape::SlabBottom => {
                             ctx.emit_box(block, 0.0, 0.0, 0.0, 1.0, 0.5, 1.0);
@@ -564,6 +566,17 @@ pub fn mesh_chunk(
                             ctx.emit_box(block, 0.0, 0.0, 0.0, 1.0, 0.125, 1.0);
                         }
                         BlockShape::Carpet => match block {
+                            BlockId::LilyPad => {
+                                // Vanilla 1.16.1 models/block/lily_pad.json: thin cutout quad at y=0.25/16.
+                                let layer = assets.layer_for(block, Face::Top);
+                                let y0 = 0.25 / 16.0;
+                                ctx.emit_double_quad(
+                                    [[0.0, y0, 1.0], [1.0, y0, 1.0], [1.0, y0, 0.0], [0.0, y0, 0.0]],
+                                    FACE_UVS,
+                                    layer,
+                                    0,
+                                );
+                            }
                             BlockId::OakPressurePlate
                             | BlockId::SprucePressurePlate
                             | BlockId::AcaciaPressurePlate
@@ -586,8 +599,7 @@ pub fn mesh_chunk(
                             ctx.emit_box(block, 6.0 / 16.0, 0.0, 6.0 / 16.0, 10.0 / 16.0, 1.0, 10.0 / 16.0);
                             let connects = |nx: i32, nz: i32| {
                                 let nb = get_block_rel(chunk, neighbors, nx, y as i32, nz);
-                                nb.is_opaque()
-                                    || matches!(nb.shape(), BlockShape::Fence | BlockShape::Wall | BlockShape::ThinPane)
+                                is_connector_neighbor(nb)
                             };
                             let (xi, zi) = (x as i32, z as i32);
                             if connects(xi, zi - 1) {
@@ -612,8 +624,7 @@ pub fn mesh_chunk(
                             ctx.emit_box(block, 4.0 / 16.0, 0.0, 4.0 / 16.0, 12.0 / 16.0, 1.0, 12.0 / 16.0);
                             let connects = |nx: i32, nz: i32| {
                                 let nb = get_block_rel(chunk, neighbors, nx, y as i32, nz);
-                                nb.is_opaque()
-                                    || matches!(nb.shape(), BlockShape::Wall | BlockShape::Fence | BlockShape::ThinPane)
+                                is_connector_neighbor(nb)
                             };
                             let (xi, zi) = (x as i32, z as i32);
                             if connects(xi, zi - 1) {
@@ -633,8 +644,14 @@ pub fn mesh_chunk(
                             let (xi, zi) = (x as i32, z as i32);
                             match block {
                                 BlockId::Chain => {
+                                    // Vanilla 1.16.1 models/block/chain.json: two orthogonal 3x16 planes.
                                     let layer = assets.layer_for(block, Face::North);
-                                    emit_cross(ctx.verts, ctx.indices, [wx, fy, wz], layer, sl, bl, [255, 255, 255]);
+                                    let x0 = 6.5 / 16.0;
+                                    let x1 = 9.5 / 16.0;
+                                    let ns_uv = [[0.0, 1.0], [3.0 / 16.0, 1.0], [3.0 / 16.0, 0.0], [0.0, 0.0]];
+                                    let we_uv = [[3.0 / 16.0, 1.0], [6.0 / 16.0, 1.0], [6.0 / 16.0, 0.0], [3.0 / 16.0, 0.0]];
+                                    ctx.emit_double_quad([[x0, 0.0, 0.5], [x1, 0.0, 0.5], [x1, 1.0, 0.5], [x0, 1.0, 0.5]], ns_uv, layer, 2);
+                                    ctx.emit_double_quad([[0.5, 0.0, x0], [0.5, 0.0, x1], [0.5, 1.0, x1], [0.5, 1.0, x0]], we_uv, layer, 4);
                                 }
                                 BlockId::Ladder | BlockId::Vine => {
                                     let layer = assets.layer_for(block, Face::North);
@@ -661,8 +678,7 @@ pub fn mesh_chunk(
                                     ctx.emit_box(block, 7.0 / 16.0, 0.0, 7.0 / 16.0, 9.0 / 16.0, 1.0, 9.0 / 16.0);
                                     let connects = |nx: i32, nz: i32| {
                                         let nb = get_block_rel(chunk, neighbors, nx, y as i32, nz);
-                                        nb.is_opaque()
-                                            || matches!(nb.shape(), BlockShape::ThinPane | BlockShape::Wall | BlockShape::Fence)
+                                        is_connector_neighbor(nb)
                                     };
                                     if connects(xi, zi - 1) {
                                         ctx.emit_box(block, 7.0 / 16.0, 0.0, 0.0, 9.0 / 16.0, 1.0, 7.0 / 16.0);
@@ -686,7 +702,7 @@ pub fn mesh_chunk(
                             let side_uv = [7.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0, 1.0];
                             let uv_rects = [
                                 [7.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0, 8.0 / 16.0],  // Top (flame!)
-                                [7.0 / 16.0, 14.0 / 16.0, 9.0 / 16.0, 1.0],        // Bottom (stick)
+                                [7.0 / 16.0, 13.0 / 16.0, 9.0 / 16.0, 15.0 / 16.0], // Bottom (template_torch.json)
                                 side_uv,
                                 side_uv,
                                 side_uv,
@@ -748,12 +764,36 @@ pub fn mesh_chunk(
                                 10.0 / 16.0,
                             );
                             if hanging {
-                                let chain_layer = assets.layer_for(BlockId::Chain, Face::North);
+                                // Vanilla 1.16.1 models/block/template_hanging_lantern.json.
+                                let ns_uv = [[11.0 / 16.0, 5.0 / 16.0], [14.0 / 16.0, 5.0 / 16.0], [14.0 / 16.0, 1.0 / 16.0], [11.0 / 16.0, 1.0 / 16.0]];
+                                let we_uv = [[11.0 / 16.0, 12.0 / 16.0], [14.0 / 16.0, 12.0 / 16.0], [14.0 / 16.0, 6.0 / 16.0], [11.0 / 16.0, 6.0 / 16.0]];
                                 ctx.emit_double_quad(
-                                    [[6.5 / 16.0, dy + 9.0 / 16.0, 0.5], [9.5 / 16.0, dy + 9.0 / 16.0, 0.5], [9.5 / 16.0, 1.0, 0.5], [6.5 / 16.0, 1.0, 0.5]],
-                                    FACE_UVS,
-                                    chain_layer,
+                                    [[6.5 / 16.0, 11.0 / 16.0, 0.5], [9.5 / 16.0, 11.0 / 16.0, 0.5], [9.5 / 16.0, 15.0 / 16.0, 0.5], [6.5 / 16.0, 15.0 / 16.0, 0.5]],
+                                    ns_uv,
+                                    layer,
                                     2,
+                                );
+                                ctx.emit_double_quad(
+                                    [[0.5, 10.0 / 16.0, 6.5 / 16.0], [0.5, 10.0 / 16.0, 9.5 / 16.0], [0.5, 1.0, 9.5 / 16.0], [0.5, 1.0, 6.5 / 16.0]],
+                                    we_uv,
+                                    layer,
+                                    4,
+                                );
+                            } else {
+                                // Vanilla 1.16.1 models/block/template_lantern.json top handle ring.
+                                let ns_uv = [[11.0 / 16.0, 3.0 / 16.0], [14.0 / 16.0, 3.0 / 16.0], [14.0 / 16.0, 1.0 / 16.0], [11.0 / 16.0, 1.0 / 16.0]];
+                                let we_uv = [[11.0 / 16.0, 12.0 / 16.0], [14.0 / 16.0, 12.0 / 16.0], [14.0 / 16.0, 10.0 / 16.0], [11.0 / 16.0, 10.0 / 16.0]];
+                                ctx.emit_double_quad(
+                                    [[6.5 / 16.0, 9.0 / 16.0, 0.5], [9.5 / 16.0, 9.0 / 16.0, 0.5], [9.5 / 16.0, 11.0 / 16.0, 0.5], [6.5 / 16.0, 11.0 / 16.0, 0.5]],
+                                    ns_uv,
+                                    layer,
+                                    2,
+                                );
+                                ctx.emit_double_quad(
+                                    [[0.5, 9.0 / 16.0, 6.5 / 16.0], [0.5, 9.0 / 16.0, 9.5 / 16.0], [0.5, 11.0 / 16.0, 9.5 / 16.0], [0.5, 11.0 / 16.0, 6.5 / 16.0]],
+                                    we_uv,
+                                    layer,
+                                    4,
                                 );
                             }
                         }
@@ -773,14 +813,16 @@ pub fn mesh_chunk(
                             ctx.emit_box(BlockId::IronBlock, 7.0 / 16.0, 7.0 / 16.0, 0.0, 9.0 / 16.0, 11.0 / 16.0, 1.0 / 16.0);
                         }
                         BlockShape::Campfire => {
+                            // Vanilla 1.16.1 models/block/template_campfire.json geometry.
                             let log_layer = assets.layer_for(BlockId::Campfire, Face::South);
                             let fire_layer = assets.layer_for(BlockId::Campfire, Face::Top);
-                            ctx.emit_box_layers([log_layer; 6], 0.0, 0.0, 1.0 / 16.0, 1.0, 4.0 / 16.0, 5.0 / 16.0, true);
-                            ctx.emit_box_layers([log_layer; 6], 0.0, 0.0, 11.0 / 16.0, 1.0, 4.0 / 16.0, 15.0 / 16.0, true);
-                            ctx.emit_box_layers([log_layer; 6], 1.0 / 16.0, 3.0 / 16.0, 0.0, 5.0 / 16.0, 7.0 / 16.0, 1.0, true);
-                            ctx.emit_box_layers([log_layer; 6], 11.0 / 16.0, 3.0 / 16.0, 0.0, 15.0 / 16.0, 7.0 / 16.0, 1.0, true);
-                            ctx.emit_double_quad([[0.15, 0.05, 0.15], [0.85, 0.05, 0.85], [0.85, 0.95, 0.85], [0.15, 0.95, 0.15]], FACE_UVS, fire_layer, 0);
-                            ctx.emit_double_quad([[0.85, 0.05, 0.15], [0.15, 0.05, 0.85], [0.15, 0.95, 0.85], [0.85, 0.95, 0.15]], FACE_UVS, fire_layer, 0);
+                            ctx.emit_box_layers([log_layer; 6], 1.0 / 16.0, 0.0, 0.0, 5.0 / 16.0, 4.0 / 16.0, 1.0, true);
+                            ctx.emit_box_layers([log_layer; 6], 11.0 / 16.0, 0.0, 0.0, 15.0 / 16.0, 4.0 / 16.0, 1.0, true);
+                            ctx.emit_box_layers([log_layer; 6], 0.0, 3.0 / 16.0, 11.0 / 16.0, 1.0, 7.0 / 16.0, 15.0 / 16.0, true);
+                            ctx.emit_box_layers([log_layer; 6], 0.0, 3.0 / 16.0, 1.0 / 16.0, 1.0, 7.0 / 16.0, 5.0 / 16.0, true);
+                            ctx.emit_box_layers([log_layer; 6], 5.0 / 16.0, 0.0, 0.0, 11.0 / 16.0, 1.0 / 16.0, 1.0, true);
+                            ctx.emit_double_quad([[0.8 / 16.0, 1.0 / 16.0, 0.5], [15.2 / 16.0, 1.0 / 16.0, 0.5], [15.2 / 16.0, 17.0 / 16.0, 0.5], [0.8 / 16.0, 17.0 / 16.0, 0.5]], FACE_UVS, fire_layer, 0);
+                            ctx.emit_double_quad([[0.5, 1.0 / 16.0, 0.8 / 16.0], [0.5, 1.0 / 16.0, 15.2 / 16.0], [0.5, 17.0 / 16.0, 15.2 / 16.0], [0.5, 17.0 / 16.0, 0.8 / 16.0]], FACE_UVS, fire_layer, 0);
                         }
                         BlockShape::Door => {
                             ctx.emit_box_layers(
@@ -807,21 +849,21 @@ pub fn mesh_chunk(
                             );
                         }
                         BlockShape::Bell => {
-                            // Bell body + flared rim + wooden mounting crossbar.
-                            ctx.emit_box(block, 5.0 / 16.0, 3.0 / 16.0, 5.0 / 16.0, 11.0 / 16.0, 10.0 / 16.0, 11.0 / 16.0);
+                            // Bell body connected cleanly to crossbar at y=13..15/16 (bell_between_walls.json).
+                            ctx.emit_box(block, 5.0 / 16.0, 3.0 / 16.0, 5.0 / 16.0, 11.0 / 16.0, 13.0 / 16.0, 11.0 / 16.0);
                             ctx.emit_box(block, 4.0 / 16.0, 1.0 / 16.0, 4.0 / 16.0, 12.0 / 16.0, 3.0 / 16.0, 12.0 / 16.0);
-                            ctx.emit_box(BlockId::DarkOakPlanks, 0.0, 12.0 / 16.0, 7.0 / 16.0, 1.0, 15.0 / 16.0, 9.0 / 16.0);
+                            ctx.emit_box(BlockId::DarkOakPlanks, 0.0, 13.0 / 16.0, 7.0 / 16.0, 1.0, 15.0 / 16.0, 9.0 / 16.0);
                         }
                         BlockShape::Air | BlockShape::FullCube | BlockShape::Fluid => {}
                     }
                     continue;
                 }
 
-                // Slight height adjustments for fluid surfaces.
+                // Vanilla 1.16.1 FluidState still height is 8/9 (~0.8889) with a 0.001 top offset.
                 let y_top = match shape {
                     BlockShape::Fluid => {
                         let above = get_block_rel(chunk, neighbors, x as i32, y as i32 + 1, z as i32);
-                        if above == block { 1.0 } else { 0.875 }
+                        if above == block { 1.0 } else { (8.0 / 9.0) - 0.001 }
                     }
                     _ => 1.0,
                 };
@@ -832,8 +874,11 @@ pub fn mesh_chunk(
                     (&mut opaque_verts, &mut opaque_indices)
                 };
 
-                // Slight horizontal inset for Cactus so thorns silhouette authentically.
-                let inset = if block == BlockId::Cactus { 1.0 / 16.0 } else { 0.0 };
+                // Vanilla 1.16.1 models/block/cactus.json: top/bottom span [0,1];
+                // only the perpendicular axis of each side face is inset 1/16.
+                let is_cactus = block == BlockId::Cactus;
+                let is_fluid = shape == BlockShape::Fluid;
+                let self_emits = block.light_emission();
 
                 for f_idx in 0..6usize {
                     let face = FACE_ORDER[f_idx];
@@ -843,18 +888,26 @@ pub fn mesh_chunk(
                     let nz = z as i32 + dz;
 
                     let neighbor = get_block_rel(chunk, neighbors, nx, ny, nz);
-                    if inset == 0.0 && should_cull_face(block, neighbor, is_trans) {
+                    let cull_allowed = !is_cactus || matches!(face, Face::Top | Face::Bottom);
+                    if cull_allowed && should_cull_face(block, neighbor, is_trans) {
                         continue;
                     }
 
-                    let (nsl, nbl) = get_light_rel(light, neighbors, nx, ny, nz);
-                    let fbl = nbl.max(block.light_emission());
+                    let (mut nsl, mut nbl) = get_light_rel(light, neighbors, nx, ny, nz);
+                    if is_fluid {
+                        // FluidRenderer.java:275-283: max light between neighbor and neighbor.up().
+                        let (usl, ubl) = get_light_rel(light, neighbors, nx, ny + 1, nz);
+                        nsl = nsl.max(usl);
+                        nbl = nbl.max(ubl);
+                    }
+                    let fbl = nbl.max(self_emits);
 
                     let layer = assets.layer_for(block, face);
                     let tint = tint_for(face);
 
-                    // Compute smooth 4-corner AO for opaque blocks (skip on translucent/cutout).
-                    let ao_vals = if !is_trans && !is_cutout && inset == 0.0 {
+                    // Vanilla 1.16.1 BlockModelRenderer.java: disable AO for fluids,
+                    // translucent/cutout blocks, and emissive blocks (getLuminance() > 0).
+                    let ao_vals = if !is_trans && !is_cutout && !is_fluid && !is_cactus && self_emits == 0 {
                         compute_face_ao(chunk, neighbors, x as i32, y as i32, z as i32, f_idx)
                     } else {
                         [3, 3, 3, 3]
@@ -864,15 +917,16 @@ pub fn mesh_chunk(
                     let uvs = FACE_UVS;
                     let face_id = face_to_index(face) as u8;
                     let base = verts.len() as u32;
+                    let inset = 1.0 / 16.0;
 
                     for c in 0..4 {
                         let [cx, cy, cz] = corners[c];
-                        let px = if inset > 0.0 {
+                        let px = if is_cactus && matches!(face, Face::East | Face::West) {
                             if cx > 0.5 { 1.0 - inset } else { inset }
                         } else {
                             cx
                         };
-                        let pz = if inset > 0.0 {
+                        let pz = if is_cactus && matches!(face, Face::North | Face::South) {
                             if cz > 0.5 { 1.0 - inset } else { inset }
                         } else {
                             cz
@@ -976,27 +1030,60 @@ fn emit_cross(
     }
 }
 
+/// Vanilla 1.16.1 `models/block/crop.json`: 4 orthogonal planes shifted -1/16 Y
+/// so wheat/carrots/potatoes/beetroots rest directly on 15/16-tall farmland.
+fn emit_crop(ctx: &mut EmitCtx<'_>, layer: u16) {
+    let y0 = -1.0 / 16.0;
+    let y1 = 15.0 / 16.0;
+    let a = 4.0 / 16.0;
+    let b = 12.0 / 16.0;
+    ctx.emit_double_quad([[a, y0, 0.0], [a, y0, 1.0], [a, y1, 1.0], [a, y1, 0.0]], FACE_UVS, layer, 4);
+    ctx.emit_double_quad([[b, y0, 0.0], [b, y0, 1.0], [b, y1, 1.0], [b, y1, 0.0]], FACE_UVS, layer, 4);
+    ctx.emit_double_quad([[0.0, y0, a], [1.0, y0, a], [1.0, y1, a], [0.0, y1, a]], FACE_UVS, layer, 2);
+    ctx.emit_double_quad([[0.0, y0, b], [1.0, y0, b], [1.0, y1, b], [0.0, y1, b]], FACE_UVS, layer, 2);
+}
+
+#[inline]
+fn is_connector_neighbor(nb: BlockId) -> bool {
+    nb.is_opaque()
+        || matches!(nb.shape(), BlockShape::Fence | BlockShape::Wall)
+        || matches!(
+            nb,
+            BlockId::GlassPane
+                | BlockId::WhiteStainedGlassPane
+                | BlockId::OrangeStainedGlassPane
+                | BlockId::YellowStainedGlassPane
+                | BlockId::IronBars
+        )
+}
+
 #[inline]
 fn should_cull_face(self_block: BlockId, neighbor: BlockId, self_trans: bool) -> bool {
     if neighbor == BlockId::Air {
         return false;
     }
-    if self_trans {
-        // Hide interior seams between identical translucent blocks (e.g. water-water, ice-ice).
-        neighbor == self_block || neighbor.is_opaque()
-    } else {
-        neighbor.is_opaque()
+    if neighbor.is_opaque() {
+        return true;
     }
+    // Hide interior faces between identical fluids (Water-Water, Lava-Lava — FluidRenderer.java)
+    // and identical transparent full-cube blocks (Glass, Ice, StainedGlass — TransparentBlock.java).
+    if self_block.is_liquid()
+        || self_trans
+        || matches!(self_block, BlockId::Glass | BlockId::Cactus)
+    {
+        return neighbor == self_block;
+    }
+    false
 }
 
 #[inline]
 pub fn is_translucent_block(b: BlockId) -> bool {
+    // Matches Vanilla 1.16.1 RenderLayers.java: clear Glass/GlassPane are Cutout;
+    // Water, Ice, and StainedGlass/StainedGlassPane are Translucent.
     matches!(
         b,
         BlockId::Water
             | BlockId::Ice
-            | BlockId::Glass
-            | BlockId::GlassPane
             | BlockId::WhiteStainedGlass
             | BlockId::OrangeStainedGlass
             | BlockId::YellowStainedGlass
@@ -1016,12 +1103,18 @@ pub fn is_cutout_block(b: BlockId) -> bool {
             | BlockId::JungleLeaves
             | BlockId::AcaciaLeaves
             | BlockId::DarkOakLeaves
+            | BlockId::Glass
+            | BlockId::GlassPane
             | BlockId::MobSpawner
             | BlockId::IronBars
             | BlockId::Chain
             | BlockId::Ladder
             | BlockId::Vine
+            | BlockId::LilyPad
             | BlockId::Campfire
+            | BlockId::Repeater
+            | BlockId::Comparator
+            | BlockId::Tripwire
     ) || matches!(
         b.shape(),
         BlockShape::CrossPlant
@@ -1219,3 +1312,154 @@ const FACE_CORNERS: [[[f32; 3]; 4]; 6] = [
 ];
 
 const FACE_UVS: [[f32; 2]; 4] = [[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::light::ChunkLight;
+
+    #[test]
+    fn chunk_vertex_size_is_24_bytes() {
+        assert_eq!(std::mem::size_of::<ChunkVertex>(), 24);
+    }
+
+    #[test]
+    fn fluid_and_transparent_culling_matches_1161() {
+        // Adjacent identical fluids (Water-Water, Lava-Lava) cull interior faces.
+        assert!(should_cull_face(BlockId::Water, BlockId::Water, true));
+        assert!(should_cull_face(BlockId::Lava, BlockId::Lava, false));
+        assert!(!should_cull_face(BlockId::Water, BlockId::Lava, true));
+        assert!(!should_cull_face(BlockId::Lava, BlockId::Water, false));
+
+        // Partial blocks never cull opaque neighbor faces.
+        for partial in [
+            BlockId::CobblestoneSlab,
+            BlockId::OakStairs,
+            BlockId::OakFence,
+            BlockId::CobblestoneWall,
+            BlockId::GrassPath,
+            BlockId::Farmland,
+            BlockId::Snow,
+            BlockId::WhiteCarpet,
+            BlockId::RedBed,
+            BlockId::Chest,
+            BlockId::Bell,
+            BlockId::Lava,
+            BlockId::Water,
+        ] {
+            assert!(
+                !should_cull_face(BlockId::Stone, partial, false),
+                "Stone face must not be culled behind {partial:?}"
+            );
+        }
+
+        // Clear Glass culls Glass-Glass and belongs to cutout pass; stained glass & Ice are translucent.
+        assert!(should_cull_face(BlockId::Glass, BlockId::Glass, false));
+        assert!(is_cutout_block(BlockId::Glass));
+        assert!(!is_translucent_block(BlockId::Glass));
+        assert!(is_cutout_block(BlockId::GlassPane));
+        assert!(!is_translucent_block(BlockId::GlassPane));
+        assert!(is_cutout_block(BlockId::LilyPad));
+        assert!(is_translucent_block(BlockId::Water));
+        assert!(is_translucent_block(BlockId::Ice));
+        assert!(is_translucent_block(BlockId::WhiteStainedGlass));
+        assert!(is_translucent_block(BlockId::WhiteStainedGlassPane));
+
+        // Stacked cactus culls shared Top/Bottom faces.
+        assert!(should_cull_face(BlockId::Cactus, BlockId::Cactus, false));
+
+        // Leaves keep interior faces (Fancy cutout behavior).
+        assert!(!should_cull_face(BlockId::OakLeaves, BlockId::OakLeaves, false));
+        assert!(is_cutout_block(BlockId::OakLeaves));
+
+        // Panes/fences/walls do not connect to ladders, vines, or chains.
+        assert!(!is_connector_neighbor(BlockId::Ladder));
+        assert!(!is_connector_neighbor(BlockId::Vine));
+        assert!(!is_connector_neighbor(BlockId::Chain));
+        assert!(is_connector_neighbor(BlockId::IronBars));
+        assert!(is_connector_neighbor(BlockId::GlassPane));
+        assert!(is_connector_neighbor(BlockId::Stone));
+    }
+
+    #[test]
+    fn lava_column_culls_interior_faces_and_uses_8_ninths_height() {
+        let mut chunk = Chunk::empty(0, 0);
+        chunk.set_block(4, 10, 4, BlockId::Lava);
+        chunk.set_block(4, 11, 4, BlockId::Lava);
+        let light = ChunkLight::new();
+        let assets = AssetPack::fallback_only();
+        let mesh = mesh_chunk(&chunk, &light, &NeighborChunks::none(), &assets);
+
+        // 2 stacked lava blocks share 1 interior top/bottom seam -> 10 faces (40 verts), not 12 (48 verts).
+        assert_eq!(mesh.opaque_verts.len(), 40);
+        assert_eq!(mesh.opaque_indices.len(), 60);
+
+        let max_y = mesh
+            .opaque_verts
+            .iter()
+            .map(|v| v.pos[1])
+            .fold(f32::NEG_INFINITY, f32::max);
+        let expected = 11.0 + (8.0 / 9.0) - 0.001;
+        assert!((max_y - expected).abs() < 1e-4, "expected top {expected}, got {max_y}");
+
+        // Lava is self-lit and must not get AO darkening (all AO = 3).
+        for v in &mesh.opaque_verts {
+            let ao = (v.light_ao_face >> 11) & 3;
+            assert_eq!(ao, 3);
+        }
+    }
+
+    #[test]
+    fn crop_rests_on_farmland_and_chain_is_narrow() {
+        let mut chunk = Chunk::empty(0, 0);
+        chunk.set_block(2, 10, 2, BlockId::Wheat);
+        chunk.set_block(5, 10, 5, BlockId::Chain);
+        let light = ChunkLight::new();
+        let assets = AssetPack::fallback_only();
+        let mesh = mesh_chunk(&chunk, &light, &NeighborChunks::none(), &assets);
+
+        // Wheat = 4 double-sided quads (16 verts), Chain = 2 double-sided quads (8 verts).
+        assert_eq!(mesh.opaque_verts.len(), 24);
+        let min_wheat_y = mesh
+            .opaque_verts
+            .iter()
+            .filter(|v| v.pos[0] < 3.5)
+            .map(|v| v.pos[1])
+            .fold(f32::INFINITY, f32::min);
+        assert!((min_wheat_y - (10.0 - 1.0 / 16.0)).abs() < 1e-4);
+
+        let chain_xs: Vec<f32> = mesh
+            .opaque_verts
+            .iter()
+            .filter(|v| v.pos[0] > 4.5)
+            .map(|v| v.pos[0])
+            .collect();
+        let min_x = chain_xs.iter().copied().fold(f32::INFINITY, f32::min);
+        let max_x = chain_xs.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        assert!((min_x - (5.0 + 6.5 / 16.0)).abs() < 1e-4);
+        assert!((max_x - (5.0 + 9.5 / 16.0)).abs() < 1e-4);
+    }
+
+    #[test]
+    fn emissive_blocks_disable_ao() {
+        let mut chunk = Chunk::empty(0, 0);
+        chunk.set_block(4, 10, 4, BlockId::Glowstone);
+        // Place opaque block adjacent to upper corner that would normally darken AO.
+        chunk.set_block(5, 11, 4, BlockId::Stone);
+        chunk.set_block(4, 11, 5, BlockId::Stone);
+        let light = ChunkLight::new();
+        let assets = AssetPack::fallback_only();
+        let mesh = mesh_chunk(&chunk, &light, &NeighborChunks::none(), &assets);
+
+        for v in &mesh.opaque_verts {
+            // Glowstone vertices live inside [4..5, 10..11, 4..5]
+            if v.pos[0] <= 5.0 && v.pos[1] <= 11.0 && v.pos[2] <= 5.0 {
+                // Only check faces belonging to Glowstone itself (all emitted vertices have block_light=15).
+                let bl = (v.light_ao_face >> 4) & 0xF;
+                if bl == 15 {
+                    assert_eq!((v.light_ao_face >> 11) & 3, 3);
+                }
+            }
+        }
+    }
+}

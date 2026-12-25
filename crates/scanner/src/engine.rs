@@ -10,7 +10,7 @@ use crossbeam_channel::{bounded, Receiver, Sender, TryRecvError, TrySendError};
 use mc116::{evaluate_seed, ScanConfig, SeedReport};
 use rayon::prelude::*;
 use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, RwLock};
+use std::sync::{Arc, Condvar, Mutex, RwLock};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -67,8 +67,10 @@ struct SharedState {
     evicted_rows: AtomicU64,
     config: RwLock<EngineConfig>,
     started_at: Mutex<Option<Instant>>,
-    accumulated_secs: Mutex<f64>,
+    total_paused_secs: Mutex<f64>,
     pause_started_at: Mutex<Option<Instant>>,
+    wake_mu: Mutex<()>,
+    wake_cv: Condvar,
     active_threads: AtomicU64,
 }
 
@@ -127,8 +129,10 @@ impl ScannerEngine {
             evicted_rows: AtomicU64::new(0),
             config: RwLock::new(cfg),
             started_at: Mutex::new(None),
-            accumulated_secs: Mutex::new(0.0),
+            total_paused_secs: Mutex::new(0.0),
             pause_started_at: Mutex::new(None),
+            wake_mu: Mutex::new(()),
+            wake_cv: Condvar::new(),
             active_threads: AtomicU64::new(threads as u64),
         });
         Self {
@@ -146,15 +150,23 @@ impl ScannerEngine {
             self.resume();
             return;
         }
+        self.start_internal(false);
+    }
+
+    fn start_internal(&mut self, start_paused: bool) {
         self.shared.stop.store(false, Ordering::SeqCst);
-        self.shared.paused.store(false, Ordering::SeqCst);
+        self.shared.paused.store(start_paused, Ordering::SeqCst);
         if let Ok(mut started) = self.shared.started_at.lock() {
             if started.is_none() {
                 *started = Some(Instant::now());
             }
         }
         if let Ok(mut ps) = self.shared.pause_started_at.lock() {
-            *ps = None;
+            *ps = if start_paused {
+                Some(Instant::now())
+            } else {
+                None
+            };
         }
 
         let shared = Arc::clone(&self.shared);
@@ -192,13 +204,25 @@ impl ScannerEngine {
 
                 while !shared.stop.load(Ordering::Relaxed) {
                     if shared.paused.load(Ordering::Relaxed) {
-                        thread::sleep(Duration::from_millis(15));
+                        if let Ok(guard) = shared.wake_mu.lock() {
+                            if shared.paused.load(Ordering::Relaxed)
+                                && !shared.stop.load(Ordering::Relaxed)
+                            {
+                                let _ = shared.wake_cv.wait_timeout(guard, Duration::from_millis(50));
+                            }
+                        }
                         continue;
                     }
 
                     // Backpressure: if the UI hasn't drained the channel yet, yield briefly.
                     if tx.is_full() {
-                        thread::sleep(Duration::from_millis(5));
+                        if let Ok(guard) = shared.wake_mu.lock() {
+                            if !shared.stop.load(Ordering::Relaxed)
+                                && !shared.paused.load(Ordering::Relaxed)
+                            {
+                                let _ = shared.wake_cv.wait_timeout(guard, Duration::from_millis(5));
+                            }
+                        }
                         continue;
                     }
 
@@ -240,14 +264,15 @@ impl ScannerEngine {
                                 return;
                             }
                             let report = evaluate_seed(seed, scan_cfg);
-                            shared.seeds_scanned.fetch_add(1, Ordering::Relaxed);
                             let feature_bits = row_bits(&report);
                             let positive_count = count_positive_hits(feature_bits);
                             let matched = (feature_bits & req_mask) == req_mask
                                 && (feature_bits & exc_mask) == 0
                                 && (min_pos == 0 || positive_count as u32 >= min_pos);
+                            // Increment scanned before matched so Acquire/Release readers never see matched > scanned.
+                            shared.seeds_scanned.fetch_add(1, Ordering::Release);
                             if matched {
-                                shared.seeds_matched.fetch_add(1, Ordering::Relaxed);
+                                shared.seeds_matched.fetch_add(1, Ordering::Release);
                             }
                             if matched || emit_unmatched {
                                 let seq = shared.next_seq.fetch_add(1, Ordering::Relaxed);
@@ -287,17 +312,15 @@ impl ScannerEngine {
     /// Resume scanning after a pause.
     pub fn resume(&self) {
         if self.shared.paused.swap(false, Ordering::SeqCst) {
-            if let (Ok(mut ps), Ok(mut acc)) = (
+            if let (Ok(mut ps), Ok(mut paused_total)) = (
                 self.shared.pause_started_at.lock(),
-                self.shared.accumulated_secs.lock(),
+                self.shared.total_paused_secs.lock(),
             ) {
                 if let Some(p_start) = ps.take() {
-                    *acc -= p_start.elapsed().as_secs_f64();
-                    if *acc < 0.0 {
-                        *acc = 0.0;
-                    }
+                    *paused_total += p_start.elapsed().as_secs_f64();
                 }
             }
+            self.shared.wake_cv.notify_all();
         }
     }
 
@@ -315,6 +338,7 @@ impl ScannerEngine {
     /// Stop background coordinator thread cleanly.
     pub fn stop(&mut self) {
         self.shared.stop.store(true, Ordering::SeqCst);
+        self.shared.wake_cv.notify_all();
         if let Some(handle) = self.coordinator.take() {
             let _ = handle.join();
         }
@@ -342,8 +366,8 @@ impl ScannerEngine {
         if let Ok(mut started) = self.shared.started_at.lock() {
             *started = None;
         }
-        if let Ok(mut acc) = self.shared.accumulated_secs.lock() {
-            *acc = 0.0;
+        if let Ok(mut paused_total) = self.shared.total_paused_secs.lock() {
+            *paused_total = 0.0;
         }
         if let Ok(mut ps) = self.shared.pause_started_at.lock() {
             *ps = None;
@@ -353,10 +377,7 @@ impl ScannerEngine {
         while self.rx.try_recv().is_ok() {}
 
         if was_running {
-            self.start();
-            if was_paused {
-                self.pause();
-            }
+            self.start_internal(was_paused);
         }
     }
 
@@ -379,10 +400,7 @@ impl ScannerEngine {
         if threads_changed && self.coordinator.is_some() {
             let was_paused = self.is_paused();
             self.stop();
-            self.start();
-            if was_paused {
-                self.pause();
-            }
+            self.start_internal(was_paused);
         }
     }
 
@@ -446,8 +464,14 @@ impl ScannerEngine {
 
     /// Snapshot live telemetry for display.
     pub fn telemetry(&self) -> ScanTelemetry {
-        let seeds_scanned = self.shared.seeds_scanned.load(Ordering::Relaxed);
-        let seeds_matched = self.shared.seeds_matched.load(Ordering::Relaxed);
+        // Load matched BEFORE scanned with Acquire ordering to match worker Release ordering
+        // so callers never observe seeds_matched > seeds_scanned.
+        let seeds_matched = self.shared.seeds_matched.load(Ordering::Acquire);
+        let seeds_scanned = self
+            .shared
+            .seeds_scanned
+            .load(Ordering::Acquire)
+            .max(seeds_matched);
         let is_running = self.is_running();
         let is_paused = self.is_paused();
         let ram_cap_mb = self
@@ -464,9 +488,9 @@ impl ScannerEngine {
         if let Ok(started) = self.shared.started_at.lock() {
             if let Some(t0) = *started {
                 let raw = t0.elapsed().as_secs_f64();
-                let acc = self
+                let paused_total = self
                     .shared
-                    .accumulated_secs
+                    .total_paused_secs
                     .lock()
                     .map(|g| *g)
                     .unwrap_or(0.0);
@@ -477,7 +501,7 @@ impl ScannerEngine {
                     .ok()
                     .and_then(|g| g.map(|p| p.elapsed().as_secs_f64()))
                     .unwrap_or(0.0);
-                elapsed_secs = (raw + acc - current_pause).max(0.0);
+                elapsed_secs = (raw - paused_total - current_pause).max(0.0);
             }
         }
 
@@ -535,14 +559,15 @@ where
     let cap_bytes = ram_cap_mb.saturating_mul(1_048_576) as usize;
     let est_bytes = rows.len().saturating_mul(approx_bytes_per_row.max(1));
     let over_row_limit = rows.len() > max_rows;
+    let over_est_cap = ram_cap_mb > 0 && est_bytes > cap_bytes;
     let over_mem_limit =
-        est_bytes > cap_bytes || (ram_cap_mb > 0 && current_process_ram_mb > ram_cap_mb as f64);
+        over_est_cap || (ram_cap_mb > 0 && current_process_ram_mb > ram_cap_mb as f64);
 
     if !over_row_limit && !over_mem_limit {
         return 0;
     }
 
-    let target_rows = if over_mem_limit && est_bytes > cap_bytes {
+    let target_rows = if over_est_cap {
         (cap_bytes / approx_bytes_per_row.max(1)).min(max_rows)
     } else if over_mem_limit {
         // Process RAM exceeded cap: shed ~20% of unprotected rows (keep protected rows!).
@@ -638,4 +663,42 @@ pub fn measure_process_ram_mb() -> Option<f64> {
         }
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn enforce_ram_cap_zero_disables_memory_eviction() {
+        let mut rows = vec![1, 2, 3, 4];
+        let evicted = enforce_ram_cap(&mut rows, 0, 10, 1_000_000, 9999.0, |_| false);
+        assert_eq!(evicted, 0);
+        assert_eq!(rows.len(), 4);
+    }
+
+    #[test]
+    fn pause_resume_subtracts_paused_duration_accurately() {
+        let mut settings = AppSettings::default();
+        settings.threads = 1;
+        let mut engine = ScannerEngine::new(settings, SeedFilter::default());
+        engine.start();
+        thread::sleep(Duration::from_millis(60));
+        engine.pause();
+        let at_pause = engine.telemetry().elapsed_secs;
+        thread::sleep(Duration::from_millis(120));
+        let while_paused = engine.telemetry().elapsed_secs;
+        assert!(
+            (while_paused - at_pause).abs() < 0.05,
+            "elapsed should freeze while paused: at_pause={at_pause}, while_paused={while_paused}"
+        );
+        engine.resume();
+        let after_resume = engine.telemetry().elapsed_secs;
+        assert!(
+            after_resume < at_pause + 0.08,
+            "paused duration must not jump into elapsed after resume: at_pause={at_pause}, after_resume={after_resume}"
+        );
+        assert!(engine.telemetry().seeds_matched <= engine.telemetry().seeds_scanned);
+        engine.stop();
+    }
 }

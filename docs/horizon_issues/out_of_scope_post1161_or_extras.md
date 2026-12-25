@@ -1,6 +1,6 @@
 # Horizon Issues — `out_of_scope_post1161_or_extras` (1,601 issues)
 
-Done: **0** / In-scope: **0** · Back to [`INDEX.md`](INDEX.md)
+Done: **1** / In-scope: **0** · Back to [`INDEX.md`](INDEX.md)
 
 - [ ] `#41` (2026-10-13): Issue: Horizon asking for a MacOS library on Linux
 - [ ] `#64` (2026-10-22): [gameplay systems] Investigate axolotl idle-swim and playing-dead replay parity (low priority)
@@ -1594,7 +1594,7 @@ Request: Please add a Tap mode per button, or independent state per button.
 - [ ] `#25823` (2026-12-21): mod API: compute a crafting recipe's result from the grid (assemble), and special crafting recipe types
 - [ ] `#25824` (2026-12-21): Wasm transport fingerprint depends on the spelling of a JSON wire attribute
 - [ ] `#25828` (2026-12-21): Wasm block capability registration stops the mod with Decode(Eof)
-- [ ] `#25831` (2026-12-22): bug(memory): far terrain and generation caches grow until the allocator fails on a phone
+- [x] `#25831` (2026-12-22): bug(memory): far terrain and generation caches grow until the allocator fails on a phone — *v1.10: `server.rs` + `engine.rs` `evict_far_chunks` (Chebyshev `<= rd+2`, `ThreadedAnvilChunkStorage.java:712-727`) + `shrink_to_fit`*
 - [ ] `#25868` (2026-12-21): refactor(lang): list each bundled locale once
 - [ ] `#25882` (2026-12-21): Region split crashes the server if Linux refuses a helper thread
 - [ ] `#25896` (2026-12-21): refactor(mod-api): share owner type spelling between generator passes

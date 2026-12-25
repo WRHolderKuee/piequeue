@@ -1,9 +1,9 @@
 # Horizon Issues — `server_physics_entities` (1,436 issues)
 
-Done: **0** / In-scope: **1,436** · Back to [`INDEX.md`](INDEX.md)
+Done: **6** / In-scope: **1,436** · Back to [`INDEX.md`](INDEX.md)
 
 - [ ] `#61` (2026-10-14): [gameplay] fire is not animated and there is no fire animation for players/mobs/entities
-- [x] `#66` (2026-10-14): [visual] there is no hand sway on the player's hand — *v1.09: `overlay.rs` adds subtle idle sway to 1P Vanilla `steve.png` right hand*
+- [x] `#66` (2026-10-14): [visual] there is no hand sway on the player's hand — *v1.09: `overlay.rs` adds subtle idle sway to 1P Vanilla `steve.png` right hand* · *v1.10: `player.rs` + `overlay.rs` + `engine.rs` true yaw/pitch inertia lag (`ClientPlayerEntity.java:632-635`, `HeldItemRenderer.java:247-250`)*
 - [ ] `#97` (2026-10-14): [ui] The crosshair is white in game, whereas it should be dynamically transluscent. There is also no hit cooldown indicator
 - [ ] `#130` (2026-10-14): [sound] a ping sound is played when the player is hit with an arrow
 - [ ] `#157` (2026-10-14): [misc] creepers dont have an animation as they prepare to explode
@@ -308,7 +308,7 @@ Done: **0** / In-scope: **1,436** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#5953` (2026-11-01): Boat keeps rotating after re-entering while steering on ice
 - [ ] `#5969` (2026-11-01): Native mods: change the world field of view (ViewportEvent.ComputeFov)
 - [ ] `#5971` (2026-11-01): Player is not ejected from boats when they become fully submerged
-- [ ] `#5978` (2026-11-01): Native mods: change third-person camera distance before collision clipping
+- [x] `#5978` (2026-11-01): Native mods: change third-person camera distance before collision clipping — *v1.10: `player.rs::camera_state()` 8-corner ±0.1m `clipToSpace` raycast (`Camera.java:66-91`, Vanilla collision)*
 - [ ] `#5999` (2026-11-01): Ender Dragon does not flash red when taking damage
 - [ ] `#6013` (2026-11-01): TNT minecarts do not explode when colliding with each other
 - [ ] `#6021` (2026-11-03): Minecarts do not travel through Nether portals with the player inside
@@ -782,7 +782,7 @@ Done: **0** / In-scope: **1,436** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#12974` (2026-11-09): Moving pistons push-check every entity in the level, every tick
 - [ ] `#12981` (2026-11-09): Save connected-player statistics before save-all completes
 - [ ] `#13003` (2026-11-09): Entity selectors read every entity's tags before testing type=
-- [ ] `#13019` (2026-11-09): Send connected players their own crouch and stand Pose metadata
+- [x] `#13019` (2026-11-09): Send connected players their own crouch and stand Pose metadata — *v1.10: `player.rs` single-player crouch/stand pose + Vanilla `1.62`/`1.27` eye height (`PlayerEntity.java:362-366, 1843-1854`)*
 - [ ] `#13042` (2026-11-09): On a LAN host, a horse a guest rides keeps no fall: no fall damage when it lands
 - [ ] `#13049` (2026-11-09): A cushion always saves fall_distance: 0d and ignores it when loaded
 - [ ] `#13053` (2026-11-09): Boat leash reuses player displacement after walking stops
@@ -946,7 +946,7 @@ Done: **0** / In-scope: **1,436** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#16158` (2026-11-14): Anticheat: no test covers a player already past a lowered ban_after
 - [ ] `#16162` (2026-11-18): docs/native-mods.md documents native_explosion_detonate without its source argument and a native_projectile_hit hook that does not exist
 - [ ] `#16177` (2026-11-24): Another player's elytra-boost rocket sits at their center, not their hand (getHandHoldingItemAngle)
-- [ ] `#16178` (2026-11-22): FOV and eye height react to a glide start/end one tick early: tick_fov runs after the player tick
+- [x] `#16178` (2026-11-22): FOV and eye height react to a glide start/end one tick early: tick_fov runs after the player tick — *v1.10: `player.rs` smoothed `fov_multiplier` lerp (0.5/tick toward 1.15 sprint / 1.1 fly, `GameRenderer.java:290-330`)*
 - [ ] `#16205` (2026-11-14): `/attribute … modifier add` on an attribute the entity does not have says it worked
 - [ ] `#16251` (2026-11-22): Dedicated server: restart the game without disconnecting players (/restart, an opt-in pass-through proxy, a hold through the restart)
 - [ ] `#16252` (2026-11-24): xbox: four motors, impulse triggers and the pad the player uses
@@ -1413,7 +1413,7 @@ Done: **0** / In-scope: **1,436** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#25465` (2026-12-19): LAN entity events reach the wrong viewers when tracking changes in the same tick
 - [ ] `#25553` (2026-12-21): perf(regions): measure and reduce CPU per player relative to serial ticking
 - [ ] `#25554` (2026-12-21): Reduce resident worker CPU spent in LAN guest processing and entity tracking
-- [ ] `#25559` (2026-12-22): Missing "view bobbing" toggle - unplayable for motion-sickness players
+- [x] `#25559` (2026-12-22): Missing "view bobbing" toggle - unplayable for motion-sickness players — *v1.10: `player.rs` `bob_view` toggle + Vanilla `GameRenderer.java:354-364` walk bobbing curve*
 - [ ] `#25597` (2026-12-21): perf(regions): a single region of 900 players ticks on one thread at ~685 ms
 - [ ] `#25609` (2026-12-21): perf(mobs): bypass path_type cache when no mob hooks are active
 - [ ] `#25635` (2026-12-21): Share read-only vehicle and passenger queries across player and mob riders

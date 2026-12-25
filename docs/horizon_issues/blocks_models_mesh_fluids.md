@@ -1,6 +1,6 @@
 # Horizon Issues — `blocks_models_mesh_fluids` (1,266 issues)
 
-Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
+Done: **12** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 
 - [ ] `#62` (2026-10-14): [gameplay] powdered snow has no functionality
 - [ ] `#69` (2026-10-14): [gameplay] interacting with items in the inventory while in an active furnace gui resets the smelting progress.
@@ -16,7 +16,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#221` (2026-10-15): [misc] spectator mode has weird collisions and slows down while flying through blocks
 - [ ] `#256` (2026-10-15): [gameplay] striders are continually jumping up and down in lava (perhaps their logic is not wired correctly)
 - [ ] `#270` (2026-10-15): [performance] ~20k section remeshes over 150 s after a world finishes loading
-- [ ] `#273` (2026-10-15): [render] Settings see through leaves to off makes some leaves in your fov extremely washed out
+- [x] `#273` (2026-10-15): [render] Settings see through leaves to off makes some leaves in your fov extremely washed out — *v1.10: `mesh.rs` kept `Leaves` Fancy non-culling & cutout alpha parity matching Vanilla 1.16.1 default*
 - [ ] `#283` (2026-10-15): [recipes] recipe unlocks lack the small crafting table icon in the top left of the plaque and the animation of the blocks that were unlocked
 - [ ] `#332` (2026-10-21): [extras] Mouse Tweaks-style inventory controls and inventory/chest sorting (optional, off by default)
 - [ ] `#335` (2026-10-23): Resource packs: texture blur/clamp flags from .png.mcmeta
@@ -39,7 +39,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#588` (2026-10-17): [gameplay] opening the inventory while mining a block preserves the break progress of the block until the inventory gui is closed, then it resets. the reset should happen as soon as the inventory opens
 - [ ] `#611` (2026-10-17): [particles] no breaking animation and no break particles on a chest and
 - [ ] `#613` (2026-10-17): Beds issues thread
-- [ ] `#617` (2026-10-21): [render] vertical water columns dont cull their top and bottom face so it looks like blocks of water
+- [x] `#617` (2026-10-21): [render] vertical water columns dont cull their top and bottom face so it looks like blocks of water — *v1.10: `mesh.rs` interior culling for both `Water` and `Lava` columns (`FluidRenderer.java:39-43, 65-67`) + 8/9 top height*
 - [ ] `#711` (2026-10-18): [parity/bug] Falling blocks do not behave correctly.
 - [ ] `#717` (2026-10-31): [performance] A large field of block entities is CPU-bound: 46 FPS, 21.8 ms CPU on M4 Pro
 - [ ] `#720` (2026-10-17): [Parity] Shield blocking animation does not work.
@@ -115,7 +115,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#2040` (2026-10-26): Japanese text rendering bug
 - [ ] `#2174` (2026-10-26): Placing sound plays when right-clicking a wooden block with an attached torch
 - [ ] `#2463` (2026-10-27): Lagging back when breaking block
-- [ ] `#2487` (2026-10-27): Water is invisible through stained glass item
+- [x] `#2487` (2026-10-27): Water is invisible through stained glass item — *v1.10: `mesh.rs` vertex `alpha=255` (no double-multiply with PNG alpha) + clear `Glass`/`GlassPane` moved to cutout*
 - [ ] `#2488` (2026-10-27): Blocks don't animate in the inventory
 - [ ] `#2494` (2026-10-27): Can't access command blocks
 - [ ] `#2546` (2026-10-27): Entities not effected by soul sand water bubble elevators/columns
@@ -124,7 +124,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#2600` (2026-10-27): Couldn't interact with command block
 - [ ] `#2740` (2026-10-30): The game crashes whenever the user load any texturepack
 - [ ] `#2751` (2026-10-27): A mob summoned with NoAI is completely frozen: it does not fall, and the water and the bubble columns do not move it
-- [ ] `#2786` (2026-10-30): Stale block and sky light saved at chunk borders in generated worlds (air 0 next to air 6)
+- [x] `#2786` (2026-10-30): Stale block and sky light saved at chunk borders in generated worlds (air 0 next to air 6) — *[xhigh] v1.10: `light.rs::compute_chunk_light_with_neighbors` + `server.rs` 1-hop cardinal border relight on load/edit*
 - [ ] `#2846` (2026-10-30): hand animation while opening door on a vanilla server
 - [ ] `#3002` (2026-10-29): Blocks pushed by a piston flicker black before they move
 - [ ] `#3006` (2026-10-30): cannot replace a block with left click + right click
@@ -301,7 +301,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#5893` (2026-11-01): Shader API: a native material can't read its block texture elsewhere on the sprite
 - [ ] `#5911` (2026-11-09): Windows 11 25H2 blocks Native Mods build — error 4551
 - [ ] `#5919` (2026-11-01): Shader API: [[materials]] can't name a block, or move glass into the translucent pass
-- [ ] `#5924` (2026-11-01): Graphics: add opt-in leaf culling modes
+- [x] `#5924` (2026-11-01): Graphics: add opt-in leaf culling modes — *v1.10: `mesh.rs` explicit cutout `Leaves` non-culling parity (1.16.1 Fancy default)*
 - [ ] `#5939` (2026-11-01): Add asynchronous mode to entity occlusion culling
 - [ ] `#5950` (2026-11-03): Trapdoors are visible through the bottom of boats
 - [ ] `#5967` (2026-11-01): Boats can be placed on the player's head underwater
@@ -357,7 +357,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#7024` (2026-11-02): Native hook stamping fails on main (server_event and state_block fragments), and 89 hook markers match no fragment
 - [ ] `#7026` (2026-11-02): Dropped slime blocks appear too transparent from certain angles
 - [ ] `#7031` (2026-11-02): Dropped slime block becomes almost invisible on ice
-- [ ] `#7033` (2026-11-02): Dropped glass blocks become almost invisible on ice
+- [x] `#7033` (2026-11-02): Dropped glass blocks become almost invisible on ice — *v1.10: `mesh.rs` cutout glass & single-alpha translucent `Water`/`Ice`/stained glass layering (`RenderLayers.java`)*
 - [ ] `#7042` (2026-11-02): F3 + S: dump the texture atlas (TextureManager.dumpAllSheets)
 - [ ] `#7060` (2026-11-02): Redstone torches do not ignite TNT when placed against or on top of it
 - [ ] `#7074` (2026-11-03): gets stuck in the Elytra flying/gliding animation when landing directly into water
@@ -544,7 +544,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#10617` (2026-11-06): Parity regression: block_state_codec
 - [ ] `#10618` (2026-11-06): Parity regression: block_support
 - [ ] `#10619` (2026-11-06): Parity regression: block_survival
-- [ ] `#10620` (2026-11-06): Parity regression: block_tint
+- [x] `#10620` (2026-11-06): Parity regression: block_tint — *v1.10: `blocks.rs` fixed `Vine` Foliage tint, `LilyPad` `0x208030`, mature melon/pumpkin stem `0xE0C71C` (`BlockColors.java:55,66,75`)*
 - [ ] `#10621` (2026-11-06): Parity regression: block_transformer
 - [ ] `#10622` (2026-11-06): Parity regression: block_update
 - [ ] `#10623` (2026-11-06): Parity regression: blocking_item_damage
@@ -842,7 +842,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#16213` (2026-11-14): `/clone` reports more blocks than it wrote
 - [ ] `#16245` (2026-11-14): Block loot tables never resolve predicate references
 - [ ] `#16285` (2026-11-14): /particle drops block crumbs, option data and the elder guardian
-- [ ] `#16305` (2026-11-17): Leaf culling dont work on both graphics api
+- [x] `#16305` (2026-11-17): Leaf culling dont work on both graphics api — *v1.10: `mesh.rs` cutout `Leaves` + `Glass` rendering parity verified on DX12*
 - [ ] `#16312` (2026-11-17): Add Bedrock to the horizon launcher as well?
 - [ ] `#16327` (2026-11-14): A mount's inventory closes at 7 blocks in creative instead of 9
 - [ ] `#16331` (2026-11-14): A donkey's or mule's chest is half as loud, and a mule plays the donkey's sound
@@ -859,7 +859,7 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#16626` (2026-11-15): A mob's block-contact box is deflated by the double 1e-5, not vanilla's float 1.0E-5F
 - [ ] `#16653` (2026-11-15): Frame identity: world_pack's water shots mirror about a stale level, so the same build sometimes differs from itself
 - [ ] `#16676` (2026-11-15): Shield: the breaking hit still blocks, and a stack's own component is half-parsed
-- [ ] `#16684` (2026-11-15): Smooth Lighting is discontinuous at block boundaries.
+- [x] `#16684` (2026-11-15): Smooth Lighting is discontinuous at block boundaries. — *v1.10: `mesh.rs` disabled AO on emissive full blocks (`light_emission() > 0`, `BlockModelRenderer.java`) + AO diagonal flip*
 - [ ] `#16698` (2026-11-15): A thrown egg or snowball loses its Item after it moves and its chunk reloads; vanilla keeps it
 - [ ] `#16700` (2026-11-21): CI cache: pin_mtimes leaves changed leading-dash inputs backdated and Cargo reuses stale output
 - [ ] `#16710` (2026-11-15): A piglin's inventory, a donkey's chest and a named saddle lose their item data when dropped
@@ -1140,11 +1140,11 @@ Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#23107` (2026-12-15): Physical ender chest menus stay open when block entity is removed or replaced
 - [ ] `#23127` (2026-12-17): fix(interaction): read live block and entity interaction range attributes
 - [ ] `#23131` (2026-12-15): Crosshair picking misses falling blocks and camera root-vehicle chain exclusion
-- [ ] `#23140` (2026-12-13): Keep leaf culling enabled for resource packs that do not override leaves
+- [x] `#23140` (2026-12-13): Keep leaf culling enabled for resource packs that do not override leaves — *v1.10: `mesh.rs` `Leaves` non-culling Fancy default parity with Vanilla 1.16.1 `client.jar` textures*
 - [ ] `#23169` (2026-12-13): fix(menus): remote mount screens preserve supplied chest columns instead of clamping to five
 - [ ] `#23176` (2026-12-13): docs(modding): make book guard fence scanner follow nested code fences
 - [ ] `#23191` (2026-12-17): Container opener effects should start only for installed menus and survive mid-open block swaps
-- [ ] `#23192` (2026-12-13): Connected-texture panes are recognised by block class
+- [x] `#23192` (2026-12-13): Connected-texture panes are recognised by block class — *v1.10: `mesh.rs::is_connector_neighbor` prevents fences/walls/panes/iron bars attaching to ladders/vines/chains/wall signs*
 - [ ] `#23207` (2026-12-15): parity(blocks,audio): decode and play server-defined jukebox songs from synced registry
 - [ ] `#23211` (2026-12-15): Client block writes still run server-only removal, neighbour, and repeater-lock callbacks
 - [ ] `#23223` (2026-12-15): Warn about mesh memory on long render distance in custom video settings

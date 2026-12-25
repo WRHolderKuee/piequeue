@@ -4,8 +4,10 @@
 use crate::settings::{MainFillOrder, WallSettings};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
-use std::fs;
+use std::fs::{self, File};
+use std::io::Write;
 use std::path::Path;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// Lifecycle state of a single SeedQueue slot.
@@ -304,10 +306,15 @@ impl SeedQueueState {
         self.columns = columns;
         self.main = vec![None; new_len];
         self.blocked_main_positions.clear();
-        for (i, slot) in kept.drain(..).enumerate() {
+        for (i, mut slot) in kept.drain(..).enumerate() {
             if i < new_len {
                 self.main[i] = Some(slot);
+            } else if slot.locked {
+                slot.state = SlotState::Locked;
+                self.locked.push(slot);
             } else {
+                slot.state = SlotState::Preparing;
+                slot.scheduled = false;
                 self.preparing.push(slot);
             }
         }
@@ -470,6 +477,9 @@ impl SeedQueueState {
                 .is_some_and(|s| s.can_reset(false, false, wall.reset_cooldown_ms));
             if can {
                 if let Some(slot) = self.main[idx].take() {
+                    if self.last_locked_seed == Some(slot.seed) {
+                        self.last_locked_seed = None;
+                    }
                     out.discarded_seeds.push(slot.seed);
                     self.total_resets += 1;
                     any = true;
@@ -498,6 +508,9 @@ impl SeedQueueState {
                 .is_some_and(|s| s.can_reset(false, false, wall.reset_cooldown_ms));
             if can {
                 if let Some(slot) = self.main[idx].take() {
+                    if self.last_locked_seed == Some(slot.seed) {
+                        self.last_locked_seed = None;
+                    }
                     out.discarded_seeds.push(slot.seed);
                     self.total_resets += 1;
                     any = true;
@@ -523,6 +536,9 @@ impl SeedQueueState {
                 .is_some_and(|s| s.can_reset(false, false, wall.reset_cooldown_ms));
             if can {
                 if let Some(slot) = slot_opt.take() {
+                    if self.last_locked_seed == Some(slot.seed) {
+                        self.last_locked_seed = None;
+                    }
                     out.discarded_seeds.push(slot.seed);
                     self.total_resets += 1;
                     any = true;
@@ -679,11 +695,17 @@ impl SeedQueueState {
         wall: &WallSettings,
         freeze_locked: bool,
     ) -> QueueActionOutcome {
+        let Some(target_seed) = self.main.get(index).and_then(|s| s.as_ref()).map(|s| s.seed)
+        else {
+            return QueueActionOutcome::default();
+        };
         let mut out = self.toggle_lock(index, wall, freeze_locked);
         if let Some(slot) = self.locked.last_mut() {
-            slot.scheduled = true;
-            slot.state = SlotState::Scheduled;
-            out.sounds.push(SoundEvent::ScheduleJoin);
+            if slot.seed == target_seed {
+                slot.scheduled = true;
+                slot.state = SlotState::Scheduled;
+                out.sounds.push(SoundEvent::ScheduleJoin);
+            }
         }
         out
     }
@@ -788,7 +810,8 @@ impl SeedQueueState {
             text.push_str(&entry.seed.to_string());
             text.push('\n');
         }
-        fs::write(path, text).map_err(|e| format!("failed to export bank txt {path:?}: {e}"))
+        atomic_write_bytes(path, text.as_bytes())
+            .map_err(|e| format!("failed to export bank txt {path:?}: {e}"))
     }
 
     /// Export Seed Bank to CSV.
@@ -814,27 +837,34 @@ impl SeedQueueState {
                 csv_escape(&e.notes),
             ));
         }
-        fs::write(path, out).map_err(|e| format!("failed to export bank csv {path:?}: {e}"))
+        atomic_write_bytes(path, out.as_bytes())
+            .map_err(|e| format!("failed to export bank csv {path:?}: {e}"))
     }
 
-    /// Save Seed Bank entries to JSON.
+    /// Save Seed Bank entries to JSON atomically (unique temp file + sync + rename).
     pub fn save_bank_json(&self, path: impl AsRef<Path>) -> Result<(), String> {
         let path = path.as_ref();
         ensure_parent_dir(path)?;
         let json = serde_json::to_string_pretty(&self.seed_bank)
             .map_err(|e| format!("failed to serialize seed bank: {e}"))?;
-        fs::write(path, json).map_err(|e| format!("failed to write seed bank {path:?}: {e}"))
+        atomic_write_bytes(path, json.as_bytes())
+            .map_err(|e| format!("failed to write seed bank {path:?}: {e}"))
     }
 
-    /// Load Seed Bank entries from JSON (replacing current bank).
+    /// Load Seed Bank entries from JSON (replacing current bank and deduplicating by seed ID).
     pub fn load_bank_json(&mut self, path: impl AsRef<Path>) -> Result<usize, String> {
         let path = path.as_ref();
         let text = fs::read_to_string(path)
             .map_err(|e| format!("failed to read seed bank {path:?}: {e}"))?;
         let entries: Vec<BankEntry> = serde_json::from_str(&text)
             .map_err(|e| format!("failed to parse seed bank JSON {path:?}: {e}"))?;
-        let count = entries.len();
-        self.seed_bank = entries;
+        let mut seen = HashSet::with_capacity(entries.len());
+        let deduped: Vec<BankEntry> = entries
+            .into_iter()
+            .filter(|e| seen.insert(e.seed))
+            .collect();
+        let count = deduped.len();
+        self.seed_bank = deduped;
         Ok(count)
     }
 
@@ -866,10 +896,103 @@ fn ensure_parent_dir(path: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// Write `bytes` via a unique sibling temp file, fsync, and atomic rename (#23119, #23698, #23886).
+fn atomic_write_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
+    let seq = TMP_SEQ.fetch_add(1, Ordering::Relaxed);
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let file_name = path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("piequeue");
+    let tmp_name = format!(".{file_name}.{}.{nanos}.{seq}.tmp", std::process::id());
+    let tmp_path = path.with_file_name(tmp_name);
+
+    let write_res = (|| -> std::io::Result<()> {
+        let mut f = File::create(&tmp_path)?;
+        f.write_all(bytes)?;
+        f.sync_all()?;
+        drop(f);
+        fs::rename(&tmp_path, path)
+    })();
+
+    if write_res.is_err() {
+        let _ = fs::remove_file(&tmp_path);
+    }
+    write_res
+}
+
 fn csv_escape(s: &str) -> String {
     if s.contains(',') || s.contains('"') || s.contains('\n') {
         format!("\"{}\"", s.replace('"', "\"\""))
     } else {
         s.to_string()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn resize_grid_updates_overflow_states_and_preserves_locked() {
+        let mut q = SeedQueueState::new(2, 2);
+        let wall = WallSettings::default();
+        for s in [1, 2, 3, 4] {
+            q.push_to_wall(SeedSummary::from_seed(s), true, wall.main_fill_order, 4);
+        }
+        // Simulate a locked slot sitting in main[3].
+        q.main[3].as_mut().unwrap().locked = true;
+        q.main[3].as_mut().unwrap().state = SlotState::Locked;
+
+        q.resize_grid(1, 2);
+        assert_eq!(q.main.len(), 2);
+        assert_eq!(q.preparing.len(), 1);
+        assert_eq!(q.preparing[0].state, SlotState::Preparing);
+        assert_eq!(q.locked.len(), 1);
+        assert_eq!(q.locked[0].seed, 4);
+        assert_eq!(q.locked[0].state, SlotState::Locked);
+    }
+
+    #[test]
+    fn load_bank_json_deduplicates_entries_and_writes_atomically() {
+        let mut q = SeedQueueState::new(1, 1);
+        q.move_to_bank(&SeedSummary::from_seed(11), "first");
+        q.seed_bank.push(BankEntry::from_summary(&SeedSummary::from_seed(11), "dup"));
+        q.move_to_bank(&SeedSummary::from_seed(22), "second");
+
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let path = std::env::temp_dir().join(format!("piequeue_bank_atomic_{nanos}.json"));
+        q.save_bank_json(&path).expect("atomic save");
+
+        let mut loaded = SeedQueueState::new(1, 1);
+        let count = loaded.load_bank_json(&path).expect("load");
+        let _ = fs::remove_file(&path);
+        assert_eq!(count, 2);
+        assert_eq!(loaded.seed_bank[0].seed, 11);
+        assert_eq!(loaded.seed_bank[0].notes, "first");
+        assert_eq!(loaded.seed_bank[1].seed, 22);
+    }
+
+    #[test]
+    fn schedule_join_does_not_schedule_unrelated_locked_slot() {
+        let mut wall = WallSettings::default();
+        wall.replace_locked_instances = false;
+        let mut q = SeedQueueState::new(1, 2);
+        q.push_to_wall(SeedSummary::from_seed(100), false, wall.main_fill_order, 2);
+        q.push_to_wall(SeedSummary::from_seed(200), false, wall.main_fill_order, 2);
+        // Lock slot 0 -> moves 100 into locked.
+        q.toggle_lock(0, &wall, false);
+        // Put a pre-locked slot into main[1] and call schedule_join -> must not touch seed 100.
+        q.main[1].as_mut().unwrap().locked = true;
+        let out = q.schedule_join(1, &wall, false);
+        assert!(out.sounds.is_empty());
+        assert!(!q.locked[0].scheduled);
     }
 }

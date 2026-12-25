@@ -507,39 +507,55 @@ pub trait JigsawTemplateSource {
     fn template_info(&mut self, template_id: &str) -> Option<JigsawTemplateInfo>;
 }
 
+fn extract_jigsaw_template_info(tmpl: &crate::structure_template::StructureTemplate) -> JigsawTemplateInfo {
+    let mut jigsaws = Vec::new();
+    for blk in &tmpl.blocks {
+        let Some(pal) = tmpl.palette.get(blk.state) else {
+            continue;
+        };
+        if !pal.is_block("jigsaw") {
+            continue;
+        }
+        let Some(tag) = blk.nbt.as_ref() else {
+            continue;
+        };
+        let id = tag.get_str("id").unwrap_or("");
+        if !(crate::structure_template::mc_names_eq(id, "jigsaw")
+            || (tag.get_str("pool").is_some() && tag.get_str("target").is_some()))
+        {
+            continue;
+        }
+        let orient_name = pal.get_property("orientation").unwrap_or("north_up");
+        // Preserve absence of `joint` (matches Vanilla 1.16.1 JigsawBlock.java:81-82 / Horizon #13654):
+        // TemplateBlock::jigsaw_info() coerces missing `joint` to "rollable", which breaks
+        // horizontal joints that must default to `aligned`.
+        let joint = tag
+            .get_str("joint")
+            .filter(|s| !s.is_empty())
+            .map(str::to_string);
+        jigsaws.push(JigsawBlockInfo {
+            pos: blk.pos,
+            orientation: JigsawOrientation::from_name(orient_name),
+            name: tag.get_str("name").unwrap_or("minecraft:empty").to_string(),
+            target: tag.get_str("target").unwrap_or("minecraft:empty").to_string(),
+            pool: tag.get_str("pool").unwrap_or("minecraft:empty").to_string(),
+            joint,
+            final_state: tag
+                .get_str("final_state")
+                .unwrap_or("minecraft:air")
+                .to_string(),
+        });
+    }
+    JigsawTemplateInfo {
+        size: tmpl.size,
+        jigsaws,
+    }
+}
+
 impl JigsawTemplateSource for crate::structure_template::TemplateManager {
     fn template_info(&mut self, template_id: &str) -> Option<JigsawTemplateInfo> {
         let tmpl = self.get_or_load(template_id).ok()?;
-        let mut jigsaws = Vec::new();
-        for blk in &tmpl.blocks {
-            let Some(pal) = tmpl.palette.get(blk.state) else {
-                continue;
-            };
-            if !pal.is_block("jigsaw") {
-                continue;
-            }
-            let Some(info) = blk.jigsaw_info() else {
-                continue;
-            };
-            let orient_name = pal.get_property("orientation").unwrap_or("north_up");
-            jigsaws.push(JigsawBlockInfo {
-                pos: blk.pos,
-                orientation: JigsawOrientation::from_name(orient_name),
-                name: info.name,
-                target: info.target,
-                pool: info.pool,
-                joint: if info.joint.is_empty() {
-                    None
-                } else {
-                    Some(info.joint)
-                },
-                final_state: info.final_state,
-            });
-        }
-        Some(JigsawTemplateInfo {
-            size: tmpl.size,
-            jigsaws,
-        })
+        Some(extract_jigsaw_template_info(tmpl))
     }
 }
 
@@ -927,6 +943,8 @@ impl ProcessorSet {
                 if is_door || name == "torch" || name == "wall_torch" {
                     return "air";
                 }
+                // Note: Vanilla 1.16.1 TaigaVillageData.java:40-42 extinguishes campfires
+                // (`campfire[lit=false]`) instead of removing them, so keep `"campfire"`.
                 match name {
                     "cobblestone" | "spruce_log" if rng.next_float() < 0.08 => "cobweb",
                     "glass_pane" if rng.next_float() < 0.5 => "cobweb",
@@ -1119,23 +1137,32 @@ impl PoolElement {
                 out
             }
             PoolElement::Feature { .. } => {
+                // Exact FeaturePoolElement.java:44-66 default socket (DOWN + SOUTH, rollable, air).
                 vec![JigsawBlockInfo {
                     pos: origin,
                     orientation: JigsawOrientation {
                         facing: Direction::Down,
-                        rotation: Direction::North,
+                        rotation: Direction::South,
                     },
                     name: "minecraft:bottom".to_string(),
                     target: "minecraft:empty".to_string(),
                     pool: "minecraft:empty".to_string(),
-                    joint: None,
-                    final_state: "minecraft:empty".to_string(),
+                    joint: Some("rollable".to_string()),
+                    final_state: "minecraft:air".to_string(),
                 }]
             }
             PoolElement::Empty => Vec::new(),
         }
     }
 }
+
+/// Maximum allowed weight for a single `StructurePool` element entry.
+/// Matches Vanilla 1.16.1 village maximum (`150` in savanna/snowy town centers) and prevents
+/// unbounded OOM allocation from untrusted/corrupt pool weights (Horizon `#22372`).
+pub const MAX_POOL_ELEMENT_WEIGHT: u32 = 150;
+
+/// Exact Vanilla 1.16.1 `StructurePoolBasedGenerator` horizontal/vertical range limit (`80` blocks).
+pub const MAX_JIGSAW_RANGE: i32 = 80;
 
 /// Vanilla `net.minecraft.structure.pool.StructurePool`.
 #[derive(Clone, Debug)]
@@ -1145,8 +1172,10 @@ pub struct StructurePool {
     pub projection: Projection,
     /// Original weighted element entries `(element, weight)`.
     pub weighted_elements: Vec<(PoolElement, u32)>,
-    /// Expanded element list (weight copies) with pool projection applied, matching Java `this.elements`.
-    elements: Vec<PoolElement>,
+    /// Deduplicated elements with pool projection applied (one per `weighted_elements` entry).
+    projected_elements: Vec<PoolElement>,
+    /// Weight-expanded index table into `projected_elements` (avoids cloning strings per weight copy).
+    element_indices: Vec<usize>,
     highest_y: Option<i32>,
 }
 
@@ -1157,11 +1186,17 @@ impl StructurePool {
         weighted_elements: Vec<(PoolElement, u32)>,
         projection: Projection,
     ) -> Self {
-        let mut elements = Vec::new();
-        for (elem, weight) in &weighted_elements {
-            let projected = elem.clone().with_projection(projection);
-            for _ in 0..*weight {
-                elements.push(projected.clone());
+        let mut projected_elements = Vec::with_capacity(weighted_elements.len());
+        let mut total = 0usize;
+        for (_, weight) in &weighted_elements {
+            total += (*weight).min(MAX_POOL_ELEMENT_WEIGHT) as usize;
+        }
+        let mut element_indices = Vec::with_capacity(total);
+        for (idx, (elem, weight)) in weighted_elements.iter().enumerate() {
+            projected_elements.push(elem.clone().with_projection(projection));
+            let clamped = (*weight).min(MAX_POOL_ELEMENT_WEIGHT);
+            for _ in 0..clamped {
+                element_indices.push(idx);
             }
         }
         Self {
@@ -1169,7 +1204,8 @@ impl StructurePool {
             fallback: fallback.into(),
             projection,
             weighted_elements,
-            elements,
+            projected_elements,
+            element_indices,
             highest_y: None,
         }
     }
@@ -1180,30 +1216,40 @@ impl StructurePool {
 
     #[inline]
     pub fn element_count(&self) -> usize {
-        self.elements.len()
+        self.element_indices.len()
     }
 
+    /// Deduplicated projected elements referenced by `get_element_indices_in_random_order`.
     #[inline]
     pub fn elements(&self) -> &[PoolElement] {
-        &self.elements
+        &self.projected_elements
     }
 
     /// Exact `StructurePool.getRandomElement(Random)`.
     pub fn get_random_element(&self, rng: &mut JavaRandom) -> Option<&PoolElement> {
-        if self.elements.is_empty() {
+        if self.element_indices.is_empty() {
             return None;
         }
-        let idx = rng.next_int_bound(self.elements.len() as i32) as usize;
-        Some(&self.elements[idx])
+        let pick = rng.next_int_bound(self.element_indices.len() as i32) as usize;
+        Some(&self.projected_elements[self.element_indices[pick]])
     }
 
-    /// Exact `StructurePool.getElementIndicesInRandomOrder(Random)`.
+    /// Exact `StructurePool.getElementIndicesInRandomOrder(Random)` returning shuffled indices
+    /// into `self.elements()` without cloning any `PoolElement` strings.
     /// Uses fastutil `ObjectArrays.shuffle(a, random)` order:
     /// `for (i = len; i-- != 0;) { p = random.nextInt(i + 1); swap(i, p); }`
-    pub fn get_elements_in_random_order(&self, rng: &mut JavaRandom) -> Vec<PoolElement> {
-        let mut out = self.elements.clone();
+    pub fn get_element_indices_in_random_order(&self, rng: &mut JavaRandom) -> Vec<usize> {
+        let mut out = self.element_indices.clone();
         fastutil_object_arrays_shuffle(&mut out, rng);
         out
+    }
+
+    /// Exact `StructurePool.getElementIndicesInRandomOrder(Random)` returning owned elements.
+    pub fn get_elements_in_random_order(&self, rng: &mut JavaRandom) -> Vec<PoolElement> {
+        self.get_element_indices_in_random_order(rng)
+            .into_iter()
+            .map(|idx| self.projected_elements[idx].clone())
+            .collect()
     }
 
     /// Exact `StructurePool.getHighestY(StructureManager)` (cached per pool instance).
@@ -1212,9 +1258,11 @@ impl StructurePool {
             return y;
         }
         let max_y = self
-            .elements
+            .projected_elements
             .iter()
-            .map(|e| {
+            .enumerate()
+            .filter(|(idx, _)| self.weighted_elements[*idx].1 > 0)
+            .map(|(_, e)| {
                 e.bounding_box(templates, [0, 0, 0], JigsawRotation::None)
                     .block_count_y()
                     .max(0)
@@ -1384,6 +1432,167 @@ struct QueuedPiece {
     current_size: usize,
 }
 
+#[derive(Clone, Copy)]
+struct SocketView {
+    idx: usize,
+    pos: [i32; 3],
+    orientation: JigsawOrientation,
+}
+
+struct CachedTemplates<'a> {
+    inner: &'a mut dyn JigsawTemplateSource,
+    cache: HashMap<String, Option<Rc<JigsawTemplateInfo>>>,
+    feature_info: Rc<JigsawTemplateInfo>,
+}
+
+impl<'a> CachedTemplates<'a> {
+    fn new(inner: &'a mut dyn JigsawTemplateSource) -> Self {
+        let feature_info = Rc::new(JigsawTemplateInfo {
+            size: [1, 1, 1],
+            jigsaws: vec![JigsawBlockInfo {
+                pos: [0, 0, 0],
+                orientation: JigsawOrientation {
+                    facing: Direction::Down,
+                    rotation: Direction::South,
+                },
+                name: "minecraft:bottom".to_string(),
+                target: "minecraft:empty".to_string(),
+                pool: "minecraft:empty".to_string(),
+                joint: Some("rollable".to_string()),
+                final_state: "minecraft:air".to_string(),
+            }],
+        });
+        Self {
+            inner,
+            cache: HashMap::new(),
+            feature_info,
+        }
+    }
+
+    fn get_template(&mut self, template_id: &str) -> Option<Rc<JigsawTemplateInfo>> {
+        let key = normalize_id(template_id);
+        if let Some(cached) = self.cache.get(key) {
+            return cached.clone();
+        }
+        let loaded = self.inner.template_info(template_id).map(Rc::new);
+        self.cache.insert(key.to_string(), loaded.clone());
+        loaded
+    }
+
+    fn get_element_info(&mut self, elem: &PoolElement) -> Option<Rc<JigsawTemplateInfo>> {
+        match elem {
+            PoolElement::Single { template_id, .. }
+            | PoolElement::LegacySingle { template_id, .. } => self.get_template(template_id),
+            PoolElement::Feature { .. } => Some(self.feature_info.clone()),
+            PoolElement::Empty => None,
+        }
+    }
+
+    fn element_box(
+        &mut self,
+        elem: &PoolElement,
+        pos: [i32; 3],
+        rot: JigsawRotation,
+    ) -> JigsawBox {
+        match elem {
+            PoolElement::Single { template_id, .. }
+            | PoolElement::LegacySingle { template_id, .. } => {
+                let size = self
+                    .get_template(template_id)
+                    .map(|t| t.size)
+                    .unwrap_or([0, 0, 0]);
+                element_box_from_size(pos, size, rot)
+            }
+            PoolElement::Feature { .. } => {
+                JigsawBox::new(pos[0], pos[1], pos[2], pos[0], pos[1], pos[2])
+            }
+            PoolElement::Empty => JigsawBox::empty(),
+        }
+    }
+
+    fn shuffled_sockets(
+        info: Option<&JigsawTemplateInfo>,
+        origin: [i32; 3],
+        rot: JigsawRotation,
+        rng: &mut JavaRandom,
+    ) -> Vec<SocketView> {
+        let Some(info) = info else {
+            return Vec::new();
+        };
+        let mut out: Vec<SocketView> = info
+            .jigsaws
+            .iter()
+            .enumerate()
+            .map(|(idx, j)| {
+                let tp = rot.transform_pos(j.pos);
+                SocketView {
+                    idx,
+                    pos: [tp[0] + origin[0], tp[1] + origin[1], tp[2] + origin[2]],
+                    orientation: j.orientation.rotate(rot),
+                }
+            })
+            .collect();
+        java_collections_shuffle(&mut out, rng);
+        out
+    }
+
+    fn pool_highest_y(
+        &mut self,
+        registry: &StructurePoolRegistry,
+        cache: &mut HashMap<String, i32>,
+        pool_id: &str,
+    ) -> i32 {
+        let key = normalize_id(pool_id);
+        if let Some(&y) = cache.get(key) {
+            return y;
+        }
+        let Some(pool) = registry.get(key) else {
+            return 0;
+        };
+        let mut max_y = 0i32;
+        for (idx, elem) in pool.elements().iter().enumerate() {
+            if pool.weighted_elements[idx].1 == 0 {
+                continue;
+            }
+            let h = self
+                .element_box(elem, [0, 0, 0], JigsawRotation::None)
+                .block_count_y()
+                .max(0);
+            if h > max_y {
+                max_y = h;
+            }
+        }
+        cache.insert(key.to_string(), max_y);
+        max_y
+    }
+}
+
+#[inline]
+fn element_box_from_size(pos: [i32; 3], size: [i32; 3], rot: JigsawRotation) -> JigsawBox {
+    if size[0] <= 0 || size[1] <= 0 || size[2] <= 0 {
+        return JigsawBox::new(pos[0], pos[1], pos[2], pos[0], pos[1], pos[2]);
+    }
+    rot.bounding_box(pos, size)
+}
+
+#[inline]
+fn attachment_matches_info(
+    j1: &JigsawBlockInfo,
+    o1: JigsawOrientation,
+    j2: &JigsawBlockInfo,
+    o2: JigsawOrientation,
+) -> bool {
+    let f1 = o1.facing;
+    let f2 = o2.facing;
+    let r1 = o1.rotation;
+    let r2 = o2.rotation;
+    let joint = JointType::from_name_or_default(j1.joint.as_deref(), f1);
+    let rollable = joint == JointType::Rollable;
+    f1 == f2.opposite()
+        && (rollable || r1 == r2)
+        && normalize_id(&j1.target) == normalize_id(&j2.name)
+}
+
 /// Run Vanilla Minecraft 1.16.1 `StructurePoolBasedGenerator.addPieces(...)`.
 ///
 /// - `start_pool_id`: e.g. `"village/plains/town_centers"`
@@ -1406,6 +1615,9 @@ pub fn generate_jigsaw<H>(
 where
     H: FnMut(i32, i32) -> i32,
 {
+    let mut cached_templates = CachedTemplates::new(templates);
+    let mut highest_y_cache: HashMap<String, i32> = HashMap::new();
+
     let start_rot = JigsawRotation::random(rng);
     let Some(start_pool) = registry.get(start_pool_id) else {
         return Vec::new();
@@ -1417,7 +1629,7 @@ where
         return Vec::new();
     }
 
-    let mut start_box = start_elem.bounding_box(templates, start_pos, start_rot);
+    let mut start_box = cached_templates.element_box(&start_elem, start_pos, start_rot);
     let center_x = (start_box.max_x + start_box.min_x) / 2;
     let center_z = (start_box.max_z + start_box.min_z) / 2;
     let target_y = if project_start_to_heightmap {
@@ -1451,37 +1663,43 @@ where
 
     // Java: Box(j - 80, l - 80, k - 80, j + 80 + 1, l + 80 + 1, k + 80 + 1)
     let outer = JigsawBox::new(
-        center_x - 80,
-        target_y - 80,
-        center_z - 80,
-        center_x + 80,
-        target_y + 80,
-        center_z + 80,
+        center_x - MAX_JIGSAW_RANGE,
+        target_y - MAX_JIGSAW_RANGE,
+        center_z - MAX_JIGSAW_RANGE,
+        center_x + MAX_JIGSAW_RANGE,
+        target_y + MAX_JIGSAW_RANGE,
+        center_z + MAX_JIGSAW_RANGE,
     );
     let root_shape = Rc::new(RefCell::new(FreeSpaceShape::new_outer(outer, start_box)));
     let mut queue = VecDeque::new();
     queue.push_back(QueuedPiece {
         piece_idx: 0,
         free_space: root_shape,
-        max_y_bound: target_y + 80,
+        max_y_bound: target_y + MAX_JIGSAW_RANGE,
         current_size: 0,
     });
 
     while let Some(queued) = queue.pop_front() {
         let piece_idx = queued.piece_idx;
-        let parent_elem = elements_per_piece[piece_idx].clone();
         let parent_pos = pieces[piece_idx].pos;
         let parent_rot = pieces[piece_idx].rotation;
-        let parent_proj = parent_elem.projection();
+        let parent_proj = elements_per_piece[piece_idx].projection();
         let parent_rigid = parent_proj == Projection::Rigid;
         let parent_box = pieces[piece_idx].box_bounds;
         let parent_min_y = parent_box.min_y;
         let mut inner_shape: Option<Rc<RefCell<FreeSpaceShape>>> = None;
 
-        let parent_jigsaws = parent_elem.jigsaw_blocks(templates, parent_pos, parent_rot, rng);
-        'jigsaw_loop: for j1 in &parent_jigsaws {
-            let dir = j1.orientation.facing;
-            let p1 = j1.pos;
+        let parent_info = cached_templates.get_element_info(&elements_per_piece[piece_idx]);
+        let parent_jigsaws =
+            CachedTemplates::shuffled_sockets(parent_info.as_deref(), parent_pos, parent_rot, rng);
+        let Some(parent_info) = parent_info else {
+            continue;
+        };
+
+        'jigsaw_loop: for j1_view in &parent_jigsaws {
+            let j1 = &parent_info.jigsaws[j1_view.idx];
+            let dir = j1_view.orientation.facing;
+            let p1 = j1_view.pos;
             let off = dir.offset();
             let p2 = [p1[0] + off[0], p1[1] + off[1], p1[2] + off[2]];
             let local_y1 = p1[1] - parent_min_y;
@@ -1494,63 +1712,89 @@ where
             if pool.element_count() == 0 && pool_id != "empty" {
                 continue;
             }
-            let fallback_id = pool.fallback.clone();
-            let fallback_pool = registry.get(&fallback_id);
+            let fallback_id = pool.fallback.as_str();
+            let fallback_pool = registry.get(fallback_id);
 
             let inside_parent = parent_box.contains(p2);
             let (target_shape, child_max_y) = if inside_parent {
                 let s = inner_shape
-                    .get_or_insert_with(|| Rc::new(RefCell::new(FreeSpaceShape::new_inner(parent_box))))
+                    .get_or_insert_with(|| {
+                        Rc::new(RefCell::new(FreeSpaceShape::new_inner(parent_box)))
+                    })
                     .clone();
                 (s, parent_min_y)
             } else {
                 (queued.free_space.clone(), queued.max_y_bound)
             };
 
-            let mut candidates = Vec::new();
+            let mut candidate_refs: Vec<(bool, usize)> = Vec::new();
             if queued.current_size != max_size {
-                candidates.extend(pool.get_elements_in_random_order(rng));
+                let main_idxs = pool.get_element_indices_in_random_order(rng);
+                candidate_refs.reserve(main_idxs.len());
+                candidate_refs.extend(main_idxs.into_iter().map(|idx| (false, idx)));
             }
             if let Some(fb) = fallback_pool {
-                candidates.extend(fb.get_elements_in_random_order(rng));
+                let fb_idxs = fb.get_element_indices_in_random_order(rng);
+                candidate_refs.reserve(fb_idxs.len());
+                candidate_refs.extend(fb_idxs.into_iter().map(|idx| (true, idx)));
             }
 
-            for cand_elem in candidates {
+            for (is_fb, elem_idx) in candidate_refs {
+                let cand_elem = if is_fb {
+                    &fallback_pool.expect("fallback checked").elements()[elem_idx]
+                } else {
+                    &pool.elements()[elem_idx]
+                };
                 if cand_elem.is_empty() {
                     break;
                 }
-                for cand_rot in JigsawRotation::random_order(rng) {
-                    let cand_jigsaws =
-                        cand_elem.jigsaw_blocks(templates, [0, 0, 0], cand_rot, rng);
-                    let cand_origin_box =
-                        cand_elem.bounding_box(templates, [0, 0, 0], cand_rot);
+                let cand_info = cached_templates.get_element_info(cand_elem);
+                let cand_size = cand_info.as_ref().map(|t| t.size).unwrap_or([0, 0, 0]);
+                let is_feature = matches!(cand_elem, PoolElement::Feature { .. });
 
-                    let expand_height =
-                        if use_expansion_hack && cand_origin_box.block_count_y() <= 16 {
+                for cand_rot in JigsawRotation::random_order(rng) {
+                    let cand_jigsaws = CachedTemplates::shuffled_sockets(
+                        cand_info.as_deref(),
+                        [0, 0, 0],
+                        cand_rot,
+                        rng,
+                    );
+                    let cand_origin_box = if is_feature {
+                        JigsawBox::new(0, 0, 0, 0, 0, 0)
+                    } else {
+                        element_box_from_size([0, 0, 0], cand_size, cand_rot)
+                    };
+
+                    let expand_height = if use_expansion_hack && cand_origin_box.block_count_y() <= 16
+                    {
+                        if let Some(cinfo) = cand_info.as_deref() {
                             cand_jigsaws
                                 .iter()
-                                .map(|cj| {
-                                    let coff = cj.orientation.facing.offset();
+                                .map(|cj_view| {
+                                    let coff = cj_view.orientation.facing.offset();
                                     let target_pos = [
-                                        cj.pos[0] + coff[0],
-                                        cj.pos[1] + coff[1],
-                                        cj.pos[2] + coff[2],
+                                        cj_view.pos[0] + coff[0],
+                                        cj_view.pos[1] + coff[1],
+                                        cj_view.pos[2] + coff[2],
                                     ];
                                     if !cand_origin_box.contains(target_pos) {
                                         return 0;
                                     }
-                                    let sub_id = normalize_id(&cj.pool).to_string();
-                                    let fb_id = registry
-                                        .get(&sub_id)
-                                        .map(|p| p.fallback.clone())
-                                        .unwrap_or_default();
-                                    let h1 = registry
-                                        .get_mut(&sub_id)
-                                        .map(|p| p.get_highest_y(templates))
-                                        .unwrap_or(0);
+                                    let sub_id = normalize_id(&cinfo.jigsaws[cj_view.idx].pool);
+                                    let h1 = cached_templates.pool_highest_y(
+                                        registry,
+                                        &mut highest_y_cache,
+                                        sub_id,
+                                    );
                                     let h2 = registry
-                                        .get_mut(&fb_id)
-                                        .map(|p| p.get_highest_y(templates))
+                                        .get(sub_id)
+                                        .map(|p| {
+                                            cached_templates.pool_highest_y(
+                                                registry,
+                                                &mut highest_y_cache,
+                                                &p.fallback,
+                                            )
+                                        })
                                         .unwrap_or(0);
                                     h1.max(h2)
                                 })
@@ -1558,19 +1802,42 @@ where
                                 .unwrap_or(0)
                         } else {
                             0
-                        };
+                        }
+                    } else {
+                        0
+                    };
 
-                    for j2 in &cand_jigsaws {
-                        if !j1.attachment_matches(j2) {
+                    let Some(cinfo) = cand_info.as_deref() else {
+                        continue;
+                    };
+                    for j2_view in &cand_jigsaws {
+                        let j2 = &cinfo.jigsaws[j2_view.idx];
+                        if !attachment_matches_info(
+                            j1,
+                            j1_view.orientation,
+                            j2,
+                            j2_view.orientation,
+                        ) {
                             continue;
                         }
-                        let j2_pos = j2.pos;
+                        let j2_pos = j2_view.pos;
                         let delta_pos = [
                             p2[0] - j2_pos[0],
                             p2[1] - j2_pos[1],
                             p2[2] - j2_pos[2],
                         ];
-                        let cand_box = cand_elem.bounding_box(templates, delta_pos, cand_rot);
+                        let cand_box = if is_feature {
+                            JigsawBox::new(
+                                delta_pos[0],
+                                delta_pos[1],
+                                delta_pos[2],
+                                delta_pos[0],
+                                delta_pos[1],
+                                delta_pos[2],
+                            )
+                        } else {
+                            element_box_from_size(delta_pos, cand_size, cand_rot)
+                        };
                         let cand_min_y = cand_box.min_y;
                         let cand_proj = cand_elem.projection();
                         let cand_rigid = cand_proj == Projection::Rigid;
@@ -1622,8 +1889,8 @@ where
 
                             let child_idx = pieces.len();
                             pieces.push(PlacedJigsawPiece {
-                                template_id: element_id_str(&cand_elem).to_string(),
-                                is_feature: matches!(cand_elem, PoolElement::Feature { .. }),
+                                template_id: element_id_str(cand_elem).to_string(),
+                                is_feature,
                                 is_legacy: cand_elem.is_legacy(),
                                 pos: final_pos,
                                 rotation: cand_rot,
@@ -1640,7 +1907,7 @@ where
                                     dest_projection: parent_proj,
                                 }],
                             });
-                            elements_per_piece.push(cand_elem);
+                            elements_per_piece.push(cand_elem.clone());
 
                             if queued.current_size + 1 <= max_size {
                                 queue.push_back(QueuedPiece {
@@ -1897,5 +2164,80 @@ mod tests {
         assert_eq!(pieces[0].template_id, "test/center");
         assert!(pieces.iter().any(|p| p.template_id == "test/street"));
         assert!(pieces.iter().any(|p| p.template_id == "test/house"));
+    }
+
+    #[test]
+    fn missing_joint_defaults_from_facing_and_weight_is_clamped() {
+        // Horizontal jigsaw loaded without `joint` must default to Aligned (matching #13654).
+        let h_a = JigsawBlockInfo {
+            pos: [0, 0, 0],
+            orientation: JigsawOrientation::from_name("east_up"),
+            name: "minecraft:street".into(),
+            target: "minecraft:street".into(),
+            pool: "empty".into(),
+            joint: None,
+            final_state: "minecraft:air".into(),
+        };
+        let h_b_diff_rot = JigsawBlockInfo {
+            orientation: JigsawOrientation::from_name("west_north"),
+            ..h_a.clone()
+        };
+        assert!(!h_a.attachment_matches(&h_b_diff_rot));
+
+        // Verify FeaturePoolElement matches FeaturePoolElement.java (DOWN + SOUTH, rollable, air).
+        let mut rng = JavaRandom::new(1);
+        let feat_js = PoolElement::Feature {
+            feature_id: "oak".into(),
+            projection: Projection::Rigid,
+        }
+        .jigsaw_blocks(&mut MockTemplates { map: HashMap::new() }, [0, 0, 0], JigsawRotation::None, &mut rng);
+        assert_eq!(feat_js.len(), 1);
+        assert_eq!(feat_js[0].orientation.facing, Direction::Down);
+        assert_eq!(feat_js[0].orientation.rotation, Direction::South);
+        assert_eq!(feat_js[0].joint.as_deref(), Some("rollable"));
+        assert_eq!(feat_js[0].final_state, "minecraft:air");
+
+        // Verify extreme pool weights are clamped safely (#22372).
+        let pool = StructurePool::new(
+            "test/huge_weight",
+            "empty",
+            vec![(PoolElement::Empty, 2_000_000_000)],
+            Projection::Rigid,
+        );
+        assert_eq!(pool.element_count(), MAX_POOL_ELEMENT_WEIGHT as usize);
+        assert_eq!(pool.elements().len(), 1);
+
+        // Verify total-range bound MAX_JIGSAW_RANGE = 80 (#22645).
+        assert_eq!(MAX_JIGSAW_RANGE, 80);
+    }
+
+    #[test]
+    fn template_manager_preserves_absent_joint_tag() {
+        let mut nbt = crate::nbt::NbtCompound::new();
+        nbt.insert("id", crate::nbt::Tag::String("minecraft:jigsaw".into()));
+        nbt.insert("name", crate::nbt::Tag::String("minecraft:street".into()));
+        nbt.insert("target", crate::nbt::Tag::String("minecraft:street".into()));
+        nbt.insert("pool", crate::nbt::Tag::String("minecraft:empty".into()));
+        // Intentionally omit "joint" key.
+        let tpl = crate::structure_template::StructureTemplate {
+            id: "test/no_joint".into(),
+            size: [1, 1, 1],
+            palette: vec![crate::structure_template::PaletteEntry::parse_block_state_str(
+                "minecraft:jigsaw[orientation=east_up]",
+            )],
+            extra_palettes: Vec::new(),
+            blocks: vec![crate::structure_template::TemplateBlock {
+                pos: [0, 0, 0],
+                state: 0,
+                nbt: Some(nbt),
+            }],
+            entities: Vec::new(),
+        };
+        let info = extract_jigsaw_template_info(&tpl);
+        assert_eq!(info.jigsaws[0].joint, None);
+        assert_eq!(
+            JointType::from_name_or_default(info.jigsaws[0].joint.as_deref(), info.jigsaws[0].orientation.facing),
+            JointType::Aligned
+        );
     }
 }

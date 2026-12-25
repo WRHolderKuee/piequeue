@@ -922,8 +922,23 @@ pub struct JigsawBlockInfo {
     pub name: String,
     pub target: String,
     pub pool: String,
-    pub joint: String,
+    /// Raw `"joint"` NBT value (`None` when absent or empty, matching `JigsawBlockEntity.java:104-105` / Horizon `#13654`).
+    pub joint: Option<String>,
     pub final_state: String,
+}
+
+impl JigsawBlockInfo {
+    /// Resolve `"joint"` following Vanilla 1.16.1 `JigsawBlockEntity.fromTag`:
+    /// horizontal facing defaults to `"aligned"`, vertical facing defaults to `"rollable"`.
+    #[inline]
+    pub fn joint_or_default(&self, facing: Direction) -> &'static str {
+        match self.joint.as_deref() {
+            Some("rollable") => "rollable",
+            Some("aligned") => "aligned",
+            _ if facing.is_horizontal() => "aligned",
+            _ => "rollable",
+        }
+    }
 }
 
 /// A single block entry in a `StructureTemplate`.
@@ -936,17 +951,22 @@ pub struct TemplateBlock {
 
 impl TemplateBlock {
     /// Extract jigsaw metadata (`name`, `target`, `pool`, `joint`, `final_state`) if present.
+    /// Preserves absent/empty `"joint"` as `None` (never coerces to `"rollable"`, matching `#13654`).
     pub fn jigsaw_info(&self) -> Option<JigsawBlockInfo> {
         let tag = self.nbt.as_ref()?;
         let id = tag.get_str("id").unwrap_or("");
         if !(mc_names_eq(id, "jigsaw") || (tag.get_str("pool").is_some() && tag.get_str("target").is_some())) {
             return None;
         }
+        let joint = tag
+            .get_str("joint")
+            .filter(|s| !s.is_empty())
+            .map(str::to_string);
         Some(JigsawBlockInfo {
             name: tag.get_str("name").unwrap_or("minecraft:empty").to_string(),
             target: tag.get_str("target").unwrap_or("minecraft:empty").to_string(),
             pool: tag.get_str("pool").unwrap_or("minecraft:empty").to_string(),
-            joint: tag.get_str("joint").unwrap_or("rollable").to_string(),
+            joint,
             final_state: tag.get_str("final_state").unwrap_or("minecraft:air").to_string(),
         })
     }
@@ -1741,5 +1761,42 @@ mod tests {
         });
         assert_eq!(count, placed_blocks);
         assert!(count > 0 && count < smith.blocks.len());
+    }
+
+    #[test]
+    fn jigsaw_info_preserves_absent_or_empty_joint_tag() {
+        let mut nbt = NbtCompound::new();
+        nbt.insert("id", crate::nbt::Tag::String("minecraft:jigsaw".into()));
+        nbt.insert("name", crate::nbt::Tag::String("minecraft:street".into()));
+        nbt.insert("target", crate::nbt::Tag::String("minecraft:street".into()));
+        nbt.insert("pool", crate::nbt::Tag::String("minecraft:empty".into()));
+
+        let tb_absent = TemplateBlock {
+            pos: [0, 0, 0],
+            state: 0,
+            nbt: Some(nbt.clone()),
+        };
+        let info = tb_absent.jigsaw_info().expect("jigsaw_info");
+        assert_eq!(info.joint, None);
+        assert_eq!(info.joint_or_default(Direction::East), "aligned");
+        assert_eq!(info.joint_or_default(Direction::Up), "rollable");
+
+        nbt.insert("joint", crate::nbt::Tag::String(String::new()));
+        let tb_empty = TemplateBlock {
+            pos: [0, 0, 0],
+            state: 0,
+            nbt: Some(nbt.clone()),
+        };
+        assert_eq!(tb_empty.jigsaw_info().unwrap().joint, None);
+
+        nbt.insert("joint", crate::nbt::Tag::String("rollable".into()));
+        let tb_explicit = TemplateBlock {
+            pos: [0, 0, 0],
+            state: 0,
+            nbt: Some(nbt),
+        };
+        let info_exp = tb_explicit.jigsaw_info().unwrap();
+        assert_eq!(info_exp.joint.as_deref(), Some("rollable"));
+        assert_eq!(info_exp.joint_or_default(Direction::East), "rollable");
     }
 }

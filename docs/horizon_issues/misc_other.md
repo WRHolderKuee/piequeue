@@ -1,6 +1,6 @@
 # Horizon Issues — `misc_other` (2,484 issues)
 
-Done: **0** / In-scope: **2,484** · Back to [`INDEX.md`](INDEX.md)
+Done: **4** / In-scope: **2,484** · Back to [`INDEX.md`](INDEX.md)
 
 - [ ] `#40` (2026-10-14): Kira GitHub test (ignore)
 - [ ] `#60` (2026-10-14): [gameplay] advancements persist between worlds
@@ -544,7 +544,7 @@ Done: **0** / In-scope: **2,484** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#6657` (2026-11-02): Shulker pushes are jerky/weird
 - [ ] `#6667` (2026-12-18): A public address for a world at home: a self-hostable hostname-routing gateway (Feather-style, any client)
 - [ ] `#6699` (2026-11-03): docs under the website are blank white
-- [ ] `#6708` (2026-11-02): The hands' sway follows vanilla's yaw again
+- [x] `#6708` (2026-11-02): The hands' sway follows vanilla's yaw again — *v1.10: `player.rs::hand_sway_deg()` shortest-angle wrap across 0°/360° matching `HeldItemRenderer.java:247-250`*
 - [ ] `#6713` (2026-11-02): Hardcoded 99 limit in item_defaults.rs makes it impossible for native mods to stack above 99
 - [ ] `#6714` (2026-11-02): Launcher: add a Sort by dropdown to the Mods page
 - [ ] `#6718` (2026-11-03): Add Downgradable Versions
@@ -1159,7 +1159,7 @@ Done: **0** / In-scope: **2,484** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#11853` (2026-11-08): Launcher: scrolling up in Home's Patch log scrolls the whole page
 - [ ] `#11857` (2026-12-18): Split game.rs into game/<feature>.rs in small pure moves
 - [ ] `#11877` (2026-11-08): Armor stands do not collide with shulkers
-- [ ] `#11884` (2026-11-07): Enable/Disable "View Bobbing" setting does not exist
+- [x] `#11884` (2026-11-07): Enable/Disable "View Bobbing" setting does not exist — *v1.10: `player.rs` `bob_view` toggle + `toggle_bob_view()` & `view_bob_offsets()` wired in `engine.rs`*
 - [ ] `#11888` (2026-11-08): A vehicle teleported by a command shows its rider as far again past it
 - [ ] `#11889` (2026-11-07): Launcher Shop: show the items (game-style item shop)
 - [ ] `#11970` (2026-11-08): Shulker bullet pathfinding different from vanilla.
@@ -2174,7 +2174,7 @@ Done: **0** / In-scope: **2,484** · Back to [`INDEX.md`](INDEX.md)
 - [ ] `#21808` (2026-12-12): Minkraft
 - [ ] `#21908` (2026-12-15): bug(mods): a content mod with more than 65,536 files is refused, though it is well under the byte caps
 - [ ] `#21924` (2026-12-15): bug: Custom items added via datapack/plugin in recipe book/stonecutter not appearing and giving items after it an invalid output
-- [ ] `#21932` (2026-12-12): Job pool: workers that only bursts need keep ~10 MB of buffers each (15 workers at 10% busy)
+- [x] `#21932` (2026-12-12): Job pool: workers that only bursts need keep ~10 MB of buffers each (15 workers at 10% busy) — *v1.10: `light.rs` bounded bucket retention (`BUCKET_MAX_RETAIN_CAP=2048`, ~56 KiB/thread) + `scanner/engine.rs` `Condvar` & RAM cap*
 - [ ] `#21962` (2026-12-14): Six daily tests pass again on main
 - [ ] `#21988` (2026-12-12): Prepared-extras symlink fixtures error on Windows without symlink privileges
 - [ ] `#21991` (2026-12-12): Test runner fixture expects a POSIX working directory on Windows
