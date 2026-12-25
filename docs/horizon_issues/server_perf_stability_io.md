@@ -1,0 +1,1035 @@
+# Horizon Issues — `server_perf_stability_io` (1,031 issues)
+
+Done: **0** / In-scope: **1,031** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#160` (2026-10-14): [launcher] Preparing a new version fails without the Minecraft install even when an older version already imported the same game files
+- [ ] `#195` (2026-10-14): [networking] "You logged in from another location error when connecting to another device on the same network on LAN"
+- [ ] `#202` (2026-10-15): [panorama] panorama is pixelated and blurry on latest release v2026.10.14.2
+- [ ] `#271` (2026-10-17): [performance] heavy CPU usage on a Ryzen 5 5600GT with 6 cores and 12 threads
+- [ ] `#276` (2026-10-15): [offhand] offhand issues thread
+- [ ] `#277` (2026-10-15): [shield] shield issues thread
+- [ ] `#370` (2026-10-16): [parity] Missing play/rearange icons for servers
+- [ ] `#379` (2026-10-15): [Parity] Hovering over the network bars should display the ping
+- [ ] `#460` (2026-10-16): [Launcher] Consent overlay: "Send nothing" / "Save choices" unreachable while "View what would be sent" is open
+- [ ] `#489` (2026-10-21): [performance] ~3 s freeze right after a world loads and when returning to the Overworld from the Nether
+- [ ] `#566` (2026-10-17): [server] vanilla Java client stuck on loading screen after dying on a Horizon server
+- [ ] `#615` (2026-10-17): Shield issues thread
+- [ ] `#712` (2026-10-19): [perf] Investigate deferred launch behaviours
+- [ ] `#861` (2026-10-18): [server-thread] Flying or teleporting with horizon-ctl doesn't make the server load new chunks
+- [ ] `#945` (2026-10-19): Spectator mode: the scroll wheel doesn't change flying speed
+- [ ] `#953` (2026-10-19): Sudden crash after updating
+- [ ] `#991` (2026-10-21): [performance] Survey the techniques of Java performance mods (Lithium, FerriteCore, ImmediatelyFast, ScalableLux, …)
+- [ ] `#1038` (2026-10-21): `/tick` command does not work when `--server-thread`
+- [ ] `#1073` (2026-11-07): Redo the comparison page with fresh numbers after the current perf wave (was #286)
+- [ ] `#1278` (2026-10-24): [server-thread] Drawing a bow or eating does not slow walking
+- [ ] `#1281` (2026-10-26): [server-thread] Releasing a charged trident does not throw it
+- [ ] `#1282` (2026-10-26): [server-thread] A charged crossbow does not fire on the next use
+- [ ] `#1292` (2026-10-23): [server-thread] Totem of undying does not prevent death
+- [ ] `#1293` (2026-10-25): [server-thread] Releasing use does not cancel eating from the offhand
+- [ ] `#1302` (2026-10-27): [server-thread] Speed effect remains active but loses its bonus after dimension travel
+- [ ] `#1304` (2026-10-23): [server-thread] Respiration helmet protects from drowning but breath meter empties too soon
+- [ ] `#1306` (2026-10-23): [server-thread] Absorption protects on the server but golden hearts are missing
+- [ ] `#1316` (2026-10-23): [server-thread] Axe-disabled shields recover before the five-second cooldown ends
+- [ ] `#1348` (2026-10-24): [server-thread] Fishing rods do not retain a bobber or catch fish
+- [ ] `#1350` (2026-10-23): [server-thread] Aiming at a cow breaks bow release and food cancellation
+- [ ] `#1356` (2026-10-23): [server-thread] Armor stands cannot be broken with survival attacks
+- [ ] `#1359` (2026-10-23): [server-thread] Horses and saddled pigs cannot be mounted
+- [ ] `#1360` (2026-10-23): [server-thread] Attached leads are invisible
+- [ ] `#1363` (2026-10-23): [server-thread] Thrown splash potions are invisible
+- [ ] `#1366` (2026-10-24): [server-thread] Held writable and written books do not open
+- [ ] `#1368` (2026-10-23): [server-thread] Sheep stay white and woolly after dyeing and shearing
+- [ ] `#1370` (2026-10-23): [server-thread] Burning cows show no flames
+- [ ] `#1380` (2026-10-24): [server-thread] Placing a sign does not open its editor
+- [ ] `#1382` (2026-10-24): [server-thread] Newly created maps remain blank and save no explored pixels
+- [ ] `#1384` (2026-10-26): [server-thread] Visible custom boss bars never appear
+- [ ] `#1390` (2026-10-23): [server-thread] Tamed wolves keep a wild appearance and standing pose
+- [ ] `#1391` (2026-10-23): [server-thread] Thrown Eyes of Ender are invisible
+- [ ] `#1398` (2026-10-23): [server-thread] World-border changes do not reach the client
+- [ ] `#1478` (2026-10-26): [server-thread] Exploding firework rockets produce no firework burst
+- [ ] `#1482` (2026-10-27): [server-thread] Evoker fang attacks are invisible
+- [ ] `#1486` (2026-10-28): [server-thread] Nether portal travel separates the rider from the horse
+- [ ] `#1487` (2026-10-24): Launcher: Prepare on a Prism Launcher install fails on netty kqueue native that Prism never downloads
+- [ ] `#1494` (2026-10-25): [server-thread] Shulker bullets are invisible during attacks
+- [ ] `#1495` (2026-10-25): [server-thread] Forgotten recipes remain in the recipe book until reopening the world
+- [ ] `#1498` (2026-10-23): Prepare fails on Prism Launcher installs — Prism never downloads the netty kqueue native jar
+- [ ] `#1501` (2026-10-25): [server-thread] Shulker boxes accept other shulker boxes inside them
+- [ ] `#1507` (2026-10-26): [server-thread] First End exit skips the poem and credits
+- [ ] `#1526` (2026-10-26): [server-thread] End gateways stop working after their first use
+- [ ] `#1532` (2026-10-25): [server-thread] Left-clicking an End crystal does not attack it
+- [ ] `#1555` (2026-11-08): Legal risk considerations around clean-room claims, decompiled code, and behavior parity
+- [ ] `#1607` (2026-10-24): crash when launching the client
+- [ ] `#1749` (2026-10-27): `--benchmark`: a scene counts as loaded before the integrated server sends its first chunk
+- [ ] `#1758` (2026-10-27): observer clock makes piston bug
+- [ ] `#1872` (2026-10-27): Can't customize superflat
+- [ ] `#1890` (2026-10-29): Massive lag spike from chunk loading that makes the game stutter
+- [ ] `#1953` (2026-10-26): Poor performance in containers and specifically creative/search
+- [ ] `#2039` (2026-10-26): Custom item names/tool tips from servers/resource packs do not carry over properly
+- [ ] `#2120` (2026-11-03): cargo binstall support for `cargo-horizon-mod`
+- [ ] `#2290` (2026-10-27): Recipe book resets each gameplay
+- [ ] `#2571` (2026-10-27): Difficulty resets to normal after leaving and rejoining world
+- [ ] `#2611` (2026-10-27): Fork and license change
+- [ ] `#2739` (2026-10-28): Disconnected with "needed 1 bytes, 0 left" on servers that send an empty compressed packet (mc.rtrix.eu, Velocity)
+- [ ] `#2785` (2026-10-29): /forceload: the 2 rings around a forced chunk do not become full chunks (vanilla FORCED ticket is level 31)
+- [ ] `#2825` (2026-10-28): Launcher: no way to delete a server from the Servers page
+- [ ] `#2853` (2026-10-29): crash after a few seconds
+- [ ] `#2866` (2026-10-30): changing items to offhand with the same item causes no animation
+- [ ] `#2899` (2026-10-31): Game crashes when entering to a world on v0.2.88
+- [ ] `#2904` (2026-10-29): F11 Borderless Fullscreen Crash
+- [ ] `#2909` (2026-10-29): crash
+- [ ] `#2912` (2026-11-04): Superflat world generation & presets issues
+- [ ] `#2913` (2026-10-27): Crash
+- [ ] `#2916` (2026-10-27): game crashes right after opening
+- [ ] `#2928` (2026-10-28): Game crashes right after opening
+- [ ] `#2979` (2026-10-31): Kicked from a server when moving items with custom components (prefilled shulker boxes)
+- [ ] `#3009` (2026-10-29): Game instantly crashes
+- [ ] `#3143` (2026-10-29): Performance worsens at night
+- [ ] `#3150` (2026-10-29): The OpenUrl dialog action fails to open the browser — links in server-side dialogs do not work
+- [ ] `#3246` (2026-10-29): Key-press state is stuck after disconnecting from server
+- [ ] `#3247` (2026-10-30): Crash upon opening horizon-client.exe
+- [ ] `#3283` (2026-11-03): Bug: Server Resource Packs Not Working When Joining a Server
+- [ ] `#3292` (2026-10-31): Sending entities through portals do not chunk load the other side like in vanilla
+- [ ] `#3340` (2026-10-30): sticky piston breaks lever after clicking lever and retracts very fast
+- [ ] `#3397` (2026-10-31): Benchmark: Horizon v0.2.95 vs vanilla 26.3 vs vanilla+perf mods on an Apple M1 MacBook Air (real window, no 144 cap seen)
+- [ ] `#3413` (2026-10-29): Server Disconnect when Server Resource Pack has no valid pack metadata
+- [ ] `#3452` (2026-10-31): Fireworks Disconnect from Server
+- [ ] `#3545` (2026-11-03): Proposal: a Launch API, so other launchers can install, prepare and run Horizon
+- [ ] `#3593` (2026-10-29): Не скачивается файл title panorama
+- [ ] `#3700` (2026-10-29): Launcher: a Nightly row in Versions shows its install folder name
+- [ ] `#3703` (2026-10-31): Client silently hard-crashes in the Hypixel lobby
+- [ ] `#3760` (2026-11-01): OpenGL backend crashes on AMD Radeon HD 7400M during pipeline creation
+- [ ] `#3784` (2026-10-30): World moving to trash crashes launcher
+- [ ] `#3819` (2026-10-31): Skin changes don't change the skin on offline accounts
+- [ ] `#3866` (2026-10-30): Fullscreen crash on loading screen: 'Animated sprites' pipeline invalid
+- [ ] `#3885` (2026-10-29): Function-tag resolution is O(n²) and re-runs every tick: a 20k-entry #tick tag freezes the tick for ~1.1 s
+- [ ] `#3888` (2026-10-30): ServerProperties defaults white-list to true, so a fresh --dedicated server silently locks itself
+- [ ] `#3894` (2026-10-30): Horizon launcher crashes when deleting world
+- [ ] `#3974` (2026-12-18): S-4 downloads: a release workflow in horizon-rust/horizon-server
+- [ ] `#3975` (2026-10-31): S-5 docs: an owner's page, server.properties to server.toml
+- [ ] `#3940` (2026-10-30): Native mods: observe server neighbour changes
+- [ ] `#3989` (2026-12-18): Server next: plan and progress (docs/server-next.md)
+- [ ] `#4096` (2026-10-30): Server invisible skin error
+- [ ] `#4145` (2026-10-30): [server-thread] lan_e2e levels guest_end: the End gateway step sets exact_teleport instead of vanilla's ExactTeleport
+- [ ] `#4151` (2026-10-31): crashes
+- [ ] `#4168` (2026-10-30): Resource Packs from Private Servers
+- [ ] `#4260` (2026-10-31): Pack overlay cache: Windows revalidates vanilla's files by reading every one
+- [ ] `#4267` (2026-11-03): Server-next W5 design: prepared data as one mmapped file written by horizon-prepare
+- [ ] `#4364` (2026-10-31): Packet 13 (clientbound) was larger than expected:34162 extra bytes
+- [ ] `#4417` (2026-10-31): [DX/Hosting] Headless dedicated server setup friction: resource preparation flow and documentation gaps
+- [ ] `#4471` (2026-10-31): Forward server hostname to server
+- [ ] `#4511` (2026-10-31): RAM overload
+- [ ] `#4524` (2026-10-31): Server: an attack sharing a tick with later move packets loses its critical hit
+- [ ] `#4528` (2026-10-31): Joining a server with big server resource packs (CubeCraft) freezes the whole system
+- [ ] `#4529` (2026-10-31): Server: "%1$s was slain by %2$s": death messages by an attacker keep raw placeholders
+- [ ] `#4530` (2026-10-31): Crashing instantly
+- [ ] `#4536` (2026-10-31): Doesn't show your own join message on Horizon servers
+- [ ] `#4549` (2026-10-31): Recipe book crafting fails on servers
+- [ ] `#4557` (2026-10-31): Attribute Attack Speed doesn't change attack speed
+- [ ] `#4601` (2026-10-31): cant even install it
+- [ ] `#4614` (2026-10-31): Native mods: per-level tick hooks
+- [ ] `#4714` (2026-10-31): Inverted day/night cycle on servers
+- [ ] `#4717` (2026-10-31): Save format doesnt follow vanilla
+- [ ] `#4751` (2026-10-31): cant install version
+- [ ] `#4775` (2026-10-31): Animation packet action ids don't match vanilla: a crit shows as nothing and a wake-up as a swing
+- [ ] `#4832` (2026-11-06): Carrot on a Stick not working
+- [ ] `#4854` (2026-10-31): Flaky test: chunk_io::tests::failures_keep_the_newest_chunk_of_each_kind races with save.rs tests
+- [ ] `#4963` (2026-10-31): Velocity modern forwarding for horizon-server (dedicated server behind a proxy)
+- [ ] `#5008` (2026-10-31): Dedicated server: send saved chunks past the view distance, out to max_view_distance
+- [ ] `#5025` (2026-11-03): Dedicated server: Piston dont move entities correctly.
+- [ ] `#5042` (2026-11-11): VSync error and freezes
+- [ ] `#5048` (2026-10-31): [Feature Request] Native 3D Map support or Web-based map integration (like BlueMap) for Rust server
+- [ ] `#5054` (2026-10-31): Every launch hashes a large zip pack in full to check the overlay cache
+- [ ] `#5070` (2026-10-31): Drivers missing tho i installed them
+- [ ] `#5075` (2026-10-31): User being reset after logging back into the world
+- [ ] `#5127` (2026-10-31): Flaky test: lists::tests::edits_the_lists_while_stopped ("a server is already running")
+- [ ] `#5132` (2026-10-31): Anticheat prediction: a burst of ticks loses the setback point (agreed is overwritten after an illegal tick)
+- [ ] `#5138` (2026-10-31): Native mods: hook points for the server starting and stopping
+- [ ] `#5152` (2026-10-31): Native mods: a server-starting phase, before any world loads
+- [ ] `#5168` (2026-10-31): horizon-server: service::tests::units_run_the_supervisor fails on Windows (the test assumes /)
+- [ ] `#5187` (2026-10-31): Crash while opening a pre generated map
+- [ ] `#5201` (2026-10-31): tools: pr_ready's Python tests fail on Windows (perf_bench decodes cmd /C ver as UTF-8)
+- [ ] `#5218` (2026-10-31): Server resource packs do not appear in the Resource Packs list
+- [ ] `#5301` (2026-11-06): Mooshroom mushrooms flicker or change appearance when moving
+- [ ] `#5323` (2026-10-31): native_hooks property_setters_refuse_no_change fails on a Windows CRLF checkout
+- [ ] `#5364` (2026-10-31): lan_bot: 8 of 14 tests fail on main (packets never handled by Hub::tick)
+- [ ] `#5381` (2026-10-31): horizon-server-files: two server.properties tests fail on Windows (they expect "\n", store writes "\r\n")
+- [ ] `#5383` (2026-10-31): horizon-release-sign: the_openssl_script_signs_what_the_launcher_checks fails on Windows with WSL installed
+- [ ] `#5459` (2026-10-31): Native mods: query tags from all server hooks
+- [ ] `#5492` (2026-10-31): Held item far too large in first person on servers
+- [ ] `#5496` (2026-11-01): Native mods: change or cancel knockback (LivingKnockBackEvent)
+- [ ] `#5500` (2026-11-01): Native mods: change the default components of vanilla items
+- [ ] `#5506` (2026-11-01): online_mode harness crashes with IndexError when the services log a lookup or unknown request
+- [ ] `#5522` (2026-11-01): Native mods: change vanilla loot tables and drops
+- [ ] `#5523` (2026-11-01): Native mods: using an item over time (start, tick, stop, finish)
+- [ ] `#5525` (2026-10-31): parity: dedicated_server (dialog registry data) and lunge_motion fail on PRs that don't touch them
+- [ ] `#5582` (2026-11-01): Native mods: hear that the server loaded or reloaded its data
+- [ ] `#5591` (2026-11-19): Horizon crashes on startup with AMD Radeon HD 7570M (OpenGL) — `atio6axx.dll`
+- [ ] `#5594` (2026-11-01): Windows client overflows the main-thread stack while loading title artwork
+- [ ] `#5624` (2026-11-03): Crash on loading with OpenGL backend: 'resource loader stopped before finishing'
+- [ ] `#5673` (2026-11-02): MCP servers advertise protocol versions they don't implement
+- [ ] `#5682` (2026-11-01): Native mods: mod commands do not run from server consoles
+- [ ] `#5816` (2026-11-03): Native server mods: hook points a survival server needs (tracking)
+- [ ] `#5841` (2026-11-02): Keys stick in game and respond with a delay
+- [ ] `#5845` (2026-11-02): Parity regression: decorated_region
+- [ ] `#5860` (2026-11-01): Anticheat prediction: item uses a few ticks apart from the server's are flagged
+- [ ] `#5869` (2026-11-03): Game randomly crashes while playing
+- [ ] `#5901` (2026-11-03): Official server: new connections reset once the connection cap fills
+- [ ] `#5907` (2026-11-01): Launcher: keep Home Mods refresh pending when files change during a read
+- [ ] `#5929` (2026-11-01): Native mods: send a server's recipes to its Horizon clients (OnDatapackSyncEvent.sendRecipes, RecipesReceivedEvent)
+- [ ] `#5977` (2026-11-03): Parity: /tick step behaviour and inaccuracy with pistons
+- [ ] `#6047` (2026-11-01): Native mods: hear a mod container's viewers change (ContainerOpenersCounter)
+- [ ] `#6048` (2026-11-07): Claim that Microsoft approved online server use
+- [ ] `#6082` (2026-11-03): Cannot join to servers which have Sonar (anti bot plugin) installed.
+- [ ] `#6140` (2026-11-01): Carrot on a Stick hand animation plays during the boost cooldown
+- [ ] `#6169` (2026-11-01): Beacon beam blinks out on a server's client when the beacon updates
+- [ ] `#6183` (2026-11-01): horizon-friends: the deadline unit test hangs forever on Windows
+- [ ] `#6206` (2026-11-02): Native API: let a server mod post an announcement to the Discord bridge
+- [ ] `#6315` (2026-11-02): Feature request: hook for adding buttons to vanilla screens for pack installation mods
+- [ ] `#6317` (2026-11-01): Native mods: no client level unload when the server sends the client back to configuration
+- [ ] `#6320` (2026-11-01): Launcher Crash after joining a world or sever
+- [ ] `#6357` (2026-11-01): Horizon: title panorama unavailable os error 3
+- [ ] `#6386` (2026-11-13): Stuck save loop pegs all CPU and hammers disk
+- [ ] `#6412` (2026-11-02): Launcher: a per-user Windows installer and uninstaller
+- [ ] `#6424` (2026-11-01): Save and reload keeps primed TNT, rockets and thrown tridents
+- [ ] `#6425` (2026-11-01): Using items on a server: the first-person hand does not swing
+- [ ] `#6433` (2026-11-03): Optimisation problem after huge chunk loading
+- [ ] `#6459` (2026-11-01): Firework rockets: no hand swing and no trail behind your own boost on a server
+- [ ] `#6484` (2026-11-02): Agent control: a hello command that answers the protocol, the release and the features
+- [ ] `#6594` (2026-11-02): A saved fireball carries its Item, as vanilla's Fireball does
+- [ ] `#6645` (2026-11-02): Server container-close packets do not dismiss waiting dialogs
+- [ ] `#6651` (2026-11-04): Remove the RAM limit
+- [ ] `#6655` (2026-11-03): Closing the game while joining a server only c​loses the window not the game.
+- [ ] `#6702` (2026-11-03): Join 26.2 servers: a native protocol adapter (first step of older-servers)
+- [ ] `#6726` (2026-11-02): World open: the server's sync data is read twice and the server thread waits ~100 ms for the second read
+- [ ] `#6733` (2026-11-02): Server thread: a world data pack's crafting recipe shows no result in the crafting table
+- [ ] `#6735` (2026-11-02): Joining an online server sometimes fails with 'authentication servers not reachable', and the cause isn't logged
+- [ ] `#6736` (2026-11-02): Joining an online server sometimes fails with 'authentication servers not reachable', and the cause isn't logged
+- [ ] `#6901` (2026-11-03): /time argument rounds 0.49999997 ticks up (floor(x+0.5f) instead of Math.round(float))
+- [ ] `#7032` (2026-11-02): Write vanilla's join lines to latest.log, so launchers can offer the last server or world
+- [ ] `#7118` (2026-11-03): Management protocol: notifications and game rules (vanilla's JSON-RPC pushes)
+- [ ] `#7193` (2026-11-03): Minecraft crashing at launch
+- [ ] `#7196` (2026-11-02): Scoreboard division panics for -2147483648 divided by -1
+- [ ] `#7218` (2026-11-04): unable to change the destination of the game files
+- [ ] `#7252` (2026-11-02): Arrow shot straight up (pitch -90°) immediately self-collides on launch tick
+- [ ] `#7253` (2026-11-03): Expired status effect lingers with duration: 0 for 1 tick before removal
+- [ ] `#7264` (2026-11-02): Client crashes at startup with 0xc000001d (illegal instruction) on Core 2 CPU
+- [ ] `#7376` (2026-11-03): Crash on Intel HD 4000 OpenGL
+- [ ] `#7379` (2026-11-02): Centralize worker-thread counts behind one configurable helper
+- [ ] `#7513` (2026-11-07): Windows ARM / Adreno X1-85: VSync toggle crashes; Dynamic Refresh Rate limits detected refresh rate
+- [ ] `#7515` (2026-11-02): Experience level removal resets the wrong progress and total boundaries
+- [ ] `#7542` (2026-11-03): Online:Time does not update on orginal java server
+- [ ] `#7667` (2026-11-03): Dedicated server: operators can’t run /stop, /save-all, /save-on, /save-off
+- [ ] `#7852` (2026-11-03): Dedicated server: avoid repeated chunk encoding work and benchmark worker scheduling
+- [ ] `#7886` (2026-11-03): Random ticks: avoid cloning every section mask into a per-chunk list
+- [ ] `#7953` (2026-11-03): Older servers: connection wiring (part of #6702)
+- [ ] `#7966` (2026-11-06): horizon launcher keeps crashing on startup
+- [ ] `#7976` (2026-11-03): Client sends Horizon brand instead of vanilla to Minecraft servers
+- [ ] `#7984` (2026-11-03): hideServerAddress is persisted but never read — LAN rows always show host:port
+- [ ] `#7989` (2026-11-03): Direct Connect does not save a new server to the list
+- [ ] `#7993` (2026-11-03): startedCleanly is never written, so crashed-start pack recovery never runs
+- [ ] `#8018` (2026-11-03): Design opt-in region ticking and serial/parallel digest gate
+- [ ] `#8164` (2026-11-03): Parity regression: server_knockback
+- [ ] `#8166` (2026-11-03): The game crashes when launching pls fix it
+- [ ] `#8241` (2026-11-03): install.sh: verify the release signature on the first install
+- [ ] `#8242` (2026-11-03): horizon-ctl --api: refuse a game whose control protocol line differs
+- [ ] `#8249` (2026-11-03): Server admin API: restore a single dimension from a backup
+- [ ] `#8400` (2026-11-04): Native mods: a mod's own data folders, read on each data load (`AddServerReloadListenersEvent`)
+- [ ] `#8486` (2026-11-06): Crashing
+- [ ] `#8645` (2026-11-08): Extract server simulation ownership and establish safe region scheduling
+- [ ] `#8669` (2026-11-04): Dedicated server: one tick freezes for 7-40 s in tick_lan_packets every few hours
+- [ ] `#8689` (2026-11-05): I can't change icon of existing instance
+- [ ] `#8705` (2026-11-07): Older servers: extend the native adapter to 1.21.8 (protocol 772)
+- [ ] `#8708` (2026-11-04): install.sh signature test fails on Windows
+- [ ] `#8732` (2026-11-08): Older servers: extend the native adapter to 1.21.6 (protocol 771)
+- [ ] `#8747` (2026-11-04): Dedicated server: share item default component snapshots during resource loading
+- [ ] `#8748` (2026-11-07): Dedicated server: overlap world data preparation with resource loading
+- [ ] `#8749` (2026-11-08): Older servers: extend the native adapter to 1.21.5 (protocol 770)
+- [ ] `#8769` (2026-11-08): Older servers: extend the native adapter to 1.21.4 (protocol 769)
+- [ ] `#8808` (2026-11-11): Horizon Game Crashing after a certain amout of time Playing
+- [ ] `#8816` (2026-11-04): Server API compatibility: golden lifecycle replies
+- [ ] `#8820` (2026-11-04): Native mods: a client hook point that reads the server's play packets
+- [ ] `#8839` (2026-11-04): Server API compatibility: golden backup replies
+- [ ] `#8854` (2026-11-08): Experimental native older-server adapter for Minecraft 1.21.3
+- [ ] `#8866` (2026-11-04): Primed TNT on the server-thread window never shows its fuse smoke
+- [ ] `#8871` (2026-11-08): Experimental native older-server adapter for Minecraft 1.21.1 and 1.21
+- [ ] `#8895` (2026-11-04): Server-thread window drops the dying dragon's every-tick explosion and growl
+- [ ] `#8921` (2026-11-08): Older-server adapter does not recognize Java 1.20.5/1.20.6 (protocol 766)
+- [ ] `#8945` (2026-11-08): Older-server adapter does not recognize Java 1.20.3/1.20.4 (protocol 765)
+- [ ] `#8950` (2026-11-04): Native mods: a client helper that sends a play packet to the server
+- [ ] `#8969` (2026-11-08): Native older-server compatibility: Minecraft 1.20.2 (protocol 764)
+- [ ] `#8978` (2026-11-04): can't install mods
+- [ ] `#9003` (2026-11-06): Native older-server adapter cannot join Java 1.20/1.20.1 (protocol 763)
+- [ ] `#9056` (2026-11-05): Server API compatibility: golden config replies
+- [ ] `#9066` (2026-11-05): Server API compatibility: golden event replies
+- [ ] `#9073` (2026-11-05): Server API compatibility: golden moderation replies
+- [ ] `#9079` (2026-11-04): management_protocol harness: a cached oracle run looks for keytool next to the cache's fake java and fails in 1 s
+- [ ] `#9083` (2026-11-05): Server API compatibility: golden observability replies
+- [ ] `#9088` (2026-11-05): Parity regression: management_protocol
+- [ ] `#9112` (2026-11-04): Saved maps include fields Java omits at their default values
+- [ ] `#9131` (2026-11-04): Fishing bobber does not perform initial downward plunge impulse (-0.4) when fish bites
+- [ ] `#9156` (2026-11-05): Server API compatibility: golden auth and command replies
+- [ ] `#9205` (2026-11-04): Advancements: every trigger but `tick` and `location` casts the `looking_at` ray even when no criterion asks
+- [ ] `#9215` (2026-11-04): Launcher: an outfit change made during a Shop claim is lost, and a late claim can land on another account
+- [ ] `#9231` (2026-11-06): Mod browser: the Install button appears far from the selected mod, so installing several mods needs a lot of scrolling
+- [ ] `#9252` (2026-11-04): Deeply nested /execute ... run crashes the game (server-thread stack overflow) - no command nesting-depth limit
+- [ ] `#9255` (2026-11-04): Launcher: a Performance mode for slower computers (and an accent that changes at once)
+- [ ] `#9287` (2026-11-04): Launcher: some installs don't self-update (0.2.0 never reached 0.2.40); show an update prompt
+- [ ] `#9326` (2026-11-06): Install button doesn't work
+- [ ] `#9368` (2026-11-05): Riptide trident dips the hand on a failed use while dry (servers only)
+- [ ] `#9370` (2026-11-11): Some performance issues and some bugs.
+- [ ] `#9412` (2026-11-05): Launcher: a staged update can be corrupted by a second launcher, and isn't re-checked at install
+- [ ] `#9434` (2026-12-18): Studio .mcpr: crash recovery, streaming reader, playback refusal, privacy (after #9278)
+- [ ] `#9455` (2026-11-05): Crash on Windows in the DualSense output thread (hid_write)
+- [ ] `#9505` (2026-11-05): it just crashed on me
+- [ ] `#9528` (2026-11-05): Server resource packs: pushing an active pack's id again reloads resources forever
+- [ ] `#9547` (2026-11-05): launcher: auto-detect Minecraft 26.3 installs from Dawn Client
+- [ ] `#9551` (2026-11-05): Crash when trying to re-open the game
+- [ ] `#9612` (2026-11-05): Server dialogs' open_url buttons accept any URL scheme
+- [ ] `#9635` (2026-11-05): Studio: record live sessions and browse saved recordings (A2/A3)
+- [ ] `#9647` (2026-11-06): Recipes: recover empty searches and exercise .hmod server crafting
+- [ ] `#9651` (2026-11-05): Launcher: the can't-replace-itself card sends package installs in circles
+- [ ] `#9665` (2026-11-05): Launcher: optimize glass blur scroll performance and polish layout
+- [ ] `#9718` (2026-11-05): Splitscreen: P1 pausing stops its client ticks while the world keeps running
+- [ ] `#9735` (2026-11-05): horizon-threads: dropping_a_registration_waits_for_its_running_job looks timing-sensitive
+- [ ] `#9741` (2026-11-05): Server-admin MCP: pin tool contracts and errors
+- [ ] `#9744` (2026-11-05): Fishing: the hook's tick, bite timers and catch draw from the level's random; vanilla uses the hook's own
+- [ ] `#9753` (2026-11-05): Server-admin CLI: pin stopped moderation replies
+- [ ] `#9784` (2026-11-05): Hoglins drop CannotBeHunted from their save when it is false
+- [ ] `#9788` (2026-11-05): Join/leave messages on a server ignore team colours and nicknames
+- [ ] `#9800` (2026-11-05): Omit prototype-equal empty map decorations from filled-map saved patches
+- [ ] `#9833` (2026-11-05): Parity regression: save_roundtrip
+- [ ] `#9860` (2026-11-05): Mod browser: say before install whether a native mod fits the Horizon you play
+- [ ] `#9945` (2026-11-06): Older clients: let a 26.2 client join a 26.3 Horizon server
+- [ ] `#9949` (2026-11-05): horizon-server: prune barely visited chunks ([prune_chunks])
+- [ ] `#9951` (2026-11-06): Primed TNT does not save its owner
+- [ ] `#9971` (2026-11-06): Native hooks: ClientTickEvent.Pre / .Post (client_tick_pre, client_tick_post)
+- [ ] `#10052` (2026-11-06): Pressing a number key and Q in the same tick throws the previously selected item
+- [ ] `#10053` (2026-11-05): A control socket path too long for a Unix socket ends the game with a crash report
+- [ ] `#10072` (2026-11-05): Launcher: automatic updates can race manual mod install/remove and lose installed entries
+- [ ] `#10081` (2026-12-12): Serverbound packets: match the vanilla client tick by tick (anticheats, ViaVersion)
+- [ ] `#10147` (2026-11-07): Arrows and tridents stutter when client position catches up with server
+- [ ] `#10161` (2026-11-06): Launcher: run a server on a VPS from the Servers page, over SSH
+- [ ] `#10174` (2026-11-06): Native mods: put a database, Redis, websocket and Opus crate in Cargo.lock for server mods (horizon-mod-deps)
+- [ ] `#10224` (2026-11-07): Save the resolved show_icon default in custom potion effects
+- [ ] `#10228` (2026-11-07): Server specific resource pack not loading properly
+- [ ] `#10250` (2026-11-06): Server resource pack ignored: zip with END-record disk numbers 0xFFFF/0xFFFF is not normalized (invalid pack metadata)
+- [ ] `#10257` (2026-11-07): Preserve saved spectral arrow duration and its default
+- [ ] `#10273` (2026-11-06): Reoccuring freezes on DiamondFire server (mcdiamondfire.com)
+- [ ] `#10292` (2026-11-06): Tests: the drop-motion and install.sh signature tests fail on Apple silicon
+- [ ] `#10294` (2026-11-06): Saved lodestone trackers keep the default tracked true field
+- [ ] `#10303` (2026-11-06): my game crash after launch
+- [ ] `#10319` (2026-11-06): Iron golems lack ResetUniversalAngerTargetGoal
+- [ ] `#10326` (2026-11-06): docs/README.md: index the design, server and release docs it misses
+- [ ] `#10327` (2026-11-06): docs/README.md: index the benchmark and performance result pages it misses
+- [ ] `#10397` (2026-11-06): Packet strings reject malformed UTF-8 that vanilla replaces
+- [ ] `#10404` (2026-11-08): Dedicated server: let older clients join (26.2 first) through the protocol adapter, run the other way
+- [ ] `#10465` (2026-11-06): Server-address host/port syntax rejects empty default ports and accepts invalid forms
+- [ ] `#10481` (2026-11-06): Reset NoAI Dolphin air after its superclass tick
+- [ ] `#10526` (2026-11-06): Server: a transfer-status read for a proxy
+- [ ] `#10535` (2026-11-06): Tooling: changed-file detection loses quoted paths and rename sources
+- [ ] `#10549` (2026-11-06): Server: one world border for every level; vanilla keeps one per level
+- [ ] `#10566` (2026-11-07): Network: every compressed packet allocates and clears a new zlib compressor
+- [ ] `#10573` (2026-11-06): Parity regression: active_effect_tick
+- [ ] `#10587` (2026-11-06): Death protection: a non-totem item with death_protection shows a plain totem in the activation animation (integrated server matches the totem by id)
+- [ ] `#10684` (2026-11-06): Parity regression: decorated_region
+- [ ] `#10685` (2026-11-06): Parity regression: decoration_region
+- [ ] `#10686` (2026-11-06): Parity regression: dedicated_crash_save
+- [ ] `#10687` (2026-11-06): Parity regression: dedicated_server
+- [ ] `#10733` (2026-11-06): Parity regression: feature_region
+- [ ] `#10757` (2026-11-06): Parity regression: generation_tick
+- [ ] `#10816` (2026-11-06): Parity regression: management_protocol
+- [ ] `#10817` (2026-11-06): Parity regression: map_saved_data
+- [ ] `#10878` (2026-11-06): Parity regression: random_tick
+- [ ] `#10879` (2026-11-06): Parity regression: random_tick_sections
+- [ ] `#10910` (2026-11-06): Parity regression: server_address
+- [ ] `#10912` (2026-11-06): Parity regression: server_dragon
+- [ ] `#10913` (2026-11-06): Parity regression: server_entities
+- [ ] `#10915` (2026-11-06): Parity regression: server_files
+- [ ] `#10916` (2026-11-06): Parity regression: server_knockback
+- [ ] `#10917` (2026-11-06): Parity regression: server_ops_feedback
+- [ ] `#10922` (2026-11-06): Parity regression: server_resource_pack
+- [ ] `#10923` (2026-11-06): Parity regression: server_world_gen
+- [ ] `#10944` (2026-11-06): Parity regression: status_tick
+- [ ] `#10965` (2026-11-06): Parity regression: tick
+- [ ] `#10966` (2026-11-06): Parity regression: tick_order
+- [ ] `#10968` (2026-11-06): Parity regression: tick_step_network
+- [ ] `#10982` (2026-11-06): Parity regression: user_cache
+- [ ] `#11024` (2026-11-08): World upgrade (Optimize World) converts every chunk on one thread: a large Java map takes days
+- [ ] `#11034` (2026-11-06): Packet identifier codec accepts invalid names and misses the default namespace
+- [ ] `#11037` (2026-11-06): Always save default Interaction width, height and response
+- [ ] `#11038` (2026-11-06): server.properties rejects Java-supported Unicode decimal numbers
+- [ ] `#11041` (2026-11-06): Ender pearls in a bubble column sink and snap back on a server's client
+- [ ] `#11061` (2026-11-06): Omit stale default explosion_power from saved primed TNT
+- [ ] `#11185` (2026-11-07): install.ps1: verify the release signature on the first install
+- [ ] `#11270` (2026-11-08): Respect class-owned container fields in vehicle saves
+- [ ] `#11312` (2026-11-07): Spectator mode freezes server hunger and peaceful regeneration
+- [ ] `#11389` (2026-11-08): XP orbs use the wrong riding pickup box, retarget every tick and merge after moving
+- [ ] `#11396` (2026-11-06): Wandering traders lose their home restriction when saved
+- [ ] `#11426` (2026-11-07): Server: refuse a move onto a server that is full or stopping
+- [ ] `#11431` (2026-11-08): Version Stick
+- [ ] `#11578` (2026-11-09): Hoppers cannot insert into the decorated pot saved item slot
+- [ ] `#11603` (2026-11-07): C:/Program Files/Git/ride still refuses display entities, armor stands, interactions and markers as vehicles (#4968)
+- [ ] `#11614` (2026-11-07): lunge_motion fails every run: the tick after a jab counts as a catch-up tick
+- [ ] `#11649` (2026-11-08): Horizon Crash after launch Report fix please
+- [ ] `#11673` (2026-11-08): Jukebox saves a song counter when no saved song clock exists
+- [ ] `#11678` (2026-12-21): Crash when exiting a minecraft server / world
+- [ ] `#11705` (2026-11-08): Recipe book: TNT recipe missing on a Paper server (DonutSMP) while vanilla shows it
+- [ ] `#11717` (2026-11-07): Dispatch ordinary arrow shoot events from their first-tick state
+- [ ] `#11758` (2026-11-07): Local command rotations produce different exact saved positions
+- [ ] `#11761` (2026-11-08): The first start of a newly installed version still reads the loose resource files
+- [ ] `#11805` (2026-11-08): An axe disabling a shield sends the defender no shield cooldown on a server
+- [ ] `#11822` (2026-11-15): Saved Passengers keep entries vanilla does not load, and repeat riders after /data merge
+- [ ] `#11904` (2026-11-07): Perf platform F1: horizon-perf-format: capture.proto, the gzip writer and a frozen fixture
+- [ ] `#11905` (2026-11-07): Perf platform F2: health recorder, slow ring and counter registry
+- [ ] `#11906` (2026-11-07): Perf platform P1: horizon-perf reader, follow reader, list/follow and a health-only summary
+- [ ] `#11907` (2026-11-07): Perf platform S1a: dedicated servers: horizon-report writes .hzperf
+- [ ] `#11908` (2026-11-07): Perf platform S1b: spans, workers, net and world move from report.rs into the capture
+- [ ] `#11909` (2026-11-07): Perf platform Q1: horizon-perf queries without samples, stable ids and filters
+- [ ] `#11913` (2026-11-07): Perf platform M1: horizon-perf mcp
+- [ ] `#11916` (2026-11-07): Perf platform R1a: profile a remote Horizon server from a client: channel, operator level 4, server copy
+- [ ] `#11917` (2026-11-07): Perf platform R1b: rate-limited transfer of a remote server's capture into the client's file
+- [ ] `#11918` (2026-11-07): Perf platform T1: timeline in the capture; HORIZON_TRACE and trace write .hzperf
+- [ ] `#11919` (2026-11-07): Perf platform E1: horizon-perf export to pprof, folded and Perfetto
+- [ ] `#11921` (2026-11-07): Perf platform B1: benchmark reports in the capture; horizon-perf attach; server_bench --profile
+- [ ] `#11923` (2026-11-07): Perf platform L1: retire the slow-tick span log lines; docs point to captures
+- [ ] `#11931` (2026-11-07): Perf platform U1: upload API: route handlers, S3-compatible storage, validation
+- [ ] `#11932` (2026-11-07): Perf platform U2: upload API: share pin, expiry sweep, full-volume guard, rate limit
+- [ ] `#11933` (2026-11-07): Perf platform U3: horizon-perf share, and share links wherever a file is accepted
+- [ ] `#11998` (2026-11-08): Preserve loaded NoAI Enderman absolute anger_end_time through Game saves
+- [ ] `#12024` (2026-11-08): Saved portal tickets are not reloaded, and portal tickets expire while their chunk is still loading
+- [ ] `#12063` (2026-11-08): Custom screens shown before entering the world have a Dark Brown background instead of the Panorama.
+- [ ] `#12090` (2026-11-08): /data merge does not change a live experience orb
+- [ ] `#12134` (2026-11-08): A shulker's low-health teleport runs on its next tick, not inside the hurt
+- [ ] `#12158` (2026-11-08): Older servers: named pinned ids and a regeneration script for the adapter tables
+- [ ] `#12226` (2026-11-08): A tick function reads the game time one tick ahead, and runs after that tick's scheduled functions
+- [ ] `#12230` (2026-11-08): A piston powered in a chunk that has just loaded extends a tick late
+- [ ] `#12390` (2026-11-08): Cannot install any version
+- [ ] `#12394` (2026-11-08): perf: move creature path writes without copying
+- [ ] `#12398` (2026-11-08): perf: reuse obstacle grid query scratch
+- [ ] `#12404` (2026-11-08): No connection: https://github.com/horizon-rust/horizon/releases/download/nightly/SHA256SUMS: Network Error: Network Error: Error encountered in the status line: timed out reading response
+- [ ] `#12407` (2026-11-08): perf: overlap independent world rest resource loads
+- [ ] `#12427` (2026-11-08): NeoForge oracle: one mod's failing loot or component codec stops the whole export (and hangs 900 s)
+- [ ] `#12446` (2026-11-08): Parity: a mount driven on a server moves on the rider's current keys, a tick before vanilla's client does
+- [ ] `#12464` (2026-11-08): The game crashes
+- [ ] `#12489` (2026-11-08): protocol, net, threads: unbounded item predicate recursion, unvalidated registry paths, and heap_census/boot_paint UB
+- [ ] `#12497` (2026-11-08): An old chunk does not save the blending heights its new neighbour calculated
+- [ ] `#12498` (2026-11-08): Parity tooling: a differential scenario fuzzer on the command-exec harness (persistence and first-tick timing first)
+- [ ] `#12515` (2026-11-08): Port pack: without the oracle, a mod's armour carries as a stick and can't be worn
+- [ ] `#12525` (2026-11-08): A summoned trident can be picked up (saves pickup: 1b and HasBeenShot: 1b); vanilla disallows it
+- [ ] `#12551` (2026-11-08): A dimension change can leave the fire overlay on screen for good
+- [ ] `#12556` (2026-11-08): Interaction and display entities save only the fields they were summoned with
+- [ ] `#12585` (2026-11-08): Czech launcher translation: typos, grammar, and terminology cleanup
+- [ ] `#12632` (2026-11-08): death_protection on a non-totem item still shows a plain totem on servers: the client drops component 36 when reading stacks
+- [ ] `#12644` (2026-11-19): El congelamiento de la imagen en server y mundos lan
+- [ ] `#12660` (2026-11-08): An enderman or shulker hurt twice in one tick teleports once, after both hurts
+- [ ] `#12663` (2026-11-08): Launcher shows a registry project's old icon for up to a week after it changes
+- [ ] `#12682` (2026-11-08): End: items frozen past the simulation distance still cost per-tick gateway and tracker work (official SMP: 30k carpets, up to 25 ms a tick)
+- [ ] `#12711` (2026-11-15): A dedicated server starts a world whose data pack has a missing or cyclic predicate reference
+- [ ] `#12765` (2026-11-08): French: 55 launcher strings still read in English (remote servers, installs, appearance)
+- [ ] `#12766` (2026-11-08): Portuguese (Brazil): 137 launcher strings still read in English (remote servers, mods, installs)
+- [ ] `#12767` (2026-11-08): German: 213 launcher strings still read in English (remote servers, mods, installs)
+- [ ] `#12768` (2026-11-08): Italian: 142 launcher strings still read in English (remote servers, mods, installs)
+- [ ] `#12809` (2026-11-08): Offhand server hop ghost items
+- [ ] `#12858` (2026-11-08): perf: fan out Polytone pack tail loads
+- [ ] `#12868` (2026-11-19): Game crashes on launch
+- [ ] `#12894` (2026-11-08): perf: reuse shared item defaults during world-rest startup
+- [ ] `#12901` (2026-11-08): A clock of a thousand pistons freezes the client in sync_moving_pistons
+- [ ] `#12906` (2026-11-08): The End's world clock is not saved: it follows the game time
+- [ ] `#12908` (2026-11-09): Setting a TNT's fuse with /data merge or modify resets it to 80 unless it is a short: {fuse:5} waits 80 ticks
+- [ ] `#12920` (2026-11-08): A piston's push presses a pressure plate a tick late
+- [ ] `#12930` (2026-11-18): Server benchmarks
+- [ ] `#12938` (2026-11-09): Dispenser item behaviors ignore stack components and mooshroom pickup timing
+- [ ] `#12944` (2026-11-09): Client placement preview runs server-side TNT and piston behavior
+- [ ] `#12945` (2026-11-09): perf: retain streaming update scratch buffers
+- [ ] `#13055` (2026-11-09): A summoned enderman or wolf saves attributes: [] where vanilla saves the instance its own load creates
+- [ ] `#13063` (2026-12-12): Split horizon-protocol's packets/play.rs into modules
+- [ ] `#13064` (2026-11-09): Version port diff misses changes between booleans and numbers
+- [ ] `#13083` (2026-11-09): /data merge and /data modify on a firework rocket change nothing
+- [ ] `#13089` (2026-11-09): Recipe viewer transfer (horizon:recipe_transfer) never reaches the server
+- [ ] `#13108` (2026-11-09): Problem at installing (might have to do with balatro modded)
+- [ ] `#13175` (2026-11-12): A reloaded force-loaded chunk runs no scheduled ticks until its ring streams in
+- [ ] `#13200` (2026-11-09): A summoned pillager saves CanPickUpLoot: 0b; vanilla forces it true on load
+- [ ] `#13209` (2026-11-09): A summoned pillager saves CanPickUpLoot: 0b; vanilla forces it true on load
+- [ ] `#13382` (2026-11-09): Save connected non-owner advancement records before save-all completes
+- [ ] `#13541` (2026-11-11): [BUG] Going through a portal with armored custom attributes resets
+- [ ] `#13583` (2026-11-09): A chunk's scheduled-tick queue keeps its peak memory while the chunk stays loaded
+- [ ] `#13621` (2026-11-09): A ravager saves movement_speed before its first tick, and a reloaded ravager loses its slowed speed
+- [ ] `#13653` (2026-11-09): A loaded beacon keeps its saved Levels; vanilla never reads them
+- [ ] `#13661` (2026-11-14): Spec: HDR's output owner, crash recovery, one peak and linear blending, before step 5
+- [ ] `#13794` (2026-11-09): Change the look back to the old launcher toggle
+- [ ] `#13829` (2026-11-09): HDR calibration: the hint runs off the screen, and Save un-maximizes the window
+- [ ] `#13849` (2026-11-12): A vex never saves NoGravity; vanilla sets it every tick
+- [ ] `#13852` (2026-11-09): A forced chunk ticks its entities while a chunk 2 columns away unloads (vanilla waits)
+- [ ] `#13853` (2026-11-12): A leash knot or marker keeps raw flag bytes; vanilla saves them as booleans
+- [ ] `#13857` (2026-11-11): Dedicated server: one tick stalls for 5 to 9 s about a minute after 16 bots join and move (also with no mod loaded)
+- [ ] `#13898` (2026-11-22): Resource pack fails to load correctly on Hoplite server
+- [ ] `#13903` (2026-11-09): Play PingRequest receives no matching PongResponse from the hosted server
+- [ ] `#14249` (2026-11-10): Native hooks: read the dedicated server's online mode, port and proxy forwarding
+- [ ] `#14252` (2026-11-12): Parity groups that force-load one chunk tick before Horizon has its 2-column neighbourhood (#13953)
+- [ ] `#14266` (2026-11-11): Two armour stand tests fail in parallel: another test's loot table leaks through the process-wide loot cache
+- [ ] `#14388` (2026-11-12): Split #13644 (parallel server tick) into small PRs
+- [ ] `#14394` (2026-12-12): Roll back after game crash
+- [ ] `#14404` (2026-12-21): Client freezes after game launch
+- [ ] `#14427` (2026-11-11): /pregen command crashes my game.
+- [ ] `#14435` (2026-11-10): Recipe book numbers its displays without the world's data pack recipes, so server entries overwrite other recipes
+- [ ] `#14450` (2026-11-10): Parity: the oracle cache's java shim can start itself without end when java on PATH is a wrapper
+- [ ] `#14461` (2026-11-12): A firework rocket fired by a dispenser saves Rotation 0,0 instead of turning to its shot
+- [ ] `#14471` (2026-11-11): Cannot load glyphs from Nexo on servers
+- [ ] `#14475` (2026-11-10): A firework rocket's saved LifeTime comes from a second, freshly created random
+- [ ] `#14478` (2026-11-11): A painting loses its saved pitch (Rotation[1]); vanilla loads and keeps it
+- [ ] `#14514` (2026-11-11): Native hooks: cancellable hook for serverbound play packets
+- [ ] `#14516` (2026-11-12): Native hooks: login and configuration phase packet hooks
+- [ ] `#14523` (2026-11-11): Native hooks: container slot change hook
+- [ ] `#14541` (2026-11-14): An experience orb loses its saved Fire; vanilla keeps it
+- [ ] `#14542` (2026-11-11): A loaded armor stand keeps attributes: [] instead of the movement_speed its first tick makes
+- [ ] `#14543` (2026-11-12): A painting ignores a saved OnGround; vanilla loads and keeps it
+- [ ] `#14565` (2026-11-11): Launcher: uninstall's "Also delete the launcher's data" deletes nothing after the data folder was moved
+- [ ] `#14608` (2026-11-10): Not showing custom crafting recipes from the server in the crafting book
+- [ ] `#14624` (2026-12-13): A geyser pushes after the tick's moving pistons instead of before
+- [ ] `#14628` (2026-11-10): TNT silence tests overflow the test thread's stack on Windows
+- [ ] `#14660` (2026-11-11): Flaky test: io_pool's kick test assumes a queued packet arrives before the session's unprompted one
+- [ ] `#14754` (2026-11-11): A leash knot is saved with its chunk and survives a reload; vanilla's noSave leash_knot type never is
+- [ ] `#14770` (2026-11-11): Drowned and husk conversions finish a tick early and save the wrong timer
+- [ ] `#14792` (2026-11-11): Native mod hooks needed for ClientCommands port: packets, enchanting RNG, brushable loot
+- [ ] `#14798` (2026-11-24): An end crystal loses its saved Rotation and Motion; vanilla keeps both
+- [ ] `#14799` (2026-11-11): An armor stand loses its saved pitch (Rotation[1]); vanilla loads and keeps it
+- [ ] `#14800` (2026-11-12): An arrow does not load or keep its saved Air; /data get always reports 300
+- [ ] `#14801` (2026-11-11): tests: two Python tests fail to import when a 'tests' package is installed
+- [ ] `#14821` (2026-11-13): Horizon Client crashes on Windows 11 with Intel i7-1068NG7
+- [ ] `#14833` (2026-11-10): A phantom's pitch never changes: the generic look control pulls the move control's Rotation[1] back to 0
+- [ ] `#14834` (2026-11-11): A trident loaded with a negative `life` saves 0; vanilla keeps the loaded value
+- [ ] `#14836` (2026-12-15): Every world clock ticks and is saved, not only the Overworld's and the End's
+- [ ] `#14856` (2026-11-10): A shulker that has opened its lid saves no minecraft:armor attribute; vanilla keeps it with the covered +20 modifier
+- [ ] `#14872` (2026-11-10): Perf: moving-piston tickers scan the whole piston list per piston (O(N²) per tick)
+- [ ] `#14909` (2026-11-10): A shulker loaded with a negative Peek panics the server thread on its second tick
+- [ ] `#14939` (2026-11-11): Perf: tick_guests clones the held ItemStack of every guest every tick to compare it
+- [ ] `#14964` (2026-11-11): An experience orb loads and saves Air as 300; vanilla keeps the saved supply
+- [ ] `#15022` (2026-11-11): An end crystal never clears a loaded Fire; vanilla's first tick does
+- [ ] `#15032` (2026-11-11): Can't choose where the game is installed; it takes 21GB on my SSD
+- [ ] `#15086` (2026-11-11): anvil_dump.py crashes on --help and has no test
+- [ ] `#15098` (2026-11-12): Seven command fixtures crash with a ValueError when --work-dir is missing
+- [ ] `#15104` (2026-11-11): velocity_forwarding_probe.py hardcodes the protocol version 777
+- [ ] `#15123` (2026-11-16): The game is crashing
+- [ ] `#15131` (2026-11-11): Farm animals: milking plays a random pitch, and shearing a sheep or mooshroom by hand makes no vibration
+- [ ] `#15164` (2026-11-11): Random ticks visit chunks in hash-map order, which follows chunk load timing, so worlds diverge between runs
+- [ ] `#15212` (2026-11-11): DirectX 12 (FXC): Complementary Reimagined r5.9.3 loads 0 programs, every stage fails with X3088 `SampleLevelZero`
+- [ ] `#15216` (2026-11-11): Saved far chunks can leave gaps and stall behind the loading buffer
+- [ ] `#15261` (2026-11-11): `/item modify` list operations past the end or over 256 entries must leave the list unchanged
+- [ ] `#15262` (2026-11-11): The field of view ignores the walking speed the server sends in the abilities packet
+- [ ] `#15328` (2026-11-11): CI dependency installation fails when Ubuntu archive DNS is unavailable
+- [ ] `#15349` (2026-12-18): Official SMP: crash loop on the watchdog (a single tick takes 60 s) under load
+- [ ] `#15363` (2026-11-11): Doesn't show your own join message on Horizon servers
+- [ ] `#15404` (2026-11-14): Replays: playback reads packets through an engine trait
+- [ ] `#15415` (2026-11-11): Investigate faster deterministic ticks for live-server parity tests
+- [ ] `#15437` (2026-11-21): Tracker: gameplay apart along vanilla's client/server line (horizon-gameplay, horizon-client-gameplay)
+- [ ] `#15464` (2026-11-21): crash report
+- [ ] `#15470` (2026-11-21): Server: packet bodies are encoded once per receiver
+- [ ] `#15476` (2026-11-12): horizon-threads: clippy fails on Windows in stack_dump.rs (Unix-only code unused)
+- [ ] `#15532` (2026-11-21): The performance issue in old hardware
+- [ ] `#15552` (2026-12-10): command_exec harness: Horizon simulates chunks the vanilla oracle never ticks, so far-away world activity draws from the level's random
+- [ ] `#15558` (2026-11-13): Perf: cloning the random-tick mask's `Rc` costs ~3.5 % of the server thread on a busy world
+- [ ] `#15563` (2026-11-12): A login query answer or cookie response nobody asked for is ignored by the LAN and dedicated server; vanilla disconnects it
+- [ ] `#15567` (2026-11-15): Dedicated server: `max-chained-neighbor-updates` is read and never applied
+- [ ] `#15572` (2026-11-24): A dedicated server's `max-world-size` is parsed and never applied to the world borders
+- [ ] `#15576` (2026-11-12): Anticheat: server.toml accepts a negative or NaN timer tolerance_ms or max_lag_ms
+- [ ] `#15593` (2026-11-12): Anticheat timer: no test at a tick rate other than 20
+- [ ] `#15600` (2026-11-12): A stopped `horizon-server op` and `init --op` give level 4 whatever `op-permission-level` says
+- [ ] `#15602` (2026-11-12): `horizon-server init --port 0` or `--world a/b` writes a server.toml that `run` then refuses to load
+- [ ] `#15604` (2026-11-12): `horizon-server restore test` restores the newest backup whose label ends with `test`, not the one named `test`
+- [ ] `#15606` (2026-11-12): Management protocol: a permission level outside 0-4, or with a fraction, is refused; vanilla's codec clamps it
+- [ ] `#15610` (2026-11-15): Management protocol: a translatable message with one non-string parameter keeps the others; vanilla drops them all
+- [ ] `#15615` (2026-11-12): Dedicated console: /ban and /ban-ip of someone already banned replace the ban instead of "Nothing changed"
+- [ ] `#15647` (2026-11-22): While a teleport awaits its accept, a move's turn is dropped by the LAN and dedicated server; vanilla applies it
+- [ ] `#15654` (2026-11-12): Server files: a ban or user-cache date in UTC or GMT is not read, so a temporary ban becomes permanent; "+2400" is read
+- [ ] `#15657` (2026-11-14): Server files: one byte that is not UTF-8 makes a list file load empty, and the next change overwrites it
+- [ ] `#15659` (2026-11-12): A backup made by hand under the name `auto` is deleted as an automatic one
+- [ ] `#15719` (2026-11-12): Can't create a server :(
+- [ ] `#15723` (2026-11-20): Video memory: ~140 MB reserved by the allocator is empty in a loaded world
+- [ ] `#15780` (2026-11-14): Anticheat: server.toml accepts an alert_level above 4, which tells no operator
+- [ ] `#15782` (2026-11-15): anticheat_e2e: nothing tests `strikes = ""` (kicks kept only while the server runs)
+- [ ] `#15798` (2026-11-24): Design: tick a server's dimensions at the same time (HORIZON_PARALLEL_TICK)
+- [ ] `#15799` (2026-11-14): horizon-server backups silently overwrite same-second snapshots
+- [ ] `#15827` (2026-11-14): `/worldborder add` ignores a running change, and the dragon egg can teleport outside the border
+- [ ] `#15855` (2026-11-20): Game crash
+- [ ] `#15858` (2026-11-24): Validate and prepare hub performance PRs #14037, #14038 and #14041 for merge
+- [ ] `#15863` (2026-11-14): horizon-server backups archive their own partial through directory symlinks
+- [ ] `#15876` (2026-11-13): Streaming: past 4,096 forced chunks every range check scans them all (server ticks of 400-800 ms)
+- [ ] `#15879` (2026-12-13): Native mods: mod messages from a client past 32 in a server tick are dropped in silence when the server runs behind
+- [ ] `#15881` (2026-11-17): Sliders and scrollbars don’t change the cursor (hand / resize)
+- [ ] `#15956` (2026-11-14): Parity regression: server_wool_vibration
+- [ ] `#15959` (2026-11-21): Studio: a replay opened on a server shows the server's live time of day, not the recording's
+- [ ] `#15960` (2026-11-19): Studio: the timeline can't rewind in a replay opened on a server, and doesn't say why
+- [ ] `#15975` (2026-11-15): Older clients: the commands packet keeps 26.3 parser ids and registries the client lacks (1.21.11 crashes on world_clock)
+- [ ] `#15981` (2026-11-15): server.toml accepts `backups.keep = 0`, which deletes every automatic backup as soon as it is made
+- [ ] `#15985` (2026-11-18): Older clients: serverbound sign_update keeps the pre-26.3 field order
+- [ ] `#15987` (2026-11-15): A cookie response sent during configuration is ignored by the LAN and dedicated server; vanilla disconnects the client
+- [ ] `#15989` (2026-11-14): Docs: `horizon-server import` does not keep `server.properties.imported`, only `init` does
+- [ ] `#15998` (2026-11-14): Server files: a list or user-cache file saved with a UTF-8 byte-order mark loads empty; vanilla loads it
+- [ ] `#16005` (2026-12-22): Anticheat: violation levels decay, and alerts are paced, by 20 server ticks rather than by seconds
+- [ ] `#16025` (2026-11-14): Docs: server.md says the supervisor keeps the last 200 log lines around a crash; it keeps 2000, and nothing special at a crash
+- [ ] `#16027` (2026-11-14): Docs: the server API overview says 30 commands, 25 keys in 7 sections and 30 endpoints; there are 32, 40 in 9 and 32
+- [ ] `#16041` (2026-11-15): Studio recorder stops for good when its 2048-packet queue fills, and only says so in its status
+- [ ] `#16077` (2026-11-15): Anticheat prediction: the docs' two caps (a tick's weight, an excuse's length) are not tested
+- [ ] `#16079` (2026-11-14): docs/README.md says the anticheat is off unless server.toml turns it on; it is on by default
+- [ ] `#16086` (2026-11-18): Visual bug on the "create a server" page
+- [ ] `#16110` (2026-11-14): horizon-perf: slice names shorten to "Team]::clone_into", and Windows impl$N/closure$N names don't normalize
+- [ ] `#16120` (2026-11-14): Windows: profile start/stop reply "reports\profile-….hzperf" with a backslash
+- [ ] `#16128` (2026-11-15): An end crystal saves Motion and Rotation as zero; vanilla keeps what it loaded
+- [ ] `#16138` (2026-11-17): Server e2e harnesses fail on Windows after passing: PermissionError removing the scratch folder
+- [ ] `#16140` (2026-11-14): server_horizon_only_e2e fails on main: it looks for the property name in the console line
+- [ ] `#16171` (2026-11-15): Add/Edit Server and Direct Connection: Done and Join Server stay active for a host that IDN refuses
+- [ ] `#16184` (2026-11-15): Packets: a body over 8 MiB is compressed and sent, where vanilla's CompressionEncoder refuses it
+- [ ] `#16209` (2026-11-14): A failed `/attribute … modifier value get` writes a new entry into the save
+- [ ] `#16268` (2026-11-24): Server: tick the world by regions, each on its own thread
+- [ ] `#16280` (2026-11-14): The book editor saves on Escape and refuses a blank title on Enter
+- [ ] `#16294` (2026-11-14): /tick status lines never reach the other operators
+- [ ] `#16324` (2026-12-19): Spec: Tailcat world sharing (no relay) in the game, launcher and headless server
+- [ ] `#16334` (2026-11-14): In the End, /time addresses a clock that never ticks and is never saved
+- [ ] `#16430` (2026-11-14): `/random reset *` is undone by a reload
+- [ ] `#16511` (2026-11-15): A spectral arrow's Duration cannot be changed by /data merge
+- [ ] `#16528` (2026-11-24): A guest's /save-all is silent to other operators and reports failed saves as successful
+- [ ] `#16651` (2026-11-24): Cant start, even create a server.
+- [ ] `#16668` (2026-11-15): --server asks the server resource pack prompt again on every launch
+- [ ] `#16709` (2026-11-15): A wolf loaded with an Owner gets max health 40 whatever the save says; vanilla's load skips the taming side effects
+- [ ] `#16739` (2026-12-21): Freezing and Crashing in Servers
+- [ ] `#16740` (2026-11-15): A zoglin, piglin or piglin brute attacks one tick too often
+- [ ] `#16752` (2026-11-15): An end crystal loaded with a Rotation saves [0, 0]; vanilla keeps it
+- [ ] `#16769` (2026-11-17): Game freezes on starting screen
+- [ ] `#16823` (2026-11-15): An armor stand's Air below 300 never refills; vanilla adds 4 a tick
+- [ ] `#16826` (2026-11-15): Panicking animals give up after two seconds, and a turtle picks the other side of the pool
+- [ ] `#16917` (2026-11-17): bug(server): list loading hides non-missing file read errors
+- [ ] `#16928` (2026-11-19): parity(network): server address trimming and IDN mapping differ from Java
+- [ ] `#16933` (2026-11-17): tooling(profiling): verbose child stderr deadlocks startup measurements
+- [ ] `#17123` (2026-11-18): Outer layer of skin is invisible for Java Client in Horizon Server
+- [ ] `#17124` (2026-12-21): Minecraft account login server issue
+- [ ] `#17156` (2026-11-16): Native mods: the server keeps answering for a viewer's client-side entities after the client dropped them with its level
+- [ ] `#17166` (2026-11-17): Docs: trait mods' threads and reentrancy: what follows from one instance serving two games, and which hooks run off the world's thread
+- [ ] `#17172` (2026-11-17): Flaky test on Windows: the sccache job test reads server.txt while its stand-in server still writes it (PermissionError)
+- [ ] `#17217` (2026-12-13): Splash potion's duration randomly changed in Nether
+- [ ] `#17241` (2026-11-17): parity(entities): a guest's trident turns a fifth of the way toward its motion each tick
+- [ ] `#17250` (2026-11-17): tooling(prepare): reject changed resources and re-exports on cross-reruns
+- [ ] `#17269` (2026-11-22): parity(entities): primed TNT skips a tick when an experience orb joined after it
+- [ ] `#17381` (2026-11-22): perf(locator-bar): every receiver is sent its own copy of a source's update
+- [ ] `#17385` (2026-11-17): perf(server): Dim::from_id takes the extra-dimension lock for the overworld
+- [ ] `#17445` (2026-11-22): perf(locator-bar): a crowd's moves are met by what changed, not by every pair
+- [ ] `#17458` (2026-11-17): The nether portal pass walks every resident chunk on each tick to learn that there is no portal
+- [ ] `#17491` (2026-11-17): Launcher Play on Windows: the game exits with 'unregistered cache directories' (runtime slot never gets a lease)
+- [ ] `#17550` (2026-11-23): refactor(horizon-client): extract owner_attachment_connected_statistics_save_tests from lan/mod.rs
+- [ ] `#17570` (2026-11-17): perf(server): reuse the resident-neighborhood index during chunk selection
+- [ ] `#17571` (2026-12-13): perf(server): skip proven-future scheduled-tick deadline scans
+- [ ] `#17664` (2026-11-18): port_regen: a newly generated untracked output is reported unchanged and never committed
+- [ ] `#17711` (2026-11-17): check_rename_prose misses self-mappings when backticks are asymmetric
+- [ ] `#17725` (2026-11-17): registry id adapter state_substitutes crashes with max() on an empty candidate list
+- [ ] `#17739` (2026-11-18): wire_stream.field_diff silently drops extra packets with a bare zip(), leaving a detected difference unexplained
+- [ ] `#17740` (2026-11-18): cargo_jobs.jobs() does not validate --job-mib: zero crashes and a negative value silently yields the floor
+- [ ] `#17745` (2026-11-17): vanilla_client.py --option without a colon crashes with an unhandled ValueError
+- [ ] `#17782` (2026-11-18): test_save_roundtrip_parity.compare_worlds() does not report .dat files present only in Horizon's save
+- [ ] `#17799` (2026-11-18): server_transfer_e2e.parse_varint accepts overlong (>5 byte) VarInts and returns unsigned 32-bit values
+- [ ] `#17803` (2026-11-17): tooling(ci): pull requests' lint job takes 20 minutes since #17145: the lint cache is saved empty or without its commit
+- [ ] `#17817` (2026-11-17): prepare_output.canonical() crashes with an uncaught JSONDecodeError on a malformed horizon-resources.json manifest
+- [ ] `#17821` (2026-11-17): generate_packet_ids.const_name() raises IndexError on a packet id without a namespace separator
+- [ ] `#17911` (2026-11-18): Native cache cleanup fails on Horizon-generated resource pack junctions (Windows)
+- [ ] `#17913` (2026-11-17): bug(server): the documented [missing_mods] section stops server.toml from parsing
+- [ ] `#17967` (2026-11-23): A Horizon server behind Velocity is not recognised
+- [ ] `#17993` (2026-12-21): Not utilising full performance
+- [ ] `#18000` (2026-11-18): Staging the engine rewrites unchanged files
+- [ ] `#18030` (2026-11-22): perf(server): a guest's tick is three turns, each swapping the guest's whole state in and out
+- [ ] `#18036` (2026-12-14): perf(hub): a client tracking many entities is queued a body for each packet of each
+- [ ] `#18074` (2026-11-18): [Windows] Launcher 0.2.71 hangs on startup, before the game starts
+- [ ] `#18100` (2026-11-17): parity(server): Horizon's server sends an extra config custom_payload (horizon:payloads) and one extra recipe_book_add entry
+- [ ] `#18101` (2026-11-17): parity(save): level.dat gains `fml` and `horizon` keys
+- [ ] `#18127` (2026-11-17): Proposal: one set of boundary cases for saved and sent values, and an audit of defaults standing in for state
+- [ ] `#18151` (2026-12-11): Mods disappear from mod search bar and native mods folder after uninstalling Orbital Laser mod
+- [ ] `#18166` (2026-11-22): bug(launcher): a .trash-* leftover of a game cache with a link stops the storage report
+- [ ] `#18192` (2026-12-13): perf(world): speed up fresh world entry on small CPUs
+- [ ] `#18222` (2026-11-19): Windows: launcher-hosted dedicated server exits 78 before loading the world
+- [ ] `#18229` (2026-12-18): tooling(perf): a per-thread sampler, named tick helpers and a machine passport
+- [ ] `#18230` (2026-12-14): perf(server): offer the Auto Parallel Tick to dedicated servers
+- [ ] `#18233` (2026-11-22): perf(server): close an idle dimension without saving it inside the tick
+- [ ] `#18234` (2026-11-19): perf(server): the pool's contention layer — padded scheduler state and a work-stealing queue
+- [ ] `#18235` (2026-11-19): perf(client): Battery Mode halves one pool out of six
+- [ ] `#18238` (2026-11-22): test(server): a level's pending scheduled ticks survive a close and reopen
+- [ ] `#18282` (2026-11-19): CRASH
+- [ ] `#18291` (2026-11-20): Crash on Intel HD 4000
+- [ ] `#18299` (2026-11-18): Launcher native_cache tests can collide on their temp folder
+- [ ] `#18336` (2026-11-24): Mods: let a `[[jar]]` take only some of a jar's paths, and skip asset-only jars on servers
+- [ ] `#18376` (2026-11-19): Finding a rider's vehicle asks the presence of every vehicle with riders, so position_saved_passengers costs vehicles × entities each tick
+- [ ] `#18428` (2026-11-24): Parity regression: dedicated_server
+- [ ] `#18442` (2026-12-17): Parity regression: server_resource_pack
+- [ ] `#18480` (2026-12-15): Server crashes and restarts in a loop after updating to nightly 2026-11-18
+- [ ] `#18483` (2026-11-23): Right-clicking the crafting result with an empty hand crashes the game
+- [ ] `#18507` (2026-12-12): spec(parity): resilient custom-data pass-through and head-profile skin resolution for Paper/Slimefun servers
+- [ ] `#18518` (2026-11-19): Crashes after creating pipelines
+- [ ] `#18528` (2026-11-22): tooling: pr_ready Python tests crash in Windows process cleanup
+- [ ] `#18533` (2026-11-19): A huge LastPlayed in level.dat crashes the world lists
+- [ ] `#18545` (2026-11-19): horizon's zoom mod doesn't load
+- [ ] `#18572` (2026-11-24): bug(server): the dedicated game stores defaults over a server.properties it can't read
+- [ ] `#18585` (2026-11-24): mods: dragon_change_phase hook, Paper's EnderDragonChangePhaseEvent
+- [ ] `#18597` (2026-11-21): Crashes when creating pipelines
+- [ ] `#18621` (2026-11-19): Launcher: install a downloaded launcher update when the window closes
+- [ ] `#18688` (2026-11-23): perf(graphics): a separate video-memory budget for LabPBR maps
+- [ ] `#18759` (2026-12-21): Pack images: allocations still sized before they are checked
+- [ ] `#18772` (2026-11-23): tooling(tests): a compression test races another test over the region compression setting
+- [ ] `#18782` (2026-11-20): tooling(parity): hosted parity starts from main's caches instead of cold
+- [ ] `#18820` (2026-11-22): parity(entities): an armor stand's TicksFrozen never thaws (vanilla takes 2 a tick)
+- [ ] `#18872` (2026-12-13): Joining an online server ends on a 429 from the session service instead of waiting
+- [ ] `#18916` (2026-11-21): feature(net): turn joining older servers on by default
+- [ ] `#18926` (2026-11-20): Design: per-level tick times (level.tick_times)
+- [ ] `#18944` (2026-11-20): Design: a server-side left click in the air for mods (Paper LEFT_CLICK_AIR)
+- [ ] `#19060` (2026-11-20): Launcher: sync a server's mod set before joining (server-published mod manifest)
+- [ ] `#19071` (2026-11-24): perf(motion,advancements): fix stationary replay AABB check, cache tick advancement views, and fast-path shoulder/glide ticks
+- [ ] `#19073` (2026-12-15): perf(threads): reuse persistent worker pool in par_chunks
+- [ ] `#19076` (2026-11-24): perf(world,gameplay): O(1) LiveAttributes lookup and batched Stats serialization
+- [ ] `#19081` (2026-12-14): perf(lan,net): shared chunk packet cache, O(1) guest tick index, GuestMotion reuse, and ingress backpressure
+- [ ] `#19141` (2026-11-20): refactor(client): split game/network/remote/mod.rs (15k lines) into smaller files
+- [ ] `#19174` (2026-11-20): tooling(ci): a pack bench of another base saves its Rust cache in main's scope
+- [ ] `#19293` (2026-12-11): [crash] Opening the launcher make it close itself immediately.
+- [ ] `#19384` (2026-11-21): Friends icon is inactive (no Join a Friend) whenever a native mod is installed
+- [ ] `#19395` (2026-12-18): Replay playback API: follow-ups after #19374 (forward seek cost, editor save by handle, tests)
+- [ ] `#19414` (2026-11-21): Launcher: Move Data stops at a link in the game's cache
+- [ ] `#19456` (2026-11-21): Starling 0.8.0 crashes
+- [ ] `#19480` (2026-12-21): Problem logging into the server
+- [ ] `#19572` (2026-11-21): Sticky & Regular Piston Disappearing.
+- [ ] `#19573` (2026-11-21): After resetting my laptop i can't play
+- [ ] `#19602` (2026-11-23): Crashing problem
+- [ ] `#19612` (2026-11-22): bug(items): cyclic or diamond item/enchantment tags cause exponential startup hang in load_tag_lists and expand_ordered
+- [ ] `#19708` (2026-11-22): tooling(tests): horizon-mod-vocab's wire depth tests overflow their 128 KiB thread on Windows
+- [ ] `#19725` (2026-12-22): Custom worlds / world-gen presets for horizon
+- [ ] `#19726` (2026-11-22): perf(saves): write the region header and chunk records through one buffer, not thousands of four-byte writes
+- [ ] `#19731` (2026-11-24): tooling(perf): the five benches, with the baseline numbers attached to each fix issue below (post first; no fix PR should cite a number it has not measured against)
+- [ ] `#19732` (2026-12-13): perf(protocol): key the legacy item cache without re-serializing each stack (size: M)
+- [ ] `#19733` (2026-12-12): perf(protocol): stop the per-packet guard and clone churn in the legacy session adapter (size: M, 3 PRs)
+- [ ] `#19734` (2026-11-23): perf(chunks): pack section palettes without hashing whole tags (size: M, save-parity gated)
+- [ ] `#19736` (2026-11-22): perf(server): collect due chunks without a hash lookup per comparison in `begin_tick` (size: M)
+- [ ] `#19737` (2026-12-22): Proposal: headless perf batch 2 — five measured hot spots in the protocol bridge, world simulation and the tick scheduler (follow-on to #18244)
+- [ ] `#19748` (2026-11-22): docs(benchmark): the A/B example passes horizon-perf summary every report the glob matches
+- [ ] `#19779` (2026-12-12): bug(packs): a server pack of more than 65,535 entries (Zip64) reads as empty and is dropped
+- [ ] `#19871` (2026-11-24): perf(storage): specialize common bit widths and remove per-slot bounds/multiply in PackedStorage::unpack_into
+- [ ] `#19874` (2026-11-24): perf(paletted): assemble packed words sequentially and specialize 4-8/15-16 bit unpack paths
+- [ ] `#19918` (2026-11-22): Right clicking the output item in crafting table crashes the game
+- [ ] `#19938` (2026-11-23): bug(launcher): queue Install of a version behind a running Prepare of the same tag
+- [ ] `#19962` (2026-11-23): bug(saves): a power cut can lose synced chunks or read another chunk's bytes from a region file
+- [ ] `#20022` (2026-11-23): A server's login key with an exponent longer than its modulus holds the client's login for minutes
+- [ ] `#20032` (2026-11-23): Dedicated server: the [proxy] listener holds any number of connections before login
+- [ ] `#20053` (2026-11-23): Telemetry server: the rate-limit maps take one entry per address with no cap between the 10-minute prunes
+- [ ] `#20087` (2026-11-23): A datapack whose function tags share sub-tags takes time that doubles per level to resolve, every tick
+- [ ] `#20102` (2026-11-23): A backup follows symbolic links in the world folder and never ends on a FIFO or a link back to a parent folder
+- [ ] `#20112` (2026-11-23): horizon-server init: HORIZON_ONLINE=1 (or yes, on) turns online mode off
+- [ ] `#20135` (2026-12-13): Dedicated server: two logins of one profile at the same moment are both admitted, and the per-address share counts every IPv6 address apart
+- [ ] `#20143` (2026-11-24): The game's control socket over TCP keeps a connection that never authenticates, and a thread for it, for ever
+- [ ] `#20156` (2026-11-23): tooling(tests): module_cache_windows_tests' verbatim prefix trips clippy::byte_char_slices on Windows
+- [ ] `#20180` (2026-11-24): POST /api/v1/restore without name restores the only backup and restarts the server
+- [ ] `#20184` (2026-11-23): tooling(tests): two horizon-world tests each install the process's one logger, so the second fails
+- [ ] `#20263` (2026-11-23): bug(launcher): a backup zip named by hand can panic the Servers page, or get a wrong date
+- [ ] `#20289` (2026-12-12): Game crashes to desktop several times, once when teleporting through a portal
+- [ ] `#20290` (2026-11-23): bug(launcher): Install takes a registry mod's newest version even when this Horizon can't load it
+- [ ] `#20325` (2026-12-13): Launcher: a listed server's status answer has no overall deadline, and a .mrpack's listed files escape the import size limit
+- [ ] `#20335` (2026-11-23): bug(launcher): "Delete my data" with sending turned off drops the install ID without asking the server
+- [ ] `#20349` (2026-11-23): horizon-perf: reading a capture has no limit on how much it inflates
+- [ ] `#20401` (2026-11-23): perf(commands): replace linear scheduled-function scan with an ordered TimerQueue
+- [ ] `#20403` (2026-12-12): Client mods cannot send raw configuration plugin messages to Paper servers
+- [ ] `#20425` (2026-11-24): Server resource packs are dropped after a Transfer packet (vanilla keeps them)
+- [ ] `#20426` (2026-11-23): Governance: document Manage Server for the Discord Server Manager role
+- [ ] `#20453` (2026-12-21): Game crash
+- [ ] `#20493` (2026-12-13): The section arena keeps pages after travelling: the same view needs 10 pages instead of 7 afterwards (+1.1 GB video memory)
+- [ ] `#20508` (2026-11-23): feature(modding): native server mods, or a brokered network-egress interface for server mods
+- [ ] `#20581` (2026-12-11): Workbench right click crash
+- [ ] `#20634` (2026-12-12): World border reset to the default is not rewritten to world_border.dat
+- [ ] `#20638` (2026-11-24): perf(geometry): use stack-allocated index mergers in VoxelShape::join_is_not_empty
+- [ ] `#20676` (2026-11-24): perf(geometry): use inline stack buffer for step-up heights in try_resolve_step_movement_into
+- [ ] `#20688` (2026-11-24): perf(density): avoid duplicate threshold scans in IntervalSelectSampler and per-cell enum dispatch in LerpSampler
+- [ ] `#20706` (2026-12-12): A dedicated server's simulation-distance of 0 or 1 is raised to 2; vanilla uses it as written
+- [ ] `#20712` (2026-11-24): perf(command): borrow unquoted selector option keys and avoid Selector::clone in parse
+- [ ] `#20729` (2026-12-10): The dragon's charge ends 9 ticks after it reaches the point; vanilla's takes 6 to 10 (its counter steps twice a tick near the target)
+- [ ] `#20772` (2026-11-24): perf(command): add ASCII byte fast paths to Brigadier Reader
+- [ ] `#20776` (2026-11-24): Haste with Mining Fatigue digs a tick slower in some cases: the two effect factors are multiplied together before the speed
+- [ ] `#20799` (2026-11-24): perf(identifier): avoid format! and per-char UTF-8 validation in parse_identifier and normalize_id
+- [ ] `#20811` (2026-12-12): The loom's pattern click and the stonecutter's recipe click play at volume 1.0; vanilla plays them at 0.25
+- [ ] `#20821` (2026-12-12): Potion tooltips count effect durations at 20 TPS whatever /tick rate says; vanilla uses the level's tick rate
+- [ ] `#20830` (2026-12-12): Opening a world ignores level.dat's DataPacks selection, and /datapack changes never reach it; vanilla reads and writes the selection there
+- [ ] `#20850` (2026-12-12): A dedicated server ignores --safeMode, so a world whose data packs fail can't be started with only the vanilla pack as the error message says
+- [ ] `#20853` (2026-12-21): A dedicated server's new world ignores initial-enabled-packs and initial-disabled-packs, so experiments can't be turned on from server.properties
+- [ ] `#20856` (2026-12-10): A dedicated server ignores --forceUpgrade, --eraseCache and --recreateRegionFiles: it starts without upgrading or rewriting the world
+- [ ] `#20865` (2026-12-14): Ban lists and usercache.json are written in UTC, and a ban's expiry is shown in UTC; vanilla uses the server machine's time zone
+- [ ] `#20876` (2026-12-10): The wither's friends are a fixed undead list; vanilla reads the #wither_friends tag a data pack can change
+- [ ] `#20899` (2026-11-24): A failed join is titled "Connection Lost"; vanilla titles a refused or login-phase disconnect "Failed to connect to the server"
+- [ ] `#20901` (2026-12-11): An unresolvable server address says "Can't connect to server" in the list and a raw resolver error on join; vanilla says "Can't resolve hostname" and "Unknown host"
+- [ ] `#20925` (2026-12-10): A disconnect caused by an exception writes no report and shows no "Open Report Directory" or "Report to Server" button
+- [ ] `#20939` (2026-12-14): A McRegion (pre-1.2) save is listed as playable; vanilla marks it "Must be converted!" and disables Play
+- [ ] `#20941` (2026-12-18): The LAN port box accepts a port already in use; vanilla marks it "Port not available" and disables Apply Changes
+- [ ] `#20944` (2026-11-24): A server transfer's connecting screen says "Connecting to the server..."; vanilla says "Transferring to new server..."
+- [ ] `#21235` (2026-12-12): Dedicated server: start the recipe preload before the world prepares
+- [ ] `#21241` (2026-12-12): Startup: snapshot the network recipe copy (sync.network_recipes) in .horizon-cache
+- [ ] `#21245` (2026-12-12): Warm the startup caches after install and update (horizon-client --warm-cache)
+- [ ] `#21248` (2026-12-12): Restart proxy logs every port check and server list ping as a connection that ended
+- [ ] `#21250` (2026-12-10): Dedicated server: max_view_distance is capped at 32 chunks
+- [ ] `#21281` (2026-12-10): Elytra pose can stay stuck after landing on a Horizon server
+- [ ] `#21287` (2026-12-10): Integrated server keeps loading chunks after lowering view and simulation distance
+- [ ] `#21329` (2026-12-22): extra(mods,world): tickets, streaming and saving follow a level's chunk alias
+- [ ] `#21331` (2026-12-16): extra(mods,network): a server-side hook on each connection's outgoing play packets
+- [ ] `#21412` (2026-12-10): Server install scripts are fetched from raw.githubusercontent.com
+- [ ] `#21581` (2026-12-11): A shaped recipe with rows of different widths panics the game at load instead of being skipped
+- [ ] `#21598` (2026-12-10): Nightly: polytone windows runs out of memory
+- [ ] `#21611` (2026-12-14): general entities: dismount riders at discard; teleport across levels during the tick walk
+- [ ] `#21621` (2026-12-11): security(server): enforce 16-character minimum for RCON password
+- [ ] `#21624` (2026-12-11): protocol: cap count-driven preallocation from truncated packets
+- [ ] `#21625` (2026-12-11): Cap held connections: friends direct-race threads, management WebSocket idle, short-code griefing bound
+- [ ] `#21627` (2026-12-11): security(title): a world folder that is itself a symlink bypasses the Play symlink refusal and writes outside saves/
+- [ ] `#21629` (2026-12-12): fix(mcp): No-AI hard gate for horizon-server mcp and confirm for console/OP tools
+- [ ] `#21631` (2026-12-11): Client: cap cookie, registry and scoreboard state a server can grow without bound
+- [ ] `#21696` (2026-12-14): [Windows] Game window freezes at startup while `start_game` waits for world resources (about 3 s with a native mod, 25 s on a cold start)
+- [ ] `#21774` (2026-12-14): perf(machines): notify a changed container without a per-change Vec or double lookup
+- [ ] `#21778` (2026-12-11): perf(tickets): clip the random-tick scan to the ticket bounds, not the grid slack
+- [ ] `#21814` (2026-12-13): tooling: validate changed scoped review records in pr_ready and CI
+- [ ] `#21833` (2026-12-11): Prevent stale async region writes after concurrent SaveDir submissions
+- [ ] `#21834` (2026-12-12): Launcher: recover interrupted mod-browser installs, updates and removals
+- [ ] `#21836` (2026-12-12): perf(server): adapt exploration chunk scheduling to tick headroom
+- [ ] `#21857` (2026-12-12): refactor(server): lan guest turns, commands and packets read ExecutionRole
+- [ ] `#21858` (2026-12-12): refactor(server): separate chunk lifecycle from client presentation in update_world
+- [ ] `#21859` (2026-12-11): refactor(server): portal progression runs on every lan host, not only with dedicated args
+- [ ] `#21894` (2026-12-12): Reduce retained item and recipe memory on client and dedicated server
+- [ ] `#21916` (2026-12-12): A held send_many starts staging for a watched packet id
+- [ ] `#21971` (2026-12-17): Recipe book loses components from server recipe results
+- [ ] `#22048` (2026-12-12): Merchant_offers pass unchanged to 1.20.5 and 1.20.6 clients
+- [ ] `#22137` (2026-12-12): Dedicated server appears to stop streaming saved chunks beyond view_distance
+- [ ] `#22142` (2026-12-12): perf(antidupe): a live store's watched totals make a 1.3 GB snapshot, and gear missing before a restart never retires
+- [ ] `#22215` (2026-12-12): tooling(tests): release loaded resources from game test fixtures instead of Box::leak
+- [ ] `#22218` (2026-12-12): parity(entities): tick armour stands after an earlier-joined shulker's lid push
+- [ ] `#22223` (2026-12-12): tooling(threads): thread work tests yield instead of sleeping while polling
+- [ ] `#22238` (2026-12-12): Saved potion amplifier decodes as unsigned byte
+- [ ] `#22293` (2026-12-12): Show the failing panic in daily records, not an earlier deliberate one
+- [ ] `#22309` (2026-12-21): Consolidate the Minecraft 26.4 port and saved-world stack on main
+- [ ] `#22337` (2026-12-12): Resource-pack answer saves only to the joined server row
+- [ ] `#22373` (2026-12-15): Launcher: a non-UTF-8 output line stops the reader and closes the pipe, so the game or supervisor panics on its next println
+- [ ] `#22456` (2026-12-14): feature(mods): expose LevelRef::generator_type for server levels
+- [ ] `#22473` (2026-12-13): Hold client payload negotiation message until server initiates it
+- [ ] `#22567` (2026-12-13): launcher: trim the icon cache only after its size cap is crossed
+- [ ] `#22583` (2026-12-15): Let server mod command handlers return a failure message
+- [ ] `#22609` (2026-12-15): feature(mods,server): let server mods synchronously load a chunk to FULL
+- [ ] `#22644` (2026-12-13): fix(launcher): recover poisoned mutexes instead of crashing unrelated operations
+- [ ] `#22649` (2026-12-17): Ask can_perform_action at every vanilla item-ability site and expose known abilities
+- [ ] `#22664` (2026-12-13): Vanilla parity: lectern Page and beacon Levels must save as computed on load, not as loaded raw
+- [ ] `#22726` (2026-12-14): Title screen: add a button hook in horizon-hooks so the mod host adds Mods when mods are installed
+- [ ] `#22891` (2026-12-14): feature(mods): place configured and placed features from server mods
+- [ ] `#22959` (2026-12-14): Launcher: open Log/Console tab after a crash and confirm Copy on the button
+- [ ] `#22968` (2026-12-14): bug(server): keep --game-dir and --resources working after --dedicated
+- [ ] `#22986` (2026-12-13): fix(entities): armor stands tick late past unrelated shulkers, stranding their riders a tick behind
+- [ ] `#23027` (2026-12-14): tooling(bench): parse current gametime output and fail loudly when tick figures are missing
+- [ ] `#23048` (2026-12-13): Refuse a dedicated server inside a launcher instance folder
+- [ ] `#23076` (2026-12-15): fix(perf): preserve string definitions and samples when capture writer channel fills
+- [ ] `#23080` (2026-12-15): feat(launcher): fetch listed original jars on registry install and skip launch consent for registry-owned jars
+- [ ] `#23085` (2026-12-15): perf(recipe-book): avoid temporary allocations during craftability scan
+- [ ] `#23089` (2026-12-13): fix(perf): separate waiting from CPU time when thread CPU clock is unavailable
+- [ ] `#23106` (2026-12-15): Offer data pack banner patterns and tags in the loom
+- [ ] `#23119` (2026-12-13): bug(launcher): sync mod manifest, mod list, and install journals before atomic rename
+- [ ] `#23196` (2026-12-13): fix(lan): share configuration packet handling across direct and queued waits
+- [ ] `#23218` (2026-12-15): Carry waypoint styles as typed Identifier from protocol decode onward
+- [ ] `#23247` (2026-12-13): perf(explosions): per-blast teams pass, air check and rays cost O(entities) in open air
+- [ ] `#23286` (2026-12-13): bug(server): management methods rejected in the post-Done startup window
+- [ ] `#23338` (2026-12-13): fix(entities): late armor stands swept into shulker lid reach tick behind the shulker
+- [ ] `#23356` (2026-12-13): protocol: AwardStats keeps an older server's stat ids unrenumbered
+- [ ] `#23358` (2026-12-13): protocol: can_place_on/can_break exact matchers use older component kinds as pinned
+- [ ] `#23360` (2026-12-14): protocol: repairable component keeps older item ids unrenumbered
+- [ ] `#23375` (2026-12-18): protocol: UpdateRecipes never re-decoded up for 1.21.2+ (ids pass through raw)
+- [ ] `#23384` (2026-12-13): protocol: GameEvent ids never renumbered in either direction
+- [ ] `#23387` (2026-12-14): protocol: cooldown group not converted down for ≤1.21.1 clients
+- [ ] `#23402` (2026-12-13): protocol: stonecutter entries dropped when written down shift button indices
+- [ ] `#23410` (2026-12-13): protocol: translate cooldown groups for 1.21.2-1.21.4 peers
+- [ ] `#23413` (2026-12-15): protocol: expand <=1.20.2 resource-pack answers up to the pinned layout
+- [ ] `#23417` (2026-12-15): protocol: widen <=1.21.1 container_close window id up to a VarInt
+- [ ] `#23419` (2026-12-13): protocol: widen <=1.20.3 container_button_click ids up to VarInts
+- [ ] `#23429` (2026-12-15): protocol: convert server-link custom labels when writing down
+- [ ] `#23433` (2026-12-15): protocol: convert map decoration names when writing down
+- [ ] `#23466` (2026-12-15): protocol: synthesize the right sea level for <=1.21.1 nether/end logins
+- [ ] `#23468` (2026-12-15): protocol: parse mooshroom/salmon variant strings to ints from older servers
+- [ ] `#23477` (2026-12-14): protocol: shift slime/magma size up and synthesize baby flags for <=1.21.11 servers
+- [ ] `#23483` (2026-12-18): protocol: synthesize pig/strider saddle booleans when writing down
+- [ ] `#23489` (2026-12-15): launcher: hide older_server ping hostnames in bug-report logs
+- [ ] `#23496` (2026-12-15): launcher: publish the version-manifest cache atomically
+- [ ] `#23500` (2026-12-14): launcher: strip brackets from a port-less bracketed IPv6 server address
+- [ ] `#23504` (2026-12-14): launcher: restore the old version when install publication fails
+- [ ] `#23523` (2026-12-14): game: a fed horse's mouth stays open 30 ticks, not 3
+- [ ] `#23552` (2026-12-15): launcher: a failed server-list save orphans the new server folder
+- [ ] `#23576` (2026-12-14): Docs: the server docs are out of date (smp.md is the old design, no anti-dupe page, no server mod list)
+- [ ] `#23611` (2026-12-14): launcher: Java discovery from installer folders is unsorted, pick() is enumeration-order dependent
+- [ ] `#23613` (2026-12-15): launcher: data-pack install can download the mod jar instead of the data-pack zip
+- [ ] `#23617` (2026-12-15): launcher: per-instance caches can never be classified clearable in supported layouts
+- [ ] `#23632` (2026-12-15): protocol: recipe-book updates from 1.21.2-26.2 servers keep the server's item numbering
+- [ ] `#23636` (2026-12-15): server-launch: prune_chunks.keep_files accepts rooted and drive-relative paths outside the world
+- [ ] `#23644` (2026-12-15): launcher: creating or forgetting a server erases other servers whose folder is temporarily unreadable
+- [ ] `#23646` (2026-12-15): launcher: reinstalling the same version reports success while its file is gone
+- [ ] `#23656` (2026-12-14): server: console, kick and report hang 5 minutes on a stopped server instead of saying it is stopped
+- [ ] `#23658` (2026-12-14): server: a backup taken during a restart zips a world the game is still saving
+- [ ] `#23662` (2026-12-14): server: RCON and the query bind and report the proxy's private rewrite instead of the public address
+- [ ] `#23664` (2026-12-15): perf(explosions): a mass-TNT blast spends its time on exposure rays, grid lookups and selectors
+- [ ] `#23674` (2026-12-15): launcher: a Wardrobe change made while the service answers is lost when the reply lands
+- [ ] `#23683` (2026-12-15): Joining a plugin server disconnects: "server exceeded the scoreboard team limits" (MAX_TEAMS = 1024 since #21645)
+- [ ] `#23686` (2026-12-15): server: an unquoted dotted key under [properties] is written to server.properties under the wrong key
+- [ ] `#23688` (2026-12-15): server: [server] bind with a host name silently listens on every interface
+- [ ] `#23698` (2026-12-15): launcher: concurrent Wardrobe saves share one temp file and can publish a torn outfit
+- [ ] `#23702` (2026-12-15): launcher: two icon fetches share one .part file, so a truncated PNG can be cached
+- [ ] `#23708` (2026-12-15): launcher: a failed data-pack add still installs the pack into the world
+- [ ] `#23728` (2026-12-15): launcher: a splitscreen partner's rotated token is lost silently when the keychain save fails
+- [ ] `#23737` (2026-12-15): server: CLI list edits fail while the supervisor is up but the game is stopped
+- [ ] `#23741` (2026-12-14): server: a stop typed during a restart is ignored and the game restarts anyway
+- [ ] `#23743` (2026-12-15): launcher: CLI sign-in saves a stale accounts list, losing meanwhile changes
+- [ ] `#23786` (2026-12-15): perf(server): cheaper random-tick section selection (cursor over cached sections, run-filled masks)
+- [ ] `#23797` (2026-12-15): fix(protocol): older clients are disconnected by update_recipes with an empty stonecutter ingredient
+- [ ] `#23814` (2026-12-21): perf(core): decode PalettedContainer entries by specialised bit width in get
+- [ ] `#23871` (2026-12-18): perf(server): push_entities does two hash lookups per overlapping pair in dense crowds
+- [ ] `#23886` (2026-12-15): bug(mods): modpack override extraction leaks partial/oversized files on failure and accepts duplicate override entries
+- [ ] `#23892` (2026-12-15): bug(server): [mod_http] accepts non-canonical IPv6 hosts in check() then rejects matching URLs in allow()
+- [ ] `#23893` (2026-12-15): bug(server): durable::replace panics on Windows when destination path has no file name
+- [ ] `#23914` (2026-12-15): perf(lan): fold the clients' tracking flags once per tick in send_two_phase
+- [ ] `#23926` (2026-12-21): Dedicated server: idle adult animals still pay for age/love steps and Tempt visibility each tick
+- [ ] `#23979` (2026-12-17): Save batches: a native encoding failure still prevents other records from reaching disk
+- [ ] `#23983` (2026-12-17): Content tags: convention members differ across recipes, enchantment providers and server sync
+- [ ] `#23987` (2026-12-15): Client ticks can overtake already queued chunks and the packets behind them
+- [ ] `#24000` (2026-12-15): Cushion saves discard loaded Motion
+- [ ] `#24048` (2026-12-17): Server: declared general entities cannot ride vanilla vehicles or hold a seat
+- [ ] `#24049` (2026-12-17): Server: selectors and guest attack packets miss declared general rows
+- [ ] `#24104` (2026-12-18): perf(server): encode chunk sections without per-section id/value vectors
+- [ ] `#24113` (2026-12-15): parity(commands): a failed /attribute modifier remove does not save the attribute
+- [ ] `#24140` (2026-12-15): perf(server): ~16s boot and seamless-restart stall when non-Overworld dimensions have saved portal tickets
+- [ ] `#24155` (2026-12-21): Phase 0 launcher perf swarm D: deterministic launcher download-path bench
+- [ ] `#24158` (2026-12-15): perf(chunk-load): shared testbox bench/compare helper + profile
+- [ ] `#24159` (2026-12-16): perf(tools): deterministic client-CPU ABBA and callgrind bench instruments
+- [ ] `#24160` (2026-12-15): perf(chunk-load): deterministic chunk wire decode/install bench
+- [ ] `#24164` (2026-12-16): perf(launcher): deterministic bench helper tools/launcher_perf.py + callgrind mode
+- [ ] `#24169` (2026-12-18): Save-and-load Phase 0 benches: JSON emitter, deterministic hashes, --small mode
+- [ ] `#24172` (2026-12-21): perf(chunk-load): deterministic world-side chunk loading bench
+- [ ] `#24175` (2026-12-16): tools: deterministic memory bench helper (testbox ABBA + callgrind)
+- [ ] `#24177` (2026-12-21): perf(tools): startup bench helper + callgrind compare on testbox
+- [ ] `#24179` (2026-12-21): tooling: save/load base-vs-branch bench helper on Blacksmith testbox
+- [ ] `#24181` (2026-12-16): Bench: deterministic world/chunk memory allocation bench (memory_world_bench example)
+- [ ] `#24186` (2026-12-15): perf(bench): deterministic startup_bench example for client-startup load path
+- [ ] `#24187` (2026-12-21): perf(client-chunk): decode/encode chunk columns with identical output (bench-proven)
+- [ ] `#24197` (2026-12-15): Fuzzer #20532 g6: /attribute base reset on an armor stand must not save the attribute
+- [ ] `#24209` (2026-12-21): perf(save): region sync/write redundant-work reduction (save-load swarm Phase-1)
+- [ ] `#24210` (2026-12-15): perf(saves): sector region write/read bench + hot-loop optimisation (native store)
+- [ ] `#24211` (2026-12-15): perf(save): pack section palettes without unpack+palette_ids round-trip (section_pack_bench)
+- [ ] `#24213` (2026-12-18): perf(datafix): speed up old-save migration in datafix/ (save-load swarm Phase-1)
+- [ ] `#24215` (2026-12-16): perf(save): reuse the zlib compressor in compression.rs (save-load swarm Phase-1)
+- [ ] `#24222` (2026-12-21): ci: prove incremental-on-sticky-disk win (P1-6)
+- [ ] `#24236` (2026-12-21): perf(memory): cut paletted Tag container construction allocations (P1-1)
+- [ ] `#24240` (2026-12-16): perf(launcher): load i18n catalogs lazily per language instead of all 87 at first lookup
+- [ ] `#24241` (2026-12-21): perf(memory): cut chunk-codec paletted conversion allocations (P1-7)
+- [ ] `#24242` (2026-12-16): perf(launcher): speed up parse_dist_json in horizon-release-sign::dist
+- [ ] `#24244` (2026-12-21): perf(memory): cut packet writer/reader and Slot roundtrip allocations (memory swarm P1-6)
+- [ ] `#24249` (2026-12-16): perf(launcher): speed up instances/worlds/servers scan at startup
+- [ ] `#24251` (2026-12-21): perf(launcher): Phase 1 agent 8 — download path (downloads.rs) bench-driven optimisation
+- [ ] `#24257` (2026-12-16): perf(launcher): decide selection_after_install/select_after_update without wasted scans and developer probes
+- [ ] `#24262` (2026-12-21): perf(launcher): Phase 1 agent 1 — parse_github_json update cost
+- [ ] `#24303` (2026-12-15): World upgrade: upgrade_region_file reads chunk records with a 32 MiB cap, an oversized chunk stops the upgrade
+- [ ] `#24320` (2026-12-15): bench(server): deterministic chunk_send_bench for the ChunkEncoder send path
+- [ ] `#24325` (2026-12-15): bench(server): deterministic commands_bench example for command parse/dispatch/execute
+- [ ] `#24327` (2026-12-15): perf(bench): deterministic streaming_churn_bench for coordinator ticket churn (Phase-0)
+- [ ] `#24329` (2026-12-15): bench(world): deterministic random_tick_execution_bench through real world tick
+- [ ] `#24336` (2026-12-15): perf(world): cut a wasted memset on the region read path
+- [ ] `#24365` (2026-12-21): perf(core): specialised PackedStorage slot for resident section reads
+- [ ] `#24368` (2026-12-21): perf(streaming): cut allocation churn in the streaming commit path
+- [ ] `#24374` (2026-12-15): fix(chunk-store): sector_region_bench example does not compile against Region::load
+- [ ] `#24377` (2026-12-15): Server: sync-chunk-writes=false is parsed but never honoured
+- [ ] `#24379` (2026-12-15): perf(world): resolve saved palette entries without cloning the default state
+- [ ] `#24382` (2026-12-16): perf(launcher): pack retained i18n table into one buffer instead of HashMap entries
+- [ ] `#24383` (2026-12-15): perf(client): skip no-op bookkeeping on chunk install in ChunkMap::insert
+- [ ] `#24386` (2026-12-18): perf(launcher): cut peak transient allocations in worlds scan (wave 2, after #24269)
+- [ ] `#24387` (2026-12-15): perf(launcher): retain version manifest list with less memory (wave 2)
+- [ ] `#24388` (2026-12-17): perf(launcher): cut retained memory in the instances list (wave 2, stacks on #24269)
+- [ ] `#24390` (2026-12-16): perf(launcher): cut retained allocations in github_mods resolve (RAM wave-2)
+- [ ] `#24391` (2026-12-21): perf(launcher): wave-2 RAM — download hash/metadata buffers sized above payload
+- [ ] `#24393` (2026-12-16): perf(launcher): stop retaining pack/modpack entry lists twice
+- [ ] `#24394` (2026-12-16): perf(launcher): game_log matches/private clone the whole log per call
+- [ ] `#24395` (2026-12-15): perf(launcher): cut scenery backdrop blur intermediate allocations
+- [ ] `#24396` (2026-12-21): perf(launcher): cap retained Shop thumbnail pictures (RAM wave 2)
+- [ ] `#24398` (2026-12-15): perf(launcher): decode pictures in rows without whole-image resize buffers (RAM wave 2)
+- [ ] `#24399` (2026-12-21): perf(launcher): release native_mods planning staging early (RAM wave 2)
+- [ ] `#24403` (2026-12-21): perf(world): reduce SipHash churn in Behaviours construction (startup)
+- [ ] `#24407` (2026-12-18): perf(core): decode global palettes in from_packed without an index vec
+- [ ] `#24408` (2026-12-15): perf(startup): validate prepared JSON once in json_file::parse instead of per string
+- [ ] `#24417` (2026-12-18): perf(memory): cut retained palette capacity in core paletted bitpacked storage (W2-02)
+- [ ] `#24425` (2026-12-21): perf(world): region chunk read path on existing-world join
+- [ ] `#24426` (2026-12-16): perf(memory): cut retained POI storage (W2-07)
+- [ ] `#24430` (2026-12-21): perf(chunk-codec): wave-2 native encode/decode hot-loop optimisation beyond tables hash
+- [ ] `#24436` (2026-12-16): perf(memory): retain fewer bytes per chunk-map ticket source (W2-08)
+- [ ] `#24438` (2026-12-18): perf(startup): deduplicate resource-load phase work in resource_load.rs
+- [ ] `#24445` (2026-12-15): perf(protocol): release oversized ConnReader buffer after drain (W2-14)
+- [ ] `#24446` (2026-12-21): perf(protocol): release oversized ConnReader buffer after drain (W2-14)
+- [ ] `#24470` (2026-12-15): perf(memory): stream RegionFile::write instead of copying whole chunk into padded sector buffer
+- [ ] `#24479` (2026-12-21): perf(ci): speed the parity-hosted vanilla extras download
+- [ ] `#24492` (2026-12-15): perf(server): cut random-tick section iteration cost in masked RandomTickSections path
+- [ ] `#24499` (2026-12-15): bench(save): autosave async-writer queue and snapshot-under-load instrument
+- [ ] `#24517` (2026-12-18): perf(client): speed up gameplay-facts typed decode
+- [ ] `#24527` (2026-12-16): perf(world): right-size the zlib inflate output buffer in compression.rs (save-load swarm wave 2)
+- [ ] `#24538` (2026-12-18): Memory: PoiSections retains ~1KiB per column with zero POIs
+- [ ] `#24550` (2026-12-16): perf(core): batch LevelTicks collection bookkeeping (position removals, dirty chunks)
+- [ ] `#24728` (2026-12-21): perf(world): cut region decompress overhead in compression.rs beyond the inflate-growth win (#24612)
+- [ ] `#24732` (2026-12-21): perf(server): pack list-palette chunk sections without a per-section id vector
+- [ ] `#24733` (2026-12-15): perf(chunk-store): stop zero-filling sector record and index read buffers
+- [ ] `#24737` (2026-12-15): perf(ci): speed tools/ci/source_mtimes.py mtime restore
+- [ ] `#24739` (2026-12-18): bench(client-chunk): make remote chunk install measurable (column_with_scratch/copy_nibble_layer)
+- [ ] `#24765` (2026-12-16): perf(ci): speed check_ignored_test_rows.py ignored-function scan (wave 3, W3-04)
+- [ ] `#24883` (2026-12-16): fix(regions): sync per-dimension world borders to region workers for cross-dimension portal and border lookups
+- [ ] `#24885` (2026-12-16): fix(anticheat): suppress kicks/bans during server or region lag and route alerts across regions
+- [ ] `#24888` (2026-12-16): fix(antidupe): fix false-positive CountInflation and Resurrection alerts under regions and chunk unloads
+- [ ] `#24911` (2026-12-16): fix(server): rename and invert [exploits] toggles to disable_* defaulting to false
+- [ ] `#24973` (2026-12-18): feat(server): add opt-in [exploits] disable_tnt_duplication toggle
+- [ ] `#25011` (2026-12-18): Ender pearls receive a duplicate bubble-column push each tick, bouncing out of stasis chambers
+- [ ] `#25044` (2026-12-17): bug(regions): tamed pets do not teleport to owner across regions
+- [ ] `#25053` (2026-12-17): bug(launcher): fix two flaky Windows unit tests (wardrobe concurrent_saves + downloads cancelled_single_stream)
+- [ ] `#25144` (2026-12-21): cargo horizon-mod rejects a published SDK when the cached releases list predates it
+- [ ] `#25166` (2026-12-18): tooling(windows): LAN connection refusal test hangs while joining the accept thread
+- [ ] `#25192` (2026-12-19): tooling: install.sh awk program fails on BusyBox awk (bare braces in regexps)
+- [ ] `#25203` (2026-12-19): tooling: install_rust.sh reports a stalled apt as 143 under BusyBox timeout, not 124
+- [ ] `#25235` (2026-12-22): server: optional TLS for the control API, so it can listen beyond loopback and tailnet
+- [ ] `#25267` (2026-12-21): fix(net): KeepAlive replies stall behind ingress backpressure (send_waiting) when main thread is CPU-bound
+- [ ] `#25282` (2026-12-21): 26.4.1 (released 2026-12-17): protocol 779, DataVersion 5141 and datafix 5138; the 26.4 pin no longer matches current vanilla
+- [ ] `#25319` (2026-12-21): extra(mods): a content mod may ship assets/minecraft/items/<item>.json to change how a vanilla item is drawn
+- [ ] `#25339` (2026-12-19): perf(streaming): idle chunk streaming fast path when nothing is pending
+- [ ] `#25340` (2026-12-21): perf(server): server tick overhead outside the level tick and always-on instrumentation
+- [ ] `#25348` (2026-12-19): Server option to load portal and pearl destinations without ticking unattended chunks
+- [ ] `#25349` (2026-12-19): Regions report tick latency without worker CPU by phase
+- [ ] `#25350` (2026-12-19): perf(antidupe): move routine checkpoint snapshot work off the server thread
+- [ ] `#25354` (2026-12-19): Keep the running game online when the supervisor rejects server.toml on restart
+- [ ] `#25366` (2026-12-19): Saving a provenance census waits for unrelated region writes
+- [ ] `#25419` (2026-12-19): Parity (26.4 consolidation): legacy_owner_cache oracle fails to compile with javac
+- [ ] `#25421` (2026-12-19): Parity (26.4 consolidation): command_parse oracle crashes on longArg(0, 5000000000)
+- [ ] `#25436` (2026-12-22): bug(loom): leading-colon banner pattern and tag ids use the wrong namespace
+- [ ] `#25439` (2026-12-19): A recipe whose result carries a native mod's component crashes the game at start-up
+- [ ] `#25449` (2026-12-21): Separate late ping diagnostics from movement penalties and record region replay evidence
+- [ ] `#25480` (2026-12-19): Move the server permission service into horizon-gameplay
+- [ ] `#25482` (2026-12-19): Measure region worker costs and compare regional server workloads reproducibly
+- [ ] `#25494` (2026-12-21): feature(anticheat): a packets check for packets a vanilla client cannot send
+- [ ] `#25498` (2026-12-21): Establish a CPU and tick-time baseline for threaded region workloads
+- [ ] `#25517` (2026-12-21): A dedicated server doesn't save which world preset a new world was made with
+- [ ] `#25534` (2026-12-22): perf(server): reduce memory retained per resident tick region
+- [ ] `#25540` (2026-12-21): Graphics Benchmark: fast, useful results with Performance / Balanced / Quality presets
+- [ ] `#25557` (2026-12-21): perf(regions): reduce steady chunk streaming work on resident workers
+- [ ] `#25568` (2026-12-20): Server can't resolve minecraft:freezing / long_freezing potions, so #minecraft:tradeable fails to load
+- [ ] `#25577` (2026-12-21): extra(saves): persist native chunk registry maps and lazily remap IDs on table mismatch
+- [ ] `#25581` (2026-12-21): perf(protocol): add x86_64 AES-NI hardware acceleration for CFB8 cipher
+- [ ] `#25583` (2026-12-21): perf(regions): avoid rescanning every worker’s tick history for watchdog checks
+- [ ] `#25595` (2026-12-21): regions: a region far behind its 20 ticks a second shows up nowhere (/tick query, bench MSPT, no warning)
+- [ ] `#25630` (2026-12-21): Support carrier_store and carrier crash recovery on native chunk storage
+- [ ] `#25651` (2026-12-21): Region integration bots enable compression too early during login
+- [ ] `#25676` (2026-12-21): perf(items): spatial OrbGrid for XP orb merging with capacity cap
+- [ ] `#25684` (2026-12-21): Disconnecting on multi-version servers: "timeline minecraft:day: period_ticks must be positive"
+- [ ] `#25727` (2026-12-21): Remove the unreferenced capped allocator source in horizon-threads
+- [ ] `#25732` (2026-12-21): Share the Minecraft server status query between telemetry and protocol
+- [ ] `#25751` (2026-12-21): Bring the two oversized horizon-threads source files below 1,500 lines
+- [ ] `#25769` (2026-12-21): extra(startup): a platform tick at the long steps of the start, so a platform can serve its event loop
+- [ ] `#25778` (2026-12-21): perf(memory): registry states with the same properties share one list of pairs
+- [ ] `#25780` (2026-12-22): perf(memory): behaviours facts keep one row per distinct facts
+- [ ] `#25782` (2026-12-22): perf(memory): face visibility and movement tables keep one row per distinct state
+- [ ] `#25919` (2026-12-21): SDK index rejects change notes for compiled call layout changes
+- [ ] `#25939` (2026-12-21): tooling(server): extract inline server tests
+- [ ] `#25949` (2026-12-21): tooling(client): separate LOD server tests
+- [ ] `#25960` (2026-12-22): Saved entities can reappear alongside an existing resident after reload
+- [ ] `#25972` (2026-12-22): extra(server): support [prune_chunks] on native chunk storage
+- [ ] `#26016` (2026-12-22): Regions mode: a region advances its chunk pipeline only once a tick
+- [ ] `#26024` (2026-12-22): bug(server): backup restore rejects native Horizon worlds (level.horizon.dat)
+- [ ] `#26046` (2026-12-22): refactor(regions): zip extracted entities directly with parcel indices
+- [ ] `#26073` (2026-12-22): refactor(protocol): drop the unused movement ID from tick_ended
+- [ ] `#26102` (2026-12-22): perf(explosions): the blast's ray march is half of a mass TNT chain's tick time
+- [ ] `#26121` (2026-12-22): Entities double or go missing when a region claims a chunk the server's game still holds
+- [ ] `#26152` (2026-12-22): test(protocol): move connection and deadline tests to sibling modules
+- [ ] `#26190` (2026-12-22): test(interactions): share the observer fixture

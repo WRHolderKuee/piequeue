@@ -9,11 +9,21 @@
 
 pub mod biomes;
 pub mod blocks;
+pub mod chunk_gen;
+pub mod gen_monument;
+pub mod gen_portal;
+pub mod gen_small_structs;
+pub mod gen_village;
+pub mod jigsaw;
+pub mod nbt;
+pub mod noise;
 pub mod piechart;
 pub mod rng;
 pub mod spawn;
+pub mod structure_template;
 pub mod structures;
 pub mod terrain;
+pub mod vanilla_world;
 
 pub use biomes::{biome_info, BiomeCategory, BiomeId, BiomeInfo, OverworldBiomeSource, Precipitation, TemperatureGroup};
 pub use blocks::{BlockId, Face, TintKind, ALL_BLOCKS, BLOCK_COUNT};

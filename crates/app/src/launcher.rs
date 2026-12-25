@@ -81,6 +81,11 @@ pub fn cold_launch_client(seed: i64, settings: &AppSettings) -> Result<String, S
     } else {
         cmd.arg("--vulkan");
     }
+    if settings.world_preview.show_hotbar {
+        cmd.arg("--show-hotbar");
+    } else {
+        cmd.arg("--hide-hotbar");
+    }
 
     match cmd.spawn() {
         Ok(child) => Ok(format!(

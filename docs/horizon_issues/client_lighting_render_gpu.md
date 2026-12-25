@@ -1,0 +1,610 @@
+# Horizon Issues — `client_lighting_render_gpu` (606 issues)
+
+Done: **2** / In-scope: **606** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#63` (2026-10-22): [gameplay systems] a lot of particles don't seem to be imported, and some that are imported are not 1:1
+- [ ] `#67` (2026-10-14): [visual] cloud distance is limited by the render distance. it should be independant of it though
+- [ ] `#71` (2026-10-14): [visual] rain particles are way too long
+- [ ] `#103` (2026-10-14): [render] The End specific fog does not seem to be fully ported
+- [ ] `#106` (2026-10-14): [misc] the Dragon Egg does not show particles when right clicked
+- [ ] `#110` (2026-10-14): [render] cactus has some weird side gaps at certain distances, Minecraft has the same but it is more prevalent in Horizon
+- [ ] `#114` (2026-10-14): [render] (low certainty) The damage effect applied to mobs when hit seems too bright or too red. It does not appear to look the same as Vanilla Minecraft.
+- [ ] `#159` (2026-10-21): [misc] There is no debug chart, profiler, fps + tps + ping, lightmap F3 keybinds.
+- [ ] `#224` (2026-10-15): [performance] heavy lag spike and fps drop on game saves
+- [ ] `#228` (2026-10-15): [render] sometimes chunks just lose render continuity and do not get rendered until the chunk is updated
+- [ ] `#255` (2026-10-15): [render] none of the cloud settings (OFF, FAST, FANCY) have any effect on clouds. The clouds are always fancy
+- [x] `#265` (2026-10-15): [item] the fishing rod item does not animate when fishing. related: there are no particles when a fish is on the line. The fishing rod line is already too thick and not vanilla. — *v1.09: exact ClientWorld 16/32m Chebyshev animateTick*
+- [ ] `#272` (2026-10-15): [render] flames flicker when far away (looks like z fighting to me)
+- [ ] `#278` (2026-10-15): [arrows] arrows that are shot do not unrender and spazz out along the course they took constantly after they have taken their course (after they have landed)
+- [ ] `#279` (2026-10-15): [firework] the firework entity after being used appears to not have any lighting or shading
+- [ ] `#363` (2026-10-16): [parity] F3 overlay should be rendered always on top
+- [ ] `#373` (2026-10-21): [parity] World options UI is slightly wrong
+- [ ] `#376` (2026-10-16): [parity] F3 menu is rendered at the wrong size
+- [ ] `#382` (2026-10-16): Classic UI graphics presets do not update render and simulation distance
+- [ ] `#461` (2026-10-16): [tools] light harness uses a fixed port (25671): fails when two parity runs share a machine
+- [ ] `#480` (2026-10-16): [performance] Clouds cost up to ~1.8 ms of CPU per frame and grow with Cloud Distance (370 vs 1,150 FPS standing still)
+- [ ] `#491` (2026-10-16): [rendering] Cloud faces are more transparent than vanilla: alpha is multiplied by the face shade
+- [ ] `#495` (2026-10-21): [performance] Frame-time spikes at every game tick: ticking runs on the render thread
+- [ ] `#583` (2026-10-17): [gui] Player preview is very slightly too large in the survival inventory gui and the word Crafting is slightly too low
+- [ ] `#600` (2026-10-17): Crash when 32 render distance
+- [ ] `#616` (2026-10-22): Shaders incompatibility & errors
+- [ ] `#620` (2026-10-17): [particle] there is no sweep hit particle
+- [ ] `#635` (2026-10-21): windowed mode fps issues
+- [ ] `#654` (2026-10-17): No/Increased Render Distance Cap
+- [ ] `#678` (2026-10-30): [performance] Camera movement feels choppy at 32 chunks despite 500+ FPS (frame pacing)
+- [ ] `#718` (2026-10-31): [performance] FPS halves from render distance 48 to 64 (90 → 50 FPS); LOD for far chunks?
+- [ ] `#744` (2026-10-17): [performance] Worker pool starves the render+server thread (FPS 7-15 with 11 workers on 12 cores)
+- [ ] `#746` (2026-10-19): Crash 0xc0000005 at startup on Intel HD Graphics 530 (Vulkan, Windows)
+- [ ] `#777` (2026-10-18): [gameplay] flight status does not persist after leaving and rejoining a world
+- [ ] `#804` (2026-10-18): [server-thread] Render distance above 32 doesn't work with --server-thread
+- [ ] `#814` (2026-10-22): [extras] Dynamic lighting: held and dropped light sources light their surroundings (optional)
+- [ ] `#818` (2026-10-22): potions render very strangely when being thrown
+- [ ] `#819` (2026-10-21): [render] mouse is rendered in 60 fps in the main menu when window is full screened
+- [ ] `#899` (2026-10-21): [perf] weather has high fps cost.
+- [ ] `#925` (2026-10-22): Shaders
+- [ ] `#1035` (2026-10-30): No sound at all on Windows (mrpatitas, Intel legacy GPU machine from #746)
+- [ ] `#1054` (2026-10-21): Fps drops depending on time of the day (specially at night)
+- [ ] `#1294` (2026-10-23): [no-server-thread] Dimension travel stalls permanently at render distance 2
+- [ ] `#1341` (2026-10-25): [in-game GUI] Creative mode: No focus highlight on hotbar slots
+- [ ] `#1352` (2026-10-23): [server-thread] Placed item frames ignore right-clicked items
+- [ ] `#1355` (2026-10-23): [server-thread] Left-clicking a filled item frame does not remove its item
+- [ ] `#1361` (2026-10-27): [both singleplayer modes] Lingering potions do not leave an effect cloud
+- [ ] `#1367` (2026-10-23): [server-thread] Baby cows are rendered as adults
+- [ ] `#1371` (2026-10-23): [server-thread] Large slimes render at the smallest size
+- [ ] `#1392` (2026-10-23): [server-thread] particle commands report success but display nothing
+- [ ] `#1394` (2026-10-23): [particle] Zero spread is offset by the player's position
+- [ ] `#1405` (2026-10-23): Threaded singleplayer TNT explosions have no explosion particles
+- [ ] `#1436` (2026-10-26): item frames do not have proper lighting
+- [ ] `#1442` (2026-10-23): Game crashes when using Faithful 64x resource pack UI doesn't render properly when using Faithful32x
+- [ ] `#1459` (2026-10-24): Maps don't render in off hand or in the main hand if there's an item in the off hand
+- [ ] `#1480` (2026-10-24): [server-thread] Lightning strikes do not directly damage the player
+- [ ] `#1544` (2026-10-30): Horizon crashes on launch after enabling Solas Shader
+- [ ] `#1661` (2026-10-27): Shulker Entity Rendering
+- [ ] `#1663` (2026-10-25): Fireworks don't function with elytra flight
+- [ ] `#1679` (2026-10-25): Transparent particles make transparent objects behind them become invisible
+- [ ] `#1824` (2026-10-26): Chinese text stops rendering after a brief stutter shortly after the main menu loads
+- [ ] `#1898` (2026-10-26): Particles for critical hits missing
+- [ ] `#1951` (2026-10-26): Named items inside item frames
+- [ ] `#2087` (2026-10-27): Pot renders incorrectly on the top
+- [ ] `#2208` (2026-10-26): Renderer crashes with wgpu Out of Memory while reloading selected packs
+- [ ] `#2209` (2026-10-27): Black horizon expands into the sky at lower render distances
+- [ ] `#2211` (2026-10-26): [Bug] Missing/Incorrect character rendering for non-Latin languages after restarting the game
+- [ ] `#2216` (2026-10-27): When flying with elytrea the fireworks wont produce particle effects
+- [ ] `#2295` (2026-10-29): Cant light mobs on fire for the cooked version of their food (Weirdest bug ever lmfao)
+- [ ] `#2420` (2026-10-30): core shader(resource pack) is not working
+- [ ] `#2485` (2026-10-27): Redstone not lighting up when being jumped on
+- [ ] `#2733` (2026-10-31): Massive frame rate drops when increasing render distance
+- [ ] `#2804` (2026-10-27): Firefly bush doesn't emit particle/firefly
+- [ ] `#2826` (2026-10-30): Renderer: staging memory grows without bound while mobs appear, until the game is OOM-killed
+- [ ] `#2922` (2026-11-03): DLSS, FSR, XeSS, and Frame Generation Support
+- [ ] `#2925` (2026-10-29): Invisible item frames and custom heads not working
+- [ ] `#3044` (2026-10-28): Right-clicking redstone ore doesn't light it
+- [ ] `#3110` (2026-11-03): Why do I have less FPS on Horizon than on vanilla?
+- [ ] `#3126` (2026-10-31): Crit particles do not show
+- [ ] `#3146` (2026-10-29): a lighthouse without a beam
+- [ ] `#3166` (2026-10-29): low fps 2x lower than default minecraft
+- [ ] `#3171` (2026-10-29): Lightning Bug
+- [ ] `#3183` (2026-10-30): Render thread reads the clock once per dropped item per frame: ~18% of frame time on machines using the HPET clocksource
+- [ ] `#3237` (2026-10-29): Mod screen list widget draws one extra row below its frame
+- [ ] `#3294` (2026-10-31): Rendering stops working in Multiplayer
+- [ ] `#3362` (2026-10-29): GUI render is wrong when maximized or resized window quite a bit by height.
+- [ ] `#3408` (2026-10-29): Disabling fog doesn't disable nether fog
+- [ ] `#3424` (2026-10-29): During flight with an elytra and you have a shield in your offhand, when you use fireworks your shield is also incorrectly activated
+- [ ] `#3430` (2026-10-29): Undead mobs with NoAI don't burn in daylight
+- [ ] `#3472` (2026-11-02): HDR lighting: light above paper white (a plan for discussion)
+- [ ] `#3527` (2026-10-29): Suggestion: Add LOD Rendering
+- [ ] `#3529` (2026-10-30): Render is broken
+- [ ] `#3531` (2026-10-29): Text `shadow_color` not applied correctly in HUD text (sidebar etc.), and bold + colored item names render wrong
+- [ ] `#3546` (2026-10-30): Powered minecart with coal travels 3:54 instead of 3:00, no fuel particles or burning
+- [ ] `#3658` (2026-10-29): Enderdragon bugged lighting
+- [ ] `#3746` (2026-10-29): Player render is wrong after /attribute minecraft:scale base set 2
+- [ ] `#3809` (2026-11-03): Scale attribute breaks rendering and movement (hands, artifacts, getting stuck, ladders)
+- [ ] `#3810` (2026-10-29): Rain particles appear deep underground inside an enclosed excavation
+- [ ] `#3812` (2026-11-03): Launcher panics on NVIDIA GTX 660 (Kepler, legacy 470 driver): NoSupportedDeviceFound — gpui/blade requires VK_KHR_dynamic_rendering
+- [ ] `#3828` (2026-10-29): Rendering issue when main hand is set to left
+- [ ] `#3833` (2026-11-01): "Banner holograms" are being rendered from all sides
+- [ ] `#3844` (2026-10-30): renderPitchHead interpolated
+- [ ] `#3864` (2026-10-30): wgpu error: Validation Error
+- [ ] `#3876` (2026-10-30): Lightning rendering is broken
+- [ ] `#3909` (2026-11-08): Roadmap: Steady frames at long render distances
+- [ ] `#3978` (2026-10-31): No GPU rendering on Quadro 2000 (Fermi): Vulkan not found, DX12 falls back to WARP
+- [ ] `#3992` (2026-10-31): Reduce remaining per-pixel sunrise/sunset fan intersection work
+- [ ] `#4065` (2026-10-30): Skin lighting in inventory is different from Minecraft Java Edition version.
+- [ ] `#4090` (2026-10-30): Lingering potion cloud particles are always white
+- [ ] `#4128` (2026-11-02): Explosions overall lags/drops fps
+- [ ] `#4140` (2026-10-31): Sky drops fps
+- [ ] `#4248` (2026-10-31): Enchantment icons are rendered incorrectly
+- [ ] `#4294` (2026-10-30): dedicated_server: the top light section of edge chunks is missing when a chunk is sent before its neighbour loads
+- [ ] `#4344` (2026-10-31): Shader API: the frame says nothing about the frame before
+- [ ] `#4348` (2026-10-31): Shader API: post passes cannot read a past frame
+- [ ] `#4384` (2026-10-30): Native mods: emit vanilla particles from server code
+- [ ] `#4385` (2026-10-31): Chunk lighting: reuse worker scratch buffers and optimize flood-fill traversal
+- [ ] `#4408` (2026-10-31): unclickable links, improper rendering of the chat ig
+- [ ] `#4414` (2026-10-30): Firework rockets lack trail particles when boosting with Elytra on Java servers
+- [ ] `#4465` (2026-11-01): World border render bug
+- [ ] `#4521` (2026-10-30): Pillager crossbow doesn't render loaded arrow
+- [ ] `#4602` (2026-10-31): Feature Request: Native upscaling and frame generation support (similar to Purescale)
+- [ ] `#4604` (2026-10-31): Windows, Vulkan, VSync off: each frame waits for the GPU to finish the one before
+- [ ] `#4609` (2026-10-30): Server: vanilla's floating kick (allow-flight=false)
+- [ ] `#4664` (2026-11-06): Large FPS difference between single-player and multiplayer
+- [ ] `#4678` (2026-11-19): Add Bobby like render distance support
+- [ ] `#4745` (2026-10-31): Tidy the native particle queue
+- [ ] `#4801` (2026-11-01): Hay Bale rendering issues when held in hand
+- [ ] `#4951` (2026-11-03): Headless client: join a server with no window or GPU, with vision on demand
+- [ ] `#4985` (2026-10-31): Renderer: clamp vertical occlusion search grid height to non-air sections
+- [ ] `#5010` (2026-10-31): Particles not freezing when /tick freeze is run
+- [ ] `#5031` (2026-10-31): Crash at "creating the pipelines" on Microsoft Basic Render Driver (DX12)
+- [ ] `#5093` (2026-11-02): clouds reduce fps a lot
+- [ ] `#5238` (2026-11-01): The render test suite sometimes hangs when run right after the client's in one cargo test (Windows)
+- [ ] `#5245` (2026-10-31): Flickering chunks on vulkan graphics
+- [ ] `#5250` (2026-10-31): Renderer: reduce frame cost without changing vanilla output
+- [ ] `#5273` (2026-11-03): Lead rendering and pickup behavior are broken
+- [ ] `#5402` (2026-11-01): Mipmaps: fine detail of a high-resolution cutout loses its coverage in small levels
+- [ ] `#5407` (2026-10-31): Subtle micro-stutters with stable FPS on Nightly d91cab6
+- [ ] `#5460` (2026-11-01): Shader API: a native pack cannot read a shadow map
+- [ ] `#5482` (2026-11-01): Native mods: a mod's own particle types, beside vanilla's
+- [ ] `#5483` (2026-10-31): Native mods: mod particle types (RegisterParticleProvidersEvent)
+- [ ] `#5537` (2026-11-03): Verify invisible mob armour and networked glint rendering
+- [ ] `#5543` (2026-11-03): Native mods: draw over and take input from existing screens (render post, mouse and key events)
+- [ ] `#5586` (2026-11-03): Frame spikes
+- [ ] `#5589` (2026-11-01): Shader API: entities cast no shadow in the native shadow map
+- [ ] `#5613` (2026-11-01): Particles and animations continue during /tick freeze
+- [ ] `#5618` (2026-11-01): Shader API: material ids by sprite for native packs
+- [ ] `#5657` (2026-11-01): Shader API: a pack's sky can't replace Minecraft's clouds, sun or stars
+- [ ] `#5719` (2026-11-01): Custom bitmap fonts from a server resource pack stop rendering after a few minutes: the run-time glyph region (GLYPH_ROWS = 512) fills up and is never freed
+- [ ] `#5762` (2026-11-01): Native mods: player-use drops (shears, brushes, item frames) through native_loot_drops
+- [ ] `#5769` (2026-11-01): Native mods: read redstone signal, light, weather, time, world height and stack size
+- [ ] `#5777` (2026-11-01): Renderer: wgpu's encoder.finish and submit hold the main thread ~0.1 ms a frame
+- [ ] `#5818` (2026-11-01): Shader API: a native pack can't read a resource pack's LabPBR maps
+- [ ] `#5797` (2026-11-01): Native mods: cancel rendering an individual first-person hand (RenderHandEvent)
+- [ ] `#5823` (2026-11-01): Shader API: a material stage can't turn off Horizon's fog
+- [ ] `#5826` (2026-11-01): Shader API: WGSL shared by only some stages goes into every stage
+- [ ] `#5829` (2026-11-01): Shader API: post passes can't keep a picture or draw at a lower resolution
+- [ ] `#5842` (2026-11-01): Shulker bullets are missing their particle trail
+- [ ] `#5855` (2026-11-01): Bow arrows drift sideways when strafing and client remote arrows do not update flight pitch
+- [ ] `#5858` (2026-11-03): Turtle eggs are missing particles, sounds and some breaking behaviors
+- [ ] `#5886` (2026-11-01): Evoker is missing hand particles when changing a sheep's color
+- [ ] `#5889` (2026-11-01): Creeper explosion is missing potion effect particles
+- [ ] `#5955` (2026-11-03): Site video shows 0 fps
+- [ ] `#5961` (2026-11-01): Shader options omit declared defaults from selectable values
+- [ ] `#5979` (2026-11-01): Render: PNG CRC checksum errors prevent font sheets and sprites from loading in server resource packs
+- [ ] `#5996` (2026-11-01): Native mods: adjust computed world fog color
+- [ ] `#6002` (2026-11-01): Native mods: adjust final world fog parameters
+- [ ] `#6040` (2026-11-07): Rendering bug right after creating a new world
+- [ ] `#6052` (2026-11-01): Lightning hits boats, minecarts and orbs, by box
+- [ ] `#6094` (2026-11-03): Verify shader equipment controls on non-zombie humanoid mobs
+- [ ] `#6104` (2026-11-03): Moon covering download button
+- [ ] `#6156` (2026-11-07): wgpu error: Validation Error
+- [ ] `#6243` (2026-11-01): Native mods: HUD layers around vanilla's, RegisterGuiLayersEvent and RenderGuiLayerEvent
+- [ ] `#6257` (2026-11-01): Native mods: player render and entity layers, RenderPlayerEvent and EntityRenderersEvent.AddLayers
+- [ ] `#6271` (2026-11-01): Inline sprites in text components do not render text shadows
+- [ ] `#6287` (2026-11-07): Native mods: render-stage hooks inside the frame, RenderLevelStageEvent (design options)
+- [ ] `#6378` (2026-11-03): High GPU usage (99.9%) and low FPS issue
+- [ ] `#6380` (2026-11-08): Wierd graphical glitching at the border of the render distance when using lods
+- [ ] `#6432` (2026-11-02): Closing the inventory with a key bound to Tab highlights a button
+- [ ] `#6447` (2026-11-22): Severe world rendering corruption on OpenGL with AMD Radeon HD 7400M
+- [ ] `#6473` (2026-11-02): Remove the deprecated in-frame single-player path (--in-frame, --no-server-thread, HORIZON_SERVER_THREAD=0)
+- [ ] `#6485` (2026-11-19): Shader API: what a native pack still needs to port a full deferred-lighting pack (tracking list)
+- [ ] `#6514` (2026-11-02): Lightning breaks a cushion by its box, not its centre
+- [ ] `#6527` (2026-11-02): Lightning presses wooden pressure plates
+- [ ] `#6541` (2026-11-02): Entity interface 6: move lightning onto the walk
+- [ ] `#6584` (2026-11-02): Shader API: particles as coloured lights ([[particle_lights]], MaterialInput.colored_light)
+- [ ] `#6586` (2026-11-02): No particles when hitting a shulker bullet
+- [ ] `#6599` (2026-11-03): Horizon always renders the player's own nametag, doubled with the server's TextDisplay nametag
+- [ ] `#6654` (2026-11-02): Native hook to lower the frame rate limit (for a Dynamic FPS mod)
+- [ ] `#6663` (2026-11-02): Server-forced flight is cleared when permission to toggle flight is disabled
+- [ ] `#6677` (2026-11-02): Shader translator: preserve storage-image formats through qualified helper parameters
+- [ ] `#6681` (2026-11-02): Shader translator: resolve signed scalar clamp arguments with unsigned literal bounds
+- [ ] `#6685` (2026-11-03): Colored lighting on Mac
+- [ ] `#6697` (2026-11-02): Native mods: a hook for an item frame or painting about to break (a guest's hit does not reach it)
+- [ ] `#6746` (2026-11-11): Zero-Tick redstone rendering incorrect
+- [ ] `#6858` (2026-11-02): Shader API: held and dropped items' light in their [[lights]] colour
+- [ ] `#6883` (2026-11-02): Flat draws: translucent quads from the translucent arena (a call per page, not per section)
+- [ ] `#6887` (2026-11-03): Massive fps drop when hovering to a changing sky or lightning animation
+- [ ] `#6978` (2026-11-02): A wolf's cracking armor sends no scute particles
+- [ ] `#7027` (2026-11-02): Shearing a mooshroom sends no explosion particle
+- [ ] `#7206` (2026-11-02): real_packs test: preprocess with the game's macros (renderer and feature macros)
+- [ ] `#7266` (2026-11-02): FPS stays capped at the refresh rate after alt-tabbing and clicking another app (VSync off, unlimited frame rate)
+- [ ] `#7276` (2026-11-02): Native mods: transform the first-person hand and arm, RenderArmEvent
+- [ ] `#7278` (2026-11-07): Native mods: screen render before and input after, ScreenEvent.Render.Pre and the .Post input events
+- [ ] `#7280` (2026-11-02): Render hooks: native_world_drawn can't tell two entities of one type apart
+- [ ] `#7304` (2026-11-02): Native mods: name tags and items in item frames, RenderNameTagEvent and RenderItemInFrameEvent
+- [ ] `#7335` (2026-11-02): Render hooks: a hook after the first-person hand is drawn
+- [ ] `#7356` (2026-11-02): Flame bow: arrows don't look on fire in flight
+- [ ] `#7371` (2026-11-12): Dark horizon when shaders are on
+- [ ] `#7411` (2026-12-18): Avoid redundant framebuffer target changes during repeated draws
+- [ ] `#7436` (2026-11-06): Fishing bobber moves slightly towards the player after landing on the ground
+- [ ] `#7438` (2026-11-03): Entity selectors omit creeper-generated area-effect clouds
+- [ ] `#7440` (2026-11-03): Fishing bobber launches high into the sky when casting straight down
+- [ ] `#7465` (2026-11-03): Native mods: a mod particle type's own behaviour (motion, size, fade)
+- [ ] `#7472` (2026-11-03): when fucking shader support
+- [ ] `#7476` (2026-11-02): Firework rockets with flight duration 2 or 3 don't work
+- [ ] `#7495` (2026-11-03): Lightning rods turn completely white when struck by Channeling tridents
+- [ ] `#7510` (2026-11-03): Baby pigs turn into adult Zombified Piglins when struck by lightning
+- [ ] `#7634` (2026-11-02): Profiling: compare shader-pack index merging with indirect draws
+- [ ] `#7684` (2026-11-07): extreme frame drops while looking up
+- [ ] `#7710` (2026-11-07): Massive fps problem
+- [ ] `#7746` (2026-11-03): Standard shader entity shadows still receive vanilla round blobs
+- [ ] `#7752` (2026-12-18): Investigate potential performance issues with complex firework particles
+- [ ] `#7791` (2026-11-07): Lighting resource packs don't work even though the launcher says they're supported
+- [ ] `#7833` (2026-11-03): Minecart does not have sounds, shaders dont work when left on and you exit and come back to the game with them turned on
+- [ ] `#7870` (2026-11-07): shaders are weird on mac
+- [ ] `#7890` (2026-11-03): Shader gbuffers core matrix names lack automatic input state
+- [ ] `#7901` (2026-12-15): Shader ID mappings discard datapack tag assignments
+- [ ] `#7922` (2026-11-12): Shader loader silently ignores tessellation stages instead of falling back
+- [ ] `#8010` (2026-11-11): Vulkan: persist core renderer pipeline compilation between launches
+- [ ] `#8020` (2026-11-03): [Resource packs] Support core shader overrides for selection outlines
+- [ ] `#8054` (2026-11-03): Glass bottles cannot collect dragon's breath from the ender dragon's cloud
+- [ ] `#8080` (2026-11-03): Food effects drop their ambient and show_particles flags
+- [ ] `#8092` (2026-11-03): Implement live allow-flight management setting
+- [ ] `#8141` (2026-11-06): theres an fps inconsistency
+- [ ] `#8184` (2026-11-03): Shader API: allow 12 post passes
+- [ ] `#8192` (2026-11-03): Entities render in the main menu after exiting world
+- [ ] `#8195` (2026-11-03): Crash on OpenGL: 'Breaking cracks' pipeline exceeds max_inter_stage_shader_variables (15)
+- [ ] `#8202` (2026-11-03): Shader API: [displacement], relief as geometry near the camera
+- [ ] `#8234` (2026-11-03): Mobs from last world played rendering on the main menu panorama (?)
+- [ ] `#8406` (2026-11-10): Shader loader rejects unused vertex helpers in shared fragment headers
+- [ ] `#8552` (2026-11-04): Shader API: a pack's options turn its [shadow] map off and pick its size
+- [ ] `#8565` (2026-11-05): Chorus fruit / randomTeleport does not broadcast or render EntityEvent 46 portal particles
+- [ ] `#8677` (2026-11-04): HDR: draw the frame in 16 bits when HDR is on, so dark gradients stop banding
+- [ ] `#8696` (2026-11-09): Mobs from the world are still rendered on the title screen after leaving the world
+- [ ] `#8737` (2026-11-07): Low FPS and high frame times with Distant Horizons and Vulkan
+- [ ] `#8759` (2026-11-04): Translucent Batching shows a ticked box where the GPU can't batch
+- [ ] `#8946` (2026-11-04): Composter user misses its fill particles and sound on a server
+- [ ] `#9120` (2026-11-04): Client remote_use_entity unconditionally predicts hand swing when right-clicking non-interactive or empty objects (paintings, empty item frames, occupied boats)
+- [ ] `#9121` (2026-11-04): Client remote_mob_takes falsely predicts swing and feed particles for animals unable to breed, sheared sheep, and matching sheep dyes
+- [ ] `#9154` (2026-11-05): Shader initializers: retain programs when a constant cannot be stored
+- [ ] `#9155` (2026-11-24): Shader material maps: fix resource lifetime, animated mips and demand-driven loading
+- [ ] `#9201` (2026-11-04): Sprint dust of iron golems and other players draws the particle engine's random, not the entity's
+- [ ] `#9253` (2026-11-06): Thread: Render thread
+- [ ] `#9291` (2026-11-05): Resolution scale with shaders
+- [ ] `#9317` (2026-11-06): newest build runs like crap from 250 fps to 90 on same spot and same settings
+- [ ] `#9348` (2026-11-06): Shaders do not work
+- [ ] `#9352` (2026-11-05): A named item frame drops without its custom name
+- [ ] `#9374` (2026-11-05): A lightning flash stays lit in a frozen level, and the client's world border keeps moving
+- [ ] `#9386` (2026-11-11): Resource packs: core shaders with sampler2D parameters, gl_VertexIndex or unsized const arrays don't translate
+- [ ] `#9565` (2026-11-05): Use smoke occlusion and lit state for named location predicates
+- [ ] `#9683` (2026-11-07): Studio B1: recording, replay, and world rendering
+- [ ] `#9721` (2026-11-05): Detach old maps when live frame Item data changes
+- [ ] `#9861` (2026-11-07): Shader API 0.2: linear light, display info and a tonemap stage (HDR design step 2)
+- [ ] `#9928` (2026-11-07): Exclusive fullscreen when enabled doesnt allow you to tab out, major fps drops when disabled.
+- [ ] `#9958` (2026-11-05): The last eye of ender deletes what is inside the portal frame without dropping it, and inserting an eye isn't counted as used
+- [ ] `#10006` (2026-11-06): PvP & HUD: mod HUD widgets (FPS, CPS, keystrokes, reach...) and a HUD editor
+- [ ] `#10036` (2026-11-06): Native hook catalog: RenderLevelStageEvent labels for the world drawing hooks
+- [ ] `#10041` (2026-11-11): Adventure mode ignores `can_place_on`: buckets refuse a matching item, and paintings, frames, armor stands and other placed entities need none
+- [ ] `#10046` (2026-11-07): Breaking a cushion, painting, item frame, armor stand, boat or minecart makes no `entity_die` vibration
+- [ ] `#10229` (2026-12-15): Reduce CPU vertex expansion and uploads for particle-heavy frames
+- [ ] `#10275` (2026-11-06): Item frames without Facing load north instead of down
+- [ ] `#10289` (2026-11-06): Off-screen entity blob shadows still build geometry every frame
+- [ ] `#10315` (2026-11-06): Unchanged entity name tags repeat glyph layout and quad preparation every frame
+- [ ] `#10427` (2026-11-07): All shaderpacks keep getting errors
+- [ ] `#10468` (2026-11-06): Native shader float options can become infinite during manifest parsing
+- [ ] `#10539` (2026-11-07): Armor trims regenerate and upload every frame when the 32-slot pool overflows
+- [ ] `#10555` (2026-11-06): Performance: the light job's section copy is a third of its time
+- [ ] `#10655` (2026-11-06): Parity regression: cloud_render
+- [ ] `#10697` (2026-11-06): Parity regression: dragon_render
+- [ ] `#10707` (2026-11-06): Parity regression: emitter_particles
+- [ ] `#10722` (2026-11-06): Parity regression: entity_particles
+- [ ] `#10724` (2026-11-06): Parity regression: environment_render
+- [ ] `#10753` (2026-11-06): Parity regression: frame_limiter
+- [ ] `#10781` (2026-11-06): Parity regression: item_particles
+- [ ] `#10797` (2026-11-06): Parity regression: light
+- [ ] `#10818` (2026-11-06): Parity regression: marker_particles
+- [ ] `#10825` (2026-11-06): Parity regression: mipmap
+- [ ] `#10855` (2026-11-06): Parity regression: particle_providers
+- [ ] `#10882` (2026-11-06): Parity regression: recipe_book_render
+- [ ] `#10963` (2026-11-06): Parity regression: text_display_render
+- [ ] `#10990` (2026-11-06): Parity regression: weather_render
+- [ ] `#10994` (2026-11-06): Parity regression: world_border_render
+- [ ] `#11050` (2026-11-06): The FPS doesn't even improve
+- [ ] `#11101` (2026-11-06): Dynamic lights: avoid per-frame owned source lists and sorting every light
+- [ ] `#11154` (2026-11-06): docs/README.md: index missing design notes (HDR linear light, mod hotload, registry v2, shared audio)
+- [ ] `#11178` (2026-11-06): Wither skulls in flight are not saved with their chunk
+- [ ] `#11214` (2026-11-07): Chunks Do Not Refresh When Pressing F3 + A or Adjusting Render Distance
+- [ ] `#11242` (2026-11-06): A placed painting, item frame or armor stand ignores its item's custom data and most of its entity_data
+- [ ] `#11290` (2026-11-06): Beacon beams obstruct the view: the beam renders wrongly when the camera is inside or close to it
+- [ ] `#11295` (2026-11-08): HDR float frame: light written instead of marked, with HDR on (HDR design steps 3 and 4)
+- [ ] `#11298` (2026-11-07): Client stays stuck in elytra flight when the server refuses a glide
+- [ ] `#11323` (2026-11-07): Sky darkening rounds instead of truncating at dusk and dawn
+- [ ] `#11342` (2026-11-06): horizon-client-render: `sound_device_button_in_sound_page_and_cycles` hangs indefinitely in CoreAudio
+- [ ] `#11376` (2026-11-07): Lightning starts fires outside fire_spread_radius_around_player
+- [ ] `#11382` (2026-11-08): Boats, minecarts and item frames consume level random for entity-owned draws
+- [ ] `#11383` (2026-11-24): Item frames ignore projectile hits and the framed-map decoration limit
+- [x] `#11418` (2026-11-07): [Bug] Missing sneak animation when descending in Creative Mode flight — *v1.09: `engine.rs` crouch torso tilt + drop pose in F5*
+- [ ] `#11437` (2026-11-19): Recipes: align the recipe viewer tabs, frames, and navigation
+- [ ] `#11452` (2026-11-07): Frame identity harness: a recipe toast makes main fail against itself
+- [ ] `#11490` (2026-11-07): Windows: ~90 ms render-thread stall from audio device probing, even in main menu (gone with HORIZON_NO_AUDIO=1)
+- [ ] `#11503` (2026-11-07): vsync caps at 40fps instead of 60fps
+- [ ] `#11542` (2026-12-18): PvP: frame time in fights, and the 1.8.9 mode end to end
+- [ ] `#11580` (2026-11-07): el rendimiento ha perdido estabilidad en la ultima actualizacion al usar mods y sin usarlos los fps no se mantienen
+- [ ] `#11595` (2026-11-07): HDR Lighting: the entity HDR mark pass is depth-rejected by the colour pass's depth bias, so ordinary entities get no gain
+- [ ] `#11693` (2026-11-11): VSync off / Present Mode Immediate isn't applied at startup: FPS stays capped at the refresh rate until a setting is changed in-game
+- [ ] `#11751` (2026-11-21): Frame hitches while the view fills: arena pages made on the render thread, a chunk budget that switches off, clouds rebuilt in the frame
+- [ ] `#11752` (2026-11-07): A built-in sampling profiler: call stacks of slow ticks and frames in horizon-report and horizon-ctl, without root or perf
+- [ ] `#11753` (2026-11-21): gpu-passes, F3 and scene_replay show the first frame's GPU pass times only
+- [ ] `#11777` (2026-11-07): Framed maps: past 256 in range, maps show each other's pictures
+- [ ] `#11820` (2026-11-12): Very low framerate with server resource pack
+- [ ] `#11875` (2026-11-11): GUI Rendering bug
+- [ ] `#11920` (2026-11-07): Perf platform G1: GPU pass timings and counters in the capture
+- [ ] `#11928` (2026-11-07): Perf platform UI5: web UI: compare mode and the GPU, network, world, bench and marks tabs
+- [ ] `#12062` (2026-11-08): Launcher blur set to 0px still blurs slightly
+- [ ] `#12072` (2026-11-09): [Bug] Render freeze and TAA shader translation failure on TeraScale 3 GPUs (AMD Radeon HD 7560D)
+- [ ] `#12116` (2026-11-08): Performance: GPU overheats (80°C+) when framerate limit is disabled
+- [ ] `#12178` (2026-11-08): Performance pass: reduce startup, frame, streaming, and server hot-path cost
+- [ ] `#12183` (2026-12-13): An area effect cloud's dose counts down a tick early on a mob that joined before it
+- [ ] `#12339` (2026-11-11): Windows: ~90 ms render-thread stall from audio device probing, even in main menu (gone with HORIZON_NO_AUDIO=1)
+- [ ] `#12494` (2026-12-18): [Performance] Improve HDD Asset Loading and iGPU Memory Management 
+- [ ] `#12532` (2026-11-11): FPS drop during NightTIme.
+- [ ] `#12589` (2026-11-08): Could you make better auto OpenGL Graphic API picker for old GPUs that don't support vulkan
+- [ ] `#12603` (2026-11-19): Elements not rendered like vanilla and camera not locked on Wynncraft
+- [ ] `#12628` (2026-11-08): HDR float frame: screenshots clip the world's light at white
+- [ ] `#12673` (2026-11-08): Shader API 0.2: room to grow before it's the only line
+- [ ] `#12769` (2026-11-08): Thrown potions, experience orbs, firework rockets and area effect clouds keep ticking in chunks that don't tick entities
+- [ ] `#12805` (2026-11-08): Suggestions for Horizon: Modpack Compatibility, Pre-Ported Mods, Cloud Compilation, and Accessibility for Low-End PCs
+- [ ] `#12838` (2026-11-08): HDR float frame: shader API 0.2 packs get HDR output and the layered HUD
+- [ ] `#12849` (2026-11-11): Split screen giving 1/100th the fps no matter the settings
+- [ ] `#12934` (2026-11-09): Frame generation / temporal upscaling: rockets, tridents and thrown potions get only the camera's motion
+- [ ] `#12958` (2026-11-09): perf: keep shader post attachments inline
+- [ ] `#12962` (2026-11-09): perf: keep flat renderer groups inline
+- [ ] `#12998` (2026-11-09): transparent hand and items when HDR lighting is enabled
+- [ ] `#13168` (2026-11-09): A trident's flight rotation snaps to its velocity's pitch instead of lerping from the tick's movement
+- [ ] `#13216` (2026-12-12): The tooltip_style component is ignored: every item draws the default tooltip frame
+- [ ] `#13304` (2026-11-09): Launcher: the 117 strings Lao still shows in English
+- [ ] `#13548` (2026-11-09): Lighting keeps a 4 MB scratch on every thread that ever lit a column
+- [ ] `#13572` (2026-11-09): Screen Scaling and Rendering Issues When Using Derivative and Photon Shaders
+- [ ] `#13595` (2026-11-09): Native hooks: relight loaded chunks now, list chunk trackers, resend a chunk
+- [ ] `#13632` (2026-11-13): Some sprites don't render properly
+- [ ] `#13669` (2026-11-09): Area effect clouds ignore their custom_particle: summoned or data-pack clouds always show potion swirls
+- [ ] `#13751` (2026-11-09): --timeout-seconds is ignored without --frames, so a control-socket game outlives its harness
+- [ ] `#13807` (2026-11-11): HDR output lifts a shaders/ pack's alpha as light-source marks
+- [ ] `#13819` (2026-11-12): OptiFine CTM: a chained tile can come from another folder's rule, and a tile with a few clear texels moves its face to the translucent pass
+- [ ] `#13848` (2026-11-14): An item frame saves Rotation [0, 0] whatever its facing
+- [ ] `#14178` (2026-11-10): /data merge on an item frame keeps its old map's marker when only the stack's count changes
+- [ ] `#14228` (2026-11-11): Native hooks: set a hanging entity's facing and an item frame's rotation
+- [ ] `#14299` (2026-11-13): Labels allocate once per label per frame
+- [ ] `#14465` (2026-11-11): An item frame loaded with a negative Facing faces down; vanilla wraps the byte through Direction.from3DDataValue
+- [ ] `#14466` (2026-11-11): A fireball's Rotation never follows its flight; vanilla turns it towards its movement every tick
+- [ ] `#14482` (2026-11-11): An area effect cloud's Motion is written as [0, 0, 0] on save, so it is lost on reload
+- [ ] `#14763` (2026-11-14): Conduits attack mobs that are not enemies, and no client ever sees the hunting particle
+- [ ] `#14768` (2026-11-11): A burning zombie sets you alight whatever the difficulty, your weapon or your shield
+- [ ] `#14804` (2026-11-12): An item frame loses its saved Motion, OnGround and fall_distance
+- [ ] `#14814` (2026-11-11): Dynamic Resolution: let the world's resolution scale follow a target frame rate
+- [ ] `#14853` (2026-11-12): An area effect cloud saves fall_distance 0.0d instead of the value it loaded
+- [ ] `#14855` (2026-11-11): frame_map_writes and wolf_anger_writes share command_exec's work folder and read each other's scripts
+- [ ] `#14880` (2026-11-10): Graphics: Render Distance value turns "Chunks" into "chunks" when LOD Distance is on
+- [ ] `#14896` (2026-11-11): An item frame loaded with a negative ItemRotation saves 7 instead of the loaded value
+- [ ] `#14921` (2026-11-12): Perf: effect_meta looks up the particle registry with strings for every visible effect, every guest, every tick
+- [ ] `#14989` (2026-11-11): Render and describe direct smithing trim pattern holders
+- [ ] `#15063` (2026-11-22): Shader API: [sky] sun_path_rotation for native packs
+- [ ] `#15135` (2026-11-15): The handover from running into elytra flight does not match vanilla: the elytra jump cannot be reproduced
+- [ ] `#15136` (2026-12-21): Smooth lighting and camera smoothing do not read the same as in the Java client
+- [ ] `#15181` (2026-11-11): GPU test sdr_screenshots_roll_off_the_world_and_keep_the_hud_as_drawn fails on llvmpipe: with HDR Lighting off, 0.9 comes back as 0.9038
+- [ ] `#15199` (2026-11-11): Switching the renderer to OpenGL in settings has no effect: F3 still shows Vulkan
+- [ ] `#15215` (2026-12-10): Problemas de bajones de fps en zonas de mar y selva
+- [ ] `#15371` (2026-12-18): Pack formats: Polytone particles, and the render crate's tests stop reaching the formats (#14104, #14105, #14158)
+- [ ] `#15373` (2026-12-18): Pack formats: a platform crate, horizon-pack-formats, so the renderer stops naming OptiFine and Polytone
+- [ ] `#15382` (2026-12-18): PvP combat rules: legacy rules, sound mutes and hidden particles through a server rule and client filters
+- [ ] `#15383` (2026-12-18): Small extras leave the engine: music page, own name tag, pregeneration, lighting and particle toggles, zoom detail
+- [ ] `#15468` (2026-11-14): Frame hitches while the view fills: arena pages made on the render thread, a chunk budget that switches off, clouds rebuilt in the frame
+- [ ] `#15469` (2026-11-14): gpu-passes, F3 and scene_replay show the first frame's GPU pass times only
+- [ ] `#15557` (2026-11-12): Flat, debug and empty worlds: the chunk pump spins on LightView jobs that can never return a view
+- [ ] `#15574` (2026-11-22): Anticheat prediction: a painting, item frame or display next to a player excuses its moves
+- [ ] `#15703` (2026-11-21): Rendering + sound bug
+- [ ] `#15704` (2026-11-14): Benchmark: non-finite auxiliary frame samples panic in percentile
+- [ ] `#15706` (2026-11-14): Shader conditions: scientific notation with signed exponents is rejected
+- [ ] `#15715` (2026-11-14): Lighting: the shared scratch pool is never freed (~40 MB after a world loads)
+- [ ] `#15768` (2026-11-14): A pig struck by lightning and a sheared mooshroom come out as brand-new mobs
+- [ ] `#15785` (2026-12-12): horizon-protocol: let a reader outside the crate get the compressed frame of the packet it read (recv_framed)
+- [ ] `#15935` (2026-11-24): BSL Shaders broken with latest nightly build
+- [ ] `#15945` (2026-12-21): Shader color light error.
+- [ ] `#15951` (2026-12-10): 250 FPS Locked
+- [ ] `#16033` (2026-11-15): Older clients through 1.21.5 are disconnected by an item frame with an item (hanging entity direction at index 8)
+- [ ] `#16059` (2026-11-15): Anticheat prediction: a player that double-jumps into flight is off the replay for three ticks
+- [ ] `#16068` (2026-11-22): Older clients 1.21.2 and 1.21.3: the trail particle is sent with a duration
+- [ ] `#16202` (2026-11-14): Level: no test pins the nether portal frame's size bounds (2 to 21 by 3 to 21)
+- [ ] `#16219` (2026-11-15): Native mods: a camera submersion fog type cannot be cleared (Freecam "Show submersion fog" off)
+- [ ] `#16221` (2026-11-14): Nether portal particles come out of the wrong faces
+- [ ] `#16241` (2026-12-21): World fails to fully render with strange dithering after changing LOD and render distance
+- [ ] `#16249` (2026-12-15): Older clients: recipes, advancements, the player's own entity data and particles disconnect real clients
+- [ ] `#16259` (2026-11-14): Ray tracing on DirectX 12: the ray scene's unpack shader doesn't compile (DXC reads its label as a file name)
+- [ ] `#16262` (2026-11-15): level_particles: the flash particle is written without its colour (vanilla clients disconnect)
+- [ ] `#16301` (2026-11-15): Parity regression: native_client_particles
+- [ ] `#16316` (2026-11-15): /particle accepts invalid options and prints the wrong name
+- [ ] `#16373` (2026-11-14): Lodestone compasses: framed needle, non-compass stacks, ungenerated targets
+- [ ] `#16377` (2026-11-14): Teleport frames, paintings and entities across dimensions
+- [ ] `#16415` (2026-11-24): Fall back to OpenGL when the only Vulkan device is a CPU (software) one
+- [ ] `#16461` (2026-12-21): [Windows ARM64] Adreno 630 GPU ignored on DX12; falls back to Microsoft Basic Render Driver / Mesa OpenGL (2 FPS)
+- [ ] `#16507` (2026-12-18): Vulkan: Nightly 11-13 dies while creating the pipelines on a GeForce GT 710 (driver 456.71); 11-08 worked
+- [ ] `#16521` (2026-11-24): Creative flight cannot be toggled while riding, a refused toggle resets the flying speed, and Ctrl-pick prints nothing
+- [ ] `#16567` (2026-11-14): Frame identity: activation checks read only the base build's last 400 log lines
+- [ ] `#16688` (2026-11-15): The End is darker than vanilla: no 0.25 ambient light
+- [ ] `#16725` (2026-12-10): The Nether and the End have a moon phase instead of a full moon
+- [ ] `#16911` (2026-11-18): bug(shaders): float conditions alter unrelated integer division
+- [ ] `#16912` (2026-11-17): bug(shaders): exported native packs can exceed their reader file limit
+- [ ] `#16915` (2026-11-15): A pack with a traced material and an [entity] stage panics on frames drawn flat (since #15942)
+- [ ] `#16940` (2026-11-23): Let us use software adapters (llvmpipe runs at 20-27 FPS)
+- [ ] `#17095` (2026-12-13): Performance overlay can show far more FPS than frames reach the screen
+- [ ] `#17168` (2026-11-23): Encapsulate Frustum with canonical constructor and planes accessor
+- [ ] `#17229` (2026-12-16): Encapsulate FrameRequest with canonical constructors
+- [ ] `#17379` (2026-11-24): perf(network): small packets are framed in place
+- [ ] `#17510` (2026-11-21): fps drop bug
+- [ ] `#17558` (2026-11-17): refactor(horizon-shaders): extract image_parameter_and_mixed_integer_bounds_tests from translate/mod.rs
+- [ ] `#17648` (2026-11-17): perf_bench: non-finite CPU/GPU samples crash the frame figures
+- [ ] `#17704` (2026-11-18): recipe_book_render harness same() compares pose lists with zip() and accepts different-length records
+- [ ] `#17705` (2026-11-18): environment_render harness compares per-field numeric lists with zip() and misses truncated tails
+- [ ] `#17758` (2026-11-17): redstone_diff.diff_frames silently accepts a truncated timeline because it compares with a bare zip()
+- [ ] `#17759` (2026-11-18): modding_concept_pages.headings produces non-ASCII anchors that mdBook never generates, so link validation passes for links that break in the rendered book
+- [ ] `#17830` (2026-11-17): Creative flight cannot be toggled by double jump while riding a jumpable mount
+- [ ] `#17852` (2026-11-21): Modularize gfx.rs: extract rendering subsystems into dedicated submodules
+- [ ] `#17865` (2026-11-23): Modularize gfx.rs: extract frame data and globals into dedicated submodule
+- [ ] `#17879` (2026-11-23): refactor(horizon-client-render): extract section_upload from gfx.rs (Phase 3)
+- [ ] `#17919` (2026-11-23): refactor(horizon-client-render): extract shader_pack from gfx.rs
+- [ ] `#17921` (2026-11-23): refactor(horizon-client-render): extract overlay and display_watch from gfx.rs
+- [ ] `#17925` (2026-11-23): refactor(horizon-client-render): extract entity_draw from gfx.rs (Phase 3 - Option B)
+- [ ] `#17940` (2026-11-23): refactor(horizon-client-render): extract draw_frame from gfx.rs (Phase 5)
+- [ ] `#17966` (2026-11-17): The sky gradient stays still while view bobbing moves the world
+- [ ] `#18005` (2026-11-18): A mannequin's skin is decoded again every frame
+- [ ] `#18007` (2026-11-23): The HUD rebuilds its vertex buffer every frame
+- [ ] `#18008` (2026-11-18): A client cannot read a level's stored light
+- [ ] `#18073` (2026-12-17): Vulkan: Nightly 11-13 crashes in nvoglv64.dll seconds after the first frame on a GeForce 920M (driver 425.31); DirectX 12 runs
+- [ ] `#18106` (2026-11-17): tooling(parity): environment_render's probe prints sky_light_level divided by 15
+- [ ] `#18116` (2026-11-18): parity: dragon_render, portal_cooldown and source_silence fail with their Rust output outside the CI artifact
+- [ ] `#18118` (2026-11-18): parity(client): native_client_particles: the game exits non-zero with the particle fixture mod
+- [ ] `#18140` (2026-11-24): perf(rendering): item displays of a server's pack freeze the game the first time they show
+- [ ] `#18203` (2026-11-18): Frame Generation (frameGeneration:fsr3.1) costs ~6x FPS in the 2026-11-18 Nightly
+- [ ] `#18241` (2026-11-19): perf(client): stop raising the chunk decoders above the frame
+- [ ] `#18265` (2026-11-22): A resource pack's core shaders are not used, and negative height bitmap glyphs advance one pixel short
+- [ ] `#18345` (2026-11-19): Shaders: "ray tracing needs a restart" is hidden at the end of the pack's description
+- [ ] `#18404` (2026-11-19): Shader API 0.2: the inputs Horizon's look needs as a pack
+- [ ] `#18416` (2026-11-19): Horizon's HDR look as a shader API 0.2 pack on main
+- [ ] `#18506` (2026-11-20): Los fps caen en ciertas áreas del mapa
+- [ ] `#18531` (2026-11-24): Dialogs that are opened while an inventory/menu is open render the inventory/menu behind them
+- [ ] `#18535` (2026-11-19): bug(rendering): with HDR on, the 2 s display check stalls the render thread for 3-7 ms
+- [ ] `#18536` (2026-11-19): bug(rendering): moving the window to a display without HDR freezes the game for 1-2 s
+- [ ] `#18542` (2026-11-23): can't put a map in an item frame if it's in left hand
+- [ ] `#18562` (2026-11-23): The player name to teleport to in spectator mode is rendered behind the locator bar
+- [ ] `#18613` (2026-11-22): Ray tracing is unavailable on DirectX 12 with a discrete GPU (FXC can't compile ray queries)
+- [ ] `#18689` (2026-11-22): bug(rendering): world primitive lines vanish or smear when an end is at or behind the camera plane
+- [ ] `#18708` (2026-11-21): Parallelize launcher Play preflight
+- [ ] `#18727` (2026-11-20): The sampled sky keeps sky_light_level divided by 15
+- [ ] `#18769` (2026-11-22): /summon names evoker fangs, area effect clouds and experience orbs by type, not by their CustomName
+- [ ] `#18773` (2026-11-20): Sprite sheets of wide animation frames show as missing
+- [ ] `#18778` (2026-11-21): shaders and lod work terribly together
+- [ ] `#18914` (2026-12-12): extra(shaders): room for a ray-traced GI chain in the shader API 0.2 limits
+- [ ] `#18915` (2026-11-22): perf(rendering): equal LabPBR map pages could share one page of the paged map pool
+- [ ] `#19064` (2026-11-22): bug(rendering): Intel and AMD Macs pay for Apple's tiled-GPU solid passes
+- [ ] `#19102` (2026-11-24): Dialogs that have a lot of click events cause very low FPS on low-end machines
+- [ ] `#19175` (2026-11-24): bug(particles): ender pearls do not burst into portal sparks on impact
+- [ ] `#19335` (2026-11-24): Agent control: wait-ready returns while the world is still streaming (pending_chunks reads 0), and server.status and render_distance misreport too
+- [ ] `#19418` (2026-11-21): bug(mods): a mixin on a #[replaceable] function under horizon_client_lib::mobs fails to build (E0252 `render`, E0603 `sense_hostiles`)
+- [ ] `#19436` (2026-11-21): bug(client): windowed `horizon-ctl screenshot` can hang forever and freezes the renderer
+- [ ] `#19558` (2026-11-21): Shaders look weird in some chunks
+- [ ] `#19617` (2026-11-22): Non-parity: item_display with Glowing: 1b does not render glowing outline
+- [ ] `#19689` (2026-11-23): Parity regression: frame_identity
+- [ ] `#19695` (2026-11-23): bug(mods,rendering): a content mod's trim materials are never drawn (the client renderer doesn't see `data/<ns>/trim_material`)
+- [ ] `#19797` (2026-11-24): Spectator Mode Slightly Lowers Player Position, and Riptide Fails to Launch from Ground Level
+- [ ] `#19923` (2026-11-24): Shader API: Frame.projection includes the view-bob pose (undocumented), so post-stage sky directions swing while walking
+- [ ] `#20141` (2026-11-23): Launcher MCP: an agent can set game-args, and an instance's Java and JVM arguments, without the confirm other risky tools need
+- [ ] `#20145` (2026-11-23): A name with a long run of Arabic marks takes seconds to draw, every frame
+- [ ] `#20167` (2026-11-23): Client prefers iGPU over dGPU, resulting in low performance
+- [ ] `#20319` (2026-11-23): A post shader's #include fan-out and a sound event that references itself are followed without a total budget
+- [ ] `#20353` (2026-11-23): Launcher: pictures from packs, worlds and servers.dat reach GPUI at any size
+- [x] `#20355` (2026-11-23): A server's entity values cost the client unbounded work: passenger lists, cloud radius, particle counts, stuck arrows — *v1.09: exact ClientWorld 16/32m Chebyshev animateTick*
+- [ ] `#20408` (2026-12-14): extra(rendering): 3D RUST EDITION title banner with optional idle parallax
+- [ ] `#20412` (2026-12-12): extra(mods,rendering): a world warp bends the drawn world
+- [ ] `#20529` (2026-12-15): GUI scenes: particles do not survive the draw that adds them
+- [ ] `#20530` (2026-12-13): GUI scenes: a custom particle does not draw its sprite set
+- [ ] `#20649` (2026-12-12): fps limit bug
+- [ ] `#20700` (2026-12-12): Vault connection particles on a client reach only the viewer, not the other connected players
+- [ ] `#20765` (2026-12-12): Mining particles stay on the face a dig started on: the server ignores CHANGE_DESTROY_DIRECTION
+- [ ] `#20816` (2026-12-10): Custom potion effects lose their particle, icon and ambient flags when drunk, splashed or shot on an arrow
+- [ ] `#20820` (2026-11-24): Thunderstorm lightning never targets armor stands; vanilla's strike aims at any living entity in the box around the column
+- [ ] `#20831` (2026-12-10): Lingering potion and dragon's breath clouds dose spectators and shrink for them; vanilla's clouds skip spectators
+- [ ] `#20873` (2026-12-12): Mobs burn in daylight by a fixed species list; vanilla reads the #burn_in_daylight tag a data pack can change
+- [ ] `#20904` (2026-12-12): A primed TNT minecart sheds two smoke particles a tick on Horizon's client; vanilla's MinecartTNT.tick adds one
+- [ ] `#20920` (2026-12-12): A blue or brown egg breaks into plain egg crumbs: the break particles use the projectile's kind, not the item it was thrown as
+- [ ] `#20922` (2026-12-10): Highlight Players (key.spectatorOutlines) does nothing: a spectator holding it sees no player outlines
+- [ ] `#20926` (2026-12-10): F4 (Toggle Spectator Shader Effects) doesn't turn off a spectated creeper's, spider's or enderman's view shader
+- [ ] `#21226` (2026-12-10): Changing render distance or LOD distance reloads every chunk
+- [ ] `#21386` (2026-12-14): Shader API 0.2: the nearest lightning bolt for packs (frame.lightning)
+- [ ] `#21387` (2026-12-12): Shader API 0.2: the End's sky flash for packs (frame.end_flash, end_flash_direction)
+- [ ] `#21388` (2026-12-18): Shader API 0.2: held and dropped lights for Horizon packs (frame.dynamic_lights, [frame] dynamic_lights)
+- [ ] `#21389` (2026-12-15): Shader API 0.2: the player's state for screen effects (health, food, air, hurt, burning, movement)
+- [ ] `#21391` (2026-12-14): Shader API 0.2: which boss bar shows (frame.boss_battle)
+- [ ] `#21826` (2026-12-13): feature(ui): slide settings shell tab highlight on GUI-pixel grid
+- [ ] `#22063` (2026-12-12): Sleeping mannequins render standing up, and hidden display name showing up.
+- [ ] `#22338` (2026-12-12): bug(rendering): GLSL oversized array declaration panics instead of returning a translation error
+- [ ] `#22367` (2026-12-12): Potion clouds record and shrink for players no cloud effect can affect
+- [ ] `#22376` (2026-12-14): Levels opened later take sky light and Nether shading from the built-in type, not their data-pack dimension type
+- [ ] `#22450` (2026-12-13): Proto light support is published as soon as sections initialise
+- [ ] `#22483` (2026-12-13): fix(rendering): GLSL layout locations near u32::MAX are accepted past overflow in nested arrays/structs
+- [ ] `#22647` (2026-12-13): fix(shaders): preserve authored lines through geometry folding and reject origin drift
+- [ ] `#22815` (2026-12-15): feature(mods): route primed TNT and experience orbs through entity renderer table
+- [ ] `#22934` (2026-12-13): Require R32Float render-attachment support in shadow image GPU tests
+- [ ] `#22938` (2026-12-14): fix(shaders): pin shader backend check versions and detect subgroup-only barriers
+- [ ] `#23045` (2026-12-14): docs(shaders): fix shader spec on player state booleans and deferred/composite blending
+- [ ] `#23086` (2026-12-13): Windows Vulkan Intel UHD 620: graphics device lost repeatedly above 100 FPS (Immediate, 6 frames ahead)
+- [ ] `#23115` (2026-12-14): test(lan): cover sparse vs full saved light masks across initial chunk packet paths
+- [ ] `#23117` (2026-12-17): Mount body armour matching and rendering should use the equippable component
+- [ ] `#23126` (2026-12-14): perf(item-render): memoise static component stacks and bound item-render caches
+- [ ] `#23142` (2026-12-14): fix(rendering): keep entity flames and shadows when a render pre-hook cancels
+- [ ] `#23149` (2026-12-14): test(saves): compare lower sky-pad section by decoded light values
+- [ ] `#23150` (2026-12-13): Default minecraft:tooltip_style item component is ignored when rendering tooltips
+- [ ] `#23159` (2026-12-17): test(render): fail GPU tests when adapter or capability is required but missing
+- [ ] `#23185` (2026-12-14): bug(commands): /data merge and /data modify fail on live lingering clouds
+- [ ] `#23206` (2026-12-15): Clouds ignore dimension visual/cloud_height attribute
+- [ ] `#23229` (2026-12-15): Name the setting capping the frame rate in the debug overlay
+- [ ] `#23362` (2026-12-13): protocol: explode particle/sound ids leak pinned numbering to older clients
+- [ ] `#23471` (2026-12-17): Update wgpu to v31.0.1
+- [ ] `#23594` (2026-12-15): Mods: no per-item glide eligibility or glide-tick hook (NeoForge's canElytraFly / elytraFlightTick)
+- [ ] `#23630` (2026-12-15): celestial_sky mod layer is never drawn when the sky pass is deferred (default graphics); draws only with MSAA
+- [ ] `#23642` (2026-12-15): server-launch: render() drops the [discord] section on round-trip
+- [ ] `#23690` (2026-12-15): Missing UI text on buttons, sidebar, and top bar on AMD GPU
+- [ ] `#23691` (2026-12-18): launcher(windows,amd): Play button, sidebar rail, top-bar tabs, and Friends prompt render blank in 0.2.109
+- [ ] `#23826` (2026-12-14): fix(anticheat): blatant air-flight false positive and kick for flying player after /tp
+- [ ] `#23837` (2026-12-16): perf(render,client): pack OIT depth to RG32F, incremental frustum walk, paced column streaming, and reuse armed-mob body pose
+- [ ] `#23872` (2026-12-17): perf(mobs): skip sun-burn tag lookup and wet probes that cannot burn
+- [ ] `#23961` (2026-12-15): tooling: make exact render parity comparisons catch one-bit float drift
+- [ ] `#24028` (2026-12-15): Dragon breath clouds keep positive Fire after a tick
+- [ ] `#24032` (2026-12-15): Rendering: OptiFine resource pack lightmap images do not affect world lighting
+- [ ] `#24152` (2026-12-15): perf(client-light): prove or record a small output-identical light_chunk optimisation with gen_light_bench
+- [ ] `#24161` (2026-12-15): perf(client-light): prove a small output-identical light_chunk optimisation with gen_light_bench
+- [ ] `#24170` (2026-12-21): perf(rendering): section streaming bookkeeping bench + queue/frontier optimisation
+- [ ] `#24174` (2026-12-18): perf(render): deterministic particle bench and tick allocation win
+- [ ] `#24182` (2026-12-18): bench(client-render): retained-memory bench for synthetic packs
+- [ ] `#24228` (2026-12-21): perf(protocol): reuse zlib state in frame.rs (memory swarm Phase-1 P1-5)
+- [ ] `#24245` (2026-12-21): perf(launcher): mods_update_check — avoid per-render Resolved clones in GitHub mods actions
+- [ ] `#24384` (2026-12-15): bench(protocol): add chunk_frame_compression_bench driving the real TCP deflate path
+- [ ] `#24404` (2026-12-15): perf(client-light): faster paletted unpack in states_of
+- [ ] `#24409` (2026-12-15): perf(client-render): cut redundant scans/allocations in Assets::load
+- [ ] `#24456` (2026-12-16): perf(client-render): font/text layout bench and layout hot-path trim
+- [ ] `#24465` (2026-12-16): perf(memory): reduce retained light-buffer bytes (W2-06)
+- [ ] `#24493` (2026-12-18): perf(render): speed up particle collision tick (collide.rs / move_by)
+- [ ] `#24532` (2026-12-16): Launcher 0.2.110: UI drops to ~5 fps after a mod change (main thread pegged re-reading .hmod files, ~400k read() calls/s)
+- [ ] `#24545` (2026-12-21): perf(client-light): follow-up to #24305 — prove a disjoint light_chunk optimisation
+- [ ] `#24549` (2026-12-21): perf(client-render): skip redundant hash probes in ChunkMap insert and remove
+- [ ] `#24584` (2026-12-15): Launcher: the home page reads and hashes every native mod on each frame (8 fps with nine mods)
+- [ ] `#24591` (2026-12-16): Clarify clean-room policy for third-party rendering references
+- [ ] `#24593` (2026-12-15): perf(launcher): defer startup update cleanup until after the first frame
+- [ ] `#24721` (2026-12-15): perf(protocol): drop send_contents frame alloc+copy on the unencrypted path
+- [ ] `#24722` (2026-12-15): perf(protocol): cut LightData::layers clone / Paletted read cost in chunk wire decode
+- [ ] `#24734` (2026-12-15): perf(save): faster SaveTables encode tables and saved-light install in save.rs (wave 3, agent 09)
+- [ ] `#24775` (2026-12-22): Under a frame cap the client asks for about one chunk a tick: chunk batch timing counts the frames a batch waits for
+- [ ] `#24891` (2026-12-16): Shader API 0.2: [shadow] entities_option, so a pack's option turns entity shadows off
+- [ ] `#25001` (2026-12-16): Improved Transparency makes rain very expensive on the GPU
+- [ ] `#25012` (2026-12-16): [regions] Stale in-flight chunk load overwrites live adopted chunk and duplicates entities
+- [ ] `#25024` (2026-12-17): perf(hud): the HUD is rebuilt every frame, about half of the CPU frame time at 2000 fps
+- [ ] `#25030` (2026-12-16): bug(rendering): startup loading renderer omits pack GUI core shaders until world handoff
+- [ ] `#25124` (2026-12-18): tooling(tests): a single-process unittest discover stops at test_recipe_book_render_parity
+- [ ] `#25273` (2026-12-21): bug(world): lightning does not clean a mod's own oxidation chain (neoforge:oxidizables)
+- [ ] `#25276` (2026-12-21): extra(mods): ParticleOptions::data, a mod particle carries four numbers of its own
+- [ ] `#25313` (2026-12-19): Shader API 0.2: `REASON_PAUSE` clears view resources on every frame below 2 fps
+- [ ] `#25315` (2026-12-21): Shader API 0.2: raise the kept-resource limits, and allow float atomics in kept buffers
+- [ ] `#25317` (2026-12-19): Client performance regressions since December 13 nightly: first chunk, frame lows and 1,000 mobs
+- [ ] `#25321` (2026-12-21): Shader API 0.2: let an option switch Minecraft's clouds on (`[sky] clouds = "<option>"`)
+- [ ] `#25322` (2026-12-21): Shader API 0.2: an option to draw the first-person hand before the post stages
+- [ ] `#25464` (2026-12-21): GLSL NaN checks and switch fall-through can compile incorrectly on Vulkan
+- [ ] `#25476` (2026-12-19): World rendering and player movement break after server-side teleport
+- [ ] `#25513` (2026-12-21): bug(client): control-socket movement and touch do not count as input for the AFK frame limiter
+- [ ] `#25547` (2026-12-22): Shader API 0.2: raise the 128-option cap (`MAX_OPTIONS`)
+- [ ] `#25550` (2026-12-22): Shader API 0.2: pack data files that fill a kept buffer at load
+- [ ] `#25591` (2026-12-21): perf(render): early-out uniform 2x2 texels in mipmap alpha_test_coverage
+- [ ] `#25674` (2026-12-21): perf(protocol,client): reuse frame encode buffer and batch QueuedWriter sends
+- [ ] `#25682` (2026-12-22): perf(rendering): pack entity.wgsl Out interpolants from 13 to 6 and skip unlit lightmap sample
+- [ ] `#25724` (2026-12-22): Daily inter-stage limit test stops while parsing the frame interpolation shader
+- [ ] `#25730` (2026-12-21): Move standalone renderer test modules out of gfx.rs
+- [ ] `#25745` (2026-12-21): Use one validation helper for shader-pack pipelines
+- [ ] `#25757` (2026-12-21): tooling(render): remove redundant local Clippy allowances in horizon-client-render
+- [ ] `#25849` (2026-12-21): tooling(mobs): share the silverfish fixture in renderer tests
+- [ ] `#25864` (2026-12-21): tooling(render): drop the unused GPU page query
+- [ ] `#25880` (2026-12-21): tooling(shaders): extract inline shader tests
+- [ ] `#25890` (2026-12-21): tooling(render): extract inline render UI tests
+- [ ] `#25959` (2026-12-21): tooling(mod-vocab): separate text and rendering tests
+- [ ] `#25988` (2026-12-22): refactor(render): ignore consumed spin boundaries directly
+- [ ] `#26040` (2026-12-22): test(renderer): move crash reporting tests to crash/tests.rs
+- [ ] `#26099` (2026-12-22): perf(server): mass TNT ticks unseen blast particles and memcmps empty slices every entity tick
+- [ ] `#26120` (2026-12-22): test(renderer): share the empty mob data fixture
+- [ ] `#26130` (2026-12-22): test(particles): share construction of the empty engine
+- [ ] `#26135` (2026-12-22): refactor(render): share the globals buffer descriptor
+- [ ] `#26136` (2026-12-22): refactor(render): reuse the uploadable vertex buffer setup
+- [ ] `#26231` (2026-12-22): test(entities): remove redundant light probe random overrides

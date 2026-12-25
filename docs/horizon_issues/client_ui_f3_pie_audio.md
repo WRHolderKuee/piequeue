@@ -1,0 +1,874 @@
+# Horizon Issues — `client_ui_f3_pie_audio` (870 issues)
+
+Done: **0** / In-scope: **870** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#68` (2026-10-14): [audio] some animals make the "Eating" sound when fed
+- [ ] `#73` (2026-10-14): [gameplay/debug] there are no F3 commands (eg. F3 + C, F3 + Q, F3 + T)
+- [ ] `#74` (2026-10-14): [misc] gamerule settings do not persist when quiting the world and joining back
+- [ ] `#77` (2026-10-14): [gameplay] Shift quick-move reads remapped keys; clicking outside an inventory doesn't drop the carried stack
+- [ ] `#134` (2026-10-14): [misc] some audio and gui settings dont load on first launch until any setting is changed
+- [ ] `#140` (2026-10-14): [audio] no ui button click sounds
+- [ ] `#144` (2026-10-14): [audio] no berry prick sounds
+- [ ] `#242` (2026-10-15): [ui] scrollbar in keybinds doesnt work
+- [ ] `#258` (2026-10-21): [debug] a lot of F3 keybinds dont work
+- [ ] `#275` (2026-10-22): [gui interactions] gui features not being ported over thread
+- [ ] `#281` (2026-10-15): world creation gui is not 1:1
+- [ ] `#282` (2026-10-15): [ui] Ui issues thread
+- [ ] `#336` (2026-10-23): Fonts: TrueType providers and fonts picked by text components
+- [ ] `#371` (2026-10-16): [parity] pause menu icons are not accurate
+- [ ] `#377` (2026-10-16): [Parity] F3 Menu is missing right side details
+- [ ] `#383` (2026-10-16): [Parity] classic UI text boxes cannot move text pointer location
+- [ ] `#384` (2026-10-16): [Parity] Toast notifications are missing animation and sound effects
+- [ ] `#385` (2026-10-16): [Parity] Classic UI sliders should move smoothly and snap when unheld
+- [ ] `#401` (2026-10-15): [ui] hotbar keybinds while in menus (creative menu, inventory, pause menu) change the active hotbar slot
+- [ ] `#442` (2026-10-16): Hand swing item drop animation does not play if using Q on an item with inventory open
+- [ ] `#456` (2026-10-16): [mods] adding command shows it as red when typing it in game as if it isn't a command and it isn't tabable. the commands word though (this is with the coord HUD example mod)
+- [ ] `#464` (2026-10-16): [menus] World Options: Lock, Game Rules and Restrictions buttons are drawn but do nothing
+- [ ] `#475` (2026-10-16): F3 axes bob while walking
+- [ ] `#488` (2026-10-22): [audio] Explosions are about 6 dB louder than vanilla and clip (mass TNT)
+- [ ] `#496` (2026-10-16): Duplicated video settings inside classic UI
+- [ ] `#498` (2026-10-16): [Parity] Classic UI is missing hover tooltips
+- [ ] `#529` (2026-10-18): Enchantments not shown in creative inventory
+- [ ] `#541` (2026-10-18): [gui interactions] Item name rarity colour: enchanted items stay white, rare/epic items not coloured
+- [ ] `#548` (2026-10-19): [todo: UI] make the default setting of the UI on classic instead of the custom Horizon one due to general disdain for it
+- [ ] `#559` (2026-10-17): [gui interactions] Classic UI has no way to manage mods
+- [ ] `#562` (2026-10-21): [Parity] F3 editor is not implemented yet
+- [ ] `#565` (2026-10-16): [audio] Save and Quit to Title button has no click sound
+- [ ] `#571` (2026-10-16): [ui] server ips dont persist in Direct Connection
+- [ ] `#579` (2026-10-21): [UI] Add a Horizon settings and features button to Classic menus
+- [ ] `#580` (2026-10-17): [ui] extras are not accessible except by using the Horizon interface
+- [ ] `#581` (2026-10-17): [extras] when beining a key for Sort Key in the extras, you cannot use mouse buttons.
+- [ ] `#582` (2026-10-18): [todo] add a search bar to video settings and controls
+- [ ] `#612` (2026-10-17): Mouse capture is not restored automatically after loading a world
+- [ ] `#618` (2026-10-17): [debug] resourcepacks quitely fail with no errors except in logs
+- [ ] `#619` (2026-10-17): [binds] If you bind mouse buttons (e.g., mouse buttons 4 and 5) to slots and hover over an item in your inventory and click those binds to move it to another slot, it picks up the item instead
+- [ ] `#634` (2026-10-17): [interface] opening the escape pause menu in Horizon interface mode hides the user's hotbar but shows the health, xp, and hunger bars.
+- [ ] `#636` (2026-10-21): [ui/interface] if your game is in fullscreen mode and you relaunch, the launcher will also be in fullscreen mode.
+- [ ] `#645` (2026-10-17): [ui] gray italic "Search.." in language settings is overlayed over the typing cursor
+- [ ] `#730` (2026-10-17): [ui] Horizon menus: Controls list scrollbar can't be dragged (wheel only)
+- [ ] `#780` (2026-10-18): [Feature] `Open Mod Folder` button in mods ui
+- [ ] `#802` (2026-10-22): Flaky test: options_ui classic_graphics_presets_set_the_distances races the global menu style
+- [ ] `#811` (2026-10-18): f3 doesnt work in main menu
+- [ ] `#812` (2026-10-22): Horizon Extras classic ui looks like ass
+- [ ] `#815` (2026-10-22): [extras] Organize 'Horizon Extras' settings into sections as the menu grows
+- [ ] `#894` (2026-10-21): Subtitles not visible in classic UI video settings search results
+- [ ] `#897` (2026-10-21): Horizon UI video descriptions better costs
+- [ ] `#973` (2026-10-19): LAN server ignores a dead guest's chat commands (check vanilla)
+- [ ] `#1048` (2026-10-21): Creative inventory has some vanilla unmatches
+- [ ] `#1058` (2026-10-21): Missing features from Accessibility settings
+- [ ] `#1284` (2026-10-24): [server-thread] Death keeps inventory even with keep_inventory disabled
+- [ ] `#1288` (2026-10-24): [server-thread] Equipped Elytra does not start gliding
+- [ ] `#1347` (2026-10-26): [Client GUI] Menu buttons show arrow as opposed to Minecraft
+- [ ] `#1372` (2026-10-24): [server-thread] Chat loses colors and text formatting
+- [ ] `#1375` (2026-10-24): [chat] Diamonds! announcement appears after the give success message
+- [ ] `#1376` (2026-10-26): [chat] Hidden and Commands Only settings still allow ordinary chat
+- [ ] `#1377` (2026-10-24): [chat] tellraw suggest_command links do nothing when clicked
+- [ ] `#1378` (2026-10-25): [chat] Team prefixes are omitted from chat messages
+- [ ] `#1379` (2026-10-24): [chat] Legacy formatting codes are drawn as literal characters
+- [ ] `#1381` (2026-10-24): [chat] Advancement links have no hover tooltip
+- [ ] `#1389` (2026-10-24): [server-thread] Chat stays in English after changing the client language
+- [ ] `#1460` (2026-10-24): Unable to use number keys to place items in certain slots under the search tab in creative inventory
+- [ ] `#1461` (2026-10-28): Large amounts of signs with text causes lag
+- [ ] `#1499` (2026-10-26): Launcher: 'Remove for good' deletes on the UI thread and freezes the window
+- [ ] `#1684` (2026-10-26): Squid direction bug
+- [ ] `#1688` (2026-10-25): Resource packs: Vanilla Experience+ turns all text into boxes and the list keeps it under available
+- [ ] `#1773` (2026-10-25): There is no sound.
+- [ ] `#1774` (2026-10-25): Localization: with zh_cn selected, the main menu, item names, container titles, creative tabs and server text stay English
+- [ ] `#1832` (2026-10-27): All potions transform into uncraftable potion when put in inventory
+- [ ] `#1862` (2026-10-31): Recipe book: recipe list cannot be selected, and a 3x3 recipe is drawn in the 2x2 inventory grid
+- [ ] `#1871` (2026-11-01): Can't access minecraft debug world
+- [ ] `#1907` (2026-10-26): Anvil sounds play twice
+- [ ] `#1908` (2026-10-27): Continuous stone breaking sound
+- [ ] `#1925` (2026-10-28): [Bug] Mouse cursor does not center on screen when opening inventory
+- [ ] `#1940` (2026-10-31): Input and Audio Lag while multitasking
+- [ ] `#1959` (2026-10-26): Crashed when loading UI resource Pack
+- [ ] `#2019` (2026-10-26): recipe book overlays stay visible after exiting and opening another inventory
+- [ ] `#2277` (2026-10-27): Wood breaking sounds are strange, sounds like they're played too often
+- [ ] `#2319` (2026-10-29): playhorizon.dev/LEGAL.md is served as raw text
+- [ ] `#2497` (2026-10-27): Persian/Arabic text doesn't show correctly
+- [ ] `#2746` (2026-10-28): Main menu music keeps playing after joining a world
+- [ ] `#2747` (2026-10-28): No eating sounds on servers, only the burp (the client never plays its own bites)
+- [ ] `#2824` (2026-10-28): Launcher: opening a stopped server from the sidebar shows the wrong settings
+- [ ] `#2842` (2026-10-31): Monolithic Build
+- [ ] `#2861` (2026-10-28): wrong item pickup sound
+- [ ] `#2873` (2026-10-28): creative mode search bar doesnt reset what you searched when closing inventory
+- [ ] `#2923` (2026-10-29): Glowing signs text looks buggy
+- [ ] `#2930` (2026-10-29): elytra gliding sound is not working
+- [ ] `#2942` (2026-10-28): F1 in escape menu
+- [ ] `#2999` (2026-10-29): Can't interact with clickable text in book
+- [ ] `#3001` (2026-10-29): Portuguese Keyboard Chat Commands don't accept /
+- [ ] `#3005` (2026-10-31): GUI transparent
+- [ ] `#3007` (2026-10-28): launcher shouldn't require microsoft login for an offline name
+- [ ] `#3010` (2026-10-29): Crash when pressing 'F' on item in Creative inventory
+- [ ] `#3021` (2026-10-28): Missing death sound
+- [ ] `#3028` (2026-10-29): No splashing sounds
+- [ ] `#3029` (2026-10-28): Too many pick-up sounds playing
+- [ ] `#3040` (2026-10-29): Cursor doesn't change when hovering over menu buttons
+- [ ] `#3042` (2026-10-29): Cursor does not change when hovering over creative inventory category buttons
+- [ ] `#3046` (2026-11-12): CozyUI+ resourcepack displays incorrectly
+- [ ] `#3084` (2026-10-29): not bold text and russian symbol 'й'
+- [ ] `#3090` (2026-10-30): Items duplicate when holding Q over an item stack in inventory
+- [ ] `#3096` (2026-10-30): Absolutely no sound in game on Windows 11
+- [ ] `#3129` (2026-10-30): Eating sound plays simultaniously
+- [ ] `#3133` (2026-10-29): Keyboard: XKB option caps:swapescape is ignored (Caps Lock and Escape not swapped in game)
+- [ ] `#3134` (2026-10-29): Title text stays after disconnecting from the server
+- [ ] `#3138` (2026-10-29): Iron golem I built attacks me when I hit it
+- [ ] `#3162` (2026-10-29): No sound on windows 11
+- [ ] `#3188` (2026-10-29): Items duping when you move them across the inventory
+- [ ] `#3200` (2026-10-28): Can't create server: red text "mklink /J failed" when creating a server in the launcher
+- [ ] `#3204` (2026-10-28): Chat: a server's show_dialog click event does nothing
+- [ ] `#3261` (2026-10-28): Every chat message is logged twice, as [chat] and as [CHAT]
+- [ ] `#3293` (2026-10-29): Glowing Sign Text Z-Fighting
+- [ ] `#3357` (2026-10-29): Drop animation not working when in inventory
+- [ ] `#3379` (2026-10-29): Music discs don't play in a jukebox (no sound)
+- [ ] `#3396` (2026-10-29): Item name above hotbar breaks for non-minecraft items
+- [ ] `#3426` (2026-10-29): Creative inventory tooltips don't list the creative tabs an item belongs to (search tab, inventory tab, hotbar row)
+- [ ] `#3469` (2026-10-29): Cannot extinguish fire when holding a sword in Creative mode
+- [ ] `#3510` (2026-10-29): OpenGL: entering a world crashes when automatic screenshot readback requires unsupported COPY_SRC
+- [ ] `#3524` (2026-10-29): There's an audio issue when tools break; the sound effect doesn't play
+- [ ] `#3539` (2026-10-30): Zoom mod keybind shows c instead of r after changing it in the mods menu
+- [ ] `#3552` (2026-10-29): [BUG/GUI] Scroll slider doesn't work properly in advanced graphics tab
+- [ ] `#3648` (2026-10-29): Options > Mods at the title screen: Settings does nothing (works in a world)
+- [ ] `#3684` (2026-11-02): creative inventory item deletion, scale bugs and missing item descriptions
+- [ ] `#3687` (2026-10-31): black screen, lag on options menu
+- [ ] `#3704` (2026-10-31): Game fails to launch: error while installing required files
+- [ ] `#3714` (2026-10-30): Left-clicking items in inventory duplicates them
+- [ ] `#3758` (2026-11-07): Crostini Scaling Issues + Left and Right button of mouse don't work
+- [ ] `#3790` (2026-10-30): Ghast: its target position, move control timing, look angle and shot sounds drift from vanilla's
+- [ ] `#3916` (2026-12-18): Roadmap: A leaner codebase that builds faster
+- [ ] `#4042` (2026-10-31): Add opt-in Windows allocator build options for reproducible heap contention experiments
+- [ ] `#4070` (2026-10-30): Native mods: a simple menu for mod containers (vanilla slot grids)
+- [ ] `#4122` (2026-10-30): when shield and hoe equipped, trying to plow dirt activates shield instead
+- [ ] `#4134` (2026-10-30): Inventory lines doesn't pick the closest item
+- [ ] `#4187` (2026-12-18): Parity is far larger than the current harnesses measure: a real-builds suite, a deep test tier, and tick-path panics
+- [ ] `#4251` (2026-10-30): Lecter GUI stays open after pressing 'Take Book'
+- [ ] `#4253` (2026-10-30): Scroll wheel scrolls hotbar when inside lectern GUI
+- [ ] `#4269` (2026-10-30): Creative mode inventory tabs tooltips are cut off ~1-2 pixel on right and left
+- [ ] `#4295` (2026-10-30): Resource pack menu: a large pack freezes the window while it reloads
+- [ ] `#4300` (2026-10-30): F3 debug screen stays accessible on the title screen after leaving a world
+- [ ] `#4321` (2026-10-31): Creative mode: equipping armor with right-click deletes the worn piece instead of swapping it
+- [ ] `#4330` (2026-10-31): No hitsounds on the latest nightly build
+- [ ] `#4331` (2026-10-31): Content mods: creative inventory tabs, paged as NeoForge pages them
+- [ ] `#4336` (2026-10-30): Controls: Quit Shortcuts option is not functional and greyed out
+- [ ] `#4400` (2026-10-31): Native mods: emit vanilla sounds from server hooks
+- [ ] `#4411` (2026-10-31): Port ledger: JAR-only build crashes on an unresolved citation
+- [ ] `#4418` (2026-10-31): Client lacks inventory prediction for item swapping (Visual and audio delay based on ping)
+- [ ] `#4472` (2026-10-31): Eating/using item continues while an inventory is open
+- [ ] `#4479` (2026-10-30): Native mods: replace source-text lifecycle tests with behaviour tests
+- [ ] `#4533` (2026-10-31): Foxes never screech at night (Fox.playAmbientSound)
+- [ ] `#4569` (2026-10-31): Slimes Play weird sound
+- [ ] `#4570` (2026-10-31): Death Sounds are buggy
+- [ ] `#4592` (2026-10-30): Keybinds are in QWERTY even on an AZERTY keyboard
+- [ ] `#4637` (2026-10-31): UI: Slider keyboard navigation and mouse wheel adjustment parity
+- [ ] `#4681` (2026-10-31): Stripping logs plays the sound twice
+- [ ] `#4713` (2026-10-31): Native build with mods for different Horizon versions needs GitHub even when the build already exists
+- [ ] `#4750` (2026-11-06): Require independent review before unmerged PRs reach the default Nightly channel
+- [ ] `#4752` (2026-10-31): Launcher Settings: Language row crushes the label column — text wraps a word per line, picker floats mid-screen
+- [ ] `#4777` (2026-10-31): An item's attribute modifiers never apply from the off hand: the equipment-change port walks five slots, not six
+- [ ] `#4794` (2026-10-31): Raspberry Pi 4 B (aarch64) build and runtime success report + dependency notes
+- [ ] `#4798` (2026-10-31): Launcher Settings: AI agent and Data collection sections are not localized
+- [ ] `#4821` (2026-10-31): Horse footstep sounds do not play while riding
+- [ ] `#4915` (2026-11-08): Mouse isn't showing in fullscreen
+- [ ] `#4988` (2026-10-31): Label on some UI elements one pixel too far to the left
+- [ ] `#4995` (2026-10-31): Joining offline mode LAN servers hosted by vanilla client incorrectly requires the client to be in online mode
+- [ ] `#4998` (2026-10-31): Startup: warm the world's generation data while the game loads when --world or quick play opens a world
+- [ ] `#5000` (2026-10-31): Startup: the world-rest loader builds its tables one after another
+- [ ] `#5001` (2026-10-31): World open: the server thread builds its Game and the LAN host tables after preparing the world
+- [ ] `#5016` (2026-10-31): Native mods: small follow-ups from the hook reviews (main hand on_equip, recipe subfolders, messages while reconfiguring)
+- [ ] `#5043` (2026-10-31): Opening options freezes for minutes with large zips in resourcepacks/
+- [ ] `#5091` (2026-11-03): Korean UI copy: polite or casual?
+- [ ] `#5133` (2026-10-31): Options sliders drag choppily: video modes are listed at every drag step
+- [ ] `#5141` (2026-10-31): Native mods: a mod screen on a hopper or dispenser menu keeps the stock slot layout and label
+- [ ] `#5156` (2026-11-07): Overhead HUD Tag
+- [ ] `#5189` (2026-10-31): Native mods build fails due to Cyrillic characters in Windows username
+- [ ] `#5204` (2026-10-31): gui.disconnect shown when joining a server
+- [ ] `#5219` (2026-10-31): Debug options screen (F3+F6): choose what the F3 overlay shows
+- [ ] `#5272` (2026-11-03): Spacebar click in GUI
+- [ ] `#5279` (2026-10-31): main doesn't build with the audio feature: Audio::share misses the device fields
+- [ ] `#5289` (2026-10-31): double eating sound
+- [ ] `#5294` (2026-11-01): Cauldron bucket interactions have visual and sound issues
+- [ ] `#5298` (2026-10-31): Windows builds of main fail: horizon-threads' boot_paint uses windows-sys features that are off
+- [ ] `#5326` (2026-11-01): Native Build Remove
+- [ ] `#5331` (2026-11-01): Horse Inventory
+- [ ] `#5351` (2026-11-01): Item disapear in the inventory
+- [ ] `#5352` (2026-11-01): mod installation - build
+- [ ] `#5396` (2026-10-31): Chat issue
+- [ ] `#5400` (2026-10-31): Resource packs: a pack.mcmeta with text after its JSON hides the pack
+- [ ] `#5436` (2026-10-31): title::tests::title_screen_keyboard_navigation_and_activation fails on main
+- [ ] `#5438` (2026-10-31): Fixed Text displays showing the back side
+- [ ] `#5443` (2026-10-31): [UI/Localization] Unparsed variables (%2%%, %1$$) in weapon tooltips
+- [ ] `#5455` (2026-11-02): Option to disable mouse wheel cycling settings in menus
+- [ ] `#5472` (2026-10-31): Bow with no arrows: right click starts an animation that looks like re-equipping the weapon
+- [ ] `#5491` (2026-10-31): Text displays in the world drawn over the hotbar
+- [ ] `#5493` (2026-10-31): Item display icon cuts the text display name under it
+- [ ] `#5524` (2026-11-03): Native mods: mod menu types with their own slot layout
+- [ ] `#5528` (2026-10-31): build again
+- [ ] `#5530` (2026-11-09): Launcher: build native mods with blaze for fast rebuilds
+- [ ] `#5642` (2026-11-03): On-screen keyboard doesn't work if "Menu Navigation" is set to "Pointer" instead of "Focus".
+- [ ] `#5672` (2026-11-01): Native mods: a cancelled screen mouse press still moves the menu navigation origin
+- [ ] `#5678` (2026-11-01): Crash immediately after joining a world with default settings
+- [ ] `#5705` (2026-11-02): Graphics settings: one screen with pages, search and descriptions
+- [ ] `#5758` (2026-11-01): Add native world-hosting and invite HUD companion
+- [ ] `#5794` (2026-11-01): Build times: a tool that measures cold and incremental builds, per crate
+- [ ] `#5832` (2026-11-03): Crashed when i tried to change video settings
+- [ ] `#5835` (2026-11-03): Random Stutters in Main Menu
+- [ ] `#5844` (2026-11-01): Alt codes do not work in text fields
+- [ ] `#5850` (2026-11-01): Advancement Made text now cyan for some reason?
+- [ ] `#5853` (2026-11-01): F3 debug screen displays raw CPU identifier instead of processor name
+- [ ] `#5922` (2026-11-06): Music & Sounds having a glitched out icon.
+- [ ] `#5951` (2026-11-11): Claims: accept standalone /claim and /unclaim after explanatory text
+- [ ] `#5959` (2026-11-01): Inventory item hover detection has gaps between slots
+- [ ] `#6007` (2026-11-01): Native mods: raw mouse button pre/post events
+- [ ] `#6009` (2026-11-01): [Launcher 0.2.33] Native mods build still fails due to Cyrillic username (regression/incomplete f​ix)
+- [ ] `#6017` (2026-11-01): Native mods: screen mouse drag pre event
+- [ ] `#6022` (2026-11-01): Native mods: complete window keyboard input event
+- [ ] `#6025` (2026-11-01): Native mods: two-axis gameplay mouse scrolling event
+- [ ] `#6028` (2026-11-01): Tab as an offhand keybind
+- [ ] `#6074` (2026-11-01): Windows: os_version comes from the localized text of `cmd /C ver`, and non-ASCII letters in it are replaced with U+FFFD
+- [ ] `#6076` (2026-11-01): Windows: entering a world pins the mouse cursor where it was, even outside the game window
+- [ ] `#6092` (2026-11-01): Unable to skip through words in Text Input Fields when holding Control (Word-by-Word Navigation)
+- [ ] `#6213` (2026-11-01): Native mods: interaction key presses, InputEvent.InteractionKeyMappingTriggered
+- [ ] `#6214` (2026-11-01): test_world_input_capture fails on Windows since #6126's extra warp
+- [ ] `#6259` (2026-11-01): Fix mouse capture windows
+- [ ] `#6304` (2026-11-03): Native mods on dedicated servers: who builds the server engine (design proposal)
+- [ ] `#6343` (2026-11-03): Build breaks when building on a windows account which has accents in its name
+- [ ] `#6486` (2026-11-02): Mod loot context reports rain and thunder in the Nether and the End (follow-up to #6396)
+- [ ] `#6492` (2026-11-01): Chat: Ctrl+Shift+Left/Right doesn't select by word
+- [ ] `#6522` (2026-11-03): just upgraded to the Nightly c9d474d and re-compiled the native build and it crashes with the native
+- [ ] `#6562` (2026-11-02): Native hook for quick move (shift-click) in a mod container's menu
+- [ ] `#6597` (2026-11-03): Vanilla server management protocol: live server settings
+- [ ] `#6607` (2026-11-02): Crash: dragging the Resolution Scale slider quickly crashes the game
+- [ ] `#6622` (2026-11-02): Launcher: inspect, copy, and open the latest native build log
+- [ ] `#6662` (2026-11-02): Two catalog hooks can't be applied since the package split: living_breathe and menu_slot_rules
+- [ ] `#6678` (2026-11-02): Custom click events on dialog body text and inline icons are ignored
+- [ ] `#6704` (2026-11-02): Command confirmation: pointer stays captured, no doesn't return to the book or dialog, no keyboard
+- [ ] `#6770` (2026-11-02): Server: /mute, /tempmute and /mutelist for ops (chat filter)
+- [ ] `#6877` (2026-11-02): Options: Music picker — play a built-in track, per-track on/off, a button on Music & Sounds
+- [ ] `#6892` (2026-11-03): Tab keybind in inventory tabs to search bar and recipe book instead of selecting bound slot
+- [ ] `#6903` (2026-11-03): F3 overlay and /data get scale format numbers with Rust {:.N} instead of Java %.Nf
+- [ ] `#6907` (2026-11-02): Mod container shift-click during a drag reaches native_menu_quick_move on a mod's own menu type
+- [ ] `#7000` (2026-11-02): Invisible part of elytra in inventory
+- [ ] `#7023` (2026-11-02): Creative inventory search returns different results from vanilla Minecraft
+- [ ] `#7070` (2026-11-03): Pigs can cross the world border and trigger an incorrect build height message
+- [ ] `#7134` (2026-11-02): Creative inventory: search-tab numeric swaps ignore rebound hotbar and offhand keys
+- [ ] `#7232` (2026-11-02): Docs: the server guides still say console, ban, pardon and mcp are coming; they ship
+- [ ] `#7274` (2026-11-02): Launcher: settings write failures are hidden and CLI still reports success
+- [ ] `#7275` (2026-11-02): Native mods: movement input, MovementInputUpdateEvent
+- [ ] `#7384` (2026-11-02): [ui] Middle-clicking a world does not select it
+- [ ] `#7423` (2026-12-16): Fix cycle-button wheel focus and editor keyboard navigation
+- [ ] `#7458` (2026-11-03): Ukrainian localization is not working in Horizon Settings
+- [ ] `#7502` (2026-11-11): Online options: connect friend preferences, notifications and presence to account services
+- [ ] `#7504` (2026-11-09): Creative inventory search does not find the Channeling enchanted book in French
+- [ ] `#7604` (2026-11-03): Fire briefly glitches when extinguished in Survival mode
+- [ ] `#7654` (2026-11-03): Mouse inputs randomly stop responding until opening inventory or pause menu
+- [ ] `#7660` (2026-11-03): uuid_from_text panics on multi-byte text and accepts a leading + in a group
+- [ ] `#7664` (2026-11-03): Chat filter: an allow line with no letters (e.g. `!*`) allows every message
+- [ ] `#7674` (2026-11-03): Client text component accepts out-of-range hex colour like #1000000
+- [ ] `#7707` (2026-11-03): Offhand key bound to a non-default key swaps the hovered item into hotbar slot 7 when a container is open (key translated twice)
+- [ ] `#7759` (2026-11-06): Add an Opus codec crate to Cargo.lock so native mods can implement Simple Voice Chat
+- [ ] `#7920` (2026-11-03): Right hand glitches when in empty hotbar slot
+- [ ] `#7982` (2026-11-03): Settings screens grey out six options that already work
+- [ ] `#8005` (2026-11-03): Accessibility Settings has no Accessibility Help footer link
+- [ ] `#8030` (2026-11-03): When using "tab" as the inventory key, it opens but doesn't close with the key.
+- [ ] `#8100` (2026-11-07): If text is too long and button is too short text don't scroll and button description don't disappear
+- [ ] `#8116` (2026-11-03): Keybind issue with chat
+- [ ] `#8123` (2026-11-03): Can't cycle backwards through button options
+- [ ] `#8169` (2026-11-03): Native mods fail to build on Nightly 2026-11-03 (f42ef42): E_UNSUPPORTED_MACRO from #![recursion_limit] in horizon-client lib.rs
+- [ ] `#8240` (2026-11-03): horizon-server import-resources DIR is documented but not built
+- [ ] `#8247` (2026-11-04): Add native Windows ARM64 build target (aarch64-pc-windows-msvc)
+- [ ] `#8277` (2026-12-15): /item puts any item into any equipment slot; vanilla refuses mismatched armour, body and saddle stacks
+- [ ] `#8448` (2026-11-04): Parity: Exaggerated stereo panning on arrow shoot sound while strafing
+- [ ] `#8525` (2026-11-03): Launcher builds fail on Windows: shortcut test vs the runner's 8.3 temp path
+- [ ] `#8650` (2026-11-04): Ambient sounds keep playing after leaving a server
+- [ ] `#8661` (2026-11-04): Advancements: ids, tags and keys without a namespace never match ("panda", "#planks", "the_nether", "inventory_changed")
+- [ ] `#8673` (2026-11-07): Dragging & holding an itemstack over another itemstack in inventory, does not correctly stack
+- [ ] `#8699` (2026-11-04): a sign's text gets stretched when forcing unicode font
+- [ ] `#8713` (2026-11-06): No zoom menu in extras on mac
+- [ ] `#8894` (2026-11-04): Inserting into a decorated pot plays the sound but the dust and wobble stay on the server
+- [ ] `#8915` (2026-11-05): Native mods: owner-controlled ticking sound instances
+- [ ] `#8939` (2026-11-11): Native build: when a mod's code no longer compiles, name the mod and offer to build without it
+- [ ] `#8944` (2026-11-04): Load mannequin pose into live avatar dimensions and eye anchoring
+- [ ] `#9139` (2026-11-04): Support the built-in End clock in time commands
+- [ ] `#9147` (2026-11-08): No sound in Horizon Official server
+- [ ] `#9148` (2026-11-04): Launcher UI Bugs
+- [ ] `#9166` (2026-11-07): Sound is laggin
+- [ ] `#9181` (2026-11-04): Build limit is not shown on the action bar when a placement above it fails
+- [ ] `#9261` (2026-11-04): Deeply nested tellraw text components (extra chain) crash the game (server-thread stack overflow) - no component nesting-depth limit
+- [ ] `#9266` (2026-11-05): [Bug] Tab key selects inventory GUI controls instead of closing the inventory
+- [ ] `#9273` (2026-11-06): In game GUI bugs
+- [ ] `#9274` (2026-11-04): An ender dragon dying outside the End builds an exit portal and a dragon egg there, and gives the first kill's experience
+- [ ] `#9276` (2026-11-06): Build Failed
+- [ ] `#9391` (2026-11-05): Native mods: mixing mods pinned to different Horizon versions breaks the build (14 of 72 don't apply at 998b1d8)
+- [ ] `#9407` (2026-11-05): Native mods: build for Windows ARM64
+- [ ] `#9408` (2026-11-05): Launcher: choose x64 or ARM64 game builds on Windows ARM
+- [ ] `#9417` (2026-11-05): Native mods: equipment(MainHand) returns the off-hand stack during an off-hand use
+- [ ] `#9443` (2026-11-11): Launcher: Arabic text is not readable
+- [ ] `#9477` (2026-11-05): Two name tags when the settings "see your own nametag" is ON
+- [ ] `#9507` (2026-11-05): launcher: join button overlaps invite code input on non-English locales
+- [ ] `#9522` (2026-11-05): Startup: behaviour and registry snapshots are thrown away on every rebuild
+- [ ] `#9555` (2026-11-05): Native mods: world primitives hook (lines, boxes, beams, text, see-through)
+- [ ] `#9581` (2026-11-05): Native mods: client Host services still require private Game access
+- [ ] `#9602` (2026-11-07): Native mods can't get QUIC: mod dependencies are locked to the game's Cargo.lock
+- [ ] `#9620` (2026-11-06): UI issue: Arabic isn't implemented right
+- [ ] `#9633` (2026-11-05): Scroll wheel changes state of in-game settings on hover
+- [ ] `#9664` (2026-11-05): Debug options screen (F3+F6) opens only over the game and the bare pause menu; vanilla interrupts every screen its Esc would close
+- [ ] `#9694` (2026-11-07): Can you make the lod settings more adjustable
+- [ ] `#9719` (2026-11-05): Launcher: an instance's launch settings can't be opened in the glass look
+- [ ] `#9729` (2026-11-11): Mouse input is unreliable during gameplay
+- [ ] `#9757` (2026-11-05): Drop guest cursor and crafting inputs on actual disconnect
+- [ ] `#9791` (2026-11-05): A vehicle container's first viewer's close force-closes the second viewer's menu
+- [ ] `#9835` (2026-11-05): AGENTS.md: HORIZON_HOME doesn't isolate saves or options, as the rule implies
+- [ ] `#9849` (2026-11-05): lan_e2e: the full suite stops at datapack-recipe with NameError SERVER_THREAD
+- [ ] `#9870` (2026-11-05): Button overlaying text when error while joining servers
+- [ ] `#9879` (2026-11-07): Wire saved-map context and post-processing for crafting map results
+- [ ] `#9881` (2026-11-06): Design note: older Minecraft versions beside 26.3 in one build
+- [ ] `#9950` (2026-11-05): Game Menu "Server Links.." button
+- [ ] `#9969` (2026-11-07): launcher: unused Nightly builds accumulate after GUI auto-updates
+- [ ] `#10007` (2026-11-06): PvP & HUD: Combat feel Legacy (1.8.9) and 1.8 combat rules in worlds you host
+- [ ] `#10011` (2026-11-07): Launcher French: text left in English, tu and vous mixed
+- [ ] `#10037` (2026-11-06): Directional audio bug: 3D positional sound and command-triggered audio drop out when turning around
+- [ ] `#10058` (2026-11-05): pad_menu_e2e: 8 cases fail under a tiling compositor and on a fast machine
+- [ ] `#10067` (2026-11-05): Preparing fails when JAVA_TOOL_OPTIONS or _JAVA_OPTIONS selects a garbage collector
+- [ ] `#10108` (2026-11-06): Tab Menu performance investigation
+- [ ] `#10113` (2026-11-06): Some F3-related keys doesn't work in main menu
+- [ ] `#10148` (2026-11-06): Stonecutter shift-click plays the take sound once per item (very loud)
+- [ ] `#10394` (2026-11-06): Pass the actual tool into inline fishing loot context
+- [ ] `#10398` (2026-11-06): Windows .exe icon missing when cross-compiling (build.rs gates winresource on the build host)
+- [ ] `#10410` (2026-11-06): Classify the missing hostile sound families as hostile
+- [ ] `#10441` (2026-11-06): Use ghastling hurt and death sounds for baby HappyGhasts
+- [ ] `#10446` (2026-11-06): Emit equipment game events for armor-stand command slot changes
+- [ ] `#10466` (2026-11-06): Duplicate config arguments can desynchronize live settings from server.toml
+- [ ] `#10521` (2026-11-07): Recipes: open mod settings from the inventory browser
+- [ ] `#10562` (2026-11-12): Proposal: a Content API for other launchers (what a build loads, where content goes, how it's checked)
+- [ ] `#10577` (2026-11-06): Parity regression: ambient_sound
+- [ ] `#10589` (2026-11-06): Parity regression: audio_attributes
+- [ ] `#10645` (2026-11-06): Parity regression: chat_screen
+- [ ] `#10737` (2026-11-06): Parity regression: fire_starter_sound
+- [ ] `#10767` (2026-11-06): Parity regression: hotbar
+- [ ] `#10768` (2026-11-06): Parity regression: hud
+- [ ] `#10770` (2026-11-06): Parity regression: interaction_input
+- [ ] `#10772` (2026-11-06): Parity regression: inventory_tick
+- [ ] `#10773` (2026-11-06): Parity regression: inventory_use
+- [ ] `#10774` (2026-11-06): Parity regression: inventory_use_start
+- [ ] `#10810` (2026-11-06): Parity regression: local_input
+- [ ] `#10824` (2026-11-06): Parity regression: menu_click
+- [ ] `#10849` (2026-11-06): Parity regression: options
+- [ ] `#10909` (2026-11-06): Parity regression: secure_chat
+- [ ] `#10930` (2026-11-06): Parity regression: sound_engine
+- [ ] `#10931` (2026-11-06): Parity regression: sound_event
+- [ ] `#10941` (2026-11-06): Parity regression: squid_client
+- [ ] `#10946` (2026-11-06): Parity regression: stop_sound_wire
+- [ ] `#10947` (2026-11-06): Parity regression: storage_menu
+- [ ] `#10962` (2026-11-06): Parity regression: text_display
+- [ ] `#10964` (2026-11-06): Parity regression: text_display_transform
+- [ ] `#10999` (2026-11-06): Parity regression: world_options
+- [ ] `#11035` (2026-11-06): Launcher Settings: update status and Check now live under About, not Updates
+- [ ] `#11075` (2026-11-11): Mod browser: show the native-mod fit in the status badge, not the trust text
+- [ ] `#11123` (2026-11-07): [feature request] let native mods control the HUD-hide mode (F1 three-state) and keep hands visible while the HUD is hidden
+- [ ] `#11125` (2026-11-06): Provisioning empty native inventory slots reports an inventory change
+- [ ] `#11128` (2026-11-06): Adopt and save Pillager and WanderingTrader Inventory
+- [ ] `#11177` (2026-11-06): Launcher: long translated labels overflow the sidebar instance menu
+- [ ] `#11216` (2026-11-06): Canonicalize floating zero when creating tags from text
+- [ ] `#11222` (2026-11-06): Reject negative item-component sound holders before click hashing
+- [ ] `#11228` (2026-11-06): Decode Item Owner and Thrower with the numeric UUID codec
+- [ ] `#11287` (2026-11-06): Onboarding screen: the Music & Sounds button icon differs from vanilla
+- [ ] `#11304` (2026-11-06): Four parity harnesses leave important inputs unchecked
+- [ ] `#11333` (2026-11-07): Silent exploding entities and thrown potions still play impact sounds
+- [ ] `#11351` (2026-11-07): Keep the client-level shrieker effect out of shared Sound packets
+- [ ] `#11372` (2026-11-07): Raid development commands reject pending raids and differ in sound and health formatting
+- [ ] `#11373` (2026-11-07): Giving Bad Omen or Raid Omen by command omits the effect-added sound
+- [ ] `#11406` (2026-11-07): A piglin that zombifies keeps its inventory instead of dropping it
+- [ ] `#11441` (2026-11-07): Recipes: keep a stable search field through inventory transitions
+- [ ] `#11487` (2026-12-12): Settings screens: a shell a new page can plug into
+- [ ] `#11566` (2026-11-07): Reject folder data packs missing valid required metadata sections
+- [ ] `#11572` (2026-11-07): Reject function tags with unresolved required references
+- [ ] `#11581` (2026-11-08): Resolve named predicate references through the actual Game context
+- [ ] `#11660` (2026-11-09): scrollable menu buttons
+- [ ] `#11671` (2026-11-11): Launch API: build a game with native mods for other launchers (horizon-build, --progress json, --check)
+- [ ] `#11698` (2026-11-11): Drag-and-drop in the resource pack menu
+- [ ] `#11702` (2026-11-08): Chunks in view are only saved at autosave, unload or quit
+- [ ] `#11742` (2026-11-10): Startup hangs on the loading screen with a high-contrast UI resource pack enabled
+- [ ] `#11770` (2026-11-07): Ctrl + Key inputs get activated while typing in a sign.
+- [ ] `#11859` (2026-12-18): Prebuilt native mods: the registry builds and signs them, the launcher downloads them (design)
+- [ ] `#11902` (2026-11-07): Tracker: one performance platform (.hzperf capture, horizon-perf tool, web UI)
+- [ ] `#11903` (2026-11-07): Carved pumpkin Equippable override is ignored on actual item use
+- [ ] `#11914` (2026-11-07): Perf platform C1: client captures: horizon-ctl profile client, F3+O, HORIZON_PROFILE
+- [ ] `#11926` (2026-11-07): Perf platform UI3: web UI: flat view, mods view, merge mode and info points
+- [ ] `#11927` (2026-11-07): Perf platform UI4: web UI: flame graph and ticks tab
+- [ ] `#11929` (2026-11-07): Perf platform UI6: web UI: export and copy id
+- [ ] `#11930` (2026-11-07): Perf platform UI7: web UI: Share button and opening share links
+- [ ] `#11962` (2026-11-07): Performance platform (capture format, profiler tool, web UI) is being built on UMCEKO/horizon
+- [ ] `#12001` (2026-11-08): F3 Debug Screen and F3+F6 Debug Configuration Not Working in Main Menu
+- [ ] `#12005` (2026-11-07): Native mods: the HUD mod-image slot exists only when the launcher's native-mods.json lists mods
+- [ ] `#12064` (2026-11-08): Sign text drops bold, italic, underline, strikethrough and obfuscated formatting
+- [ ] `#12066` (2026-11-09): "RUST" text in the logo doesn't follow the logo's perspective
+- [ ] `#12070` (2026-11-08): Untranslated upgradeWorld.progress.type.regions text during world upgrade
+- [ ] `#12083` (2026-11-07): clippy -D warnings fails on Windows: unused_mut on the TCP keepalive builder
+- [ ] `#12096` (2026-11-08): Inventory packets omit four command-created built-in item components
+- [ ] `#12187` (2026-11-08): after installing any mod the main menu buttons do nothing
+- [ ] `#12198` (2026-11-08): Mod menu types: a crafting grid role, recipe placement into it, and extra ingredient sources
+- [ ] `#12289` (2026-12-18): Studio: editor visuals, shared settings, and recording options
+- [ ] `#12304` (2026-11-09): Elytra sound
+- [ ] `#12320` (2026-11-13): "Debug Mode" world type is missing (Alt + World Type button)
+- [ ] `#12335` (2026-11-08): /loot give to a full inventory throws the drop on the ground and counts it as given
+- [ ] `#12350` (2026-11-08): Launcher: install and build the native mod version made for your Horizon, not only the newest
+- [ ] `#12363` (2026-11-09): Sometimes sound stops working in the game
+- [ ] `#12373` (2026-11-08): Parity on main: mannequin_save key order, environment_timeline NaN sign, inline_feature_parse codec errors
+- [ ] `#12395` (2026-11-08): Armor-stand equipment compasses retain removed loaded lodestone targets
+- [ ] `#12403` (2026-11-08): Windows: every resource pack change rebuilds the 84k-file mod content root (2-5 min with a content-mod modpack)
+- [ ] `#12442` (2026-11-08): Content mods: the first start reads and rewrites every content file it only copies (most of a cold start)
+- [ ] `#12625` (2026-11-08): Mod content root: a cold build copies its files one by one, then waits for the tables
+- [ ] `#12727` (2026-11-08): Agent control: entities gives no context when the list is empty
+- [ ] `#12797` (2026-11-08): Scripted runs and agent test windows take a person's input and pointer
+- [ ] `#12841` (2026-11-09): HDR settings: Black Level can't be zero, Peak stops at 2000 nits, Paper White skips values
+- [ ] `#12924` (2026-11-08): Audio stays silent after the output stream dies (POLLERR) until a restart
+- [ ] `#12948` (2026-11-09): perf: retain sound engine tick scratch
+- [ ] `#12951` (2026-11-09): perf: keep HUD blend runs inline
+- [ ] `#12977` (2026-11-10): record-start can fail copying the world: the server's pause save overlaps the copy
+- [ ] `#13040` (2026-11-09): Mod menu crafting grid: a quick second click on the result crafts nothing (PICKUP_ALL)
+- [ ] `#13059` (2026-11-09): Build times uses two directories for a relative target path
+- [ ] `#13102` (2026-11-09): Polish: 684 game strings still show in English (PvP HUD, splitscreen, Studio)
+- [ ] `#13104` (2026-11-09): Simplified Chinese: 688 game strings still show in English (PvP HUD, splitscreen, Studio)
+- [ ] `#13111` (2026-11-09): Russian: 816 game strings still show in English (PvP HUD, splitscreen, Studio)
+- [ ] `#13115` (2026-11-09): Korean: the 608 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13117` (2026-11-09): Vietnamese: the 563 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13119` (2026-11-09): Arabic: the 551 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13121` (2026-11-09): Turkish: the 823 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13123` (2026-11-09): Hebrew: the 576 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13125` (2026-11-09): Malay: the 582 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13127` (2026-11-09): Dutch: the 574 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13129` (2026-11-09): Indonesian: the 619 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13131` (2026-11-09): Thai: the 554 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13133` (2026-11-09): Hungarian: the 585 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13135` (2026-11-09): Catalan: the 578 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13137` (2026-11-09): Kannada: the 561 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13139` (2026-11-09): Hindi: the 606 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13141` (2026-11-09): Swedish: the 591 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13143` (2026-11-09): Portuguese (Portugal): the 628 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13145` (2026-11-09): Filipino: the 620 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13147` (2026-11-09): Galician: the 579 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13149` (2026-11-09): Bulgarian: the 571 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13151` (2026-11-09): Czech: the 590 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13153` (2026-11-09): Urdu: the 646 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13155` (2026-11-09): Croatian: the 612 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13157` (2026-11-09): Greek: the 579 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13159` (2026-11-09): Slovak: the 593 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13161` (2026-11-09): Lithuanian: the 576 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13163` (2026-11-09): Romanian: the 588 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13165` (2026-11-09): Persian: the 568 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13167` (2026-11-09): Serbian: the 554 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13170` (2026-11-09): Bosnian: the 626 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13176` (2026-11-09): Slovenian: the 576 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13178` (2026-11-09): Basque: the 573 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13180` (2026-11-09): Kazakh: the 568 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13183` (2026-11-09): Launcher: trait mods pinned to another commit never move the build (first build fails instead)
+- [ ] `#13185` (2026-11-09): Tamil: the 561 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13188` (2026-11-09): Latvian: the 587 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13191` (2026-11-09): Icelandic: the 576 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13193` (2026-11-09): Estonian: the 578 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13195` (2026-11-09): Afrikaans: the 570 keys it still missed (PvP HUD, splitscreen, Studio)
+- [ ] `#13220` (2026-11-22): A gui.scaling type tile sprite is stretched instead of tiled
+- [ ] `#13557` (2026-11-09): HUD: the experience bar draws before the health rows, not after
+- [ ] `#13665` (2026-11-12): Crafting never counts toward the "Times Crafted" statistic (crafting table and inventory grid)
+- [ ] `#13674` (2026-11-09): Chat from a server with text filtering shows filtered messages unmasked
+- [ ] `#13699` (2026-11-09): Tracked displays: their synched data is built from the compound again every tick
+- [ ] `#13787` (2026-11-09): Design-system text (Geist) prints `§` formatting codes and draws tofu for glyphs a resource pack's font maps
+- [ ] `#13802` (2026-11-24): Game translations: en_us keeps text the code no longer shows, and nothing marks a translation out of date
+- [ ] `#13840` (2026-11-11): No sounds
+- [ ] `#13971` (2026-11-11): Native build: a mod left out for an invalid injection helper still exits 0 ("made for another Horizon version")
+- [ ] `#14034` (2026-11-09): Launcher: the glass Settings page has no Data folder Move… button (data move unreachable)
+- [ ] `#14055` (2026-11-09): [GUI Bug] Hearts and armor icons overlap large experience text
+- [ ] `#14071` (2026-11-12): Item pickup with full inventory is broken
+- [ ] `#14182` (2026-11-10): On Windows, parity harnesses fail with "Access is denied" rebuilding a game another harness runs
+- [ ] `#14247` (2026-11-11): Native mods: hover builders on Text
+- [ ] `#14383` (2026-12-12): Spec: Pack Options on the settings shell (#11486's screen, #11487)
+- [ ] `#14467` (2026-11-10): A NoAI squid on land keeps Motion 0; vanilla's Squid.aiStep still sets its sinking velocity
+- [ ] `#14501` (2026-12-18): Play with Friends: the join's progress text and shown address come from horizon-friends, not the engine
+- [ ] `#14519` (2026-11-11): Native hooks: per-recipient chat delivery
+- [ ] `#14635` (2026-11-11): Recording Software Built-in to Horizon
+- [ ] `#14648` (2026-11-10): pad::parity_tests: four tests fail since the radial menu, their pad_press skips pad.actions
+- [ ] `#14656` (2026-11-10): [launcher] ui laggy backpack
+- [ ] `#14715` (2026-11-10): [Bug] Keyboard Input Handling Issues With Modifier-Key Combinations
+- [ ] `#14725` (2026-11-12): The four ignored pad parity tests that hand input between the pad and the keyboard or mouse fail on main
+- [ ] `#14747` (2026-11-11): Registry: the published index still has icons without ?v=, because horizon-mods builds it with a tool from 2026-11-05
+- [ ] `#14851` (2026-11-10): A dialog's body text is clicked only within its line, not where a font's ascent draws it
+- [ ] `#14871` (2026-11-11): Lag on menu
+- [ ] `#14950` (2026-12-17): A resource pack's core/text doesn't reach world text (text displays, name tags), with or without improved transparency
+- [ ] `#15078` (2026-11-11): The documented prerequisites are too low: the tooling needs Python 3.11+ and git 2.38+
+- [ ] `#15304` (2026-11-14): Spec: the performance capture platform (`.hzperf`, `/profiler`, `horizon-perf`)
+- [ ] `#15338` (2026-11-21): A per-tick state digest to compare two builds tick by tick
+- [ ] `#15375` (2026-11-11): CI: run launch_api and the game-build smoke test on the official executable
+- [ ] `#15379` (2026-12-18): PvP & HUD knobs and container-screen hooks (#14217, #14284)
+- [ ] `#15380` (2026-12-17): Mouse Tweaks and sorting leave the engine (#14149, #14325)
+- [ ] `#15381` (2026-12-18): PvP & HUD widgets, keystrokes, CPS and PvP chat leave the engine
+- [ ] `#15388` (2026-12-18): Server options: horizon-client stops naming horizon-anticheat and horizon-chat-filter
+- [ ] `#15391` (2026-12-18): Play with Friends: its text and Join a Friend move to horizon-friends (#14433, #14452, #14470, #14474)
+- [ ] `#15542` (2026-11-12): Build failed
+- [ ] `#15578` (2026-11-12): Spec: PvP & HUD widgets, keystrokes, CPS and PvP chat leave the engine (#15381)
+- [ ] `#15640` (2026-11-12): Using flint and steel once plays its click sound twice
+- [ ] `#15663` (2026-11-12): A silent fish is still audible, and fish sounds never vary in pitch; the pufferfish sting is played by a fake timer
+- [ ] `#15668` (2026-11-12): The stonecutter keeps its scroll position when the input changes
+- [ ] `#15680` (2026-11-21): Profiler: a CPU sampler for Windows
+- [ ] `#15688` (2026-11-21): native-build: client builds compile on the base Nightly's commit first even when every mod pins another commit
+- [ ] `#15696` (2026-12-11): [LAUNCHER SUPPORT] [MIGRATION FROM OTHERS] Please add the support for import world, settings, account (mojang and cracked) from sklauncher
+- [ ] `#15708` (2026-11-14): Chat filter: word lists beyond 65,536 entries silently lose rules
+- [ ] `#15716` (2026-11-14): Relay accepts NaN bandwidth settings and panics when relaying bytes
+- [ ] `#15721` (2026-11-22): Profiler CPU sampling resolution depends on the kernel's CPU-timer rate
+- [ ] `#15756` (2026-11-12): Parity regression: hud
+- [ ] `#15764` (2026-11-13): native-build: trait mods pinned to Nightly 2026-11-08 fail to build with launcher 0.2.62 (GameAllocator not found)
+- [ ] `#15791` (2026-11-18): Perf: the inventory and container menu sync clone every slot every tick to compare it
+- [ ] `#15845` (2026-11-13): lan_e2e: menu-transfer counts the armor slots as stale and strands the guest in the Nether
+- [ ] `#15933` (2026-11-24): Launcher: content of a combined native .hmod never reaches native-content/ (pipeline copies only mixins/<id>)
+- [ ] `#15952` (2026-11-14): Creative inventory: every click deep-copies all tabs (slow after Saved Hotbars is opened)
+- [ ] `#15954` (2026-11-15): Parity regression: chat_screen
+- [ ] `#16012` (2026-11-18): `horizon-server help` says `config set` applies three settings at once; it applies seven kinds
+- [ ] `#16066` (2026-11-18): Older clients 1.21.5 and 1.21.6: the saddle slot is stripped from set_equipment
+- [ ] `#16075` (2026-11-15): A guest whose chat is hidden is still sent system messages; vanilla sends them only as an overlay
+- [ ] `#16108` (2026-11-17): Launcher: an instance's Mods tab judges installed native mods by the registry's versions before the first build
+- [ ] `#16235` (2026-11-20): Bags: inventory allows cycling through the top 12 items in a bag, but you can only pull out the last
+- [ ] `#16270` (2026-11-14): Thrown items and item sounds draw from the level's random
+- [ ] `#16318` (2026-11-21): make a button to start a build server in localhost
+- [ ] `#16360` (2026-11-24): Horse sounds are duplicated
+- [ ] `#16363` (2026-11-14): Armor stands cannot enter nether portals and portal effects close the pause menu
+- [ ] `#16385` (2026-12-21): Mouse lags
+- [ ] `#16386` (2026-11-14): Bow enchantments (Piercing, Multishot) are ignored and ammo is a hard-coded list
+- [ ] `#16399` (2026-11-14): /bossbar stores clamped numbers and compares names as JSON text
+- [ ] `#16452` (2026-11-14): Cramming counts ridden equines as pushable
+- [ ] `#16500` (2026-11-18): parity(commands): a text component's keys print in key order, not the codec's order, when they share a bucket
+- [ ] `#16514` (2026-11-14): tooling(ci): test_scope builds Windows paths, so test_ci_test_scope fails on Windows
+- [ ] `#16631` (2026-11-19): Item pickup sounds are pitched with an expression that rounds differently from vanilla's
+- [ ] `#16648` (2026-12-10): /difficulty lowers a hardcore world, and a world saved before difficulty_settings shows as Survival
+- [ ] `#16802` (2026-11-17): Launcher: a native build's Cargo ignores the Settings proxy (crates and horizon-mixins download directly)
+- [ ] `#16821` (2026-11-20): Missing traduction on some text in the launcher
+- [ ] `#16848` (2026-11-17): Launcher CLI: native-build prints the same progress line thousands of times (62,648 lines for one first build)
+- [ ] `#16863` (2026-11-16): native-build: after Rebuild on Horizon (--ignore-pins) the next build moves to the pin again; every build records on_base
+- [ ] `#16890` (2026-11-15): Prepare from a Prism Launcher folder on Apple Silicon requires the x64 jtracy natives jar
+- [ ] `#16899` (2026-11-15): port_ledger build cannot discover jars imported by lab.py prepare
+- [ ] `#16903` (2026-11-17): parity.py --changed-files raises a traceback for a missing input file
+- [ ] `#16918` (2026-11-17): bug(profiler): server-part side validation disagrees with protobuf decoding
+- [ ] `#16919` (2026-11-17): bug(profiler): retention deletes files with impossible capture timestamps
+- [ ] `#16927` (2026-11-21): build error os 87
+- [ ] `#16985` (2026-12-12): `{"keybind":…}` prints the action's name, and hover text is not resolved
+- [ ] `#17042` (2026-11-15): tooling(launcher): opt-in developer offline profile for local builds
+- [ ] `#17234` (2026-11-17): Radial menu key bind: impossible to correctly assign and reset
+- [ ] `#17251` (2026-11-17): tooling(tests): on Windows a harness that stats a built binary reports it missing
+- [ ] `#17305` (2026-11-18): tooling(addresses): escaped Rust literals evade built-in host checks
+- [ ] `#17333` (2026-12-21): [Windows] Launcher UI freezes for ~5–10s on Play while synchronously staging `run/<hash>/game`
+- [ ] `#17359` (2026-11-16): parity(commands): /loot give to a full inventory throws the rest out again
+- [ ] `#17399` (2026-11-18): Release packages ship the LGPL without the GPL text it builds on
+- [ ] `#17404` (2026-11-17): perf(server): the random tick loop rebuilds and sorts the list of ticking chunks every tick
+- [ ] `#17520` (2026-12-13): tooling(ci): a crate used only as a build-dependency selects no ignored-test shard
+- [ ] `#17522` (2026-11-17): tools/parity.py: artifacts_of() drops combined -pfoo/-Ffeat Cargo flags, losing prebuild selection
+- [ ] `#17538` (2026-11-18): perf(mods): building a mod content root takes 25-35 s on Windows
+- [ ] `#17557` (2026-11-24): tooling: add a Windows build and run batch script
+- [ ] `#17580` (2026-11-17): Modularize breeding and armor test suites out of creatures/mod.rs
+- [ ] `#17582` (2026-11-17): Mount inventory clicks are applied after the mount died, duplicating its items
+- [ ] `#17592` (2026-11-23): refactor(horizon-client): extract remaining test suites from creatures/mod.rs
+- [ ] `#17615` (2026-11-17): lang_coverage: do not count blank entries as covered text
+- [ ] `#17647` (2026-11-17): build_times: non-finite cargo timings are written as invalid JSON
+- [ ] `#17658` (2026-11-18): ignored_shards: a change to a build-only helper crate selects zero daily shards
+- [ ] `#17693` (2026-11-17): gen_version_consts.py::java_date interprets a naive ISO timestamp as local time, shifting BUILD_TIME by the host offset
+- [ ] `#17706` (2026-11-17): neoforge_oracle.build() reuses an exporter jar compiled against a different NeoForge version
+- [ ] `#17729` (2026-11-18): ignored_inventory.problems silently drops duplicate daily rows, so an unchecked policy row is never diagnosed
+- [ ] `#17742` (2026-11-19): test_hud_parity.same() applies float tolerance only to scalars, so numerically equal nested state fails parity
+- [ ] `#17779` (2026-11-18): datapack_upgrade_fidelity.ERRORS flags ordinary server-chat lines as fatal data pack errors
+- [ ] `#17781` (2026-11-18): test_tick_order_parity.compare() calls two different text values equal when neither contains digits
+- [ ] `#17851` (2026-11-21): Modularize gfx.rs: extract unit test suites into dedicated submodules
+- [ ] `#17862` (2026-11-17): tooling(ci): pull requests rebuild third_party and every crate above it, and the build cache stops following main
+- [ ] `#17869` (2026-11-17): docs: the forking guide begins with another project's text, wrong for Horizon
+- [ ] `#17892` (2026-11-18): Clients built since #17145 can't join play.playhorizon.dev: "missing response on horizon:payloads"
+- [ ] `#17915` (2026-11-24): bug(protocol,chat-filter): a signature index of i32::MIN panics on write, and a zero-length punishment is accepted
+- [ ] `#17930` (2026-11-17): bug(launcher): Engine and Registry native mod routes pass executable link_args to library builds
+- [ ] `#17931` (2026-11-18): bug(launcher): repeated native mixin builds fail with E_ATOMIC_STAGE on existing patch-applied directory
+- [ ] `#17950` (2026-11-17): horizon-launcher play fails: Could not access the native build cache: missing value after <last argument> / horizon-launcher play falha: missing value after <último argumento>
+- [ ] `#17965` (2026-11-18): Creative inventory ignores an item's max_stack_size component
+- [ ] `#18011` (2026-11-18): Armor stands, items and dragons build two UTF-16 keys every tick to read their saved invulnerability
+- [ ] `#18018` (2026-11-17): Access Denied for native build cache when trying to launch Java
+- [ ] `#18024` (2026-11-17): tooling(ci): verify on Blacksmith keeps its build folder, runs its parts side by side
+- [ ] `#18026` (2026-11-22): Every armor stand's network entry is rebuilt every tick although nothing has borrowed the stand mutably
+- [ ] `#18042` (2026-11-22): perf(carts): every moving cart builds the boxes of all the other carts again, so a tick with N carts works out N squared boxes
+- [ ] `#18087` (2026-11-17): tooling(ci): forks' pull requests build verify from scratch every time
+- [ ] `#18090` (2026-11-18): bug(launcher): the ignored ARM64 test builds a bin that moved, so the Windows ARM64 job's last step fails
+- [ ] `#18247` (2026-11-18): Port pack: a nested reference to 1.21.1's built-in empty loot table stops the world
+- [ ] `#18251` (2026-12-11): [Regression] Mouse input issues reappear in Nightly 2026-11-18
+- [ ] `#18301` (2026-11-18): bug(launcher): a .hmod copied by hand into horizon-mods/ isn't in the launcher's mod list
+- [ ] `#18326` (2026-12-11): The text is bugged. Everything looks like squares instead of normal letters
+- [ ] `#18332` (2026-11-19): Native mods: #[replaceable] on the chat's history limits (push_message, add_lines, add_recent)
+- [ ] `#18348` (2026-11-21): Enabling GameMode in instance settings prevents the game from launching
+- [ ] `#18353` (2026-11-19): bug(network): a Horizon client and server of different builds refuse with the raw horizon:payloads error instead of naming the builds
+- [ ] `#18370` (2026-11-22): Resource packs: a pack's core/position_tex_color doesn't draw the menu backgrounds
+- [ ] `#18378` (2026-12-10): GUI error in resource pack
+- [ ] `#18421` (2026-11-24): [BUG] The text entered in the proxy text box is in the wrong position
+- [ ] `#18452` (2026-11-20): native-build: explain how to repin a native mod whose pinned Horizon SDK no longer builds
+- [ ] `#18453` (2026-11-19): Launcher: a world's ⋯ menu does not flip at the window's bottom edge, so the last item is clipped
+- [ ] `#18456` (2026-11-19): Creative tab rebuild takes quadratic time when mods add many stacks
+- [ ] `#18469` (2026-11-19): `native-build` hangs with 0-byte log and one spinning thread when the launcher data folder has installed versions
+- [ ] `#18500` (2026-11-22): tooling: prebuilt_game's tar_xz stores the files' permission bits, so its archives depend on the umask
+- [ ] `#18515` (2026-11-22): bug(mods): in creative, a menu backed by the held item (MenuSlotPlace::HeldItem) fills a copy of it instead
+- [ ] `#18522` (2026-12-21): Music Disc items with `!jukebox_playable` set show the song in the item hover text
+- [ ] `#18530` (2026-11-19): Bitmap font provider with uneven chars rows crashes the game
+- [ ] `#18558` (2026-11-19): bug(server): a malformed line in server.properties makes the supervisor reset the owner's other settings
+- [ ] `#18559` (2026-11-23): Opening an inventory while a dialog is open doesn't close the dialog
+- [ ] `#18567` (2026-12-10): UI, ports and data location
+- [ ] `#18568` (2026-12-13): Fonts: a malformed pack file can still cost memory or draw wrong glyphs
+- [ ] `#18573` (2026-11-19): bug(mods): the uses scan counts a mod's own enum variant as building the API struct
+- [ ] `#18598` (2026-11-24): Native builds pinned to a superseded same-day Nightly fail the SDK "safety check" on fresh installs
+- [ ] `#18607` (2026-11-19): Bitmap font: a character listed twice in chars uses its first cell, not its last
+- [ ] `#18669` (2026-11-20): Launcher: the window keeps saying "Building" after a native build ends, until the old-build cleanup finishes
+- [ ] `#18680` (2026-12-12): feature: panorama capture (6 cube faces / equirectangular) for Agent Control and client mods
+- [ ] `#18718` (2026-11-20): CI: a pull request builds all five cargo-horizon-mod archives
+- [ ] `#18729` (2026-12-12): Launcher: two native-build and install races (tracking)
+- [ ] `#18733` (2026-11-20): Launcher checks and releases miss most crates the launcher builds in
+- [ ] `#18734` (2026-11-22): Debug Modifier bound to any mouse button does nothing
+- [ ] `#18756` (2026-11-20): tooling(parity): the game is built twice for parity's two cargo selections
+- [ ] `#18768` (2026-11-20): The SDK legs build the stage tool twice, and the SDK build's time is not broken down
+- [ ] `#18788` (2026-11-20): Native mods: a mixin on a #[replaceable] function of chat.rs fails to build (unresolved import crate::command)
+- [ ] `#18840` (2026-11-20): verify (mod points) rebuilds the base commit's snapshot in every pull request
+- [ ] `#18945` (2026-11-20): Text: plain-text read of a component (Text::plain)
+- [ ] `#18970` (2026-11-20): Design: schedule a per-tick timing span hook for the profiler
+- [ ] `#19024` (2026-11-20): tooling(parity): the probe prebuild doesn't say where its time went
+- [ ] `#19099` (2026-11-22): bug(audio): the Ender dragon plays on neutral instead of hostile
+- [ ] `#19109` (2026-11-20): A Nightly dry run can't build a commit off main
+- [ ] `#19126` (2026-11-24): bug(audio): shulker bullets play on neutral instead of hostile
+- [ ] `#19133` (2026-11-20): tooling(ci): a prebuilt game dry run builds any fetchable commit, a fork's too
+- [ ] `#19159` (2026-11-20): tooling(ci): branch builds of the launcher are unsigned and run on hosted runners
+- [ ] `#19199` (2026-11-21): tooling: three tools and three tests open text in the Windows code page, not UTF-8
+- [ ] `#19238` (2026-11-20): tooling(ci): the cargo guard refuses the runners' own CARGO_BUILD_JOBS
+- [ ] `#19268` (2026-11-21): tooling(parity): parity-main keeps cargo's timing reports for its prebuild
+- [ ] `#19270` (2026-11-21): tooling(ci): parity-main's 120-minute prebuild limit stops a prebuild that is alone and healthy
+- [ ] `#19294` (2026-11-21): Launcher: clicking Build right after installing a mod fails with "A native build or cache cleanup is running"
+- [ ] `#19300` (2026-11-21): Launcher: cancelling a native mod build during mod-tool/SDK download ignores the click until download finishes
+- [ ] `#19359` (2026-12-13): signedit cannot save a sign: the editor opens without the server edit right, close does not close it, and the screen registers no widgets for ui
+- [ ] `#19386` (2026-11-22): A menu slot rule can't ask on the client whether an item type has an item capability
+- [ ] `#19423` (2026-11-22): `#[replaceable]` on a trait method below the game crate stops `prebuilt_game.py build`: horizon-stage reports "item not found"
+- [ ] `#19465` (2026-12-13): ci: parity-main's prebuild compiles the game five times
+- [ ] `#19466` (2026-11-21): A splash potion breaks without its glass sound on an older release's server
+- [ ] `#19481` (2026-11-21): Building consumes storage every time
+- [ ] `#19505` (2026-11-24): native-build: a mixin target in a module with `const _` fails (patch re-exports `pub use …::_;`)
+- [ ] `#19544` (2026-11-21): crash while right clicking in inventory right after opening inventory
+- [ ] `#19616` (2026-11-23): native-build: two native mods that share a crates.io dependency don't link together ("cannot satisfy dependencies so `serde` only shows up once")
+- [ ] `#19645` (2026-11-22): Clicks ignored when not looking straight or up; no offhand swap in inventory
+- [ ] `#19673` (2026-11-22): tooling(ci): testbox sessions end at 60 minutes, too soon for a build plus a benchmark
+- [ ] `#19706` (2026-11-24): modding: set_inventory_slot into an equipment slot plays the equip sound and game event
+- [ ] `#19709` (2026-12-11): Launcher: a Java instance won't start when ~/.local/share/horizon is missing ("Could not access the native build cache")
+- [ ] `#19724` (2026-11-24): feature(server): `server.toml` and `init` accept typed `level-type` and `generator-settings`
+- [ ] `#19776` (2026-11-24): feature(modding): a mod's GUI pose can rotate (PoseOp::Rotate)
+- [ ] `#19781` (2026-11-22): Weird inventory display when opening inventory
+- [ ] `#19786` (2026-11-24): Docker build fails due to missing Git executable in build environment
+- [ ] `#19800` (2026-11-22): cargo-horizon-mod: print Nightly compatibility hint (portable vs exact-build-only) on build/check
+- [ ] `#19906` (2026-11-24): feature(modding): a mod can blur what it drew under its own modal (DrawContext::blur_behind)
+- [ ] `#19942` (2026-11-22): Launcher shows Latest selected while Play uses an older build
+- [ ] `#20021` (2026-11-23): A translated text with many arguments is built past the 1 MiB text cap, argument by argument
+- [ ] `#20043` (2026-11-24): /nightly: the SDK fetch, the launcher's self-update and the build setup are not among the guarded paths
+- [ ] `#20051` (2026-11-23): Telemetry server: a bug report's text can put a live Markdown link or image into the issue the bot opens
+- [ ] `#20059` (2026-11-24): Mod registry: a native build can be requested for any 40-hex base, not only commits of main
+- [ ] `#20062` (2026-11-23): Chat filter log: a carriage return or line separator in the text or the name starts what reads as a new line, and the text has no length limit
+- [ ] `#20100` (2026-11-24): PATCH /api/v1/config: a key with an "=" in it gets past the list of settings the API may not change
+- [ ] `#20104` (2026-11-24): server.toml is created readable by everyone, and rewriting a private settings file passes through a readable temporary
+- [ ] `#20119` (2026-11-24): Launcher: an imported pack's huge icon.png, level.dat or options.txt is read whole into memory
+- [ ] `#20125` (2026-11-23): Launcher: importing another launcher's instance copies what its symbolic links point to
+- [ ] `#20137` (2026-11-23): The LAN game list grows by one entry for every announcement with a new address text, without limit
+- [ ] `#20139` (2026-11-24): The MCP tools hand chat, signs, names and log lines to an agent with nothing that says other people wrote them
+- [ ] `#20147` (2026-11-23): Adding a chat message that wraps into thousands of lines moves the whole list once per line
+- [ ] `#20157` (2026-11-24): horizon:quiet_commands runs commands without the spam throttle and writes a log line for every batch
+- [ ] `#20205` (2026-11-24): feature(settings): a benchmark that tries the graphics APIs and key settings, survives crashes, and applies what runs best
+- [ ] `#20216` (2026-11-23): The second and later lines of a multi-line chat message are logged without the [CHAT] mark, and reach report logs
+- [ ] `#20235` (2026-11-23): Re-Create drops saved settings from native world-preset editors
+- [ ] `#20268` (2026-11-23): bug(launcher): on Windows, AltGr characters are dropped or run a shortcut in text fields
+- [ ] `#20279` (2026-11-23): bug(launcher): a paragraph after a list item with no text is drawn as one more item
+- [ ] `#20305` (2026-12-21): bug(client): painting the chat HUD can SIGSEGV the client while on a remote server (split from #16739)
+- [ ] `#20328` (2026-12-13): A click on the inventory window is accepted while another window is open, and a viewer recipe transfer skips stillValid
+- [ ] `#20331` (2026-11-23): question(scoreboard): modify displayname reports a change when the text is the same
+- [ ] `#20347` (2026-11-23): RSA public exponents of 1 and 2 are accepted, and chat log lines write line breaks as a space instead of vanilla's \r and \n
+- [ ] `#20393` (2026-12-13): A world without data packs builds a second copy of the item, recipe and station tables
+- [ ] `#20397` (2026-11-23): tooling: on Windows, `prebuilt_game.py build` can stop with "git archive … failed" after reading the whole archive
+- [ ] `#20423` (2026-12-11): Mouse Tweaks Horizon Extra not working in creative mode
+- [ ] `#20429` (2026-11-23): bug(launcher): a heading, rule or quote in a tight list item is merged with the item's text or drawn above it
+- [ ] `#20441` (2026-11-23): bug(options): an escaped surrogate pair in options.txt is read as two replacement characters
+- [ ] `#20460` (2026-11-23): A piercing arrow's kills don't count together for two_birds_one_arrow and arbalistic
+- [ ] `#20496` (2026-11-24): Launcher: "bind holder control socket: permission denied" when run from the Nix package (root-owned folders appear as uid 65534 in its sandbox)
+- [ ] `#20609` (2026-11-24): Support a separate native drawing crate in the world and HUD compositor
+- [ ] `#20611` (2026-11-24): Windows: saving one file at once fails with Access is denied in durable::write; main's launcher suite is red since #20065
+- [ ] `#20636` (2026-11-24): perf(density): scatter Beardifier::sample_volume per piece within active bounds
+- [ ] `#20644` (2026-11-24): perf(density): recycle cache and slice plane Vec buffers across SamplerContext::reset
+- [ ] `#20656` (2026-12-13): Native API library mods cannot declare or request required Cargo features
+- [ ] `#20672` (2026-12-12): Item tooltips leave out a decorated pot's sherds, the Intangible line, a sign's text and a dynamic head profile, where vanilla prints them
+- [ ] `#20708` (2026-12-12): Superflat preset text with spaces or empty entries makes a custom world in Horizon, Classic Flat in vanilla
+- [ ] `#20727` (2026-11-24): Debug
+- [ ] `#20737` (2026-12-12): Right-click equipping ignores an equippable component with more than slot and swappable, and never checks allowed_entities
+- [ ] `#20745` (2026-12-11): Debug options bugs
+- [ ] `#20802` (2026-12-12): The first End gateway is rebuilt when it is removed after a dragon kill; vanilla places gateways only when the dragon dies
+- [ ] `#20806` (2026-12-12): Closing the inventory or a crafting table puts the grid's items back before the cursor stack, where vanilla puts the cursor stack first
+- [ ] `#20851` (2026-12-12): A map's banner marker saves its name as plain text and drops a styled or translatable name from a vanilla map file
+- [ ] `#20858` (2026-12-10): Joining a server that doesn't enforce secure chat shows no "Chat messages can't be verified" toast
+- [ ] `#20859` (2026-11-24): A pillager raid captain killed during a raid drops an Ominous Bottle; vanilla's loot predicate requires no raid
+- [ ] `#20864` (2026-12-12): A server's demo game event is ignored: no demo intro screen and no demo help messages in chat
+- [ ] `#20871` (2026-11-24): The World Options screen shows no tooltips on its buttons; vanilla explains each one and why a greyed-out one is locked
+- [ ] `#20879` (2026-12-12): Enter opens the chat in play, where vanilla binds no mapping to it
+- [ ] `#20894` (2026-12-12): Dyed wolf armour and dyed leather horse armour draw undyed: the dyeable equipment layers are skipped
+- [ ] `#20917` (2026-12-15): Re-creating a world with experiments on creates it without vanilla's experimental-settings confirmation
+- [ ] `#20935` (2026-12-12): F3+F11 toggles fullscreen; vanilla skips the fullscreen shortcut while the debug key is held
+- [ ] `#21122` (2026-12-17): Per-sound low-pass / high-pass filters for client mods (live-adjustable)
+- [ ] `#21148` (2026-11-24): New server settings can be visible before their contents are written
+- [ ] `#21232` (2026-12-10): LAN host drops every chat session (no Services key), so all chat is relayed unsigned
+- [ ] `#21233` (2026-12-12): Chunk tickets: update levels incrementally instead of rebuilding on every move
+- [ ] `#21246` (2026-12-18): Launcher: Play waits ~2.3 s before the game starts (ownership calls, registry update, jar hashing, two UI hand-offs)
+- [ ] `#21255` (2026-12-10): Replace the built-in chat filter with mod hooks
+- [ ] `#21261` (2026-12-12): horizon-bots: a build-and-chat behaviour for server benchmarks
+- [ ] `#21271` (2026-12-10): Purge tests that give no clear signal (slow, timing, source-text, trivial, duplicate)
+- [ ] `#21275` (2026-12-10): Dragging over chat input does not select text
+- [ ] `#21300` (2026-12-10): Launcher skips an available Nightly when the newest build lacks its platform
+- [ ] `#21351` (2026-12-10): Dialog body text loses hover tooltip and hand cursor when plain glyphs are drawn over it
+- [ ] `#21430` (2026-12-14): Drop Selected Item bound to Tab: hovering a survival inventory item behaves differently from vanilla
+- [ ] `#21508` (2026-12-10): bug(mods): a mod profession's work sound is always refused (UnknownSound), even vanilla's, and the world doesn't load
+- [ ] `#21532` (2026-12-21): feature(accessibility,client): the recipe book and creative screen work fully from the keyboard, with narrated recipes and a Repeat Recipe/Trade key
+- [ ] `#21583` (2026-12-14): Content mods: no c: convention tags, and old ingredient forms pass the build but fail at load
+- [ ] `#21609` (2026-12-15): launcher + registry: show the Horizon build each mod was built for, filter by mine
+- [ ] `#21620` (2026-12-12): fix(telemetry-server): require per-install proof to delete an install
+- [ ] `#21739` (2026-12-16): Command aliases, secret command input and run_console_command
+- [ ] `#21746` (2026-12-16): Item stack reads and setters, hopper and dispenser menus, toss refunds
+- [ ] `#21755` (2026-12-11): Packet hooks, ban and whitelist access, and plain text helpers for server mods
+- [ ] `#21764` (2026-12-11): Equipment patches rewrite a kept conversion, removed components are read from the list
+- [ ] `#21888` (2026-12-14): Splitscreen: some of its text isn't translatable, and the bumpers show as LB/RB on every pad
+- [ ] `#22165` (2026-12-13): perf(beehives): a hive copies each resident bee's saved data every tick while bees stay in (night, rain)
+- [ ] `#22264` (2026-12-12): Describe all privacy report data in settings help
+- [ ] `#22292` (2026-12-12): Synced tags omit tags with unresolved required entries
+- [ ] `#22316` (2026-12-12): fix(mods): toggle, choice and colour settings show no tooltip or narration hint
+- [ ] `#22319` (2026-12-12): bug(mods): a vetoed container close kills a shown mod screen's menu reads and title
+- [ ] `#22336` (2026-12-12): launcher: shorten copy confirmations for long text
+- [ ] `#22351` (2026-12-12): launcher: right-clicking another profile moves the open menu there
+- [ ] `#22361` (2026-12-14): Make menu_slot_gives available on the client
+- [ ] `#22364` (2026-12-12): fix(launcher): write settings.json owner-only and reject line breaks in MCP server commands
+- [ ] `#22369` (2026-12-14): LAN hub: fresh_joined grows without bound in a level no guest watches (each arrow copied every tick)
+- [ ] `#22508` (2026-12-15): feature(mods): carry description Text component on EnchantmentInfo
+- [ ] `#22543` (2026-12-15): feature(mods): expose title and pause screen controls as removable children in screen_init_post
+- [ ] `#22596` (2026-12-14): Let client mods scale sound sources and pause all audio
+- [ ] `#22599` (2026-12-17): feat(mods): expose keybind-only native mod bindings on generated Config pages
+- [ ] `#22625` (2026-12-13): fix(items): writable book pages keep their filtered text through load, send, compare and save
+- [ ] `#22658` (2026-12-15): feature(mods): expose item stack hover name as a Text component on both sides
+- [ ] `#22692` (2026-12-14): feature(mods): read-only registry context and holder-set expansion for data maps
+- [ ] `#22737` (2026-12-14): Report broken content mod references in cargo-horizon-mod check and build
+- [ ] `#22820` (2026-12-13): Isolate menu registry per Parts installation
+- [ ] `#22838` (2026-12-14): feature(mods): expose creative catalog grid via MenuRef::creative_catalog
+- [ ] `#22912` (2026-12-14): feat(mods): let cargo horizon-mod build and run native mods without the launcher
+- [ ] `#22931` (2026-12-18): Launcher: server hosting should copy prepared game files from a native build's validated base and check active runtime version
+- [ ] `#22946` (2026-12-13): Native mod build stops reading stderr after non-UTF-8 bytes
+- [ ] `#22947` (2026-12-15): cargo-horizon-mod new: refuse repeated single-value options and --horizon for content mods
+- [ ] `#22957` (2026-12-13): Fix parity-main harness drifts: options, secure_chat, environment_attribute_modifier, friends_integration
+- [ ] `#22971` (2026-12-13): Invisible illusioners do not show mirror copies to ordinary viewers
+- [ ] `#22974` (2026-12-13): fix(parity): dispense fixture sounds for 1505/2001 and crack feedback test clock
+- [ ] `#22988` (2026-12-13): bug(launcher): flag signed-out accounts in the account chip menu
+- [ ] `#23005` (2026-12-13): Launcher: include XSTS error code and family-settings guidance in child-account sign-in refusal
+- [ ] `#23007` (2026-12-15): cargo-horizon-mod: remove stale .hmod output before build steps run
+- [ ] `#23021` (2026-12-14): bug(chat): handle submitted chat line before closing the chat screen
+- [ ] `#23065` (2026-12-14): launcher: stop native builds waiting on cache cleanup at exit
+- [ ] `#23087` (2026-12-15): bug(saves): recover backup world data without resetting generator settings
+- [ ] `#23109` (2026-12-15): fix(client): snap passengers to equine mount view on SetPassengers packets
+- [ ] `#23111` (2026-12-14): Occupied pigs and striders refuse another rider in client prediction while still allowing saddling
+- [ ] `#23113` (2026-12-15): feat(launcher): add --timings and --verbose to native-build
+- [ ] `#23128` (2026-12-17): test(client,world): make menu and behaviour-cache tests fail loudly without prepared resources
+- [ ] `#23138` (2026-12-13): fix(entities): dropped item eye height uses widened f32 value
+- [ ] `#23153` (2026-12-13): fix(launcher): keep focused neighbors built and refresh row heights in installed mods list
+- [ ] `#23154` (2026-12-13): Launcher: keep hosting settings saved values, errors, and restart notice across async updates
+- [ ] `#23164` (2026-12-13): parity_fuzz: promote findings to an input-only corpus and add report-only batch replay
+- [ ] `#23183` (2026-12-13): parity(server-packs): declining a required server pack skips server-list save and local cleanup
+- [ ] `#23209` (2026-12-17): Data-pack chat_type definitions are not loaded or synchronized
+- [ ] `#23210` (2026-12-13): fix(mods): honour explicit no-mod-menu choice when opening a menu window
+- [ ] `#23227` (2026-12-15): perf: record client view and graphics settings in capture Start
+- [ ] `#23233` (2026-12-16): Launcher: mod installs narrate the build preparation step
+- [ ] `#23244` (2026-12-13): Launcher: a native build waiting on preparation shows the preparation's step and progress
+- [ ] `#23267` (2026-12-13): fix(world): unify duplicate datafix UUID parsers on Java UUID.fromString semantics
+- [ ] `#23282` (2026-12-14): Missing or out-of-order chat message from server, expected index 4 but got 0
+- [ ] `#23382` (2026-12-13): protocol: OpenScreen menu not renumbered down to 1.20.2 clients
+- [ ] `#23422` (2026-12-13): protocol: write 1.20.2 configuration text as JSON strings and pushes without pack UUIDs
+- [ ] `#23425` (2026-12-15): protocol: convert item text (names, lore, book pages) when writing down
+- [ ] `#23427` (2026-12-14): protocol: convert advancement title/description text when writing down
+- [ ] `#23431` (2026-12-15): protocol: convert server-data MOTD text when writing down
+- [ ] `#23439` (2026-12-13): protocol: convert inline chat-type decoration styles when writing down
+- [ ] `#23441` (2026-12-14): protocol: convert sign-text and map-decoration component text when writing down
+- [ ] `#23443` (2026-12-15): protocol: convert show_item text components when writing hover events down
+- [ ] `#23462` (2026-12-18): protocol: write registry-entry text as JSON strings for <=1.21.4 clients
+- [ ] `#23464` (2026-12-18): protocol: parse registry-entry JSON text back to components from <=1.21.4 servers
+- [ ] `#23479` (2026-12-14): protocol: insert 1.21.2 arrow/squid/dolphin fields when reading older servers up
+- [ ] `#23492` (2026-12-15): launcher: one mistyped settings field must not reset every setting
+- [ ] `#23516` (2026-12-15): server-launch: sync_back must not report keys it dropped as copied
+- [ ] `#23545` (2026-12-15): launcher: nightly downgrade warning can name the wrong same-day build as newest
+- [ ] `#23622` (2026-12-15): Build failed: unknown asset kind "calls" when building mods after Dec 13 update
+- [ ] `#23626` (2026-12-17): Reopen: Issue #23282 - Problem still exists - Missing or out-of-order chat message from server, expected index 4 but got 0
+- [ ] `#23648` (2026-12-15): launcher: duplicating an instance drops its build pin, channel, native profile and launch settings
+- [ ] `#23654` (2026-12-15): launcher: creating a server from a world that is open copies it anyway
+- [ ] `#23669` (2026-12-16): Proposal: Minecraft versions in the launcher, and keep the last build of each
+- [ ] `#23670` (2026-12-21): Proposal: rebuild a pruned Nightly as a kept release, without making it the current Nightly
+- [ ] `#23672` (2026-12-15): launcher: copying an instance copies a world the game has open
+- [ ] `#23695` (2026-12-15): Buttons in the mods menu don't work
+- [ ] `#23700` (2026-12-15): launcher: a pack toggle rewrites options.txt in place, so an interrupted write loses the settings
+- [ ] `#23704` (2026-12-15): launcher: exporting a world the game has open copies it half-written
+- [ ] `#23711` (2026-12-15): client: the Chat Delay slider changes nothing — it writes only the file copy, never the setting
+- [ ] `#23714` (2026-12-15): client: scaled sliders lose a step when saved (f32 value truncates in validation)
+- [ ] `#23722` (2026-12-16): client: the loading-screen Options miss languages that only a resource pack provides
+- [ ] `#23730` (2026-12-16): launcher: the native build key ignores a republished SDK index, so a stale build reads as up to date
+- [ ] `#23769` (2026-12-15): bug(launcher): native mixin builds on a developer install fail with "a source Horizon's releases list doesn't pin"
+- [ ] `#23829` (2026-12-21): perf(lan): lan_track_entities rebuilds send-pass buffers and rescans viewers every tick
+- [ ] `#23953` (2026-12-17): launcher(windows): previous UI elements ghost/leave trails over launcher pages
+- [ ] `#23960` (2026-12-15): docs(mods): clarify direct native build logs, server export and developer prerequisites
+- [ ] `#23967` (2026-12-15): Options: decimal range captions round down at half steps
+- [ ] `#23985` (2026-12-17): cargo-horizon-mod: standalone stages can build shared crates at a different version from the pinned SDK
+- [ ] `#24002` (2026-12-15): Piglins keep admiring and piglins and hoglins zombify while their AI step is paused
+- [ ] `#24006` (2026-12-17): GUI mouse hits drift when the window is not a multiple of GUI scale
+- [ ] `#24021` (2026-12-22): Launcher: check registry mod fit locally and show per-release build verdicts
+- [ ] `#24046` (2026-12-15): cargo horizon-mod run: SDK rejects the staged directory of a freshly built native mod
+- [ ] `#24053` (2026-12-15): perf(launcher): avoid repeated planning on unchanged native builds and validate kept links
+- [ ] `#24059` (2026-12-15): Creative search ignores tooltip text replaced by client mods
+- [ ] `#24075` (2026-12-16): Launcher: resolve required mods when installing native source from GitHub
+- [ ] `#24156` (2026-12-16): tools: testbox build-time bench helper for base/branch comparisons
+- [ ] `#24183` (2026-12-16): perf(launcher): deterministic startup bench example (settings/i18n/instances/worlds/servers)
+- [ ] `#24231` (2026-12-18): CI: share dependency builds across Blacksmith verify parts with sccache
+- [ ] `#24239` (2026-12-15): perf(memory): reduce allocations building identifier tables
+- [ ] `#24261` (2026-12-21): perf(launcher): parse settings.json directly instead of via serde_json::Value
+- [ ] `#24310` (2026-12-16): launcher: build-without-unfit backs up worlds then fails with duplicated text when all native mods are incompatible
+- [ ] `#24319` (2026-12-15): perf(world): deterministic redstone circuit bench (Phase-0)
+- [ ] `#24333` (2026-12-15): launcher: error cards and UI notices can't be selected or copied for support
+- [ ] `#24401` (2026-12-15): perf(build): audit workspace dev/test Cargo profiles
+- [ ] `#24405` (2026-12-16): perf(build): tune run_test_binaries.py --jobs parallelism by measurement (WAVE-2)
+- [ ] `#24410` (2026-12-21): perf(memory): cut registry build peak/allocs — drop temporary validation set (W2-01)
+- [ ] `#24427` (2026-12-21): perf(build): skip doctest harness for crates with zero doctests
+- [ ] `#24466` (2026-12-15): perf(saves): build sector Region kind tables without per-slot locks on load
+- [ ] `#24555` (2026-12-16): perf(startup): StateTable::new builds slot values once, pre-size maps
+- [ ] `#24564` (2026-12-15): Mouse input feels different compared to Java, drives me insane
+- [ ] `#24690` (2026-12-18): perf(audio): specialization for mix_channel resampling loops
+- [ ] `#24866` (2026-12-16): docs(mods): a skill that guides an agent through porting a Java mod
+- [ ] `#24872` (2026-12-16): bug(mods): an inventory read returns nothing when one stack's item is unknown
+- [ ] `#24889` (2026-12-16): [regions] Boss bars and raid victory bars stay stuck on HUD until relog
+- [ ] `#24906` (2026-12-16): perf(save): build level.dat on the tick, write it on a world writer.
+- [ ] `#24909` (2026-12-22): Launcher: skip native build resolution when developer-offline is off
+- [ ] `#24932` (2026-12-16): bug(launcher): on Windows, a game built for native mods has no task bar icon
+- [ ] `#24945` (2026-12-16): main does not build: launcher_update_bench misses Release::minecraft
+- [ ] `#24967` (2026-12-16): Severe launcher UI performance regression in 0.2.110 compared to 0.2.109
+- [ ] `#24975` (2026-12-16): bug(mods): the world owner's shift-click in a mod container menu never asks menu_quick_move
+- [ ] `#25017` (2026-12-16): fix(launcher): Windows build fails in process_output::exited
+- [ ] `#25040` (2026-12-17): Run the complete SDK test module without losing empty Git settings on Windows
+- [ ] `#25138` (2026-12-18): bug(chat): dragging over the chat input does not select text
+- [ ] `#25151` (2026-12-18): The menu vocabulary re-exports exceed the 12-name limit after #22991
+- [ ] `#25190` (2026-12-18): Three library and dispatch builds compile unused direct dependencies
+- [ ] `#25214` (2026-12-22): Mouse becoming visible at all times, even when not in the inventory
+- [ ] `#25281` (2026-12-19): Dedicated server sends built-in c: convention tags a vanilla server does not
+- [ ] `#25290` (2026-12-19): tooling(tests): Windows resolves the WSL alias instead of Git Bash in three workflow suites
+- [ ] `#25320` (2026-12-21): extra(mods): the screenshot hook can cancel without a chat line
+- [ ] `#25454` (2026-12-22): docs(server): building the engine on an 8 GB ARM64 board runs out of memory
+- [ ] `#25463` (2026-12-21): Client ignores ResetChat during reconfiguration and can send conduct acceptance in Play
+- [ ] `#25489` (2026-12-22): Server profiler must capture resident region ticks and attribute worker phases
+- [ ] `#25518` (2026-12-21): A data pack's dimension type for a built-in level never reaches the client, apart from its height
+- [ ] `#25598` (2026-12-22): Launcher 0.2.111: new hosted server requests 26.4 resources after preparing a 26.3 build
+- [ ] `#25626` (2026-12-22): Dec 20 Nightly / launcher 0.2.111: required horizon-mixins source revision is not pinned in signed releases list
+- [ ] `#25695` (2026-12-21): launcher: worlds-at-stake buttons do nothing at startup in Glass mode due to duplicate native_build ElementIds
+- [ ] `#25763` (2026-12-21): extra(client): --no-experimental-warning opens experimental worlds without the unsupported-settings question
+- [ ] `#25772` (2026-12-21): perf(startup): the network recipes built for no packs serve a world whose packs add nothing they read
+- [ ] `#25807` (2026-12-21): docs: about 50 code paths name files that moved to area folders or to the inventory mod
+- [ ] `#25877` (2026-12-21): refactor(server): share management settings requests
+- [ ] `#25923` (2026-12-22): tooling: build_times can overwrite a report
+- [ ] `#25987` (2026-12-22): refactor(chat): drop the unused command tail byte count
+- [ ] `#26066` (2026-12-22): test(lan): reuse the hub tick context fixture
+- [ ] `#26067` (2026-12-22): test(lan): share hosted inventory view setup
+- [ ] `#26089` (2026-12-22): refactor(native menus): restore dead code checks for slot mapping
+- [ ] `#26142` (2026-12-22): test(menu): share the menu environment across slot and crafting cases
+- [ ] `#26177` (2026-12-22): refactor(items): share the default loot context for table rolls

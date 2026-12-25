@@ -46,6 +46,9 @@ pub struct DebugHudState {
     pub selected_slot: usize,
     pub show_f3: bool,
     pub show_pie: bool,
+    pub show_hotbar: bool,
+    pub show_hand: bool,
+    pub time_secs: f32,
     pub pointer_locked: bool,
     pub pie_path: Vec<usize>,
     pub pie_report: Option<PieChartReport>,
@@ -214,9 +217,10 @@ pub struct PieDisplaySlice {
 pub fn build_overlay(
     screen_w: u32,
     screen_h: u32,
-    glyph_widths: &[u8; 256],
+    assets: &crate::assets::AssetPack,
     state: &DebugHudState,
 ) -> (Vec<OverlayVertex>, Vec<u32>) {
+    let glyph_widths = &assets.glyph_widths;
     let mut b = OverlayBuilder::new(screen_w, screen_h);
     let w = screen_w as f32;
     let h = screen_h as f32;
@@ -231,43 +235,105 @@ pub fn build_overlay(
     b.rect(cx - ch_len, cy - ch_t * 0.5, ch_len * 2.0, ch_t, [1.0, 1.0, 1.0, 0.85]);
     b.rect(cx - ch_t * 0.5, cy - ch_len, ch_t, ch_len * 2.0, [1.0, 1.0, 1.0, 0.85]);
 
-    // 2. Hotbar (bottom center, 9 slots).
-    let slot_sz = 24.0 * scale;
-    let bar_w = slot_sz * 9.0;
-    let bar_x = (w - bar_w) * 0.5;
-    let bar_y = h - slot_sz - 8.0 * scale;
-    b.rect(bar_x - 2.0, bar_y - 2.0, bar_w + 4.0, slot_sz + 4.0, [0.05, 0.05, 0.07, 0.78]);
-    for i in 0..9 {
-        let sx = bar_x + i as f32 * slot_sz;
-        let rgb = state.hotbar[i].avg_rgb();
-        let pad = 4.0 * scale;
-        b.rect(sx + pad, bar_y + pad, slot_sz - pad * 2.0, slot_sz - pad * 2.0, [
-            rgb[0] as f32 / 255.0,
-            rgb[1] as f32 / 255.0,
-            rgb[2] as f32 / 255.0,
-            0.95,
-        ]);
-        let num = format!("{}", i + 1);
-        b.text(sx + 2.5 * scale, bar_y + 2.0 * scale, scale * 0.6, &num, [0.9, 0.9, 0.9, 0.9], glyph_widths, true);
-        if i == state.selected_slot {
-            b.rect_outline(sx, bar_y, slot_sz, slot_sz, 2.0 * scale * 0.7, [1.0, 1.0, 1.0, 0.98]);
-        } else {
-            b.rect_outline(sx, bar_y, slot_sz, slot_sz, 1.0, [0.45, 0.45, 0.48, 0.6]);
-        }
+    // 1b. First-person right hand sampled pixel-exact from Vanilla `entity/steve.png` (with subtle sway — Horizon #66!).
+    if state.show_hand {
+        let sway_x = (state.time_secs * 1.4).sin() * 2.5 * scale;
+        let sway_y = (state.time_secs * 2.8).cos() * 1.8 * scale;
+        let arm_w = 88.0 * scale;
+        let arm_h = 220.0 * scale;
+        let ax = w - arm_w * 0.96 + sway_x;
+        let ay = h - arm_h * 0.90 + sway_y;
+        let angle = -0.38f32;
+        let (sa, ca) = angle.sin_cos();
+        let rot = |b: &OverlayBuilder, lx: f32, ly: f32| -> [f32; 2] {
+            let rx = lx * ca - ly * sa;
+            let ry = lx * sa + ly * ca;
+            b.px_to_ndc(ax + rx, ay + ry)
+        };
+        let light_scale = (state.sky_light.max(state.block_light) as f32 / 15.0).max(0.28);
+        let draw_arm_grid = |b: &mut OverlayBuilder,
+                             x0: f32,
+                             x1: f32,
+                             u0: u32,
+                             v0: u32,
+                             shade: f32| {
+            let cols = 4u32;
+            let rows = 12u32;
+            for py in 0..rows {
+                let y0 = arm_h * (py as f32 / rows as f32);
+                let y1 = arm_h * ((py + 1) as f32 / rows as f32);
+                for px in 0..cols {
+                    let c = assets.sample_steve_pixel(u0 + px, v0 + py);
+                    let lx0 = x0 + (x1 - x0) * (px as f32 / cols as f32);
+                    let lx1 = x0 + (x1 - x0) * ((px + 1) as f32 / cols as f32);
+                    let col = [
+                        (c[0] as f32 / 255.0) * light_scale * shade,
+                        (c[1] as f32 / 255.0) * light_scale * shade,
+                        (c[2] as f32 / 255.0) * light_scale * shade,
+                        1.0,
+                    ];
+                    let base = b.verts.len() as u32;
+                    let p0 = rot(b, lx0, y0);
+                    let p1 = rot(b, lx1, y0);
+                    let p2 = rot(b, lx1, y1);
+                    let p3 = rot(b, lx0, y1);
+                    b.verts.push(OverlayVertex { pos: p0, uv: [0.0, 0.0], color: col, mode: 0 });
+                    b.verts.push(OverlayVertex { pos: p1, uv: [0.0, 0.0], color: col, mode: 0 });
+                    b.verts.push(OverlayVertex { pos: p2, uv: [0.0, 0.0], color: col, mode: 0 });
+                    b.verts.push(OverlayVertex { pos: p3, uv: [0.0, 0.0], color: col, mode: 0 });
+                    b.indices.extend_from_slice(&[base, base + 2, base + 1, base, base + 3, base + 2]);
+                }
+            }
+        };
+        // Exact Steve right arm UVs: outer-side (40,20) shaded + front (44,20) lit!
+        draw_arm_grid(&mut b, -14.0 * scale, 0.0, 40, 20, 0.80);
+        draw_arm_grid(&mut b, 0.0, arm_w, 44, 20, 1.00);
     }
 
-    // Active block label right above hotbar.
-    let active_name = state.hotbar[state.selected_slot].name();
-    let name_w = b.measure_text(scale * 0.85, active_name, glyph_widths);
-    b.text(
-        (w - name_w) * 0.5,
-        bar_y - 12.0 * scale,
-        scale * 0.85,
-        active_name,
-        [1.0, 1.0, 1.0, 0.92],
-        glyph_widths,
-        true,
-    );
+    // 2. Hotbar (hidden until you enter the seed; Survival Easy starts completely empty).
+    if state.show_hotbar {
+        let slot_sz = 24.0 * scale;
+        let bar_w = slot_sz * 9.0;
+        let bar_x = (w - bar_w) * 0.5;
+        let bar_y = h - slot_sz - 8.0 * scale;
+        b.rect(bar_x - 2.0, bar_y - 2.0, bar_w + 4.0, slot_sz + 4.0, [0.05, 0.05, 0.07, 0.78]);
+        for i in 0..9 {
+            let sx = bar_x + i as f32 * slot_sz;
+            if state.hotbar[i] != BlockId::Air {
+                let rgb = state.hotbar[i].avg_rgb();
+                let pad = 4.0 * scale;
+                b.rect(sx + pad, bar_y + pad, slot_sz - pad * 2.0, slot_sz - pad * 2.0, [
+                    rgb[0] as f32 / 255.0,
+                    rgb[1] as f32 / 255.0,
+                    rgb[2] as f32 / 255.0,
+                    0.95,
+                ]);
+            }
+            let num = format!("{}", i + 1);
+            b.text(sx + 2.5 * scale, bar_y + 2.0 * scale, scale * 0.6, &num, [0.9, 0.9, 0.9, 0.9], glyph_widths, true);
+            if i == state.selected_slot {
+                b.rect_outline(sx, bar_y, slot_sz, slot_sz, 2.0 * scale * 0.7, [1.0, 1.0, 1.0, 0.98]);
+            } else {
+                b.rect_outline(sx, bar_y, slot_sz, slot_sz, 1.0, [0.45, 0.45, 0.48, 0.6]);
+            }
+        }
+
+        // Active block label right above hotbar (only when holding a non-empty slot).
+        let active_block = state.hotbar[state.selected_slot];
+        if active_block != BlockId::Air {
+            let active_name = active_block.name();
+            let name_w = b.measure_text(scale * 0.85, active_name, glyph_widths);
+            b.text(
+                (w - name_w) * 0.5,
+                bar_y - 12.0 * scale,
+                scale * 0.85,
+                active_name,
+                [1.0, 1.0, 1.0, 0.92],
+                glyph_widths,
+                true,
+            );
+        }
+    }
 
     // 3. Minimal hint chip when F3 is hidden.
     if !state.show_f3 {

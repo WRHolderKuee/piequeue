@@ -268,7 +268,7 @@ const BIOME_LIST: &[BiomeInfo] = &[
     b(160, "giant_spruce_taiga", BiomeCategory::Taiga, Precipitation::Rain, 0.25, 32, 0.2, 0.2),
     b(161, "giant_spruce_taiga_hills", BiomeCategory::Taiga, Precipitation::Rain, 0.25, 33, 0.2, 0.2),
     b(162, "modified_gravelly_mountains", BiomeCategory::ExtremeHills, Precipitation::Rain, 0.2, 34, 1.0, 0.5),
-    b(163, "shattered_savanna", BiomeCategory::Savanna, Precipitation::None, 1.1, 35, 1.225, 1.1),
+    b(163, "shattered_savanna", BiomeCategory::Savanna, Precipitation::None, 1.1, 35, 0.3625, 1.225),
     b(164, "shattered_savanna_plateau", BiomeCategory::Savanna, Precipitation::None, 1.0, 36, 1.05, 1.2125),
     b(165, "eroded_badlands", BiomeCategory::Mesa, Precipitation::None, 2.0, 37, 0.1, 0.2),
     b(166, "modified_wooded_badlands_plateau", BiomeCategory::Mesa, Precipitation::None, 2.0, 38, 0.45, 0.3),

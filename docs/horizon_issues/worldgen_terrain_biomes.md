@@ -1,0 +1,514 @@
+# Horizon Issues — `worldgen_terrain_biomes` (510 issues)
+
+Done: **0** / In-scope: **510** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#95` (2026-10-14): [gameplay] monster spawners do not work and they cannot be right clicked with a spawn egg
+- [ ] `#99` (2026-10-14): [gameplay] respawn anchors do not work. they cannot be right clicked with glowstone.
+- [ ] `#139` (2026-10-14): [world generation] (low certainty) when creating a world where the spawn point may not be safe (water) the game gets stuck on finding a safe place for the player to spawn
+- [ ] `#308` (2026-10-21): [worldgen] decoration results depend on the order chunks generate in (world spawn Y, Nether fungus/basalt)
+- [ ] `#622` (2026-10-17): [gameplay] if you have a respawn point set, and you light a nether portal, and then die in the overworld, you will spawn back in front of the netherportal you opened.
+- [ ] `#629` (2026-10-21): [render] cave culling(maybe?) sometimes culls parts of a cave that you can see
+- [ ] `#782` (2026-10-21): Cave culling: vanilla's graph rules (every entry face, distant ray test)
+- [ ] `#797` (2026-10-22): [rendering] Nether fog color does not blend smoothly across biome boundaries
+- [ ] `#896` (2026-10-21): Startup: the title stops drawing while the backdrop terrain builds on the event loop
+- [ ] `#987` (2026-10-21): [performance] Octree for section frustum culling
+- [ ] `#1097` (2026-10-21): Bees do not spawn when breaking a Beehive
+- [ ] `#1298` (2026-10-26): [server-thread] Charged Nether respawn anchor is ignored after death
+- [ ] `#1308` (2026-10-23): [singleplayer] Removed or blocked beds remain valid respawn points
+- [ ] `#1310` (2026-10-23): [singleplayer] /setworldspawn reports success but does not change world spawn
+- [ ] `#1315` (2026-10-23): [server-thread] Abandoned mining continues after death and breaks the block on respawn
+- [ ] `#1328` (2026-10-26): [server-thread] Respawn request is lost after dying during portal arrival
+- [ ] `#1387` (2026-10-23): [server-thread] Insomnia no longer spawns phantoms
+- [ ] `#1388` (2026-10-23): [singleplayer] Phantoms still spawn with spawn_mobs disabled
+- [ ] `#1402` (2026-10-23): [server-thread] Mob spawners produce no spawn burst
+- [ ] `#1479` (2026-10-23): [no-server-thread] Dying while mounted respawns the player still on the horse
+- [ ] `#1530` (2026-10-26): [server-thread] The naturally spawned Ender Dragon is invisible
+- [ ] `#2269` (2026-10-27): RIght clicking animal with spawn egg does not spawn baby version (unlike vanilla)
+- [ ] `#2783` (2026-11-03): Runtime spawns (/summon, eggs, natural, spawners) skip most of finalizeSpawn: wither skeletons do 2.0 damage, no sound variants, no babies
+- [ ] `#2787` (2026-10-28): /summon and spawn eggs set PersistenceRequired: those mobs never despawn and skip the mob cap
+- [ ] `#3034` (2026-10-29): Respawn anchor
+- [ ] `#3041` (2026-10-28): Spawn eggs do nothing on trial spawners
+- [ ] `#3098` (2026-10-29): The wither doesn't spawn.
+- [ ] `#3107` (2026-10-29): Spawner shows no mob inside even though mobs spawn
+- [ ] `#3144` (2026-10-29): Mob drops all spawn at the exact same point instead of scattering slightly
+- [ ] `#3164` (2026-10-29): Spawn eggs cannot change a spawner’s mob type
+- [ ] `#3304` (2026-10-30): High tag noise & bloated CD workflow
+- [ ] `#3322` (2026-10-29): Wither moves toward visible targets during spawn charge and takes damage from its own explosion
+- [ ] `#3347` (2026-10-29): V0.2.95 chunk generation bug
+- [ ] `#3383` (2026-10-29): Pick Block on entities does not grant spawn eggs in Creative mode
+- [ ] `#3474` (2026-10-29): Player is thrown back into the boat and dies again after respawning when dying in a boat
+- [ ] `#3734` (2026-12-18): Shader API: give post passes depth and colour from before translucent terrain, and a water mask
+- [ ] `#3929` (2026-10-29): Snow Golem does not spawn when placing a carved pumpkin horizontally or at an angle
+- [ ] `#4003` (2026-10-30): [server-thread] Trial Omen and Bad Omen never make a trial spawner ominous for a server's players
+- [ ] `#4031` (2026-10-30): Missing fall damage sound, stuck portal overlays, and incorrect End portal spawn height
+- [ ] `#4215` (2026-10-30): Spawner previews stay empty or stale after /data block edits
+- [ ] `#4234` (2026-10-30): lan_e2e: worldspawn fails when it runs after levels (the guest keeps the spawnpoint level_respawn_points sets)
+- [ ] `#4301` (2026-10-31): Void damage is incorrectly applied on respawn
+- [ ] `#4358` (2026-10-31): Shader API: the material stage cannot tell fluids, light sources or which way a surface faces
+- [ ] `#4458` (2026-10-31): Optimize terrain fill, aquifer cell caching, and 48-bit positional seeding
+- [ ] `#4507` (2026-11-03): Sleeping in bed always shows 'respawn point saved' message
+- [ ] `#4567` (2026-10-30): Pillagers spawn with White Banners instead of Ominous Banners
+- [ ] `#4576` (2026-10-30): Server sound packets reuse the tick as their seed
+- [ ] `#4605` (2026-10-31): Chunk uploads are unbounded per frame by default: frame spikes while flying into new terrain
+- [ ] `#4613` (2026-10-31): Native mod commands run but aren't in the chat tree: shown as unknown, no Tab completion (regression of #463 for native mods)
+- [ ] `#4740` (2026-10-31): Native mods: helpers for spawning and moving mobs
+- [ ] `#4986` (2026-10-31): Mobs not spawning with pumpkin head on halloween
+- [ ] `#5296` (2026-11-01): Collecting liquid from cauldrons spawns the liquid instead of filling the bucket
+- [ ] `#5353` (2026-11-01): Crash: Surface is not configured for presentation in draw_frame
+- [ ] `#5428` (2026-10-31): Monster Spawner cannot spawn mobs
+- [ ] `#5431` (2026-11-01): Native mods: place mod features in biomes (biome modifiers)
+- [ ] `#5470` (2026-11-02): Native summon loses passengers and reports failure for spawned orbs
+- [ ] `#5475` (2026-11-01): Shader API: light through translucent terrain is not in the shadow map
+- [ ] `#5494` (2026-11-11): Prioritize chunk generation ahead of fast movement
+- [ ] `#5730` (2026-11-01): feat(mods): native mods can raycast across the distant terrain and own an item's use
+- [ ] `#5736` (2026-11-01): feat(mods): native server mods can read surface heights and columns
+- [ ] `#5775` (2026-11-01): Dedicated server crashes when a thread can't start (spawn worker: WouldBlock)
+- [ ] `#5808` (2026-11-02): Renderer: investigate conservative GPU occlusion and redundant clears for shader-pack terrain
+- [ ] `#5862` (2026-11-01): Native mods: biome colours a client mod changes (seasons)
+- [ ] `#5870` (2026-11-01): Strider spawn eggs do not work on lava
+- [ ] `#5872` (2026-11-01): Hoglins do not suffocate when spawned inside walls
+- [ ] `#5899` (2026-11-01): Shader API: a post pass can't read a surface's normal or smoothness
+- [ ] `#5927` (2026-11-01): Shader API: a native pack can't move terrain's vertices
+- [ ] `#5970` (2026-12-18): Configurable world generation: a world's TOML profile, compiled to vanilla 26.3 worldgen resources
+- [ ] `#5983` (2026-11-01): Batch translucent terrain into its own arena
+- [ ] `#6098` (2026-11-03): Feature request: Tectonic worldgen
+- [ ] `#6125` (2026-11-01): Spawn eggs spawn mobs one block away from vines instead of on them
+- [ ] `#6346` (2026-11-01): Single biome can't be customized
+- [ ] `#6403` (2026-11-01): Native mods: PlayerContainerEvent.Close for a player who dies comes only at respawn
+- [ ] `#6415` (2026-11-11): Opt-in GPU culling of solid terrain sections
+- [ ] `#6493` (2026-11-03): The farm doesn't work, and regular Overworld mobs are also spawning in The End.
+- [ ] `#6555` (2026-11-02): /docs/* returns HTTP 500. (Duplicate, Resurfaced)
+- [ ] `#6626` (2026-11-02): Primed TNT at the top of a bubble column sends its surface particles
+- [ ] `#6707` (2026-11-09): End portal top and bottom surfaces render as overlapping layers
+- [ ] `#6823` (2026-11-02): Worldgen: the rotation table clones every block state six times (~45 ms of a world's open)
+- [ ] `#6908` (2026-11-02): Ender pearls, armor stands and falling blocks at the top of a bubble column send no surface particles
+- [ ] `#7147` (2026-11-02): Spawn eggs create duplicate mobs when used underwater
+- [ ] `#7254` (2026-11-02): Trial spawner configured passengers require an explicit namespace and Pos
+- [ ] `#7400` (2026-11-07): Startup: versioned snapshot cache for worldgen generator data
+- [ ] `#7478` (2026-11-03): Content mods: read the spawn biome modifiers (add_spawns, remove_spawns, spawn costs)
+- [ ] `#7486` (2026-11-02): Wither is missing potion-like particles when spawned
+- [ ] `#7501` (2026-11-03): World creation: selected single biome is saved but not used for terrain generation
+- [ ] `#7554` (2026-11-11): [server] An ender dragon appeared at the overworld spawn on the official server, with no command
+- [ ] `#7730` (2026-11-03): Debug client crashes when a remote menu's dummy position reaches the spawner distance scan
+- [ ] `#7864` (2026-11-03): Dimension type has_ceiling is never read: weather, spawning, maps and spawn search check the dimension id instead
+- [ ] `#7876` (2026-11-03): A player new to the world ignores the world spawn's rotation
+- [ ] `#7893` (2026-11-08): Shader terrain attributes lose source state, emission and owning block
+- [ ] `#7930` (2026-11-08): Spawner player proximity checks construct unused player bounds
+- [ ] `#8014` (2026-11-03): Profile remaining natural-spawn candidate rebuilds
+- [ ] `#8101` (2026-11-04): Implement live spawn-protection radius management
+- [ ] `#8263` (2026-11-11): Thin flickering lines and pixel artifacts appear on the upper surface of magma cubes
+- [ ] `#8333` (2026-11-03): Wrong respawn location
+- [ ] `#8513` (2026-11-08): DirectX 12: terrain takes about 7x more GPU time with FXC than with DXC
+- [ ] `#8555` (2026-11-12): Feeding bamboo to an adult panda does not spawn love heart particles
+- [ ] `#8566` (2026-11-04): Dolphins do not spawn minecraft:dolphin trail particles while swimming underwater
+- [ ] `#8611` (2026-11-04): Turtles digging in sand to lay eggs do not spawn sand particles or play sand break sounds (LevelEvent 2001)
+- [ ] `#8663` (2026-11-04): Far terrain keeps drawing columns a single-player server edited while they were out of view
+- [ ] `#8745` (2026-11-04): Dragon respawn growl (LevelEvent 3001) is never broadcast to network clients
+- [ ] `#8746` (2026-11-07): Dedicated server: omit terrain rendering mesh tables
+- [ ] `#9111` (2026-11-11): Far terrain: cut its resident memory (~430 MiB in the heap census)
+- [ ] `#9133` (2026-11-04): Fishing bobber resting on the ground never despawns after 1200 ticks due to on_ground flickering
+- [ ] `#9207` (2026-11-04): horizon-ctl summon spawns mobs that never tick (immobile, immune to sun/lava), unlike the /summon command
+- [ ] `#9218` (2026-11-05): Worldgen: compile the surface rule once per generator, not for every chunk
+- [ ] `#9283` (2026-11-05): /difficulty peaceful removes hostile mobs at once; vanilla discards them in Mob.checkDespawn
+- [ ] `#9402` (2026-11-05): Advancements: a data pack's own tags (`#pack:tag`) never match in predicates: entity type, item, block, biome, damage type
+- [ ] `#9448` (2026-11-06): Bug Report: Terrain Rendering Glitches  (Black and Triangular Artifacts)
+- [ ] `#9456` (2026-11-04): Server: /tempban and the mute commands are missing from operators' command tree
+- [ ] `#9493` (2026-11-05): Loot `location_check` never matches a biome tag
+- [ ] `#9613` (2026-11-05): A server can crash the client with light layers, command trees or dimension heights vanilla refuses
+- [ ] `#9717` (2026-11-05): Splitscreen: adding a player can crash in Surface::configure while a submit thread is running
+- [ ] `#9799` (2026-11-05): Ender Dragon spawn egg does not summon the dragon
+- [ ] `#9892` (2026-11-05): OpenGL: Terrain solid (flat) vertex shader fails to compile on AMD Radeon HD 7400M / 6470m
+- [ ] `#9931` (2026-11-05): Commands: a data pack function's `time query`, `seed`, `gamerule`, `difficulty`, `list` and `help` print their result in the chat
+- [ ] `#9989` (2026-11-11): Hostile Overworld mobs spawn naturally in the End dimension
+- [ ] `#9996` (2026-11-08): Performance: terrain chunk generation dominates CPU time in profiling (flamegraph)
+- [ ] `#9997` (2026-11-07): Performance: ClimateIndex::search does an exhaustive child scan during biome/chunk generation
+- [ ] `#9998` (2026-11-08): Performance: secondary worldgen/model-loading hotspots beyond terrain generation and climate search
+- [ ] `#10102` (2026-11-06): Chunk pruning can leave terrain, entity and POI region files inconsistent after a failure
+- [ ] `#10151` (2026-11-07): Native mods: local player and session state for HUD mods (screen, F3, world identity, biome)
+- [ ] `#10152` (2026-11-06): Native mods: client world snapshots for worker threads (chunks, biomes, tints)
+- [ ] `#10158` (2026-11-06): Noise settings with a non-default default_block or default_fluid fail the world start
+- [ ] `#10159` (2026-11-06): upgrade-datapack leaves a noise with no octaves in a form the game can't read
+- [ ] `#10239` (2026-11-11): Renderer: add partition-tree translucency order
+- [ ] `#10256` (2026-11-06): Use neutral source for ominous item spawner warning
+- [ ] `#10316` (2026-11-11): Bake supported static block entities into terrain section meshes
+- [ ] `#10321` (2026-11-06): /spawnpoint inside a bubble column is kept; vanilla discards it (leftover of #10044)
+- [ ] `#10338` (2026-11-06): Guest respawn sends personal point as world default spawn information
+- [ ] `#10349` (2026-11-06): Iron golems dont seem to spawn (parity)
+- [ ] `#10548` (2026-11-07): Soo many iron golem spawnning
+- [ ] `#10594` (2026-11-06): Parity regression: biome_chunk
+- [ ] `#10595` (2026-11-06): Parity regression: biome_generation
+- [ ] `#10596` (2026-11-06): Parity regression: biome_placement
+- [ ] `#10597` (2026-11-06): Parity regression: biome_source
+- [ ] `#10598` (2026-11-06): Parity regression: biome_source_codec
+- [ ] `#10599` (2026-11-06): Parity regression: biome_temperature
+- [ ] `#10600` (2026-11-06): Parity regression: biome_weather
+- [ ] `#10601` (2026-11-06): Parity regression: biome_zoom
+- [ ] `#10640` (2026-11-06): Parity regression: canyon_carver
+- [ ] `#10644` (2026-11-06): Parity regression: cave_carver
+- [ ] `#10683` (2026-11-06): Parity regression: datapack_worldgen
+- [ ] `#10736` (2026-11-06): Parity regression: finalize_spawn
+- [ ] `#10762` (2026-11-06): Parity regression: hardcore_respawn
+- [ ] `#10764` (2026-11-06): Parity regression: heightmap
+- [ ] `#10812` (2026-11-06): Native mods: rebuild the players' command trees at run time (`native_refresh_commands`), for mods that add commands while the server runs
+- [ ] `#10823` (2026-11-06): Parity regression: material_surface
+- [ ] `#10841` (2026-11-06): Parity regression: natural_spawn
+- [ ] `#10844` (2026-11-06): Parity regression: noise
+- [ ] `#10932` (2026-11-06): Parity regression: spawn_egg_fluid
+- [ ] `#10933` (2026-11-06): Parity regression: spawn_loot
+- [ ] `#10934` (2026-11-06): Parity regression: spawn_rules
+- [ ] `#10935` (2026-11-06): Parity regression: spawner
+- [ ] `#10961` (2026-11-06): Parity regression: terrain
+- [ ] `#10973` (2026-11-06): Parity regression: tree_feature
+- [ ] `#10974` (2026-11-06): Parity regression: trial_spawner
+- [ ] `#11002` (2026-11-06): Parity regression: world_spawn
+- [ ] `#11003` (2026-11-06): Parity regression: worldgen
+- [ ] `#11004` (2026-11-06): Parity regression: worldgen_random
+- [ ] `#11031` (2026-11-06): A piglin's admired item isn't a guaranteed drop, and a non-ingot one doesn't stop it despawning
+- [ ] `#11130` (2026-11-06): Content mods: features in worldgen/feature/, the 26.3 folder, are ignored
+- [ ] `#11168` (2026-11-08): Chunk generation speedups
+- [ ] `#11192` (2026-11-07): EnderDragon respawns instead of dying when killed
+- [ ] `#11266` (2026-11-15): A spawn egg's mob drops the egg's custom data and its name's style
+- [ ] `#11324` (2026-11-07): Natural spawn sampling adds an extra block to the heightmap bound
+- [ ] `#11325` (2026-11-19): Natural spawning bypasses group-aware finalization and the level RNG
+- [ ] `#11326` (2026-11-11): Natural-spawn chunk shuffle starts from a different candidate order
+- [ ] `#11374` (2026-11-11): Raid waves accept non-ticking chunks and join after natural spawning
+- [ ] `#11410` (2026-11-07): The respawn after the End credits doesn't wait for the client to load
+- [ ] `#11436` (2026-11-09): Login and respawn spawn info ignores the loaded generator sea level
+- [ ] `#11447` (2026-11-08): NoAI trader llamas stop their eligible despawn delay
+- [ ] `#11477` (2026-11-07): Worldgen: the 'placed features cannot run' warning doesn't name the features
+- [ ] `#11519` (2026-11-07): CheckerboardBiomeSource clamps a negative scale, unlike vanilla (biome_source harness fails on main)
+- [ ] `#11615` (2026-11-07): respawn_world_point and disconnect_crafting reuse a half-generated world after a crash
+- [ ] `#11639` (2026-11-09): Native hooks: FinalizeSpawnEvent, a mod's say before a mob's finalizeSpawn (finalize_spawn)
+- [ ] `#11651` (2026-11-08): Spawns that vanilla makes with EntityType.create(level, reason) still run finalizeSpawn's rolls
+- [ ] `#11695` (2026-11-07): Parity: entity and RandomSource.create() randoms draw from the level's random or are hand-seeded
+- [ ] `#11755` (2026-11-21): Spread-out servers: chunk generation starves its workers, so the spread bench never finishes warming up
+- [ ] `#11807` (2026-11-08): /summon admits live and in-tree duplicate UUIDs
+- [ ] `#11852` (2026-11-10): Pin unseeded RNG to one master seed in Horizon and vanilla
+- [ ] `#11869` (2026-11-07): Create missing spawner block entities after live dungeon placement
+- [ ] `#11910` (2026-11-07): Perf platform S2: sampler call trees in the capture; horizon-report samples by default
+- [ ] `#11911` (2026-11-07): Perf platform Q2: sample queries: hot, tree, callers, callees, split, group, frames
+- [ ] `#11925` (2026-11-07): Perf platform UI2: web UI: call tree, group by, selection, detail panel and search
+- [ ] `#11974` (2026-11-08): Shulker bullets spawn from incorrect location in horizon vs java
+- [ ] `#12017` (2026-11-08): An item spawned during a scheduled block tick misses that tick's entity pass
+- [ ] `#12061` (2026-11-11): Content mods and data packs: custom dimensions and new biomes (data/<ns>/dimension/, dimension_type/, worldgen/biome/)
+- [ ] `#12119` (2026-11-11): Avoid discard-capable opaque terrain draws on NVIDIA Vulkan
+- [ ] `#12128` (2026-11-08): LAN guests don't get /setworldspawn, and join sends the host's spawn point instead of the world spawn
+- [ ] `#12137` (2026-11-08): Parity harnesses can't compare what an unseeded random decides: make test randoms and entity ids match between vanilla and Horizon
+- [ ] `#12148` (2026-11-08): Client crash in situational_music when server sends a biome the client lacks (index out of bounds in music.rs)
+- [ ] `#12165` (2026-11-08): Launcher: data pack note and install say recipes, loot tables, advancements and worldgen are not read, and refuse packs that only have them
+- [ ] `#12180` (2026-11-08): Single slabs disappear from distant terrain (LOD)
+- [ ] `#12202` (2026-11-08): Use mesh bounds for CPU terrain occlusion tests
+- [ ] `#12368` (2026-11-08): A trader llama whose despawn delay runs out stays in the level for one more tick
+- [ ] `#12392` (2026-11-08): perf: reduce decorated chunk biome discovery allocations
+- [ ] `#12417` (2026-11-08): Port pack: seeds and other items that place a block of another name are left out
+- [ ] `#12440` (2026-11-08): Far terrain: at a long far distance the per-frame tile walk and its SipHash lookups take a quarter of the main thread
+- [ ] `#12444` (2026-11-08): Far terrain: dispatch_meshes rebuilds a map of every active tile's samples per batch (hitches in flight)
+- [ ] `#12480` (2026-11-08): upgrade-datapack: a surface rule naming a biome nothing defines makes 26.3 refuse the pack
+- [ ] `#12482` (2026-11-08): upgrade-datapack: a 1.21.1 biome (carvers by step, sky/fog/music in `effects`) is refused by 26.3
+- [ ] `#12527` (2026-11-08): Adreno under DirectX 12: per-section terrain draws cost more GPU time than flat draws
+- [ ] `#12533` (2026-11-11): Cave lighting turns pitch black until a torch is broken and replaced
+- [ ] `#12555` (2026-11-08): A mob from a dispensed spawn egg is persistent; vanilla's can despawn
+- [ ] `#12560` (2026-11-08): An ominous item spawner drops its Motion on load
+- [ ] `#12615` (2026-11-08): Totem particles don't follow the player: tracking emitters keep the spawn position instead of the entity
+- [ ] `#12686` (2026-11-08): Far terrain: the render thread blocks up to 200 ms on the far terrain job-queue locks (priority inversion)
+- [ ] `#12694` (2026-11-08): Port pack: Lithostitched add_features/remove_features modifiers are dropped, so a mod's changes to vanilla biomes never apply
+- [ ] `#12698` (2026-11-08): Port pack: Lithostitched weighted_selector features are not upgraded, so the trees and flowers they pick never generate
+- [ ] `#12701` (2026-11-08): Content mods: a world data pack that replaces a vanilla biome drops every mod's biome modifier features and spawns
+- [ ] `#12703` (2026-11-08): LAN host: with world packs that change biomes, the recipes and advancements are read twice before the first frame
+- [ ] `#12815` (2026-11-08): Ender dragon spawn egg doesn't spawn the mob
+- [ ] `#12872` (2026-11-08): Block outline drawn over the Loading terrain screen's panorama
+- [ ] `#12941` (2026-11-09): Trial spawners omit client countdowns, ignore integer spawn positions and discard preserved gear
+- [ ] `#12965` (2026-11-15): finalizeSpawn draws from the mob's own random where vanilla uses the level's
+- [ ] `#13026` (2026-11-09): Far terrain: keep the tiles the view leaves, for a return
+- [ ] `#13037` (2026-11-09): A freshly spawned armor stand saves OnGround: 1b where vanilla saves 0b
+- [ ] `#13212` (2026-11-09): Native hooks: biome writes
+- [ ] `#13218` (2026-11-11): Resource packs: only core/text, core/rendertype_lines, core/sky and core/stars run; terrain, entity, item, particle, clouds, lightmap and glint are ignored
+- [ ] `#13575` (2026-11-09): World generation's biome and temperature caches hold far more than they reuse
+- [ ] `#13604` (2026-11-09): Native hooks: summon an entity tree with a mod-chosen UUID
+- [ ] `#13625` (2026-11-09): /spawnpoint loses personal pitch on a forced free-point respawn
+- [ ] `#13934` (2026-11-09): A snow golem leaves no snow trail in caves, or over soul sand and mud
+- [ ] `#14176` (2026-11-09): Far terrain's mesh samples fall out of step with its active tiles
+- [ ] `#14223` (2026-11-11): Native hooks: cancellable entity spawn, remove and edit for mods
+- [ ] `#14368` (2026-11-12): /spawnpoint and /setworldspawn require a loaded chunk; vanilla only checks the spawnable bounds
+- [ ] `#14403` (2026-11-11): Add native_register_dimension hook for custom dimensions/biomes
+- [ ] `#14408` (2026-11-23): Remove BlueMap far terrain (move it to a mod)
+- [ ] `#14422` (2026-11-11): Firework trail particles spawn ~2 blocks behind the player during elytra boost (invisible in first person)
+- [ ] `#14572` (2026-11-11): An ominous item spawner saves Rotation, OnGround and fall_distance as 0 instead of what it loaded
+- [ ] `#14607` (2026-11-24): Spec: the radial menu on vanilla's own surfaces
+- [ ] `#14643` (2026-11-11): native_lod_column is asked after vanilla's LOD evaluation, so a mod cannot make the far terrain cheaper
+- [ ] `#14694` (2026-11-12): `cave_air` is not air: fishing there is never open water, and the flying kick never fires
+- [ ] `#14696` (2026-11-10): Phantoms never spawn for a player under a glass roof
+- [ ] `#14755` (2026-11-11): Worldgen: the range choice's bulk select takes a mispredicted branch per block
+- [ ] `#14757` (2026-11-12): Worldgen: range choice and interval select sample every branch over the whole volume
+- [ ] `#14925` (2026-11-11): Perf: resend_biomes clones and encodes the same biome packet for every receiver
+- [ ] `#14980` (2026-11-22): Positional biome reads skip vanilla's BiomeManager zoom, so a mob at a biome border gets the neighbouring variant
+- [ ] `#15017` (2026-11-11): A projectile dispensed facing down spawns at 299.90000000000003 instead of 299.9
+- [ ] `#15029` (2026-11-11): [Vulkan] HDR not detected on MUXless/Hybrid Laptops due to cross-GPU SurfaceFormat mismatch
+- [ ] `#15057` (2026-11-12): Chicken eggs: three breeds spawned in one biome all come out as the same breed
+- [ ] `#15152` (2026-11-11): Cave culling off: the edit queue keeps growing
+- [ ] `#15166` (2026-11-11): Worldgen: the surface stage samples every ore-vein density over the whole chunk volume
+- [ ] `#15427` (2026-11-19): Optional 4× terrain MSAA with foliage alpha-to-coverage
+- [ ] `#15471` (2026-11-14): Spread-out servers: chunk generation starves its workers, and the spread bench never warms up
+- [ ] `#15726` (2026-11-13): Native helper: the terrain at unloaded columns (native_terrain_surface), for a fast SMP /rtp
+- [ ] `#15793` (2026-11-14): A blaze or vex in the dark takes three times as long to become despawn-eligible
+- [ ] `#15820` (2026-11-15): Spec: saved passenger trees for every kind of vehicle and rider (#14743)
+- [ ] `#15823` (2026-11-14): Cat spawner: cats face a random way and swamp-hut cats are always black
+- [ ] `#15897` (2026-11-14): Buckets ignore spawn protection
+- [ ] `#15928` (2026-11-14): After the credits, a Nether respawn point is ignored
+- [ ] `#15958` (2026-12-11): Studio: a standalone replay loses the recorded world's biomes, time, skin, equipment and entities
+- [ ] `#16045` (2026-11-14): Respawn anchor: no deplete sound on a /spawnpoint anchor, and re-clicking swings your arm
+- [ ] `#16064` (2026-12-12): Older clients through 1.21.1: boats of every wood but oak and the rafts are never spawned
+- [ ] `#16115` (2026-11-17): A world pack with many biomes does not open: "feature ordering input limit exceeded"
+- [ ] `#16116` (2026-11-22): Single player: a world pack with many biomes disconnects when the world opens (its biomes are sent whole)
+- [ ] `#16132` (2026-11-24): Natural spawning on the parallel tick: propose in parallel, commit serially
+- [ ] `#16168` (2026-11-14): DirectX 12: a pack's displaced terrain near the camera isn't drawn (the flat faces are cut, the replacements missing)
+- [ ] `#16183` (2026-11-15): Ray tracing: unloaded terrain stays in the ray scene while within reach
+- [ ] `#16200` (2026-11-14): A trident stuck in a block never despawns; vanilla discards it after 1200 ticks (AbstractArrow.tickDespawn)
+- [ ] `#16211` (2026-11-14): cave_air is not air to /setblock … keep, /fill … keep, /fill … destroy and /clone … masked
+- [ ] `#16215` (2026-11-14): A piglin from a nether portal is silent, and glowstone under a portal block spawns piglins
+- [ ] `#16298` (2026-11-14): In adventure mode, tools, bone meal, shears, water bottles and spawn eggs still act on blocks
+- [ ] `#16389` (2026-11-24): Rain does not put out a burning item, a `Silent` item still sounds, and `/give` spawns no fake item
+- [ ] `#16417` (2026-11-20): Purple and black terrain textures on OPPO A5s – Starling 0.8.1 Test 2
+- [ ] `#16418` (2026-12-15): Spawn eggs lack ambient sound, tame offspring inheritance, and adventure guard
+- [ ] `#16425` (2026-11-22): Spawn eggs lose item data, miss block surfaces and skip zombie offspring loot roll
+- [ ] `#16459` (2026-11-14): execute facing wraps the wrong way, and positioned over treats cave air as a surface
+- [ ] `#16535` (2026-12-22): The world spawn's angle, dimension and border are ignored when you respawn
+- [ ] `#16537` (2026-11-24): A hatched ghastling is spawned persistent
+- [ ] `#16547` (2026-11-14): Respawn arrivals can leave players unticked and immune to repeated damage
+- [ ] `#16553` (2026-11-15): Hostile mobs despawn in portal-loaded lazy chunks and drop out of the mob cap
+- [ ] `#16564` (2026-11-15): Far terrain's trees arrive late while flying: its detail builder works through columns already passed
+- [ ] `#16645` (2026-11-15): Spawn protection is Overworld-only, and decorations are never protected
+- [ ] `#16712` (2026-11-15): A material pack with displacement can lose the graphics device under HDR when terrain is drawn per section (since #16136)
+- [ ] `#16716` (2026-12-12): Death drops and experience orbs spawn half a block too high
+- [ ] `#16815` (2026-12-10): Intel Jasperlake graphic issues.
+- [ ] `#16861` (2026-11-15): test_process_tree: the sccache stand-in's server leaves the runner's job under the Microsoft Store's Python
+- [ ] `#16982` (2026-12-21): The End exit keeps your pitch and omits the missing spawn message
+- [ ] `#16989` (2026-11-24): The seed, `/publish` and LAN port links do not copy on click
+- [ ] `#17208` (2026-11-16): Native mods: read light, biome and block collision in any open level (native_level_light, native_level_biome, native_level_block_collision)
+- [ ] `#17227` (2026-11-23): A spectator can fly past the world hard 30,000,000 edge, and the border wall draw range ignores the extended far-terrain distance
+- [ ] `#17243` (2026-11-23): perf (rendering): Sub-section meshlet partitioning and hardware mesh shader terrain pipeline
+- [ ] `#17306` (2026-11-18): tooling(public-tree): add-then-delete commits bypass new table fingerprint checks
+- [ ] `#17312` (2026-11-17): tooling: check_public_tree rejects .java files that are already public in main
+- [ ] `#17486` (2026-11-21): Glowing octopuses spawn in the end
+- [ ] `#17494` (2026-11-17): bug(rendering): horizon-shader check passes a material stage the game's Terrain pipeline refuses
+- [ ] `#17707` (2026-11-24): process_tree.ended()/kill() stop reaping the child group once returncode is set, so a caller that wait()s first leaves every child running (pr_ready's reaper hangs on stdout)
+- [ ] `#17743` (2026-12-12): seed_prepared_extras.seed() follows a dangling symlink destination and writes outside the seeded tree
+- [ ] `#17828` (2026-11-19): extra(rendering): a terrain ray hit gives the real tint, shade, ambient occlusion and light level, as MaterialInput does
+- [ ] `#17839` (2026-11-22): The single-player server thread slows down when a terrain worker runs on its SMT sibling
+- [ ] `#17928` (2026-11-17): bug(rendering): fluid_pipeline and terrain_model_pipelines use swapchain format instead of frame_format
+- [ ] `#17929` (2026-11-18): bug(mods,worldgen): content build omits mod worldgen/biome/*.json from worldgen/biomes.json
+- [ ] `#17937` (2026-11-23): refactor(horizon-client-render): extract culling_control, hdr_config and surface_lifecycle from gfx.rs (Phase 4)
+- [ ] `#17943` (2026-11-20): bug(worldgen,mods): feature placement ignores a native mod block's can_survive and may_place_on
+- [ ] `#18034` (2026-11-22): perf(advancements): every player's 67 location criteria are tested every second, 61 of them for the biome alone
+- [ ] `#18110` (2026-11-17): parity(entities): seed_sync: a summoned armor stand gets a different UUID
+- [ ] `#18112` (2026-11-17): parity(world): world_spawn_sync: the End's world spawn override row is missing
+- [ ] `#18121` (2026-11-18): bug(rendering): with far terrain on, the world border wall draws as screen-wide stripes and a moire grid instead of the hatched wall
+- [ ] `#18135` (2026-11-18): parity(world): world_spawn_sync: restore the End world-spawn row, and broadcast a spawn that only changes dimension
+- [ ] `#18138` (2026-11-18): tooling(launcher): data_location's lock tests fail when another test spawns a process as a migration lock closes
+- [ ] `#18208` (2026-11-18): Port pack: carried carvers, configured features and biomes keep 1.21.1's folders and shape
+- [ ] `#18209` (2026-11-18): Port pack: convention biome tags that only biome modifiers name are not carried
+- [ ] `#18246` (2026-11-18): Content mods: a data map under data/<ns>/data_maps/worldgen/ is read as a biome and stops the world
+- [ ] `#18269` (2026-11-18): A dedicated server stops at start without the client's biome colormaps
+- [ ] `#18285` (2026-11-19): Port pack: mods' own biome modifier types are skipped, so their ores, plants and fish never generate
+- [ ] `#18323` (2026-11-18): Player stuck underneath bedrock after using /tp to spawn
+- [ ] `#18369` (2026-11-22): Native mods: reset the vanilla levels to a fresh seed, reset_levels
+- [ ] `#18372` (2026-12-18): Mod density functions: batch through sparse interpolated and find_top_surface
+- [ ] `#18403` (2026-12-11): Worldgen failures: a generator error can save an empty chunk, and a dedicated server's worker panic skips the emergency save
+- [ ] `#18441` (2026-12-12): Parity regression: seed_sync
+- [ ] `#18497` (2026-12-22): Older servers: chunks around the player stay unrendered after a proxy backend switch (/rtp, /spawn)
+- [ ] `#18589` (2026-11-23): A world saved by Paper 26.x opens with seed 0, default game rules and a zero clock
+- [ ] `#18976` (2026-12-15): Native shader shadow map loses terrain casters that switch to LOD
+- [ ] `#19047` (2026-11-20): Mod SDK: select and transform server outbound terrain views
+- [ ] `#19078` (2026-12-16): perf(world,mobs): cache awake block entity tickers, skip disabled ticks/spawning, and fast-path static mannequins
+- [ ] `#19155` (2026-11-21): bug(mobs): dragon breath clouds spawn half a block too low
+- [ ] `#19186` (2026-11-22): bug(items): anvil wear and enchantment seeds draw from the level random
+- [ ] `#19248` (2026-11-24): extra(shaders): `trace_light`, the light that gets through translucent terrain in one ray query
+- [ ] `#19259` (2026-11-22): Port pack: 1.21.1 tree features keep dirt_provider and force_dirt, which 26.x replaced with below_trunk_provider
+- [ ] `#19391` (2026-11-21): tooling: test_surface_report's stub horizon-stage can't start on Windows
+- [ ] `#19426` (2026-11-23): bug(worldgen): /pregen saves different terrain for the same seed and square
+- [ ] `#19447` (2026-11-21): Mob death drops spawn higher than vanilla (iron golem farms miss items)
+- [ ] `#19504` (2026-11-21): There are FPS stutters while moving through the world, and the frame rate drops significantly in the jungle biome.
+- [ ] `#19566` (2026-11-21): worldgen: `multiface_growth` refuses a mod's multiface block ("invalid world generation field: multiface spreadeable block")
+- [ ] `#19677` (2026-11-22): tooling(tests): level_reset's tests leave check_terrain unused on Windows, so clippy fails there
+- [ ] `#19721` (2026-12-11): tooling(worldgen): `chunk_dump` selects the preset so every level-type has a headless digest corpus
+- [ ] `#19722` (2026-12-17): feature(worldgen,saves): level-type resolves pack `world_preset` records instead of the closed enum
+- [ ] `#19723` (2026-11-22): feature(worldgen,server): a pack `dimension_type`'s cloud attributes reach the gameplay facts
+- [ ] `#19796` (2026-11-22): bug(mods): a mod's Nether biome region never generates (saved as minecraft:nether, looked up as minecraft:the_nether)
+- [ ] `#19880` (2026-11-22): reset_vanilla leaves the world spawn unset until a restart
+- [ ] `#19885` (2026-12-18): perf(heightmap): skip uniform sections and avoid per-column Vec allocations in Heightmap::prime and update
+- [ ] `#20003` (2026-11-24): Integrated server disconnects with `entity pass is lifted` and terrain turns invisible after closing a chest
+- [ ] `#20256` (2026-12-13): Native biome mapping with per-world configuration
+- [ ] `#20324` (2026-11-23): A server's command tree can panic, overflow the stack or stall the client
+- [ ] `#20364` (2026-12-20): feature(worldgen): crevasse features carve winding tapered cracks capped with brittle ice
+- [ ] `#20411` (2026-12-18): extra(mods,worldgen): a level's noises can read at a coordinate map
+- [ ] `#20439` (2026-11-23): bug(mods): a biome region in another namespace its mod owns makes creating a new world fail
+- [ ] `#20452` (2026-11-24): Far terrain: summaries of every arriving near chunk, and far work competing with the first load
+- [ ] `#20483` (2026-12-16): Phantoms spawn only where the spawner's chosen block is air
+- [ ] `#20587` (2026-12-12): Hostile mobs do not despawn when the player moves more than 128 blocks away
+- [ ] `#20646` (2026-11-24): perf(biome): share X and XY prefix mixes in BiomeZoom::corner_jitter
+- [ ] `#20662` (2026-12-12): A seed typed with full-width digits or Unicode spaces makes a different world than vanilla in Create New World
+- [ ] `#20667` (2026-12-12): Wandering traders spawn beside slabs, fences and other non-full blocks where vanilla's space check refuses
+- [ ] `#20691` (2026-12-12): A player's projectiles spawn at eyeY - 0.1 as a double; vanilla subtracts the widened float 0.1F
+- [ ] `#20696` (2026-12-12): An empty noise column's base height is the noise's min_y in Horizon, the level's minimum Y in vanilla
+- [ ] `#20697` (2026-12-12): A spawner's flames and spinning mob on a client ignore every player but the viewer
+- [ ] `#20704` (2026-12-12): F3's chunk generation entry lacks vanilla's Biome builder climate line and Blending: Old
+- [ ] `#20711` (2026-12-12): The server never sends the previous game mode on join, respawn or dimension change, so F3+N leaves spectator for creative instead of the mode the player came from
+- [ ] `#20722` (2026-12-12): A spawn egg used by a player spawns the mob of its item id and ignores entity_data's type, where vanilla spawns the type in entity_data
+- [ ] `#20738` (2026-12-12): /spawnpoint with a rotation stores and prints a yaw a few float steps off (0.1 becomes 0.1000061)
+- [ ] `#20750` (2026-12-12): Endermen pass the sky-light spawn roll on every attempt in the End, where vanilla's End sky light fails it 15 times in 32
+- [ ] `#20751` (2026-12-12): A spawned wandering trader is persistent (PersistenceRequired 1b) and leaves the creature cap; vanilla's isn't and counts
+- [ ] `#20771` (2026-12-12): /execute positioned over <heightmap> stops at cobwebs and bamboo saplings, which vanilla's heightmaps skip
+- [ ] `#20775` (2026-12-10): An ominous item spawner drops a trident as an item; vanilla throws it like the other projectile items
+- [ ] `#20783` (2026-12-10): An aborted dragon respawn turns off the remaining portal crystals' beams; vanilla's keep shining
+- [ ] `#20788` (2026-12-12): The first dragon egg replaces water or lava on the podium's pillar; vanilla's heightmap counts fluids and puts it on top
+- [ ] `#20792` (2026-12-12): Punching a cushion ignores spawn protection, the world border and Invulnerable; vanilla refuses the hit as it does for frames and paintings
+- [ ] `#20797` (2026-12-12): A chicken jockey spawned by a Nether portal goes straight through it; vanilla puts the vehicle on portal cooldown too
+- [ ] `#20808` (2026-12-12): Item cooldowns survive a death and respawn; vanilla's new player starts with none
+- [ ] `#20854` (2026-12-10): A dedicated server ignores --bonusChest: a new world made with it has no bonus chest at the spawn
+- [ ] `#20866` (2026-12-12): Bone meal, grindstone, smithing table, lectern, trial spawner and vault sounds play twice on a Horizon server: level-event sounds are also sent as sound packets
+- [ ] `#20877` (2026-11-24): A dragon respawn in progress is aborted when the world moves between vanilla and Horizon: Horizon saves its crystals as positions under horizon_respawn_crystals, vanilla as UUIDs under respawn_crystals
+- [ ] `#20893` (2026-12-12): Buckets, spawn eggs and glass bottles work on water outside the world border: their mayInteract checks only spawn protection
+- [ ] `#20927` (2026-11-24): Splitscreen: closing a player's window can segfault the game (surface dropped while a submit thread submits)
+- [ ] `#21227` (2026-12-12): Far terrain server: fill far terrain faster, for one player and for many
+- [ ] `#21243` (2026-12-10): Startup: snapshot the worldgen and loot data that world.preload rebuilds at every start
+- [ ] `#21278` (2026-12-10): Client remains on Loading generation when joining a server with custom biomes
+- [ ] `#21325` (2026-12-11): extra(mods,worldgen): a mod can shape each chunk before it is lit, saved or sent
+- [ ] `#21326` (2026-12-11): bug(worldgen): far terrain moves a sharp density step up to 3 blocks from where chunks have it
+- [ ] `#21350` (2026-12-20): Move saved worlds to 26.4's format (biome upscaling, chunk format, datafixes 5116-5125)
+- [ ] `#21359` (2026-12-10): feature(mods,worldgen): a mod can register its own worldgen Feature type
+- [ ] `#21390` (2026-12-18): Shader API 0.2: the camera's biome by pack-chosen key ([[biomes]], frame.biome_key)
+- [ ] `#21432` (2026-12-14): Cave Culling hides geometry (reproducible on an amplified seed)
+- [ ] `#21526` (2026-12-22): feature(worldgen): 6 machine-validated preset packs, datapack-ready JSON (2 loadable today) (w3-catalog)
+- [ ] `#21549` (2026-12-11): A data pack dimension with a minecraft:flat generator never opens ("is not a noise generator")
+- [ ] `#21654` (2026-12-11): Nightly: SDK surface-diff rejects change notes naming unchanged ids
+- [ ] `#21835` (2026-12-12): perf(lan): compact selected chunk and far terrain batches without repeated queue shifts
+- [ ] `#21837` (2026-12-12): refactor(server): retire the in-frame bed fallback from player respawn
+- [ ] `#21893` (2026-12-12): Reduce dedicated server worldgen allocation traffic and measure recovery after unloading
+- [ ] `#21904` (2026-12-14): Let native features check stored noise biomes and the generator sea level
+- [ ] `#21913` (2026-12-12): Speed up fill_noise by proving uniform density cells
+- [ ] `#21918` (2026-12-12): Native worldgen API for the initial spawn search center
+- [ ] `#21927` (2026-12-12): perf(worldgen): reduce per-chunk aquifer lookup and allocation costs
+- [ ] `#21935` (2026-12-18): perf(memory): compress terrain that simulation can't reach (light as row palettes, LZ4 warm tier for block words)
+- [ ] `#21945` (2026-12-14): perf(worldgen): skip the per-block vein probe for surface fills without veins
+- [ ] `#21946` (2026-12-12): perf(worldgen): benchmark skipping overlapping rows during ore placement
+- [ ] `#22022` (2026-12-12): Chunk biomes before 1.21.5 are a list of columns
+- [ ] `#22024` (2026-12-12): Biome spawners and spawn costs at the top of a biome for 1.21.11, 26.1 and 26.2
+- [ ] `#22077` (2026-12-14): perf(worldgen): the decoration order rebuild takes 3-10 ms on the tick thread while flying
+- [ ] `#22159` (2026-12-13): Stationary players can see a square gap between nearby and distant terrain after teleporting
+- [ ] `#22214` (2026-12-12): bug(worldgen): one malformed pack tag layer aborts tag building instead of being skipped
+- [ ] `#22224` (2026-12-12): tooling(mod): keep verified SDK surface in memory, parse on demand
+- [ ] `#22239` (2026-12-12): fix(worldgen): fluid tags bind against every registered fluid, not five vanilla ids
+- [ ] `#22276` (2026-12-12): Trial spawners spawn and track non-mob entities from spawn data
+- [ ] `#22284` (2026-12-12): tooling: stream history paths in the public-tree check to cut memory
+- [ ] `#22396` (2026-12-17): feature(mods): back FeatureContext::biome during feature placement
+- [ ] `#22398` (2026-12-15): feature(mods): back FeatureContext::dimension() during worldgen and /place feature
+- [ ] `#22469` (2026-12-13): Remove artificial size caps from block, fluid and biome tags
+- [ ] `#22479` (2026-12-13): test(worldgen): require prepared inputs for the sixteen world-generation tests
+- [ ] `#22560` (2026-12-13): bug(worldgen,items): one malformed prepared tag file stops tag loading instead of being skipped
+- [ ] `#22561` (2026-12-15): feature(mods): draw a level's sound seed and play seeded sounds
+- [ ] `#22858` (2026-12-15): Mod entity types can forbid Peaceful spawning
+- [ ] `#22933` (2026-12-14): Native terrain models should sample the blocks atlas with vanilla's moving-block sampler
+- [ ] `#22989` (2026-12-15): fix(worldgen): preserve explicit mod sea level when streaming flat worlds
+- [ ] `#22999` (2026-12-13): Draw enchanting seed from the player's own random at load and after enchanting
+- [ ] `#23009` (2026-12-13): Create launched worlds with a random seed when --seed is omitted
+- [ ] `#23022` (2026-12-13): fix(client): close an open container when the client respawns
+- [ ] `#23091` (2026-12-14): bug(worldgen): respect data pack filters when loading worldgen and dimension files
+- [ ] `#23158` (2026-12-15): Harden spawned process output reading and reaper handoff in launcher backend
+- [ ] `#23189` (2026-12-13): perf(worldgen): decode material conditions without cloning the registry
+- [ ] `#23204` (2026-12-14): tooling(parity): add seeded single-position random_tick op to command harness
+- [ ] `#23216` (2026-12-15): Lend client level random stream to client mods and seed local sounds from it
+- [ ] `#23219` (2026-12-13): fix(client): keep remote packet heightmaps and adjust out-of-border default spawn to border centre
+- [ ] `#23220` (2026-12-13): parity(worldgen): remove 256 dependency depth cap in tag binder
+- [ ] `#23257` (2026-12-13): fix(mobs): a newly spawned vex takes a first-tick gravity step before NoGravity
+- [ ] `#23284` (2026-12-14): parity(players): align dead-player removal timing, post-removal arm swings, and drop spawn placement with Vanilla 26.3
+- [ ] `#23307` (2026-12-15): Mods: register_dimension can't use the flat generator, so a void or superflat level needs a chunk generator
+- [ ] `#23339` (2026-12-13): perf(client): packet heightmap pending writes grow unbounded on unread chunks
+- [ ] `#23486` (2026-12-14): protocol: strip biome container lengths for <=1.21.4 chunks_biomes up
+- [ ] `#23693` (2026-12-15): Pack biome tags fail with "Couldn't load tag" when a world's data pack adds biomes
+- [ ] `#23763` (2026-12-21): perf(mobs): memoize local difficulty (moon brightness) per chunk+biome in the borrowed mob tick
+- [ ] `#23834` (2026-12-21): perf(mobs): cut per-spawn creation and finalizeSpawn constant costs
+- [ ] `#23863` (2026-12-21): perf(mods): near-zero-cost no-listener hook checks on the mob tick/spawn path
+- [ ] `#23866` (2026-12-15): Worldgen uses about 512 MiB of avoidable memory on a behaviour cache miss
+- [ ] `#23904` (2026-12-15): Deterministic mob_tick_bench microbenchmark for mob tick/spawning comparisons
+- [ ] `#23905` (2026-12-15): perf(spawn): read each block once in is_valid_spawn / is_valid_empty_spawn
+- [ ] `#23944` (2026-12-14): Opt-in SMP mob-spawning & despawn tuning controls ([entities]) in server.toml
+- [ ] `#23993` (2026-12-15): perf(rendering): skip off-camera groups of fine far-terrain tiles
+- [ ] `#24038` (2026-12-15): Block and minecart spawners delay instead of spawning registered non-mob entities
+- [ ] `#24076` (2026-12-17): End credits return sends portal sound and wrong respawn keep flags and packet order
+- [ ] `#24141` (2026-12-20): bug(rendering): on Apple M1 Pro the mesh-shader terrain path leaves solid ground undrawn
+- [ ] `#24151` (2026-12-21): perf(worldgen): stable chunk hash + repeats/small modes in chunkgen_bench
+- [ ] `#24165` (2026-12-15): tools-worldgen-interleaved-AB-callgrind-bench-helper
+- [ ] `#24167` (2026-12-15): tools-worldgen-interleaved-AB-callgrind-bench-helper
+- [ ] `#24171` (2026-12-15): perf(bench): add first_chunk_bench for cold world-join spawn chunks in horizon-world
+- [ ] `#24176` (2026-12-18): bench(worldgen): profile chunk stages and add carver + second uncovered-cost example benches
+- [ ] `#24246` (2026-12-15): perf(worldgen): speed up cave carver mask application in horizon-core
+- [ ] `#24248` (2026-12-21): perf(worldgen): speed up surface-rule evaluation (material_surface)
+- [ ] `#24252` (2026-12-21): perf(worldgen): speed up decoration order / feature placement setup
+- [ ] `#24255` (2026-12-18): perf(worldgen): hoist redundant aquifer fluid-picker and blender-empty checks in the noise stage
+- [ ] `#24259` (2026-12-15): perf(worldgen): cut density registry/router JSON decode cost
+- [ ] `#24263` (2026-12-21): perf(worldgen): speed up biome/climate stage in chunk generation
+- [ ] `#24328` (2026-12-15): bench(spawning): deterministic spawning_bench example (caps, validation, per-spawn creation)
+- [ ] `#24366` (2026-12-15): perf(core): cheaper BiomeZoom::quart_at_block per spawn attempt
+- [ ] `#24367` (2026-12-15): perf(core): cheaper LegacyRandom::next_int_bound for the natural-spawn loop (bit-exact)
+- [ ] `#24370` (2026-12-18): perf(mobs): cheaper spawn-validation reads and world-surface priming
+- [ ] `#24385` (2026-12-15): perf(launcher): stop re-parsing settings.json as a Value tree on every load
+- [ ] `#24402` (2026-12-21): bench(worldgen): Wave 2 re-profile on current main (post Wave 1 merges)
+- [ ] `#24411` (2026-12-16): tooling(ci): cut verify-tree Python tail (unittest_parallel scheduling/startup)
+- [ ] `#24414` (2026-12-15): perf(worldgen): profile and speed fill_noise_inner proto fill
+- [ ] `#24418` (2026-12-16): perf(worldgen): cut redundant placement reads in vegetation decorate
+- [ ] `#24420` (2026-12-15): perf(worldgen): cut redundant parse/clone work in GeneratorData::load
+- [ ] `#24431` (2026-12-15): perf(worldgen): cut ChunkGenerator creation cost (generator_create_ms)
+- [ ] `#24432` (2026-12-15): perf(worldgen): speed up bulk section set/get hot paths (bulk_section.rs, long_set.rs)
+- [ ] `#24435` (2026-12-21): perf(worldgen): profile and speed horizon-core density/noise sampling
+- [ ] `#24443` (2026-12-15): perf(worldgen): cut redundant block/state lookups in the terrain surface path
+- [ ] `#24444` (2026-12-15): perf(worldgen): speed up carving-mask generation (cave/canyon, wave 2)
+- [ ] `#24455` (2026-12-15): perf(startup): speed up DensityVolume indexing on the noise-sampling path
+- [ ] `#24468` (2026-12-16): perf(worldgen): cut redundant work in tree placement (leaf pass / update_leaves)
+- [ ] `#24469` (2026-12-15): perf(worldgen): cut per-cell target matching in OreFeature::do_place (wave 2)
+- [ ] `#24473` (2026-12-18): perf(render): cut LOD far-terrain column-reduction cost; add lod_cpu_bench
+- [ ] `#24491` (2026-12-18): perf(worldgen): block_column/write_zone per-cell write path (Wave 2)
+- [ ] `#24505` (2026-12-21): perf(worldgen): cut redundant work in BiomeChunk/BiomeRegion hot paths
+- [ ] `#24513` (2026-12-15): perf(worldgen): cache expanded feature trees in FeatureCatalog
+- [ ] `#24514` (2026-12-15): perf(worldgen): speed up surface-stage column fill/write path (material_stage)
+- [ ] `#24524` (2026-12-19): perf(worldgen): cut cave-carver per-column/per-cell work (carver.rs, wave 2)
+- [ ] `#24525` (2026-12-15): perf(worldgen): cut cave-carver per-column/per-cell work (carver.rs, wave 2)
+- [ ] `#24531` (2026-12-21): perf(worldgen): cut placement-modifier execution cost per feature root
+- [ ] `#24534` (2026-12-15): perf(worldgen): stream-decode quantized biome presets instead of building a serde_json Value DOM
+- [ ] `#24546` (2026-12-16): perf(mod-surface): duplicate syn2/proc-macro2 units from minimal feature specs
+- [ ] `#24547` (2026-12-18): perf(heightmap): copy final WorldSurface/OceanFloor from maintained WG maps instead of rescanning in prime_heightmaps
+- [ ] `#24560` (2026-12-17): Severe delay in dropped item spawning when holding Q to drop a stack while moving
+- [ ] `#24627` (2026-12-20): fix(26.4,worldgen): fix bake_block_biomes float-sum parity, out-of-range query, overflow, and optimize block-biome & density upscale hot paths
+- [ ] `#24890` (2026-12-16): [regions] Anti-Xray (terrain_view::Views) is bypassed on region worker hubs
+- [ ] `#24893` (2026-12-16): fix(regions): post-respawn cross-region position freeze and anticheat dig reach kick
+- [ ] `#24912` (2026-12-16): fix(lan): avoid TOCTOU stale reveals in reveal_terrain_after_break
+- [ ] `#24921` (2026-12-16): bug(launcher): registry_rustc spawns rustc without CREATE_NO_WINDOW on Windows
+- [ ] `#25076` (2026-12-18): feat(server,worldgen): add optional horizon-feature-seed-salt to defeat seed-based ore X-ray
+- [ ] `#25081` (2026-12-19): idea(worldgen): optional OpenCL density provider (exact-or-off, off by default)
+- [ ] `#25188` (2026-12-18): Far-terrain benchmark proxy releases queued bytes early on Windows Python 3.12
+- [ ] `#25259` (2026-12-18): fix(26.4,client): a resent column with re-encoded block biomes panics in same_values (64 vs 4096 cells)
+- [ ] `#25289` (2026-12-19): extra(mods): FeatureContext::is_face_sturdy and can_attach_to for mod worldgen features
+- [ ] `#25314` (2026-12-20): Shader API 0.2: pack data files, block data near the camera, a translucent surface layer, more options
+- [ ] `#25334` (2026-12-19): perf(spawning): cheaper natural spawn attempts in chunks that cannot spawn
+- [ ] `#25470` (2026-12-19): Compare jmath against HotSpot over seeded floating-point inputs
+- [ ] `#25502` (2026-12-21): extra(mods): FeatureContext::can_occlude for mod worldgen features
+- [ ] `#25503` (2026-12-21): extra(mods): LevelWriteHost::level_bone_meal_flower places the biome's bone meal feature
+- [ ] `#25549` (2026-12-22): Shader API 0.2: a surface layer for the frontmost translucent terrain
+- [ ] `#25556` (2026-12-21): perf(spawning): compare resident and serial natural spawn coverage and cap work
+- [ ] `#25582` (2026-12-20): perf(regions): compare resident and serial natural spawn work at 50 isolated players
+- [ ] `#25588` (2026-12-21): perf(worldgen): replace NoiseBasedAquifer surface HashMap with flat grid + overflow map
+- [ ] `#25602` (2026-12-21): perf(render): compress far-terrain LOD disk cache with lz4_flex and negative-cache misses
+- [ ] `#25700` (2026-12-21): perf(mesher): separable 1D biome blend box filter and avoid colormap Arc clones
+- [ ] `#25707` (2026-12-22): perf(rendering): opt-in near-terrain greedy meshing
+- [ ] `#25713` (2026-12-21): Single-player far terrain stays missing after the integrated server takes over ten seconds to reply
+- [ ] `#25785` (2026-12-21): Windows public-tree fixture fails before it can check an unavailable Git remote
+- [ ] `#25838` (2026-12-22): perf(worldgen): reduce repeated material checks in solid Overworld columns
+- [ ] `#25853` (2026-12-21): tooling(core): extract the Perlin noise tests
+- [ ] `#25897` (2026-12-21): refactor(worldgen): share the lattice and carver cache implementation
+- [ ] `#25909` (2026-12-21): tooling(worldgen): share the surface generator test fixture
+- [ ] `#25917` (2026-12-21): perf(rendering): skip mobs and block entities in sections the cave graph cannot reach
+- [ ] `#25995` (2026-12-22): refactor(worldgen): remove the discarded sea level binding
+- [ ] `#26019` (2026-12-22): test(commands): reuse the loaded game fixture in terrain tests
+- [ ] `#26060` (2026-12-22): perf(spawning): skip the biome zoom where every candidate cell holds one biome
+- [ ] `#26062` (2026-12-22): perf(spawning): the spawn loop's surface reads miss the cache on the sprint tick
+- [ ] `#26084` (2026-12-22): perf(regions): every region starts two terrain view encoder threads and keeps them
+- [ ] `#26198` (2026-12-22): test(save): share the optional chunk asset and biome setup

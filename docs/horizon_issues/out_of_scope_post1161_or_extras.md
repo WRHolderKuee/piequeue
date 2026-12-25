@@ -1,0 +1,1608 @@
+# Horizon Issues — `out_of_scope_post1161_or_extras` (1,601 issues)
+
+Done: **0** / In-scope: **0** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#41` (2026-10-13): Issue: Horizon asking for a MacOS library on Linux
+- [ ] `#64` (2026-10-22): [gameplay systems] Investigate axolotl idle-swim and playing-dead replay parity (low priority)
+- [ ] `#105` (2026-10-14): [gameplay] Maces and mace enchants don't work
+- [ ] `#222` (2026-10-15): [misc] unweathering copper blocks with an axe has no animation (this could be fixed with pr #59)
+- [ ] `#223` (2026-10-16): [gameplay] trial chambers dont work at all
+- [ ] `#289` (2026-10-15): [save] copper golem saved with PersistenceRequired 1 where vanilla saves 0
+- [ ] `#290` (2026-10-15): [mob_ai] drowned scenarios diverge from vanilla (random draws off by one)
+- [ ] `#411` (2026-10-16): The Happy Ghast is uncontrollable
+- [ ] `#412` (2026-10-21): Sulfur Cube render issue
+- [ ] `#434` (2026-10-15): [Launcher] Prepare without the official Minecraft launcher (Prism, MultiMC, Modrinth, or a direct download for signed-in owners)
+- [ ] `#462` (2026-10-22): [trial chambers] Leftovers after #223: LAN guests, ominous item spawner saves
+- [ ] `#486` (2026-10-21): WASM Compilation & Distribution
+- [ ] `#494` (2026-10-21): [performance] 8 FPS on Linux, CPU-bound: 121 ms CPU vs 2.2 ms GPU per frame at low settings
+- [ ] `#505` (2026-10-21): [gameplay systems] attribute swapping doesnt work (eg. Wind Charge -> Wind Burst Mace on hit)
+- [ ] `#527` (2026-10-21): Rustized-Fabric (mod support)?
+- [ ] `#539` (2026-10-21): On Mac loading a world leaves the mouse pointer still visible.
+- [ ] `#928` (2026-10-21): Android release.
+- [ ] `#941` (2026-10-22): Shader Pack setting: say where packs go when none is found (it silently stays on Off)
+- [ ] `#944` (2026-10-19): Java shader packs: Complementary Unbound draws clouds and sun rays inside terrain, a black second sun, flickering clouds, no visible effect on the world
+- [ ] `#1007` (2026-10-22): Linux Wayland: white overlay over the game (works with XWayland or after a resize)
+- [ ] `#1161` (2026-10-31): Add MacOS X64 Support
+- [ ] `#1217` (2026-10-22): Prepare fails on a Mac with no JDK: /usr/bin/javac is only a placeholder
+- [ ] `#1224` (2026-10-22): macOS: the pointer isn't locked in first person
+- [ ] `#1296` (2026-10-26): [server-thread] Leather boots do not support the player on powder snow
+- [ ] `#1297` (2026-10-25): [server-thread] Powder snow never deals freezing damage
+- [ ] `#1301` (2026-10-26): [server-thread] Spyglass use never zooms or displays the scope
+- [ ] `#1333` (2026-11-08): [macOS] Benchmark stays capped at 144 FPS with VSync off and unlimited frame rate
+- [ ] `#1386` (2026-10-24): [server-thread] Wind charges do not launch the player
+- [ ] `#1401` (2026-10-23): [server-thread] Waxing and unwaxing copper show no particles
+- [ ] `#1456` (2026-10-23): Bundles don't work at all
+- [ ] `#1485` (2026-10-26): [server-thread] Helping an axolotl gives no Regeneration or fatigue removal
+- [ ] `#1490` (2026-10-26): [server-thread] Warden sonic booms have no visible wave
+- [ ] `#1705` (2026-10-27): macOS: integrated server panics with 'failed printing to stdout: Broken pipe' when the launcher has exited, world creation hangs
+- [ ] `#1711` (2026-10-31): Benchmark: Horizon v0.2.50 vs vanilla 26.3 on an Apple M3 MacBook Air (macOS 26.2)
+- [ ] `#1751` (2026-10-26): horizon-threads: lower helper threads on Android too (`target_os = "android"` is not `"linux"`)
+- [ ] `#1761` (2026-10-25): zombie horsemen with spears spawning while in peacefull
+- [ ] `#1792` (2026-10-27): Add Intel Mac Support
+- [ ] `#1830` (2026-10-27): Horizon Discord Rich Presence does not show up as currently playing on discord (macOS)
+- [ ] `#1866` (2026-10-26): GUI Scale is clamped to 2 after restarting under Hyprland; preserved correctly with XWayland
+- [ ] `#1876` (2026-10-29): Pretty much every break texture on blocks is incorrect to the actual block (found on macOS)
+- [ ] `#1878` (2026-10-29): Weird Arrow looking particles in water (found on macOS)
+- [ ] `#1881` (2026-10-27): Death Screen Tilt Glitch (macOS)
+- [ ] `#1893` (2026-10-27): End crystal explosion has sound but no explosion effect (macOS)
+- [ ] `#1938` (2026-10-27): [server-thread] Dismounting a happy ghast drops the player through it instead of leaving them standing on its back
+- [ ] `#2001` (2026-10-26): Bundle UI never shows up
+- [ ] `#2095` (2026-10-27): [macOS] SIGTERM/Ctrl+C kills the game without saving; native quit also skips parts of vanilla's shutdown
+- [ ] `#2213` (2026-10-27): frogs jittering/teleporting/speedying/flying
+- [ ] `#2282` (2026-11-05): Provide musl-linked Linux build in Releases
+- [ ] `#2347` (2026-10-29): Frog Egg renders in the frogs legs render incorrectly/flickering
+- [ ] `#2594` (2026-10-28): allay not flying at all
+- [ ] `#2624` (2026-10-27): Spear right-click action is not implemented
+- [ ] `#2714` (2026-10-27): Wind Burst Mace are inconsistent
+- [ ] `#2759` (2026-10-27): Armadillo never turn into ball
+- [ ] `#2760` (2026-10-28): the breeze and wind charge animation doesn't work
+- [ ] `#2761` (2026-10-30): Horses and camels don't have that jump charge meter thingy
+- [ ] `#2831` (2026-10-29): Spear can't perform a charge attack
+- [ ] `#2841` (2026-10-29): frogs dont jump
+- [ ] `#2848` (2026-10-30): frogs have no walking animation
+- [ ] `#2849` (2026-10-29): frogs have no variants
+- [ ] `#2854` (2026-10-27): allay don't fly
+- [ ] `#2856` (2026-10-27): Horizon Microsoft sign-in error
+- [ ] `#2862` (2026-10-29): Copper golem eyes render as black sockets
+- [ ] `#2876` (2026-10-31): zombie on nautilus zooming
+- [ ] `#2884` (2026-12-18): Mod API: capabilities for standalone ambient visual-effect mods
+- [ ] `#3019` (2026-10-28): Spear charge attack does not work while riding a horse
+- [ ] `#3043` (2026-11-03): Trial chamber spawners show an empty cage: empty saved mob, and no display mob
+- [ ] `#3125` (2026-11-19): HDR and Horizon's shader packs: material stage drops light-source marks, post alpha, an HDR output for packs
+- [ ] `#3135` (2026-10-29): Spear left-click attack uses the normal swing animation instead of a stab
+- [ ] `#3141` (2026-10-28): Spears doesn't have their primary attack animations.
+- [ ] `#3151` (2026-10-30): Sulfur cube spawned from a summoning egg is small instead of adult
+- [ ] `#3172` (2026-11-03): Java-format packs: nine uniforms are hardcoded to zero, so any pack using TAA/reprojection renders wrong (Fantasy Shaders v1.11, both OptiFine and Iris builds)
+- [ ] `#3181` (2026-10-29): Goat horns all show as "Ponder" in inventory
+- [ ] `#3191` (2026-10-31): Playstation controller bug
+- [ ] `#3199` (2026-10-30): Ridden camel with husk passenger has two vanilla parity bugs: sitting at night and reversed fast movement in daytime
+- [ ] `#3209` (2026-10-29): Attack indicator doesn't show when using the spear's extra range
+- [ ] `#3211` (2026-10-29): Bundle inventory scroll doesn't work.
+- [ ] `#3235` (2026-10-31): Benchmark: i5-12450H + RTX 2050 on Linux (CachyOS)
+- [ ] `#3244` (2026-10-31): VSync causes stuttering on Linux (GNOME Wayland)
+- [ ] `#3245` (2026-10-29): Custom names not shown on shulker boxes and copper chests
+- [ ] `#3279` (2026-10-29): horizon for Android (works)
+- [ ] `#3473` (2026-10-29): spear jab attack animation is bugged
+- [ ] `#3525` (2026-10-29): Crash loading Iris shader pack Photon v1.4: naga SPIR-V 'Expression is not cached' in PackPost::new
+- [ ] `#3533` (2026-10-30): [Feature request / parity] Add an "emulate right click" (Ctrl+click) option to Controls for macOS and laptops
+- [ ] `#3534` (2026-10-31): Sounds not working on MacOS
+- [ ] `#3618` (2026-10-29): we need android version!
+- [ ] `#3666` (2026-10-30): Controller movement on servers: analog stick moves the player in ways the server can't predict
+- [ ] `#3736` (2026-10-31): GrimAC flags Simulation when sprint hitting another player
+- [ ] `#3753` (2026-10-30): Mobs: the path maluses set in vanilla's constructors are missing (fire, lava, powder snow, cocoa, trapdoors)
+- [ ] `#3789` (2026-10-30): GrimAC flags Simulation when paddling a boat on land
+- [ ] `#3793` (2026-10-30): GrimAC flags Simulation when paddling a boat in still water
+- [ ] `#3830` (2026-10-30): Wind Burst enchantment doesn't launch player after mace smash
+- [ ] `#3840` (2026-10-29): Axolotl NBT test fails on main: glowing effect missing after load
+- [ ] `#3883` (2026-10-30): Camels cannot move for 52 ticks after every spawn; LastPoseTick is saved as a sign and freezes them on reload
+- [ ] `#3897` (2026-10-31): Native bundles as separate crates: proof and a question
+- [ ] `#3970` (2026-10-30): Goat horns not working
+- [ ] `#4037` (2026-10-30): Armadillos do not take damage when standing on a lit campfire
+- [ ] `#4046` (2026-10-31): Linux OpenGL: FPS capped at 60 with VSync off
+- [ ] `#4059` (2026-10-30): Linux, Mesa hasvk (Ivy Bridge/Haswell): Vulkan exists and works, but Horizon hides it and falls back to OpenGL (or says there is no driver)
+- [ ] `#4102` (2026-10-30): Pointed dripstone texture glitches while it falls
+- [ ] `#4107` (2026-10-31): Cannot steer or control mounted Happy Ghast on Java servers
+- [ ] `#4143` (2026-10-30): Far terrain: holes in the sea where kelp reaches the surface, and in mountains with powder snow
+- [ ] `#4278` (2026-10-30): Spear Lunge cuts the jump: the server's velocity for a player ignores their moves
+- [ ] `#4292` (2026-10-31): Nixos version of the Horizon Launcher
+- [ ] `#4343` (2026-10-31): XBOX Controller not picking up the right stick to look around
+- [ ] `#4370` (2026-10-31): Player cant open Entity containers, Chest/copper chest dont play animation when a copper golem uses it.
+- [ ] `#4433` (2026-11-03): Bundles Scroll 3x too far
+- [ ] `#4436` (2026-10-31): Bundles can't scroll inside of crafting tables & enchanting tables
+- [ ] `#4439` (2026-10-31): Bundles don't show the item name of the selected Item
+- [ ] `#4548` (2026-10-31): sulfur cube animation
+- [ ] `#4599` (2026-10-31): Block flicker on Intel Iris Xe (Alder Lake, Gen12) on Mesa ANV; HORIZON_FLAT_DRAWS=1 fixes it (same symptom as #3529)
+- [ ] `#4625` (2026-10-30): Beacon, end gateway and creaking heart block entity data never reaches other players
+- [ ] `#4679` (2026-10-31): Unable to log into Microsoft account [MacOS]
+- [ ] `#4683` (2026-11-04): Linux: sound effects are delayed by about 100 ms with CPAL
+- [ ] `#4688` (2026-10-31): Cherry Grove is yellow as a LOD
+- [ ] `#4727` (2026-11-21): macOS 27.2 on M4 Max: Horizon launcher hangs at _dyld_start without opening a window
+- [ ] `#4786` (2026-12-18): Shadows are bugging when using Iris shader translation layer
+- [ ] `#4856` (2026-11-01): Calibrated Sculk Sensor texture looks incorrect when held in hand
+- [ ] `#4905` (2026-10-31): Shader packs: sunPathRotation tilts the wrong way, and the shadow camera differs from Iris's
+- [ ] `#4912` (2026-10-31): Launcher on macOS: the keychain re-asks for every secret item after each update
+- [ ] `#4953` (2026-11-20): Native mod API: hook and feature coverage
+- [ ] `#4970` (2026-10-31): Shader packs: with Distant Terrain on, far is the distant terrain's reach, so packs barely fog
+- [ ] `#5046` (2026-10-31): Implement accessory slots for Curios-dependent mods
+- [ ] `#5095` (2026-11-01): Microsoft Account backend is shit on Linux
+- [ ] `#5098` (2026-10-31): Linux: ALSA "Unknown PCM" spam and a per-second stutter from audio device probing
+- [ ] `#5112` (2026-10-31): Shader packs: custom uniforms using smooth() start from zero and fade for minutes (Photon biome_temperature)
+- [ ] `#5142` (2026-11-08): Microsoft sign-in never completes
+- [ ] `#5153` (2026-11-03): Scroll wheel inverted when pressing shift macOS
+- [ ] `#5158` (2026-10-31): Shader packs: terrain is shaded twice (the game's face shading is baked into the colours a pack lights again)
+- [ ] `#5183` (2026-10-31): Shader packs: on NVIDIA and AMD, terrain gets gl_Normal (0, 1, 0) and mc_Entity -1 everywhere
+- [ ] `#5192` (2026-10-31): macOS: the game freezes ~100 ms once a second (audio device listing on the render thread)
+- [ ] `#5195` (2026-10-31): when attribute swapping with lunge spear, it carries over the spear animation to other item
+- [ ] `#5213` (2026-10-31): horizon-port-pack tests fail to compile on Windows due to ungated std::os::unix
+- [ ] `#5231` (2026-10-31): Shader packs: the sky's and clouds' lightmap and normals, and blockEntityId, differ from Iris
+- [ ] `#5234` (2026-10-31): Shader packs: float values in #if, and #if conditions that can't be read, skip whole programs
+- [ ] `#5248` (2026-11-01): Native mod builds fail on NixOS (missing pkg-config / ALSA / libudev dev files)
+- [ ] `#5263` (2026-10-31): Shader packs: x / 0.0, sqrt of a negative literal and texelFetch2D make programs fail to translate
+- [ ] `#5286` (2026-10-31): Wardens don't spawn when sculk shriekers are triggered
+- [ ] `#5303` (2026-10-31): Shader packs: scalar swizzles, matrix column components and min/max of a uint fail to translate
+- [ ] `#5370` (2026-10-31): Shader packs: a const that calls mix, smoothstep and the like fails the program (Bliss)
+- [ ] `#5427` (2026-11-01): macOS launcher: Microsoft sign-in fails after self-update deletes the running app bundle
+- [ ] `#5453` (2026-11-01): Nautilus "when sitting"
+- [ ] `#5560` (2026-11-01): Dedicated server sends default-valued update_attributes on join (dedicated_server parity flake)
+- [ ] `#5576` (2026-10-31): Unable to approve Horizon launcher to access it's MacOS keychain keys
+- [ ] `#5599` (2026-11-03): Keychain access problems macOS cant sign into launcher
+- [ ] `#5625` (2026-11-01): Shader packs: players can't change a Horizon pack's options
+- [ ] `#5638` (2026-11-02): Native mods: a typed mod API (generated Hooks trait) on top of the library/executable split
+- [ ] `#5651` (2026-11-01): Shader packs: lay a Horizon pack's options out in pages
+- [ ] `#5699` (2026-11-01): Shader packs: samplers named like functions, locals named like samplers, const parameters and arrays of arrays mistranslate
+- [ ] `#5722` (2026-11-01): Shader packs: a pack's vignette=false is ignored, so the game's vignette draws over packs that draw their own
+- [ ] `#5724` (2026-11-01): Native launcher rejects same-bundle crate path dependencies as registry packages
+- [ ] `#5743` (2026-11-07): Controller arrow buttons work but not the other buttons when opening 2 games on same PC
+- [ ] `#5760` (2026-11-03): Crash Opening Horizon (On Arch Linux)
+- [ ] `#5782` (2026-11-01): Sulfur Cube mobs always appear at their smallest size
+- [ ] `#5828` (2026-11-01): when wind charge boosting while elytra'ing, the momentum does not carry forward
+- [ ] `#5831` (2026-11-01): Happy Ghast harness goggles and back collision don't match vanilla
+- [ ] `#5836` (2026-11-01): Powder snow does not produce walking particles
+- [ ] `#5837` (2026-11-01): Armor stands fall through powder snow and have jittery falling animations
+- [ ] `#5864` (2026-11-01): Frog animations are incorrect compared to vanilla Minecraft
+- [ ] `#5881` (2026-11-01): Shader packs: a recycled section mesh keeps its old light sources
+- [ ] `#5954` (2026-11-01): Realms, friends and social interactions: in scope? (they are skip:service today)
+- [ ] `#5956` (2026-11-01): Shader packs: compute dispatch constants reject scalar vector constructors
+- [ ] `#5960` (2026-11-01): Shader packs: gl_FogFragCoord is unknown, so MakeUp, E-LITE and VanillAA lose most of their programs
+- [ ] `#5962` (2026-11-01): Shader packs: custom image dimensions do not expand option macros
+- [ ] `#5963` (2026-11-01): Shader packs: tolerate one trailing custom-uniform expression terminator
+- [ ] `#5965` (2026-11-01): Shader packs: bedrockLevel, heightLimit, isRightHanded and is_on_ground read zero (BSL's sky and fog go black below y -6)
+- [ ] `#5991` (2026-11-03): Can't change graphics api on Mac (not sure if this is intentional)
+- [ ] `#6050` (2026-11-01): Sculk sensors hear tridents, potions and fishing hooks land
+- [ ] `#6069` (2026-11-01): Explosions push boats and falling blocks, not wind charges
+- [ ] `#6073` (2026-11-01): Linux on ARM: telemetry and benchmark reports have no CPU name, and the server drops the benchmark upload
+- [ ] `#6112` (2026-11-01): Sulfur cube holding a block: a sprint hit or a Knockback weapon adds no push (vanilla runs SulfurCube.knockback again for it)
+- [ ] `#6113` (2026-11-03): Sulfur cube holding a block: its knockback resistance is -1 in vanilla, Horizon clamps it to 0, so every hit pushes it half as far
+- [ ] `#6129` (2026-11-01): Resource Packs screen crashes the client in 8 languages (Afrikaans, Catalan, Ido, Interslavic, Macedonian, Occitan, Tagalog, Viossa): the "Open Pack Folder" label is wider than its button
+- [ ] `#6133` (2026-11-01): Minecart rendering issues & Happy Ghast model bug
+- [ ] `#6136` (2026-11-01): Camel dash does not trigger consistently when releasing the jump key
+- [ ] `#6162` (2026-11-01): Spear attacks are missing heart particles when hitting mobs
+- [ ] `#6175` (2026-11-01): Shader packs: textureGatherOffsets, scalar dot/normalize, return conversions, discard's else and bool uniforms named by locals fail to translate
+- [ ] `#6195` (2026-11-03): wierd animation while attribute swapping spear
+- [ ] `#6207` (2026-11-01): Shader packs: the sky pass doesn't bind the pack's storage buffers (Noble crashes)
+- [ ] `#6208` (2026-11-01): Shader packs: Iris's player status uniforms and endFlashIntensity/endFlashPosition read zero
+- [ ] `#6209` (2026-11-01): Shader packs: centerDepthSmooth reads zero
+- [ ] `#6233` (2026-12-18): Proposal: a shader-pack scene suite (fixed scenes, Horizon vs Iris reference pictures) under tools/
+- [ ] `#6241` (2026-11-01): Shader packs: a parameter or local named like a bool uniform should hide it (GLSL scoping)
+- [ ] `#6329` (2026-11-01): Splitscreen: a controller can't join as P2 while P1 plays with keyboard and mouse
+- [ ] `#6362` (2026-11-06): UI Scaling and Font Rendering Broken on SteamOS / Linux (Vertical Text Stacking)
+- [ ] `#6376` (2026-11-02): Spear and mace attribute swap does not work
+- [ ] `#6377` (2026-11-01): Controller issue: Pressing the left joystick down no longer initiates sprinting
+- [ ] `#6384` (2026-11-01): Cobweb and powder snow slow dropped items
+- [ ] `#6418` (2026-11-03): Client memory: unused VRAM blocks and data kept after use
+- [ ] `#6435` (2026-11-03): Riding a boat in flowing water triggers GrimAC Simulation alerts
+- [ ] `#6452` (2026-11-03): Native mod API: follow-ups after #6216
+- [ ] `#6598` (2026-11-02): Generated macOS game bundle needs a microphone purpose string for native voice mods
+- [ ] `#6608` (2026-11-03): mcopt for MacOS
+- [ ] `#6674` (2026-11-02): Shader packs: initialize previous-frame uniforms from the first real frame
+- [ ] `#6675` (2026-11-02): Shader packs: honor per-colortex blend overrides after output remapping
+- [ ] `#6676` (2026-11-02): Shader packs: discover setup/begin programs and run their lifecycle stages
+- [ ] `#6679` (2026-12-18): Java mod compatibility: bounded Fabric and NeoForge jar runtime
+- [ ] `#6680` (2026-11-02): Shader packs: route destroy-stage overlays through gbuffers_damagedblock
+- [ ] `#6696` (2026-11-03): Photon on Macos
+- [ ] `#6710` (2026-11-07): [Wayland] Hidden window pins a CPU core and stops drawing
+- [ ] `#6738` (2026-11-03): ViaFabricPlus-Like support
+- [ ] `#6739` (2026-11-08): Iris shader code was used illegally.
+- [ ] `#6807` (2026-11-03): Please add an API that can change the render settings to run optimized mods like Sodium
+- [ ] `#6809` (2026-11-02): Shader packs: a non-void function that can reach its end without a return fails to translate
+- [ ] `#6810` (2026-11-02): Shader packs: a function prototype declared twice fails to translate ("Prototype already defined")
+- [ ] `#6811` (2026-11-02): Shader packs: Bliss's terrain, block and entity programs fail on "Unknown variable: FlatNormals"
+- [ ] `#6812` (2026-11-03): Shader packs: 25 of Shrimple's programs fail to translate (unknown images, buffers and uniforms)
+- [ ] `#6819` (2026-11-02): happy ghast spawns as adult
+- [ ] `#6881` (2026-11-02): Shader packs: IRIS_VERSION, IRIS_TAG_SUPPORT, MC_MIPMAP_LEVEL, MC_GL_VENDOR_* and other macros Iris defines are missing
+- [ ] `#6980` (2026-11-04): Launcher: setup and uninstaller for macOS and Linux (parity with #6416)
+- [ ] `#7113` (2026-11-03): Parity regression: mace
+- [ ] `#7152` (2026-11-03): Squids and glow squids have incorrect swimming animations and rotations
+- [ ] `#7167` (2026-11-02): Shader packs: the preprocessor reports unbalanced `#if`/`#endif` in Pegasus and Bloop, which Iris loads
+- [ ] `#7168` (2026-11-07): Shader packs: Bloop's `prepare1` fails naga validation ("Composing 0's component type is not expected")
+- [ ] `#7169` (2026-12-18): Shader packs: I Like Vanilla's `gbuffers_block` fails with "Unknown variable: sampleCount"
+- [ ] `#7170` (2026-11-02): Shader packs: `textureQueryLod` is not supported
+- [ ] `#7171` (2026-11-02): Shader packs: RenderPearl's declarations Horizon can't read (`shared struct`, `layout` on block members, `gl_PerVertex`, a `local_size_x` expression)
+- [ ] `#7176` (2026-11-02): Wind charges and lingering potions survive a save
+- [ ] `#7178` (2026-11-02): Shader packs: RenderPearl and Visual Vibrance crash the game (a storage buffer smaller than its shader expects)
+- [ ] `#7179` (2026-11-02): Shader packs: the `SEPARATE_HARDWARE_SAMPLERS` feature is not supported
+- [ ] `#7188` (2026-11-03): Add Full Keyboard and Mouse Support for iOS
+- [ ] `#7205` (2026-11-02): Shader packs: the `BLOCK_EMISSION_ATTRIBUTE` feature is not supported (`at_midBlock.w` is always 0)
+- [ ] `#7233` (2026-11-02): Shader packs: a `//` comment ending in a backslash should take the next line with it
+- [ ] `#7269` (2026-11-02): port-pack: read a jar's mods.toml tolerantly (unfilled templates, line by line)
+- [ ] `#7271` (2026-11-03): port-pack: entity predicates of carried loot tables in 26.3's keys
+- [ ] `#7323` (2026-11-05): Xbox Gamepad triggers don't work on linux
+- [ ] `#7386` (2026-11-19): Native mod API: a path to large mods without mixins or game rebuilds
+- [ ] `#7387` (2026-11-19): Native mod API: Host services for entities, players, levels, block entities and items
+- [ ] `#7452` (2026-11-02): Shader packs: a custom uniform's `smooth(...)` reads a leading number as its value, where Iris reads it as the call's id
+- [ ] `#7453` (2026-11-02): Shader packs: `scale.<program>` (composite render scale) is not read
+- [ ] `#7474` (2026-11-03): [MOD SUPPORT] if i add the support for native fabric java mods?
+- [ ] `#7503` (2026-11-08): Realms: implement the disabled title entry and authenticated world management
+- [ ] `#7531` (2026-11-02): Inventory sorting should account for bundles and handled clicks
+- [ ] `#7537` (2026-11-03): Missing steam particles when pouring water onto lava
+- [ ] `#7616` (2026-11-03): GrimAC flags Simulation on elytra glide exit
+- [ ] `#7629` (2026-11-03): port-pack net: a host name starting with 127. is treated as local and skips the proxy
+- [ ] `#7633` (2026-11-03): Smite bonus from mob-held weapons ignores camel husk and zombie nautilus
+- [ ] `#7675` (2026-11-03): Screaming goats use regular ambient, hurt and death voices
+- [ ] `#7678` (2026-11-03): Shader packs: #if evaluates the short-circuited side of && / ||, so a guarded division by zero is an error
+- [ ] `#7680` (2026-11-03): Feature request: Android (APK) version of Horizon launcher
+- [ ] `#7722` (2026-11-03): Cosmetics on players, drawn by Horizon clients (off by default)
+- [ ] `#7744` (2026-11-03): Shader packs retain stale world inputs after equal-size target replacement
+- [ ] `#7745` (2026-11-03): Shader packs: mc_midTexCoord uses the whole tile centre on partial terrain faces
+- [ ] `#7747` (2026-11-04): Shader packs: terrain normal/specular samplers only receive stand-ins
+- [ ] `#7748` (2026-11-03): Standard shader packs disable otherwise supported GPU entity posing
+- [ ] `#7756` (2026-11-03): Nautilus charge pushes with a raw velocity add instead of LivingEntity.knockback (no resistance, halving or lift)
+- [ ] `#7763` (2026-11-03): Aquatic FromBucket save defaults and tadpole value differ from Java
+- [ ] `#7803` (2026-11-03): Peaceful summon rejects allowed camel husks and zombie horses
+- [ ] `#7811` (2026-11-04): Shader packs discard authored uniform initializers
+- [ ] `#7813` (2026-11-03): Shader packs: partial post passes erase unwritten alternate pixels
+- [ ] `#7815` (2026-11-03): Shader packs: depth snapshots omit the hand and miss depth2-only readers
+- [ ] `#7816` (2026-11-03): Chicken and parrot flaps do not activate sculk sensors
+- [ ] `#7824` (2026-11-03): Shader packs: global const zero division becomes an unexpected runtime expression
+- [ ] `#7826` (2026-11-03): Shader packs: legacy textureSize1D/2D/3D queries are rejected
+- [ ] `#7832` (2026-11-03): Linux: launcher window is transparent on AMD Radeon HD 8510G (radeon driver); software-rendering workaround makes the game client inherit it and run at 2-3 FPS
+- [ ] `#7848` (2026-11-03): A player who dies next to a sculk catalyst still drops experience orbs
+- [ ] `#7880` (2026-11-03): No isValidBlockState check: a block entity of the wrong type stays when a block is set (sculk and creaking heart entries linger)
+- [ ] `#7891` (2026-11-03): Shader packs ignore dimension.properties named program folders
+- [ ] `#7894` (2026-11-08): Shader packs: rain.depth=false and the default still write weather depth
+- [ ] `#7895` (2026-11-03): Shader packs: unsized brace-initialized arrays lose constant length
+- [ ] `#7898` (2026-11-03): Shader packs cannot negotiate implemented reversed shadow culling
+- [ ] `#7899` (2026-11-11): Shader packs reject SSBO binary initialization files
+- [ ] `#7904` (2026-11-08): Shader packs: translucent block and mixed particle programs are never selected
+- [ ] `#7913` (2026-11-05): Shader packs: object macro aliases do not invoke following function macros
+- [ ] `#7914` (2026-11-05): Shader packs cannot receive the documented chunk fade input
+- [ ] `#7921` (2026-11-17): Shader packs: shadowcolorimg0/1 bind zero stand-ins instead of shadow buffers
+- [ ] `#7924` (2026-11-15): Shader packs ignore SSBO indirect compute dispatch properties
+- [ ] `#7927` (2026-11-03): Shader packs: array types leak across comma-separated GLSL declarators
+- [ ] `#7928` (2026-11-22): Shader packs ignore sky/stars/sun/moon geometry switches
+- [ ] `#7940` (2026-11-24): Shader packs cannot query hardware-supported per-buffer blending
+- [ ] `#7949` (2026-11-05): Horses without AI keep their random draws, and the baby sniffer probe uses its real age
+- [ ] `#7951` (2026-11-03): Shader packs: support HIGHER_SHADOWCOLOR logical buffers 2 through 7
+- [ ] `#7958` (2026-11-03): Switching shader packs at runtime makes the CPU frame ~7x slower (memcpy in Uploads::buffer every frame), only partly recovers when turned off
+- [ ] `#7979` (2026-11-03): Native mod API: generate the hook API files at build time, so hook PRs stop conflicting
+- [ ] `#8036` (2026-11-05): Wool does not muffle jumping sound for Sculk Sensors & Shriekers
+- [ ] `#8047` (2026-11-03): LAN/dedicated: a guest's nautilus or horse taming, mace smash and sweep use the world owner's UUID
+- [ ] `#8059` (2026-11-03): Shader packs: centerDepthSmooth stops following the scene once frames go to the submit thread
+- [ ] `#8060` (2026-11-03): Shader packs: fog uniforms, and per-draw uniforms read outside a draw, differ from Iris
+- [ ] `#8061` (2026-11-03): Shader packs: ambientLight, playerMood/constantMood and the Nether's worldTime read 0 or the Overworld's value
+- [ ] `#8062` (2026-11-03): Shader packs: centerDepthSmooth, eyeBrightnessSmooth and wetness smooth twice as fast as in Iris
+- [ ] `#8063` (2026-11-03): Shader packs: biome and BIOME_* number biomes by registry id, not as Iris does
+- [ ] `#8069` (2026-12-18): Android Port.
+- [ ] `#8074` (2026-11-03): Shader packs: skyWetnessSmooth reads zero
+- [ ] `#8079` (2026-11-03): Crash Opening Horizon On Arch Linux
+- [ ] `#8106` (2026-11-04): Shader packs: RGB, SNORM and small packed colortex formats read back differently from Iris
+- [ ] `#8107` (2026-11-03): Shader packs: a composite program without RENDERTARGETS or DRAWBUFFERS writes colortex0 only in Iris
+- [ ] `#8156` (2026-11-04): Missing freezing screen overlay and powder snow particles when riding a boat
+- [ ] `#8173` (2026-11-06): Native shader packs: `taa`, `fxaa` and `upscaling` have no effect while a pack's post chain draws the frame
+- [ ] `#8174` (2026-11-06): Shader packs (Iris format): the `flat` qualifier fails translation with `found Interpolation(Flat)`
+- [ ] `#8175` (2026-11-04): Shader packs (Iris format): a `bool` member in a `layout(std430)` buffer is rejected as not host-shareable
+- [ ] `#8176` (2026-11-03): Shader packs (Iris format): an unnamed interface block in `shadow` collides at location 0 and the shadow pass is skipped
+- [ ] `#8177` (2026-11-03): Shader packs (Iris format): `usampler1D` and 1D images are reported as not provided
+- [ ] `#8217` (2026-11-03): Powder-snow snowflakes are missing for multiple entity families
+- [ ] `#8246` (2026-11-11): Mace smash: the attacker's motion is sent at the end of the tick, not at the hit (pvp-mace is in KNOWN)
+- [ ] `#8290` (2026-11-03): Shader packs: the pass timer misses compute passes and mip chains
+- [ ] `#8295` (2026-11-05): GrimAC flags Simulation on elytra glide exit: regression after #7961
+- [ ] `#8352` (2026-11-03): Shader packs: End portals, gateways and beams never reach the pack's programs
+- [ ] `#8459` (2026-11-04): Shader packs: a pack whose colortex0 has an integer format (RGBA32UI) is turned off by a wgpu validation error
+- [ ] `#8460` (2026-11-04): Shader packs: `min3`, `max3` and `mid3` (GL_AMD_shader_trinary_minmax) are unknown functions
+- [ ] `#8462` (2026-11-04): Shader packs: a texture offset given by a local `const` variable fails with "Sample offset must be a const-expression"
+- [ ] `#8463` (2026-11-04): Shader packs: an array sized by `.length()` of an explicitly sized buffer member fails with "Unexpected runtime-expression"
+- [ ] `#8464` (2026-11-09): Shader packs: the shadow map shadows much more terrain than Iris's (same matrices), with stripe acne
+- [ ] `#8471` (2026-11-04): Metal renders block textures missing with large sprite arrays
+- [ ] `#8492` (2026-11-04): Shader packs: custom uniforms' `smooth()` moves ten times slower than in Iris
+- [ ] `#8493` (2026-11-04): Shader packs: `shaders.properties` is read without the `IRIS_FEATURE_*` macros
+- [ ] `#8511` (2026-11-04): Shader packs: a Horizon pack's float and int options as sliders
+- [ ] `#8554` (2026-11-12): Feeding a tadpole a slimeball does not spawn happy_villager particles
+- [ ] `#8590` (2026-11-04): Feeding an age-locked baby equine, llama, or camel spawns false happy_villager particles on the client
+- [ ] `#8594` (2026-11-04): Breath of the Nautilus effect from riding a nautilus is not marked ambient and is blocked in Creative mode
+- [ ] `#8595` (2026-11-04): Nautilus and ZombieNautilus are missing from client-side remote_mob_takes interaction check
+- [ ] `#8613` (2026-11-04): Squid and Glow Squid do not spawn squid_ink or glow_squid_ink particles when hurt
+- [ ] `#8614` (2026-11-04): Warden does not spawn block digging particles when emerging or digging into the ground
+- [ ] `#8615` (2026-11-05): Horizon server never sends minecraft:vibration particles to clients for sculk blocks, wardens, or allays
+- [ ] `#8626` (2026-11-04): Port-pack report accepts empty or failed harness results as Ported
+- [ ] `#8628` (2026-11-04): Sniffer digging sound (EntityEvent 63) never plays on clients, and silent sniffers show no digging particles
+- [ ] `#8629` (2026-11-04): Allay holding an item wrongly consumes right-clicks with any held item; empty off hand takes its item back
+- [ ] `#8630` (2026-11-04): Iron golem and copper golem missing from client remote_mob_takes: no swing prediction and a second off-hand Interact is sent
+- [ ] `#8672` (2026-11-07): Shader packs: BSL's sky turns white below the sky disc's rim (no sky geometry under it)
+- [ ] `#8701` (2026-11-04): Thrown tridents are not deflected by Breezes, deal full damage, and can trigger Channeling lightning
+- [ ] `#8702` (2026-11-04): Fishing rod bobber hooks into Breezes instead of being deflected away
+- [ ] `#8703` (2026-11-04): Breeze lacks damage invulnerability from other Breezes (source.getEntity() instanceof Breeze)
+- [ ] `#8714` (2026-11-04): Armadillos do not emit GameEvent.ENTITY_ACTION vibrations when rolling up or unrolling
+- [ ] `#8715` (2026-11-04): Client remote_mob_takes predicts food interaction on rolled-up Armadillo instead of failing
+- [ ] `#8724` (2026-11-04): Glow Squids dim upon taking environmental damage (suffocation, campfire, dry-out)
+- [ ] `#8779` (2026-11-05): Powered Wither (health <= 50%) takes damage from Wind Charges
+- [ ] `#8785` (2026-11-04): Wither gets stuck in and damaged by Sweet Berry Bushes and Powder Snow
+- [ ] `#8801` (2026-11-04): NoAI Allays do not count down positive duplication cooldowns
+- [ ] `#8819` (2026-11-04): Native particles: custom tick controllers with ordinary sprite rendering
+- [ ] `#8831` (2026-11-04): Boats can scoop up Wardens as passengers (Warden.canRide returns false in Vanilla)
+- [ ] `#8832` (2026-11-04): Warden is pushable by colliding entities while emerging or digging into the ground
+- [ ] `#8833` (2026-11-12): Warden ForceUnmount behavior is completely stubbed out as returning false
+- [ ] `#8835` (2026-11-12): Silent Warden (Silent: 1b) plays heartbeat, vocal, digging, emerging, and sonic boom sounds
+- [ ] `#8846` (2026-11-06): Better controller support: input parity, menus, inventories and per-player settings
+- [ ] `#8852` (2026-11-04): Axolotl integer brain memories discard loaded finite TTL
+- [ ] `#8931` (2026-11-11): Keep getting login keychain password prompt on horizon launcher after launcher updates. macOS
+- [ ] `#8942` (2026-11-07): Axolotl hunting cooldown memory loses boolean value and lifetime
+- [ ] `#8951` (2026-11-04): Allay saved Inventory aliases the held filter item
+- [ ] `#8967` (2026-11-04): Allay loses liked-player memory after an invalid whole-Brain data edit
+- [ ] `#8976` (2026-11-04): Shader packs: option macros in a custom uniform's expression read 0 instead of the option's value
+- [ ] `#8977` (2026-11-04): Shader packs: `atomicAdd` on a component of a storage-buffer vector member fails ("Pointer to atomic is invalid")
+- [ ] `#8983` (2026-11-04): Loaded sulfur cubes default to health from their previous size
+- [ ] `#8995` (2026-11-04): Shader packs: a custom uniform that names something Iris's custom uniforms can't see should read 0 as a whole
+- [ ] `#8996` (2026-11-04): Shader packs: `iris.features.*` names in lowercase or mixed case are treated as unsupported
+- [ ] `#9009` (2026-11-04): Shader packs: a `Clear = false` buffer's unwritten pixels and blend destination hold an older copy than in Iris
+- [ ] `#9010` (2026-11-04): Shader packs: `flip.<program>.<buffer> = true` on a buffer the program writes flips it once; Iris leaves it unflipped
+- [ ] `#9011` (2026-11-04): Shader packs: without `gbuffers_clouds`, clouds should draw through `gbuffers_textured` (they don't reach the pack's buffers)
+- [ ] `#9012` (2026-11-04): Shader packs: Nether terrain's `gl_Color` is 255 where Iris gives 229 (vanilla's Nether shade 0.9)
+- [ ] `#9018` (2026-11-04): NoAI sulfur cubes do not count down their fuse
+- [ ] `#9028` (2026-11-04): Hot sulfur cubes do not damage overlapping mobs
+- [ ] `#9033` (2026-11-04): Shader packs: the shadow pass leaves out faces turned away from the sun, so sunlight leaks into caves
+- [ ] `#9037` (2026-11-05): Shader packs: still-water tiles in flowing water show as darker squares with Complementary Reimagined; the water sprites' texel span differs from Iris
+- [ ] `#9043` (2026-11-04): Shader packs: glow item frames and what they hold reach the pack as item_frame
+- [ ] `#9044` (2026-11-04): Shader packs: End portal and gateway faces don't reach the shadow pass
+- [ ] `#9045` (2026-11-07): Shader packs: Horizon uniforms for the sprite size, dynamic lights and items' glow tier (proposal)
+- [ ] `#9055` (2026-11-04): Preserve the saved Sitting flag for both nautilus species
+- [ ] `#9063` (2026-11-04): Shader packs: `colortexNFormat` declarations that Iris ignores are honoured (single-line comments, a second declaration on a line, vertex shaders, the `gdepth` rule)
+- [ ] `#9064` (2026-11-04): Shader packs: raw (`.dat`) custom textures are sampled nearest + repeat instead of linear + clamp, and a PNG under a custom `texture.<stage>.<name>` is bound
+- [ ] `#9065` (2026-11-09): Shader packs: an image uniform with no `image.` directive reads another image in Iris, zero in Horizon
+- [ ] `#9080` (2026-11-04): Shader packs: `textureMatrix` reads all zeros in terrain vertex shaders, so packs that transform their UVs by it draw terrain untextured
+- [ ] `#9081` (2026-11-04): Shader packs: reading a struct or buffer-block member that an atomic function also uses fails ("Incompatible operands: Atomic(...) as Uint")
+- [ ] `#9082` (2026-11-04): Omit ignored zombie-nautilus age fields from saved NBT
+- [ ] `#9085` (2026-11-04): Shader packs: an atomic function on a component of a shared vector fails when the vector is a struct member or shares its declaration ("Pointer to atomic is invalid")
+- [ ] `#9086` (2026-11-04): Shader packs: a custom uniform whose expression doesn't have its declared type, or mixes a vector with a scalar, reads 0 in Iris but a value in Horizon
+- [ ] `#9126` (2026-11-04): Shader packs: a custom uniform whose expression is an int, float or bool other than its declared type reads 0 in Iris but a value in Horizon
+- [ ] `#9134` (2026-12-18): Feature request: Bedrock-style touch controls and inventory UI for Android (mod API support)
+- [ ] `#9135` (2026-11-04): Shader packs: a fragment output's `component` layout qualifier is ignored, so its value lands in the wrong channels (RenderPearl's Nether draws unlit)
+- [ ] `#9136` (2026-11-04): Shader packs: `normalMatrix` reads zero in core-profile gbuffers programs, so their normals collapse (RenderPearl's Overworld has no sun shading)
+- [ ] `#9137` (2026-11-05): Shader packs: `gbuffers_terrain_solid` and `gbuffers_terrain_cutout` are never used; all terrain draws with `gbuffers_terrain`
+- [ ] `#9144` (2026-11-04): tests/test_install_sh_signature.py errors on Windows: it runs WSL's bash, and the script needs Linux or macOS
+- [ ] `#9165` (2026-11-04): Shader packs: Arc v0.15.2 draws a black screen, because its `final` is skipped and Horizon only clears the screen for an integer colortex0
+- [ ] `#9217` (2026-11-06): Launcher: cosmetic item files aren't checked against their hash, and the cache path trusts the catalogue
+- [ ] `#9221` (2026-11-09): Mod API for porting Create as a native mod (8 PRs)
+- [ ] `#9267` (2026-11-06): Request: remove the cosmetics series from the base game
+- [ ] `#9303` (2026-11-05): Four clear-budget tests fail on any machine with a Vulkan adapter: the fixture writes the colortex format hint in the comment form Iris ignores
+- [ ] `#9307` (2026-11-09): Shader packs: since #8974, PotatoShaders' caves and Nether are washed-out bright
+- [ ] `#9334` (2026-11-08): Shader packs: 4 clear_budget_tests fail on main (commented-out colortex2Format read as RGBA8)
+- [ ] `#9350` (2026-11-05): A frog in water swims with generic fluid travel instead of Frog.travelInWater
+- [ ] `#9361` (2026-11-05): Crafter map extension lacks saved-map context and system post-processing
+- [ ] `#9369` (2026-11-11): Sun renders corrupted UI textures and oversized quad on OpenGL (Intel Iris Xe)
+- [ ] `#9371` (2026-11-05): Shader packs: a custom uniform's `smooth()` inside an `if` branch that isn't taken keeps moving; in Iris it holds its value
+- [ ] `#9380` (2026-11-11): Severe FPS regression on Vulkan backend compared to OpenGL on Intel Iris Xe (10-16 FPS vs 60 FPS)
+- [ ] `#9383` (2026-11-06): unsuporte version om MaciOS
+- [ ] `#9392` (2026-11-05): Launcher: the Wardrobe signs in to the cosmetics service again every few minutes
+- [ ] `#9426` (2026-11-05): Mob air: a dolphin never runs out underwater, and a copper golem drowns
+- [ ] `#9431` (2026-11-20): Mod API: settle draw_text, spin and block_face_sprite before they are stamped
+- [ ] `#9432` (2026-11-11): Realms: vanilla gaps after #7725
+- [ ] `#9444` (2026-11-05): Port-pack: invalidate stale harness verdicts on re-carry and retry
+- [ ] `#9470` (2026-11-06): Native VR mod?
+- [ ] `#9472` (2026-11-05): Crash when enabling a shader pack on OpenGL backend
+- [ ] `#9484` (2026-11-05): Use quad leash physics for a horse held by a happy ghast
+- [ ] `#9491` (2026-11-05): A laying chicken never posts `entity_place` (sculk sensors don't hear eggs), and plays its egg sound even when nothing drops
+- [ ] `#9511` (2026-11-05): command_exec exact floor guards depend on preceding scenarios
+- [ ] `#9521` (2026-11-05): macOS game app omits native build metadata beside the launched executable
+- [ ] `#9553` (2026-11-05): Native mod API: force or remove an entity's glowing outline; per-mod budget for native_visuals rims
+- [ ] `#9570` (2026-11-06): Shader packs: material maps don't line up with a stitched block atlas (normals/specular read from other sprites)
+- [ ] `#9576` (2026-11-05): Modpacks: a CurseForge app instance imports with no Minecraft version or loader
+- [ ] `#9586` (2026-11-07): Wind charge throw animation plays twice when thrown from the off hand
+- [ ] `#9610` (2026-11-06): using so MUCH vram
+- [ ] `#9618` (2026-11-05): NoAI Allays skip passive healing
+- [ ] `#9628` (2026-11-05): Java instances: `instance copy-from` asks for a version the CurseForge instance already records
+- [ ] `#9634` (2026-11-05): server_player_sculk can activate its sensor during setup
+- [ ] `#9649` (2026-11-20): mod API: settle these signatures before the pending fragments are stamped (from martipops's reviews)
+- [ ] `#9654` (2026-11-05): Allay damage immunity also protects an unrelated player
+- [ ] `#9674` (2026-11-05): Shader packs: gl_Fog.density reads 1 in Horizon, 0 in Iris
+- [ ] `#9696` (2026-11-05): Shader packs: `clamp()` in a custom uniform gives the upper bound when the bounds cross; Iris gives the lower
+- [ ] `#9697` (2026-11-05): Shader packs: `smooth()` of an infinite value reads NaN in a custom uniform; Iris keeps the infinity
+- [ ] `#9698` (2026-11-05): Shader packs: a custom uniform that the GLSL declares with another type is converted; Iris disables it and it reads 0
+- [ ] `#9699` (2026-11-05): Shader packs: terrain's alpha test is 0.1 for solid and cutout blocks alike; Iris cuts cutout terrain at 0.5 and solid terrain not at all
+- [ ] `#9730` (2026-11-06): [BUG] Weird controller behaviour
+- [ ] `#9731` (2026-11-05): Riding a camel, double-tap sprint doesn't work and sprint stops when the key is released
+- [ ] `#9734` (2026-11-05): Splitscreen: with Controller off, a pad can join but then can't use the profile screen
+- [ ] `#9752` (2026-11-06): Older servers: 1.21.11's EitherHolder item components (goat horn instrument...) fail to translate
+- [ ] `#9758` (2026-11-05): Shader packs: a built-in uniform declared with another GLSL type is converted; Iris disables it and it reads 0
+- [ ] `#9760` (2026-11-05): Shader packs: the block atlas is read from the nearest mip level only; Iris blends the two nearest levels
+- [ ] `#9763` (2026-11-05): Shader packs: samplers that aren't the program's (colortex0–3 in gbuffers, unknown names, the atlas's names in composite) read white or the buffer; Iris reads texture unit 0
+- [ ] `#9775` (2026-11-05): Many items never count toward their "Times Used" statistic (bow, crossbow, trident, fishing rod, books, spyglass…)
+- [ ] `#9776` (2026-11-09): Many actions emit no vibration for sculk sensors and wardens (placing paintings/minecarts/boats, item frames, creeper fuse, creaking, grazing sheep…)
+- [ ] `#9779` (2026-11-06): Mob rules: endermen teleport into fire/berry bushes, armadillo panic causes, iron golem toss, mob spear reach, nautilus line of sight
+- [ ] `#9780` (2026-11-05): Crafter advancement trigger uses the wrong area and only reaches one player
+- [ ] `#9813` (2026-11-05): Controllers: X and Y are swapped on Xbox-style Linux pads with no SDL mapping
+- [ ] `#9846` (2026-11-05): Shader packs: every colortex and shadowcolor buffer gets a B texture, even when nothing flips it
+- [ ] `#9855` (2026-11-11): Native mods can't be built on SteamOS (read-only system, no libc headers)
+- [ ] `#9857` (2026-11-11): Shader packs: keep early-Z for the sky programs while gl_FragCoord.z reads the sky's own depth
+- [ ] `#9873` (2026-11-19): Native mod API: cancelable hooks land claims need (wind bursts, mob block changes, trampling, armor stands and vehicles in blasts)
+- [ ] `#9890` (2026-11-05): Shader packs: cloudHeight reads NaN in the Nether and the End, where Iris reads 192.33
+- [ ] `#9891` (2026-11-05): Shader packs: colortex mipmaps skip texels along odd sides, so small bright spots vanish from the deep levels
+- [ ] `#9904` (2026-11-05): Shader packs: a filtered shadowtex read copies the whole shadow depth every frame (512 MiB and ~10 ms at 8192²)
+- [ ] `#9921` (2026-11-07): Native hook catalog: NeoForge labels for the core hooks, and a port-pack report of a mod's NeoForge events
+- [ ] `#9957` (2026-11-05): Sulfur cubes: no "TNT disabled" message, no used statistic or vibrations on interaction, and their blast drops blocks like a mob's
+- [ ] `#9960` (2026-11-06): An allay aims the items it brings at its player's feet instead of their eyes
+- [ ] `#9961` (2026-11-05): A camel husk jockey's parched walks beside the camel instead of riding its second seat
+- [ ] `#9964` (2026-11-06): A burning player or mob in powder snow doesn't melt it
+- [ ] `#9965` (2026-11-11): Server: one warden spawn tracker per player, as vanilla's ServerPlayer has
+- [ ] `#10025` (2026-12-15): Native mod API gaps for ReplayMod port: offscreen render-to-video, GUI/widget surface
+- [ ] `#10028` (2026-11-05): Button alignment off next to the user on the Microsoft sign in widget in Account settings
+- [ ] `#10033` (2026-11-12): Attribute swap animation looks scuffed with spears
+- [ ] `#10043` (2026-11-06): Snow layers, dripstone clay and spreading sculk don't lift whoever stands on them
+- [ ] `#10047` (2026-11-07): A brush keeps brushing through a mob in the crosshair, and a brush or goat horn use that ends by itself makes no vibration
+- [ ] `#10050` (2026-11-07): A splash or lingering potion (or a bottle o' enchanting) thrown at a breeze splashes on it instead of bouncing off
+- [ ] `#10055` (2026-11-05): pad status lacks mapping details, and lists no controllers while routing
+- [ ] `#10057` (2026-11-06): Native mod API gap for TwinSession port: no profile rewrite in the login negotiation (native_player_login)
+- [ ] `#10064` (2026-11-07): Native mod API gap for PvP Music port: no client-side combat events for the local player
+- [ ] `#10074` (2026-11-19): Native mod API gaps for Shield Statuses port: no held-item/equipment render redirect, no other-player shield-state surface
+- [ ] `#10090` (2026-11-24): mod API: read a villager's profession and the open merchant menu's offers on the client
+- [ ] `#10095` (2026-11-07): Crash when enabling a shader pack on OpenGL backend
+- [ ] `#10107` (2026-11-24): mod API: offer chat suggestions for plain chat text
+- [ ] `#10120` (2026-11-19): Native mod API gaps for CommandKeys port: no key-bind registration and no client chat send/pre-fill
+- [ ] `#10123` (2026-11-07): Native shader pack updates lose the selected pack and option values
+- [ ] `#10125` (2026-12-12): mod API: read where a vanilla HUD layer was drawn last frame
+- [ ] `#10131` (2026-11-06): Native mod API gap for Inventory Blur port: no screen transparent-background render hook (blur application, gradient suppression, tiled background draw)
+- [ ] `#10178` (2026-11-11): Native mod API gap for Visuality port: no client particle spawn/render surface
+- [ ] `#10199` (2026-11-06): Native mod API gap for ShulkerBoxTooltip port: no client tooltip/preview-window render surface
+- [ ] `#10237` (2026-11-06): Keep NoAI glow squid dark-tick countdown running
+- [ ] `#10251` (2026-11-11): Cosmetics: draw auras on the GPU skin path (see-through, no depth write)
+- [ ] `#10254` (2026-11-06): Server: game events for every loaded mob cost 2 µs each (sculk_entity_events, 3.6 ms a tick)
+- [ ] `#10271` (2026-11-06): launcher: native_cache::tests::real_cargo_build_is_protected_and_installed_copy_survives_cleanup flakes with ETXTBSY
+- [ ] `#10299` (2026-11-08): Steam Deck Game Mode: Microsoft login credentials are not retained between launcher sessions
+- [ ] `#10313` (2026-11-06): Squid and glow squid report success after unattributed damage
+- [ ] `#10367` (2026-11-08): [Bug] Minecart with Hopper passes through Amethyst Clusters instead of breaking (Java parity issue)
+- [ ] `#10403` (2026-11-06): Shader packs: since Nightly 2026-11-05 · 38609b7, Noble's caves are flooded with light shafts that Iris doesn't draw
+- [ ] `#10418` (2026-11-06): Shader packs: resizing the window holds two sets of the pack's buffers and can run out of video memory
+- [ ] `#10443` (2026-11-19): Native mods: public mod template pin (3fb4c31) predates native_world_primitives; template builds of world-primitive bundles fail
+- [ ] `#10445` (2026-11-07): Happy ghast bug
+- [ ] `#10450` (2026-11-06): Shader packs: smooth() starts again after every teleport, from the frames before the chunk loads
+- [ ] `#10451` (2026-11-06): Shader packs: a colortex read between two mipmap levels takes the nearest level; Iris blends the two
+- [ ] `#10452` (2026-11-06): Shader packs: `mc_Entity.y` in terrain reads one step lower than in Iris
+- [ ] `#10453` (2026-11-06): Shader packs: `biome_category` reads 0 in lush caves; Iris reads 5
+- [ ] `#10454` (2026-11-07): Shader packs: a program writing two buffers of the same size, declared one relative and one absolute, is skipped
+- [ ] `#10455` (2026-11-06): Shader packs: a dimension folder without gbuffers programs draws terrain with the root folder's in Horizon; Iris draws none into colortex0
+- [ ] `#10472` (2026-11-06): Controllers: Xbox pads over Bluetooth have no right stick and crossed X and Y without an SDL row
+- [ ] `#10490` (2026-11-11): Shader packs: Visual Vibrance draws the daylight overworld almost black, with a grey sky
+- [ ] `#10491` (2026-11-11): Shader packs: the End is far from Iris's picture in Lux, Fantasy Shaders and Pixel Perfect
+- [ ] `#10492` (2026-11-11): Shader packs: in rain, PotatoShaders' whole picture turns into vertical streaks and flat dark blue
+- [ ] `#10503` (2026-11-07): Keep superclass air refill for NoAI Nautilus
+- [ ] `#10575` (2026-11-06): Parity regression: allay_cooldown
+- [ ] `#10576` (2026-11-06): Parity regression: allay_interaction_state
+- [ ] `#10636` (2026-11-06): Parity regression: breeze_hook
+- [ ] `#10638` (2026-11-06): Parity regression: bundle_weight
+- [ ] `#10671` (2026-11-06): Parity regression: crafter
+- [ ] `#10760` (2026-11-06): Parity regression: goat_voices
+- [ ] `#10815` (2026-11-06): Parity regression: mace
+- [ ] `#10906` (2026-11-06): Parity regression: sculk
+- [ ] `#10914` (2026-11-09): Native bundles (.hnmod) cannot carry sound assets: pvp-music port ships a companion resource pack instead
+- [ ] `#10920` (2026-11-06): Parity regression: server_player_sculk
+- [ ] `#11013` (2026-11-06): Shader packs: `at_velocity` reads zero, so moving entities smear under a pack's temporal anti-aliasing
+- [ ] `#11020` (2026-11-19): Native mod API gaps for ShulkerBoxTooltip port: preview keybinds, ender-chest sync networking, item component maps
+- [ ] `#11025` (2026-11-07): Controllers: bugs from reviewing the pad reader, typing and joining
+- [ ] `#11047` (2026-11-06): Native mod API gap: access the dropped stack at block contact
+- [ ] `#11072` (2026-11-24): mod API: hide or tint a living entity's armour and held items when it is drawn
+- [ ] `#11077` (2026-11-06): Native mods on Intel Macs: the launcher has no Rust toolchain for x86_64 macOS
+- [ ] `#11082` (2026-11-06): Linux/PipeWire: no sound (POLLERR flood) when min-quantum ≥ 1024: short fixed ALSA buffer underruns
+- [ ] `#11088` (2026-11-06): Slimes, Magma Cubes, and Sulfur Cubes Split Into Smaller Variants Instantly Upon Death
+- [ ] `#11137` (2026-11-06): Iron Golem Attacks Zombie Horses and Camel Husks
+- [ ] `#11138` (2026-11-24): mod API: upload a sprite at run time without a resource reload
+- [ ] `#11145` (2026-11-06): docs: update stale macOS and Windows out of scope references
+- [ ] `#11150` (2026-11-24): mod API: pause, resume or stop the client's sounds by source
+- [ ] `#11172` (2026-11-08): Allay Behavior Bug
+- [ ] `#11180` (2026-11-08): GrimAC Movement (Crit Hit) False Positives
+- [ ] `#11207` (2026-11-07): `horizon-ctl screenshot-sequence`: repeatable screenshots of a shader pack's history
+- [ ] `#11212` (2026-11-11): Native mod API gaps for show-me-what-you-got port: tooltip component composition, chat suggestion completion tracking, container screen share-gate state
+- [ ] `#11217` (2026-11-06): the player doesn't shiver in powder snow
+- [ ] `#11235` (2026-11-06): A happy ghast forgets its still timeout across a save
+- [ ] `#11263` (2026-11-06): Shader packs: translucent held items (stained glass, ice, slime) draw solid: no gbuffers_hand_water
+- [ ] `#11331` (2026-11-15): Portal-travelled TNT and sulfur-cube blasts do not spare portal blocks
+- [ ] `#11345` (2026-11-11): Joining modded Fabric (Java) servers: registry snapshot from a server mod, content mods generated on the client
+- [ ] `#11364` (2026-11-06): Launcher: allow offline Horizon play without mandatory Microsoft sign-in
+- [ ] `#11378` (2026-11-07): Copper chests omit the other half’s wax feedback and oxidize while open
+- [ ] `#11379` (2026-11-07): A named copper golem loses its name when it becomes a statue
+- [ ] `#11401` (2026-11-07): A wind charge's fall protection survives an ender pearl teleport
+- [ ] `#11404` (2026-11-06): Auto-jump ignores boats, shulkers and happy ghasts in the way
+- [ ] `#11461` (2026-11-07): Steam Deck benchmark: Horizon vs vanilla and vanilla with mods (Nightly 66f3981)
+- [ ] `#11502` (2026-11-07): Camel NBT load rewrites zero and future LastPoseTick timestamps
+- [ ] `#11516` (2026-11-07): fabric instance crashes when trying to open
+- [ ] `#11518` (2026-11-07): Primed TNT, falling blocks and experience orbs fall through boats, shulkers and a held happy ghast
+- [ ] `#11577` (2026-11-07): Metal: solid terrain pays for HDR lighting code even with HDR off (~15% GPU)
+- [ ] `#11636` (2026-11-07): Named vanilla crafter incorrectly copies its name to the dropped item
+- [ ] `#11650` (2026-11-07): Save Camel inherited horse fields from actual modeled state
+- [ ] `#11685` (2026-11-07): Bind loaded Warden emerging and dig-cooldown memories to runtime slots
+- [ ] `#11710` (2026-11-08): Shader packs: two GPU example fixtures fail on "no program for terrain; nothing draws it"
+- [ ] `#11779` (2026-11-09): Shader packs with a shadow pass: vanilla's round entity shadow is drawn as well
+- [ ] `#11781` (2026-11-08): Native shader packs: sections fade in toward the fog colour
+- [ ] `#11790` (2026-11-08): Spears don't hit other players: a charge or a jab passes through them on a server
+- [ ] `#11828` (2026-11-08): Shader packs: at_velocity is zero on boats, minecarts, armor stands, item frames, paintings, primed TNT, falling blocks and block entities
+- [ ] `#11845` (2026-11-09): Official Android client (d3xc0 to maintain)
+- [ ] `#11862` (2026-11-07): HDR and shader packs: glowing sign text doesn't glow
+- [ ] `#11922` (2026-11-07): Perf platform W1: wasm build of horizon-perf and the web/perf app skeleton
+- [ ] `#11936` (2026-11-07): An Allay's finite liked_player memory never expires and loses its ttl on save
+- [ ] `#11949` (2026-11-08): Shader packs: items, entities, block entities and the hand read flat stand-ins for `normals` and `specular`
+- [ ] `#11953` (2026-11-08): Native mod API: a world warp, WGSL every terrain and entity vertex goes through
+- [ ] `#11954` (2026-11-07): Native mod API: hold the terrain's picture while the world changes, then show every change on one frame
+- [ ] `#11971` (2026-11-08): Nautilus cooldown saves invent absent memory and lose finite TTL
+- [ ] `#12006` (2026-11-07): Native mod API: muffle and duck the game's other sounds for a while (ears ringing after a blast)
+- [ ] `#12021` (2026-11-08): Primed TNT has no fall distance, and powder snow neither holds nor slows it
+- [ ] `#12023` (2026-11-08): A piston push of primed TNT ignores powder snow and soul sand in chunks that don't tick entities
+- [ ] `#12034` (2026-11-09): Items Above The Happy Ghast Is Bugged
+- [ ] `#12038` (2026-11-12): A sulfur cube's /attribute values leave out its body archetype's modifiers
+- [ ] `#12044` (2026-11-07): An empty bucket does not pick up a sulfur cube
+- [ ] `#12059` (2026-11-08): Improved transparency: players and mannequins render speckled on macOS (Metal)
+- [ ] `#12071` (2026-11-08): Cutout leaves and tree canopies vanish on Intel Metal when terrain draws per section
+- [ ] `#12079` (2026-11-08): Launcher: `instance others --folder` finds nothing in the CurseForge app's Instances folder
+- [ ] `#12104` (2026-11-08): Controllers: a settings row for Nintendo pads' buttons, by position or by letter
+- [ ] `#12130` (2026-11-09): Immediate present mode floods Wayland DRM atomic commit errors on AMD
+- [ ] `#12140` (2026-11-08): Shader packs: a compute program's `workGroups` over 65535 in one dimension panics wgpu
+- [ ] `#12142` (2026-11-08): Shader packs: an `image.*` declared RGB10_A2, RGB10_A2UI or 16-bit SNORM is made as another format and refused
+- [ ] `#12149` (2026-11-08): Shader packs: `greaterThanEqual(ivec3, uvec3)` fails with "Ambiguous best function"
+- [ ] `#12151` (2026-11-08): Shader packs: copying a struct or array whose members an `atomic*()` call touches fails validation
+- [ ] `#12153` (2026-11-08): Shader packs: a `const` setting in a block comment without `;` reads the next lines as its value
+- [ ] `#12155` (2026-11-11): Metal: more than 4,096 block textures refuse to start ("need more than the 8 arrays of 512")
+- [ ] `#12163` (2026-11-08): Modpack import: an empty shaderpacks/ folder is reported as a shader pack that is "not yet" converted
+- [ ] `#12186` (2026-11-08): A sculk sensor's saved vibration loses its source and projectile owner UUIDs
+- [ ] `#12195` (2026-11-08): Native mod API: break a block as a player (stable helper for vein-mining mods)
+- [ ] `#12286` (2026-11-08): Native mod API: screen drag and wheel hooks with &mut Game (v2 of screen_mouse_dragged_pre / screen_mouse_scrolled_pre)
+- [ ] `#12298` (2026-11-08): Android touch input, part 1: touch layout model
+- [ ] `#12300` (2026-11-08): Native mod API: fishing outside water (a fishing medium hook with its own loot table)
+- [ ] `#12301` (2026-11-08): Please be so kind to make a android port
+- [ ] `#12309` (2026-11-09): Realms world-slot pictures: load them only while a Realms screen is open
+- [ ] `#12312` (2026-11-08): The warden digging-particles unit test fails since #12110: it ticks a warden at age 0
+- [ ] `#12342` (2026-11-11): Horizon's HUD overlays cover the boss bars and chat: the controller notice, the splitscreen join strip, the corner boxes
+- [ ] `#12362` (2026-11-08): Controllers: Nintendo Buttons "By Letter" leaves most glyphs by position
+- [ ] `#12391` (2026-12-15): Shader packs: terrain normals are real with flat draws but constant (0,1,0) without, so no pack can be correct on both
+- [ ] `#12399` (2026-11-09): Mod API gaps for server plugin ports, and cheap fake players for bots
+- [ ] `#12438` (2026-11-08): Shader packs: `wetnessHalflife`, `drynessHalflife`, `eyeBrightnessHalflife` and `centerDepthHalflife` are ignored
+- [ ] `#12448` (2026-11-10): Shader packs: solid terrain leaves the compact layout, doubling section memory (5.9 GB at render distance 64)
+- [ ] `#12452` (2026-11-13): An allay keeps dancing when the jukebox that started its dance stops while another plays
+- [ ] `#12453` (2026-11-11): Visual glitches across terrain on macOS Monterey
+- [ ] `#12472` (2026-11-09): A ridden camel's dash posts no entity_action game event
+- [ ] `#12520` (2026-11-08): Sculk shriekers and sensors reset warning_level and last_vibration_frequency to 0 on their first tick
+- [ ] `#12521` (2026-11-08): Piglins load CanPickUpLoot as false and don't save CannotHunt; bogged don't save sheared
+- [ ] `#12559` (2026-11-08): Living-entity timers: DeathTime dropped on load, impulse grace time never counts down, armadillo scute timer starts at 0
+- [ ] `#12572` (2026-11-11): A sulfur cube loaded with a TNT body on power primes a tick early
+- [ ] `#12587` (2026-11-08): Native mod API: hear a player's inventory changing (player_inventory_changed)
+- [ ] `#12590` (2026-11-08): Native mod API: a mod's own toast in the advancement toast slots (add_toast)
+- [ ] `#12597` (2026-11-08): Native mod API: draw a firework's bursts on the client with no rocket (client_fireworks)
+- [ ] `#12620` (2026-11-08): DirectX 12: no occlusion culling of solid sections (Vulkan and Metal have it)
+- [ ] `#12712` (2026-11-08): Sulfur Cube cannot be put into a bucket
+- [ ] `#12722` (2026-11-08): Spanish: 128 game strings still show in English (controller guide, Studio, the new options)
+- [ ] `#12735` (2026-11-08): French: 510 game strings still show in English (PvP, Studio, controller guide, 107 flat keys)
+- [ ] `#12736` (2026-11-08): Portuguese (Brazil): 544 game strings still show in English (PvP, Studio, controller guide, 113 flat keys)
+- [ ] `#12737` (2026-11-08): German: 553 game strings still show in English (PvP, splitscreen, controller guide, 131 flat keys)
+- [ ] `#12738` (2026-11-08): Italian: 547 game strings still show in English (PvP, Studio, controller guide, 111 flat keys)
+- [ ] `#12799` (2026-11-08): HDR float frame: follow the shader pack that runs, not only the one picked
+- [ ] `#12801` (2026-11-08): Shader Packs: screens past the page list's height are left out, with no sign they exist
+- [ ] `#12820` (2026-11-10): Missing cosmetics on offline servers
+- [ ] `#12842` (2026-11-09): Please upload Linux ARM64 bins
+- [ ] `#12866` (2026-11-08): A wind charge's box sits at its feet instead of 0.15 below
+- [ ] `#12870` (2026-11-11): An allay does not save or load its item pickup cooldown memory
+- [ ] `#12879` (2026-11-08): Android touch input, part 2: touch aim helpers
+- [ ] `#12902` (2026-11-08): Shader packs: water shows inside boats
+- [ ] `#12935` (2026-11-10): Sculk vibrations lose dropped-item owners and player sources on reload, and their particles do not resume
+- [ ] `#12969` (2026-11-09): perf: retain shader pack sky scratch
+- [ ] `#12972` (2026-11-10): agent_control_e2e: the ui, manage and options scenarios fail on main, and ui can answer before the first frame
+- [ ] `#13033` (2026-11-09): Native mod API: slot roles of the open menu (storage, crafting grid, result...)
+- [ ] `#13044` (2026-11-09): Android input, part 7: Android controller decoder
+- [ ] `#13046` (2026-11-09): Holder leash detach re-awards the held-lead frog criterion
+- [ ] `#13047` (2026-11-09): Android input, part 8: keypad profile
+- [ ] `#13095` (2026-11-09): A gifted poppy on a copper golem's antenna is not a guaranteed drop
+- [ ] `#13099` (2026-11-09): Ukrainian: 142 game strings still show in English (controller guide, Studio, pack options)
+- [ ] `#13106` (2026-11-09): Japanese: 554 game strings still show in English (controller guide, Studio, PvP HUD)
+- [ ] `#13250` (2026-11-09): A summoned drowned never holds a nautilus shell
+- [ ] `#13415` (2026-11-09): Macedonian: the 562 keys it still missed
+- [ ] `#13432` (2026-11-09): Irish: the 579 keys it still missed
+- [ ] `#13442` (2026-11-09): Launcher: the 111 strings Macedonian still shows in English
+- [ ] `#13444` (2026-11-09): Launcher: the 122 strings Irish still shows in English
+- [ ] `#13474` (2026-11-09): Irish: the 579 keys it still missed
+- [ ] `#13493` (2026-11-09): Wayland on a hybrid laptop: Surface::configure "Invalid surface" panics instead of falling back to another GPU or backend
+- [ ] `#13552` (2026-11-09): Android touch input, part 3a: touch input state machine (joystick, D-pad, buttons)
+- [ ] `#13658` (2026-11-09): Android input, part 10: input runtime (input mode, controllers, keypad)
+- [ ] `#13668` (2026-11-22): After a wind charge or mace launch, the player's fall protection never ends on a server
+- [ ] `#13677` (2026-11-09): frogs walking animation is weird
+- [ ] `#13678` (2026-11-09): Android touch input, part 3b: taps and holds on the world, dynamic joystick
+- [ ] `#13680` (2026-11-13): Android touch input, part 4: draw the touch controls
+- [ ] `#13682` (2026-11-24): Android touch input, part 5: custom touch buttons
+- [ ] `#13684` (2026-11-21): Android touch input, part 6a: touch layout editor
+- [ ] `#13686` (2026-11-21): Android touch input, part 6b: editing custom touch buttons
+- [ ] `#13688` (2026-11-21): Android touch input, part 9a: touch on menus (scroll or tap, sliders, virtual mouse)
+- [ ] `#13691` (2026-11-21): Android touch input, part 9b: auxiliary keys and the touch keyboard
+- [ ] `#13715` (2026-11-09): Shader packs: a struct defined inside a varying's declaration (`flat varying struct S { … } p;`) fails with "Not implemented: variable qualifier"
+- [ ] `#13721` (2026-11-09): SulfurCube metadata field 19 is sent as Boolean; 26.3 NeoForge client expects Integer
+- [ ] `#13801` (2026-11-11): A sulfur cube saves no max_health and moves at 0.7 after a reload instead of its size's speed
+- [ ] `#13805` (2026-11-09): Corrupted black sun in the sky and crash when enabling shaders on OpenGL (Intel Iris Xe)
+- [ ] `#13835` (2026-11-11): Request: independent buttons for drag-clicking
+Hi, I'm on Horizon Android 1.0.0 (Redmi Note 12S). I want to drag-click by stacking 10+ thin attack buttons and swiping across them.
+Problem: Buttons with the same binding (LMB / Attack / Mine) all activate together, so a swipe counts as one held press, not many clicks. Same for RMB / Use / Place.
+Request: Please add a Tap mode per button, or independent state per button.
+- [ ] `#13841` (2026-11-11): Create a nixpkgs package and flake for Horizon
+- [ ] `#13851` (2026-11-13): A crafter's triggered int becomes 1; vanilla keeps it and triggers only at 1
+- [ ] `#13876` (2026-11-09): Shader packs: a shadow program with no vertex output left loses its translucent terrain since the boats' water patches
+- [ ] `#13884` (2026-11-15): NVIDIA on Linux (KDE Wayland): the GPU hangs waiting for a swapchain image while the screen is captured, Xid 109, device lost
+- [ ] `#13938` (2026-11-10): Items spilled out of a destroyed shulker box or bundle can start moving downward instead of popping up
+- [ ] `#13943` (2026-11-09): Crash when enabling shader pack — wgpu limit error (max_sampled_textures_per_shader_stage)
+- [ ] `#13956` (2026-11-11): Native mod API: per-sound low-pass and reverb sends in the mixer (follow-up to #10444)
+- [ ] `#14015` (2026-11-11): On macos, the camera is jittery when playing on &gt;60hz monitors.
+- [ ] `#14035` (2026-12-18): Spec: shader packs leave the engine behind a format-neutral render hook (layer plan M6)
+- [ ] `#14045` (2026-11-12): A player's wind charge can be turned in its first five ticks
+- [ ] `#14048` (2026-11-09): Shader packs: a vertex output the fragment stage never reads still takes one of the GPU's inter-stage locations
+- [ ] `#14052` (2026-11-11): Native mod API: world views, the world drawn again from a mod's own camera into its own target
+- [ ] `#14091` (2026-12-18): Spec: cosmetics and emotes leave horizon-client for a Horizon crate (layer plan M5)
+- [ ] `#14092` (2026-11-11): Spear Reach doesn't work on PvP servers
+- [ ] `#14125` (2026-11-09): Nautilus: feeding heals a flat 2 HP instead of 2 x the food's nutrition
+- [ ] `#14144` (2026-11-20): Not launch on steamos
+- [ ] `#14205` (2026-12-18): Spec: controllers leave the engine on an input source, a glyph provider and the settings store (layer plan M6)
+- [ ] `#14221` (2026-12-13): Server tick: carts, boats, entity portals and sculk pay a per-mob cost with none in the world
+- [ ] `#14324` (2026-11-10): Breeze dust is missing on fences, walls and gates, and draws the client level's random
+- [ ] `#14340` (2026-11-12): Spec: the controller radial menu (#8678 phase 6), for #13603, #13605 and #13606
+- [ ] `#14377` (2026-11-10): Feeding a horse or camel makes no vibration, and a Silent one still makes its eating sound
+- [ ] `#14436` (2026-12-12): No sound on Linux (PipeWire, min-quantum 1024): endless alsa::poll() returned POLLERR
+- [ ] `#14438` (2026-11-11): aarch64 linux support
+- [ ] `#14483` (2026-11-10): A wind charge's hit doesn't damage a boat or a minecart
+- [ ] `#14538` (2026-11-10): A sulfur cube or tadpole from a bucket comes out persistent, a sulfur cube loses its bucket's age and from_bucket, and tadpoles despawn
+- [ ] `#14601` (2026-11-10): Sniffers: no sculk vibration while digging, and a Silent sniffer is muted the wrong way round
+- [ ] `#14615` (2026-11-11): A tadpole with NoAI never ages or grows into a frog
+- [ ] `#14662` (2026-11-11): Controllers: the on-screen keyboard's Done makes new lines, and suggestions need it closed
+- [ ] `#14679` (2026-12-18): Shader packs, M6 step b1: the shaders/ executor (pack_post) goes through ExternalPipeline
+- [ ] `#14680` (2026-11-20): Shader packs, M6 step b2: Horizon's WGSL executor (native_*) goes through ExternalPipeline
+- [ ] `#14681` (2026-12-18): Shader packs, M6 step c: move the executors and their glue to a platform crate, horizon-shader-runtime
+- [ ] `#14682` (2026-12-18): Shader packs, M6 step d: register the shader runtime through horizon-game and drop the engine's shader-crate exceptions
+- [ ] `#14688` (2026-11-10): A shulker's teleport makes no sculk vibration
+- [ ] `#14692` (2026-11-10): Turtle eggs and frogspawn are placed silently, and breeding turtles burst hearts
+- [ ] `#14702` (2026-11-10): Horses, llamas and camels climb vines and ladders
+- [ ] `#14714` (2026-11-11): Mods showing as Unsupported on Horizon Android
+- [ ] `#14724` (2026-11-12): Wind Burst mace does not knock back the Ender Dragon
+- [ ] `#14731` (2026-11-11): Trial chambers don't spawn mobs
+- [ ] `#14732` (2026-11-11): Powder snow and cauldrons: no hiss when a burning player is put out, and they still melt outside the world border
+- [ ] `#14753` (2026-11-10): A NoAI slime, magma cube or sulfur cube never updates wasOnGround, so its save keeps 0b
+- [ ] `#14766` (2026-11-11): Goats ram the player feeding them, and a shield does not soften the ram
+- [ ] `#14767` (2026-11-24): Camels stay sitting when hurt, sit silently, and stare in the wrong directions
+- [ ] `#14769` (2026-11-11): A zombie standing in powder snow catches fire in daylight
+- [ ] `#14779` (2026-11-11): iOS: horizon-client doesn't build or run for aarch64-apple-ios
+- [ ] `#14782` (2026-11-10): Shader packs: the boats' water-patch test makes a deferred pack's translucent shadow pass many times slower, boats or not
+- [ ] `#14816` (2026-12-21): Can't use spear against other player
+- [ ] `#14884` (2026-11-10): Zero audio on linux (Gentoo)
+- [ ] `#14886` (2026-11-11): Shader packs: FidelityFX SPD fails to translate — naga GLSL frontend lacks `subgroupQuadSwap*`
+- [ ] `#14887` (2026-11-11): Shader packs: 2-D compute workgroups using `subgroup_id`/`subgroup_invocation_id` are rejected by naga
+- [ ] `#14888` (2026-11-11): Shader packs: a geometry stage on the main `gbuffers_terrain` is skipped, so terrain never reaches the pack buffers
+- [ ] `#14889` (2026-11-22): Shader packs: normalized storage-image qualifiers (`rgba16`) are rejected on float buffers (`Rgba16Float`)
+- [ ] `#14890` (2026-11-11): Shader packs: uint sampler on a float image, symbolic `image.*` sizes, and flip-only programs are not handled
+- [ ] `#14891` (2026-11-11): Shader packs: `real_packs` harness panics in naga with index out of bounds
+- [ ] `#14907` (2026-11-12): An axolotl with an unknown Variant id is blue instead of lucy
+- [ ] `#14916` (2026-11-10): A sulfur cube summoned at size 1 grows to size 2 on its second tick; vanilla's stays size 1
+- [ ] `#14941` (2026-11-11): A camel's /data get LastPoseTick drifts after a reload; vanilla keeps the saved absolute game time
+- [ ] `#14942` (2026-11-11): A boat or minecart in powder snow never gains TicksFrozen; vanilla ticks it and saves it
+- [ ] `#14948` (2026-11-11): Single-player browser port: embedded WASM and local resource import
+- [ ] `#14949` (2026-11-10): Realms download: finish extraction after cancellation
+- [ ] `#14956` (2026-11-10): A mob entering powder snow gains TicksFrozen a tick late: the freeze check runs before it moves
+- [ ] `#14970` (2026-11-12): A goat's horn flags given as ints are not read as bytes
+- [ ] `#14986` (2026-11-12): Realms: parity indicators and maintainable screen modules
+- [ ] `#14991` (2026-11-10): Shader packs: a pack declaring horizonDynamicLight<n> or horizonWaterPatch<n> as vec4 reads 0
+- [ ] `#14997` (2026-11-11): renderer + linux warnings on terminal
+- [ ] `#15012` (2026-11-11): Starling won't Starr no android
+- [ ] `#15013` (2026-11-12): Launcher: Microsoft sign-in fails with 'Could not reach Microsoft' when IPv6 to login.microsoftonline.com is broken (no IPv4 fallback)
+- [ ] `#15020` (2026-11-11): A wind charge or breeze wind charge loses its loaded Air and Fire
+- [ ] `#15039` (2026-11-11): A player opening a copper chest hears the wooden chest's sound
+- [ ] `#15047` (2026-11-11): port-pack: a mods.toml whose mod id is an unexpanded ${...} placeholder is rejected with a TOML parse error
+- [ ] `#15072` (2026-11-11): Shader pack timing: passes of one name share a window, and its median is the time of neither
+- [ ] `#15080` (2026-11-11): Shader packs: a pack with one terrain program runs every solid-terrain vertex twice
+- [ ] `#15127` (2026-12-11): No creaking spawns at night
+- [ ] `#15196` (2026-12-13): Shader pack crashes the game: wgpu max_sampled_textures_per_shader_stage exceeded
+- [ ] `#15198` (2026-12-18): DualSense controller not detected in game on Windows
+- [ ] `#15213` (2026-11-11): Shader packs (Vulkan): Complementary Reimagined r5.9.3 is GPU-bound at ~200 FPS at 1080p where Iris reaches ~288 in the same view (per-pass timing inside)
+- [ ] `#15273` (2026-11-11): Realms: Generate New World tile ignores mouse clicks
+- [ ] `#15310` (2026-11-12): port map: 4 rows of game-012.tsv still say live spawns skip the goat and fox finalizing
+- [ ] `#15333` (2026-11-11): The spear doesn't work while on horseback
+- [ ] `#15335` (2026-11-15): Happy ghast: continuousHeal ignores Entity.isInClouds
+- [ ] `#15376` (2026-12-17): Cosmetics: the emote key, the emote wheel and the horizon-ctl emote command leave the engine
+- [ ] `#15377` (2026-12-18): Cosmetics: move the game's cosmetics module into the horizon-cosmetics crate
+- [ ] `#15393` (2026-11-24): Controllers: InputSource and InputHost in the engine, no implementer yet
+- [ ] `#15394` (2026-12-18): Controllers: menus: split pad_menu, text entry, container slots as targets
+- [ ] `#15395` (2026-12-18): Controllers: InteractionView and the recipe book view
+- [ ] `#15396` (2026-12-14): Controllers: a glyph provider
+- [ ] `#15397` (2026-12-16): Controllers: PadSettings on the settings store, controller pages on the page registry
+- [ ] `#15398` (2026-12-18): Controllers: move the pad code into horizon-controllers
+- [ ] `#15454` (2026-11-12): Feature Request: Steam Deck Game Mode Integration
+- [ ] `#15495` (2026-12-11): Intermittent startup hang after rest-ready on Windows / Intel Iris Xe (Nightly fdc87ae)
+- [ ] `#15536` (2026-11-17): how to install theese files on void linux i was not able to find
+- [ ] `#15539` (2026-12-16): macOS: add the Horizon CLI to PATH when installing the DMG
+- [ ] `#15608` (2026-11-20): Crash after 24s on PowerVR GE8320 + 3GB RAM - Starling 0.8.0
+- [ ] `#15624` (2026-11-15): Spec: ray tracing for shader packs (a `trace` function in shader API 0.2)
+- [ ] `#15633` (2026-11-15): SIGSEGV in nouveau (Quadro 2000 / Fermi) under a minute after joining a world, Arch Linux, OpenGL fa
+- [ ] `#15642` (2026-11-12): Clippy with warnings denied stops on `block_s` is never used off Linux (server_perf/samples.rs)
+- [ ] `#15660` (2026-11-12): A happy ghast heals 30 times slower than vanilla in the clouds
+- [ ] `#15681` (2026-11-21): Profiler: a CPU sampler for macOS
+- [ ] `#15682` (2026-11-21): Profiler: heap sampling stacks on Windows and macOS
+- [ ] `#15683` (2026-11-21): CI: clippy on Windows and macOS
+- [ ] `#15684` (2026-11-21): Tracker: profiler CPU and heap sampling on Windows and macOS
+- [ ] `#15699` (2026-11-15): Shader packs: `image.*` sizes defined as macros in `shaders.properties` stay unresolved, and a flip-only program loses its flips
+- [ ] `#15712` (2026-11-14): Linux: transparent huge pages keep ~200 MiB of freed heap resident
+- [ ] `#15761` (2026-11-14): Parity regression: warden_owned_memories
+- [ ] `#15770` (2026-11-14): A goat's ram angers every mob it hits
+- [ ] `#15784` (2026-11-14): A summoned armadillo draws its scute_time twice, so it never matches vanilla's
+- [ ] `#15814` (2026-12-21): macOS launcher releases are ad hoc signed and not notarized (launcher 0.2.62)
+- [ ] `#15821` (2026-11-14): Paintings: falling off the wall is heard by sculk, and an unknown variant deletes the painting
+- [ ] `#15835` (2026-11-14): Creaking heart and copper golem: three missing game events / particle puffs
+- [ ] `#15841` (2026-11-14): Warden: a named warden never digs away, and it hunts teammates and invulnerable mobs
+- [ ] `#15843` (2026-11-14): A crafter ignores carts in front of it and fills a composter one layer per item
+- [ ] `#15865` (2026-12-15): mod API: replace the local player's skin texture and model
+- [ ] `#15866` (2026-11-19): Native mod API gap: no per-part mesh override hook for extruded skin layers (needed by the 3D Skin Layers port)
+- [ ] `#15868` (2026-12-16): mod API: hide the resource reload overlay and keep playing while packs load
+- [ ] `#15871` (2026-11-17): Silk-touched hives show no bees or honey on the client, fit in a non-empty bundle and stack for a moment
+- [ ] `#15873` (2026-11-15): Linux: a short stall cuts every playing sound (the audio stream dies on an underrun and the output is reloaded)
+- [ ] `#15899` (2026-11-14): Leads: a happy ghast cannot be tied at 16 blocks, and friction on a single lead is hard-coded
+- [ ] `#15901` (2026-11-14): Wind charges burst 64 blocks too high outside the Overworld and hit mobs with the wrong damage type
+- [ ] `#15947` (2026-11-15): Realms: Reset World tiles cannot be reached with keyboard or controller
+- [ ] `#16031` (2026-11-14): docs/layers.md names game/emotes.rs; the file is game/cosmetics/emotes.rs
+- [ ] `#16038` (2026-11-18): macOS native builds: `rust-objcopy` cannot load `libLLVM.dylib`, so every build logs "stripping debug info … failed"
+- [ ] `#16058` (2026-11-19): Are fabric mods compatible with horizon
+- [ ] `#16089` (2026-11-17): Wind charges snap their rotation to their motion; vanilla turns them a fifth of the way each tick
+- [ ] `#16095` (2026-11-22): The last bone meal in a stack is silent to a sculk sensor
+- [ ] `#16100` (2026-11-19): Mobs freeze twice as fast in powder snow: freeze_tick runs twice a tick
+- [ ] `#16124` (2026-11-14): Shader packs: a material stage copies the opaque world even when no stage reads it
+- [ ] `#16127` (2026-11-15): Shader packs: a running 0.2 pack turns the compact terrain layout off
+- [ ] `#16153` (2026-11-18): docs/modpacks.md still describes the YUNG conversion that 379692f355 deleted (horizon:yungsapi, horizon:disables, YUNG's pillars and monument processors)
+- [ ] `#16166` (2026-12-12): Shader packs: `mc_Entity` is -1 on compact-layout terrain (source blocks not written for packed meshes)
+- [ ] `#16172` (2026-11-15): Shader packs: a running 0.2 pack turns GPU posing of entities off
+- [ ] `#16181` (2026-11-14): Pointed dripstone grows only under a water source: no test guards it, and its port_map row still lists it as a gap
+- [ ] `#16201` (2026-12-10): Mous Focus Bug (linux)
+- [ ] `#16234` (2026-11-24): Shader packs: a reused [[post]] file gets the first entry's files list
+- [ ] `#16258` (2026-11-14): DirectX 12 with DXC: a shader pack's stage name with a colon can't compile
+- [ ] `#16277` (2026-11-14): Shader packs on DirectX 12: a stage the shader compiler rejects panics instead of being refused
+- [ ] `#16291` (2026-11-14): Controllers: the cinematic camera does not smooth the right stick
+- [ ] `#16322` (2026-11-14): Wind Charged: wrong burst sound, audible when silent, throws vehicles with mobGriefing off
+- [ ] `#16325` (2026-11-14): Oozing, Weaving, Wind Charged and Infested draw the wrong particle
+- [ ] `#16329` (2026-11-14): Powder snow does not stop a fall from inside it, and the wither rose samples only two boxes
+- [ ] `#16339` (2026-11-14): A camel husk cannot be leashed, and a click does not keep it around
+- [ ] `#16342` (2026-12-22): A ridden jump ignores Jump Boost and honey; so do the camel and nautilus dashes
+- [ ] `#16351` (2026-11-14): A sitting camel never stands up to walk
+- [ ] `#16358` (2026-11-14): A name tag's styled name is saved as plain text, creative eats the tag, and a sniffer's name sits low
+- [ ] `#16391` (2026-11-14): Camel husks breed, an unsaddled camel never kneels, and cactus does not tempt camels
+- [ ] `#16408` (2026-11-14): A nautilus loses persistence, grew a look-at goal, and a fed zombie nautilus eats silently
+- [ ] `#16427` (2026-11-14): A shader pack stage the backend can't compile crashes the game (a 0.2 post pass on OpenGL)
+- [ ] `#16434` (2026-11-14): horizon-threads does not compile for linux-musl or windows-arm64 (nightly's optional legs are red)
+- [ ] `#16457` (2026-11-14): /ride changes view, happy ghast passengers overlap, and dismount positions differ from vanilla
+- [ ] `#16516` (2026-11-14): Sculk veins refuse waterlogged blocks
+- [ ] `#16544` (2026-11-14): Happy Ghast speed
+- [ ] `#16562` (2026-11-15): Mobs see through fences and are blocked by powder snow
+- [ ] `#16572` (2026-11-15): Cactus hurts no vehicle or orb, and a destroyed item is silent to sculk
+- [ ] `#16578` (2026-12-12): Add "Reduce resolution on MacOS" from Sodium Extra
+- [ ] `#16613` (2026-11-15): Bundles: behaviour keyed on the component, and the click sounds go to everyone but the clicker
+- [ ] `#16628` (2026-11-15): A breeze’s deflection is invisible to clients and keeps its speed
+- [ ] `#16636` (2026-11-15): Spyglass: third-person look speed, glowing sign outlines, and arm bob
+- [ ] `#16672` (2026-11-22): A zombie horse ignores a red mushroom, and an adult camel stops a block too close
+- [ ] `#16679` (2026-12-12): mod API: replace a furnace's or crafter's result before it is made
+- [ ] `#16680` (2026-11-15): /execute summon skips summon checks and finalizing; rabbit, parrot, axolotl variants never roll
+- [ ] `#16691` (2026-11-15): A tadpole with a negative Age never ages; vanilla counts any age up
+- [ ] `#16695` (2026-11-15): Warden spawn tracker is missing from player data and command uses the wrong source and feedback
+- [ ] `#16704` (2026-11-24): Amethyst variants do not chime on projectile hits and mobs do not chime on amethyst
+- [ ] `#16737` (2026-11-15): A copper golem needs the copper block in any of the six directions, and off-hand carving reports the off-hand break
+- [ ] `#16753` (2026-11-19): Menus, hoppers, dropped items and bundles ignore the stack's own `max_stack_size`
+- [ ] `#16755` (2026-11-18): Shader pack block ids: a continued `block.properties` entry ends at an `#ifdef` group inside it
+- [ ] `#16756` (2026-11-20): Shader packs: the compact solid-quad layout leaves `mc_Entity`/`at_midBlock` empty, so packs get no block light
+- [ ] `#16757` (2026-11-18): Shader packs: the upscaler's uniforms are missing, and `Upscaling` does nothing while a pack reads the world
+- [ ] `#16758` (2026-11-16): Shader packs: a small model element samples too wide a sprite region (redstone torch flame)
+- [ ] `#16759` (2026-11-16): Shader packs: LabPBR parallax (POM) shows no volume
+- [ ] `#16829` (2026-11-20): FEATURE RECO: RAM AND VRAM MANAGEMENT 
+- [ ] `#16961` (2026-11-22): A copper chest never counts as "Chests Opened"
+- [ ] `#16965` (2026-11-22): Frogs, piglins, brutes, hoglins and zoglins float in water
+- [ ] `#16994` (2026-11-19): Guardian hovers after a beam, allay wanders with the wrong picker, strolling guardian looks at you
+- [ ] `#17000` (2026-12-15): Far terrain draws a cherry grove's separate trees as solid pink slabs
+- [ ] `#17014` (2026-11-15): bug(rendering): frame.light_direction is straight up for a shader pack without [shadow]
+- [ ] `#17092` (2026-11-23): Spear Right click on Horse
+- [ ] `#17113` (2026-11-17): tooling(bench): bench and stats don't list a shader pack's GPU passes
+- [ ] `#17127` (2026-11-21): Copper Chest is invisible for Java Client in Horizon Server
+- [ ] `#17180` (2026-12-12): Mod API: the living_breathe hook does not say how much air the entity has
+- [ ] `#17182` (2026-11-22): Mod API: particles around several positions in one call (level_send_particles_at)
+- [ ] `#17188` (2026-11-18): Mod API: the server address a player's client connected to, on the player (PlayerRef::connect_address)
+- [ ] `#17196` (2026-11-17): Mod API: read the yaw of an entity's body, apart from its head (entity_body_yaw)
+- [ ] `#17204` (2026-11-18): Mod API: give a loaded mob the goals of a new one again (mob_reset_goals)
+- [ ] `#17212` (2026-11-22): Mod API: open and close a dialog on a player's screen (player_show_dialog, player_show_dialog_id, player_clear_dialog)
+- [ ] `#17223` (2026-11-22): Mod API: keep a mod's own entity out of the saves with entity_set_saved
+- [ ] `#17225` (2026-11-18): Mod API: hear a mob's equipment change without hooking living_equipment_listened
+- [ ] `#17233` (2026-11-17): bug(rendering): a shader pack whose kept resources don't fit in video memory crashes the game
+- [ ] `#17245` (2026-11-16): Launcher: registry shader packs made for a retired shader API are offered and installed, then fail in the game
+- [ ] `#17296` (2026-12-11): Spear lunge motion isn't quite right
+- [ ] `#17316` (2026-11-16): Windows: a pack's Polytone particle files are not read since the mod API merge (18 render tests fail)
+- [ ] `#17344` (2026-11-16): feature(ohos): native HarmonyOS NEXT phone and tablet port
+- [ ] `#17368` (2026-11-22): Mod API regression: a server mod can no longer offer or take off resource packs in play (lost in #17145)
+- [ ] `#17370` (2026-11-16): pr_ready's Export lists check fails on main: exports/game.rs's long pub use list grew to 25 names in the mod API merge
+- [ ] `#17374` (2026-11-16): horizon-mod-api-gen: the two copies of per_target_module_paths_are_followed_and_need_no_default_file share a temp folder and fail each other
+- [ ] `#17388` (2026-11-17): bug(rendering): a timed frame has no times for a shader pack's compute passes
+- [ ] `#17390` (2026-11-17): Launcher: macOS release lease/path tests fail with ENOTDIR
+- [ ] `#17396` (2026-11-17): Flying fast stalls the server: unload_entities takes 550-650 ms a tick since the mod API merge
+- [ ] `#17488` (2026-11-17): extra(rendering): a shader pack's kept texture can't hold one integer per texel (r32uint)
+- [ ] `#17514` (2026-11-17): tooling(parity): 19 harnesses still name the game layout from before the mod API merge
+- [ ] `#17527` (2026-11-17): Launcher: shader packs are checked against the launcher's shader API, not the installed game's
+- [ ] `#17528` (2026-11-17): tooling(parity): the lava cauldron probe skips the item's burning since the mod API merge
+- [ ] `#17530` (2026-11-17): parity(entities): a named armor stand broken by a player drops an unnamed stand item since the mod API merge
+- [ ] `#17536` (2026-11-17): parity(save): an unopened loot chest saves LootTableSeed 0, which vanilla leaves out, since the mod API merge
+- [ ] `#17537` (2026-11-17): bug(rendering): a shader pack texture id that WGSL reserves is refused at a line of Horizon's prelude, not at the manifest
+- [ ] `#17553` (2026-11-17): docs(rendering): the shader pack reference doesn't say what const tables cost, or which side a ray hit
+- [ ] `#17727` (2026-11-18): mismatch_wasm_layout.uint accepts overlong LEB128 integers and indexes off the end of truncated input
+- [ ] `#17747` (2026-11-18): fix(macos): app metadata still describes Horizon as MIT licensed
+- [ ] `#17756` (2026-12-13): Splitscreen refused to run on Linux with intel hd 4000
+- [ ] `#17774` (2026-11-17): bug(rendering): dropping a shader pack that keeps resources can crash the game while a frame is still on the submit thread
+- [ ] `#17775` (2026-11-18): test_sculk_parity.compare() silently accepts scenario names that exist only in the Horizon transcript
+- [ ] `#17822` (2026-12-12): Mod API: permission nodes in small layers (typed query first)
+- [ ] `#17832` (2026-11-17): verify (Rust tests) fails on the Linux runner: the new material mip test asserts where CI asks for no adapter
+- [ ] `#17842` (2026-11-18): Mod API: player latency, nickname and hidden level reads for Tab-list mods
+- [ ] `#17843` (2026-11-18): Mod API: set a player's name in the Tab list only
+- [ ] `#17844` (2026-11-19): Mod API: a sidebar only one player's client holds
+- [ ] `#17845` (2026-11-23): Mod API: scoreboard teams (team_set, team_join, team_leave, team_remove)
+- [ ] `#17846` (2026-11-19): Mod API: send a clientbound play packet to one player
+- [ ] `#17885` (2026-11-19): Mod API: an item's custom name and lore (ItemStack::set_display, text_to_nbt)
+- [ ] `#17886` (2026-11-18): Mod API: set a server player's velocity
+- [ ] `#17887` (2026-11-20): Mod API: game profiles by UUID or name, a player's profile property and refresh
+- [ ] `#17888` (2026-11-22): Mod API: read and replace a player's advancement progress
+- [ ] `#17889` (2026-11-20): Mod API: read and replace a player's statistics
+- [ ] `#17894` (2026-11-17): Launcher: downloaded Java 25 not found inside macOS jre.bundle (arm64)
+- [ ] `#17906` (2026-11-20): Mod API: mob cost sampling and per-player packet counts for diagnostics mods
+- [ ] `#17932` (2026-11-17): bug(launcher): macOS Horizon.app bundle omits horizon-wasm-std.wasm
+- [ ] `#17933` (2026-11-18): bug(saves): region writer and save compression worker threads lack wasm guest stack
+- [ ] `#17944` (2026-12-10): bug(worldgen,mods): multiface_growth refuses every block except glow lichen and sculk vein
+- [ ] `#17979` (2026-11-20): Mod API: a global dispenser hook (dispenser_acts) for mods that cannot enumerate items or blocks
+- [ ] `#17981` (2026-11-23): Mod API: document PlayerRef to LivingRef for player health and entity id
+- [ ] `#17984` (2026-11-19): Native mod API: hanging_break, attack_entity and entity_interact carry no dimension
+- [ ] `#17985` (2026-11-22): Mod API: RunModCommandEvent carries the raw command line
+- [ ] `#17991` (2026-11-24): Mod API: typed ItemStack accessors for custom_name, lore and map_id
+- [ ] `#17998` (2026-11-19): Beacon, spawner and potent sulfur ticks walk every block entity
+- [ ] `#18023` (2026-11-17): Shader packs: count a kept post texture by its real size in the post-target budget
+- [ ] `#18097` (2026-11-17): tooling(parity): datafix shards refuse the Mac mini runner's default root (.local resolves into shared-local)
+- [ ] `#18108` (2026-11-17): parity(combat): mace harness: damage to armoured mobs differs slightly
+- [ ] `#18109` (2026-11-17): parity(sculk): catalyst XP orbs and sculk sensor/shrieker saved fields differ
+- [ ] `#18184` (2026-11-18): No signed SDK release for recent builds — native mods cannot target the current mod API
+- [ ] `#18207` (2026-11-19): Content mods: a mod's own carvers never reach the carvers bundle, so its biomes stop the world
+- [ ] `#18253` (2026-11-19): Wasm mods are refused on every build whose mod API changed at all (one whole-surface layout hash)
+- [ ] `#18261` (2026-11-18): bug(mods): a wasm mod built on Windows is refused: std symbol hashes depend on the build machine
+- [ ] `#18263` (2026-11-18): Launcher: a `:` in a Modrinth file name stops a modpack import ("isn't a plain file name")
+- [ ] `#18281` (2026-11-19): mod API: custom density function types for worldgen
+- [ ] `#18295` (2026-11-18): bug(launcher): Fabric or Quilt with Minecraft before 1.14 shows the service's HTTP 400 instead of saying it has no loader
+- [ ] `#18306` (2026-12-22): Realms: Players tab row labels can invoke a different action
+- [ ] `#18349` (2026-11-20): Crash when enabling a shader pack on OpenGL (WGSL textureLoad from depth textures is not supported i
+- [ ] `#18383` (2026-11-23): mod API: native `.hmod` GUI textures are unavailable to title-screen draw hooks
+- [ ] `#18384` (2026-11-19): An item nested past the save depth limit (via the mod API or /item) makes the whole player save fail
+- [ ] `#18385` (2026-12-17): mod API: allow a client mod to open its own screen from the title screen
+- [ ] `#18386` (2026-12-12): mod API: let client mods open built-in title and options screens
+- [ ] `#18389` (2026-11-20): mod API: let a client mod request a graceful game shutdown
+- [ ] `#18390` (2026-12-12): mod API: draw a player profile and skin in a GUI without an open world
+- [ ] `#18392` (2026-11-19): HDR Color Boost stretches scRGB twice on Wayland
+- [ ] `#18396` (2026-11-24): mod API: expose active key/controller glyphs for mod-drawn screens
+- [ ] `#18397` (2026-12-15): mod API: let client mods replace vanilla container screen slot layouts
+- [ ] `#18398` (2026-12-16): mod API: let client mods apply validated vanilla option changes
+- [ ] `#18400` (2026-11-19): Wasm mod boundary: pin the encodings no layout hash sees
+- [ ] `#18407` (2026-12-12): mod API: spawn a declared general entity from code
+- [ ] `#18409` (2026-12-19): mod API: client transform access and interpolation for custom entities
+- [ ] `#18430` (2026-11-23): Parity regression: mace
+- [ ] `#18438` (2026-11-24): Parity regression: sculk
+- [ ] `#18440` (2026-12-10): Parity regression: sculk_saved_fields
+- [ ] `#18447` (2026-11-24): Native mod API: nested fields in data-pack registry schemas (list and object)
+- [ ] `#18449` (2026-11-20): Native mod API: an ItemPart getEquipSound hook with the slot name
+- [ ] `#18450` (2026-11-22): Native mod API: queue a client payload from a shared (\&dyn ClientHost) hook
+- [ ] `#18451` (2026-12-16): Native mod API: named equipment slot groups for item attribute modifiers
+- [ ] `#18458` (2026-11-24): Native mod API: project data-map values into a synced attachment in one declaration
+- [ ] `#18464` (2026-11-19): A running shader pack's post leaves the engine no place for its resolve before the pack's tone curve
+- [ ] `#18484` (2026-11-24): Native mods: let a mod's local crates depend on the mod API
+- [ ] `#18491` (2026-11-19): mod API: fn-replace generates private imports after gameplay split (TryIntoApi, CartKind, cull_box)
+- [ ] `#18498` (2026-11-19): The FXAA setting does nothing under a shader pack without its own post passes
+- [ ] `#18503` (2026-11-20): mod API: resolve custom damage types from the active world registry in EntityRef::hurt
+- [ ] `#18555` (2026-11-24): Spyglass: the sideways look fades to nothing near the poles - an opt-in 1/cos(pitch) compensation?
+- [ ] `#18556` (2026-11-19): Three tests flake: allocator option order, sampler ring retries, wall-clock scan bound
+- [ ] `#18569` (2026-11-19): feature(shaders): hand a shader pack TAA's sub-pixel offset (frame.jitter)
+- [ ] `#18584` (2026-12-11): perf(mods): the wasm loader checks every file of every content mod at startup (52 s for 271 content mods)
+- [ ] `#18586` (2026-11-20): Mod API: a player's profile at login, changeable before the login success
+- [ ] `#18588` (2026-11-21): Mod API: player_leaving hook, before the player is removed (Paper PlayerQuitEvent)
+- [ ] `#18592` (2026-12-12): Mod API: permission node default that grants nobody (Bukkit default: false)
+- [ ] `#18593` (2026-12-12): Mod API: permission_handler_query should see the node's declared default
+- [ ] `#18594` (2026-11-21): Mod API: player_move should carry the packet's on-ground flag and shape, and fire for every move packet
+- [ ] `#18595` (2026-11-21): Mod API: a server_list_ping hook to change the status response
+- [ ] `#18596` (2026-11-21): Mod API: a hook to read, rewrite and refuse a client's handshake (Paper's PlayerHandshakeEvent)
+- [ ] `#18599` (2026-11-21): Mod API: a hook for the client's pong, to measure a transaction round trip
+- [ ] `#18600` (2026-12-15): Mod API: restore push_voice, an audio path for client mods (PCM playback)
+- [ ] `#18602` (2026-12-15): Shadow Cache does not apply to native 0.2 shader packs
+- [ ] `#18603` (2026-11-21): mod API: hide or show one entity for one viewer only (Paper's Player#hideEntity / showEntity)
+- [ ] `#18606` (2026-11-24): mod API: send one viewer a different custom name, pose or flags for an entity (per-viewer entity data)
+- [ ] `#18612` (2026-11-19): feature(rendering): keep the player's TAA under a shader pack without a post chain
+- [ ] `#18616` (2026-11-19): Launcher: Modrinth mods list is empty when the first page has nothing that runs
+- [ ] `#18622` (2026-11-22): mod API: per-entity-class collision shapes for vanilla blocks
+- [ ] `#18623` (2026-11-22): port-pack: recipes lose the loader's convention item tags (#c:dusts/redstone and others)
+- [ ] `#18642` (2026-11-19): feature(rendering): TAA upscaling under a shader pack without a post chain
+- [ ] `#18647` (2026-12-18): mod API: deliver controller navigation and activation to mod-drawn screens
+- [ ] `#18648` (2026-11-24): mod API: expose book and sign editor overlays to screen render/input hooks
+- [ ] `#18650` (2026-11-24): mod API: expose the closing world-save screen to client mods
+- [ ] `#18651` (2026-11-24): mod API: distinguish respawn from login and other dimension transitions
+- [ ] `#18653` (2026-11-22): bug(mods): a bundled pack's reload mounts a replaced package without validation
+- [ ] `#18655` (2026-11-24): mod API: expose the active title-screen splash to replacement render hooks
+- [ ] `#18663` (2026-11-22): [Modrinth Launcher Search]: Displays a "Nothing found" message when the search field is empty, but returns results when partial queries are entered
+- [ ] `#18666` (2026-11-22): mod API: allow an unmanaged per-player sidebar
+- [ ] `#18672` (2026-11-22): mod API: let native mods measure named sections in server diagnostics
+- [ ] `#18675` (2026-11-20): bug(release): the linux-musl game fails its stack start check
+- [ ] `#18677` (2026-11-23): An equine other than a camel ignores its saved EatingHaystack
+- [ ] `#18692` (2026-12-13): Native mod API gaps for the fpsdisplay port: client fps read, text draw scale, keybinding registration, debug-overlay visibility
+- [ ] `#18694` (2026-11-21): Native mod API gap for the Smooth F5 port: camera rotation is not writable from camera_pose
+- [ ] `#18698` (2026-11-20): mod API: tell a corner HUD mod which corners F3 takes (`native_corner_shown` for ClientHost)
+- [ ] `#18699` (2026-11-20): mod API: let an official-extra port read its old `horizon-extras.txt` values once
+- [ ] `#18763` (2026-12-17): The Nightly's Linux build legs take GitHub's shared job slots
+- [ ] `#18796` (2026-11-20): Mod API: read the language a player's client announced (Paper's Player#locale)
+- [ ] `#18797` (2026-11-20): Mod API: read the protocol version a player's client connected with
+- [ ] `#18798` (2026-11-20): Mod API: when a player (online or offline) last played (Paper's OfflinePlayer#getLastPlayed)
+- [ ] `#18799` (2026-12-12): mod API: place_recipe refuses an open vanilla crafting table from client_tick_pre
+- [ ] `#18800` (2026-11-20): Mod API: make a player say a chat line as themselves (Paper's Player#chat)
+- [ ] `#18801` (2026-11-24): mod API: command argument kind for one space-free token (`*`, `**`)
+- [ ] `#18802` (2026-11-20): Mod API: show a title and subtitle to a player (Paper's Player#showTitle)
+- [ ] `#18803` (2026-11-20): mod API: a server hook that hears and cancels a player's serverbound play packets
+- [ ] `#18805` (2026-11-20): Mod API: text_from_legacy should read the hex colour form (section sign x)
+- [ ] `#18806` (2026-11-20): Mod API: a hook for milking a cow, mooshroom or goat with a bucket
+- [ ] `#18807` (2026-11-20): Mod API: declare a typed permission node after the server started
+- [ ] `#18808` (2026-11-20): Mod API: a client mod reads another player's position by UUID
+- [ ] `#18809` (2026-11-24): Mod API: cancellable container click hook with the cursor stack (Paper's InventoryClickEvent)
+- [ ] `#18810` (2026-12-12): Mod API: read a player's statistics by UUID when they are offline (Paper's OfflinePlayer#getStatistic)
+- [ ] `#18811` (2026-12-15): mod API: collision-aware local player movement and creative flight policy
+- [ ] `#18812` (2026-12-12): Mod API: read an item's name, lore and custom model data back (Paper's ItemMeta getters)
+- [ ] `#18813` (2026-11-20): Mod API: open a hopper or dispenser menu for a player (Paper's InventoryType.HOPPER, DISPENSER, DROPPER)
+- [ ] `#18814` (2026-11-20): Mod API: take everything a player carries in one call, a dead player too (keep-inventory graves)
+- [ ] `#18815` (2026-11-20): Mod API: read the stacks inside a shulker box or bundle stack and how deep it nests
+- [ ] `#18817` (2026-11-20): Mod API: team prefix, suffix, name tag visibility, collision rule and friendly fire (follow-up to #17980)
+- [ ] `#18818` (2026-11-20): Mod API: wildcard permission nodes and prefix queries
+- [ ] `#18819` (2026-11-20): Mod API: attach a spectator's view to an entity and read it back (Paper's setSpectatorTarget)
+- [ ] `#18821` (2026-11-20): Mod API: tell an explicit permission deny from 'not set' in a typed node query
+- [ ] `#18822` (2026-11-20): Mod API: read a player's permission answers from code that only holds &self
+- [ ] `#18823` (2026-11-20): Mod API: grant and revoke a permission node for a player by source
+- [ ] `#18825` (2026-11-20): mod API: read a game rule's default (GameRule#getDefault)
+- [ ] `#18826` (2026-11-20): Mod API: break_block and left_click_block name the acting player
+- [ ] `#18827` (2026-11-20): Mod API: place a vanilla tree or huge mushroom by feature id (World#generateTree)
+- [ ] `#18828` (2026-11-20): mod API: is a player on the server whitelist (OfflinePlayer#isWhitelisted)
+- [ ] `#18829` (2026-11-20): Mod API: block_burn names the igniting fire
+- [ ] `#18830` (2026-11-20): mod API: a Tab list name for one viewer only (player_set_list_name_for)
+- [ ] `#18831` (2026-11-20): mod API: a display score in the Tab list or below the name for one viewer (player_set_display_score)
+- [ ] `#18832` (2026-11-20): mod API: a client-only entity one viewer sees (viewer_entity_spawn / move / remove)
+- [ ] `#18833` (2026-11-20): Mod API: set the biomes of a box of cells (WorldEdit //setbiome, /biomeinfo)
+- [ ] `#18834` (2026-11-24): Mod API: write a line to the server console at a level (console_log)
+- [ ] `#18836` (2026-11-20): Mod API: a server standing-spot check (level_can_stand_at)
+- [ ] `#18837` (2026-11-20): Mod API: list the block entities in a box (level_block_entities)
+- [ ] `#18839` (2026-11-20): Mod API: cancel for sign editing, lectern book take and hopper transfer
+- [ ] `#18841` (2026-11-20): Mod API: a mod cannot read the path of the server's latest.log
+- [ ] `#18842` (2026-11-20): Mod API: pressure_plate_change, a cancel for pressure plate signal changes
+- [ ] `#18845` (2026-11-24): Mod API: look up a server command by name (command_info)
+- [ ] `#18846` (2026-11-20): Mod API: a guest's right click on air reaches mods (player_air_right_click)
+- [ ] `#18847` (2026-11-20): Mod API: read the name chat shows for a player (player_display_name)
+- [ ] `#18848` (2026-11-20): Mod API: spawn reason on entity_join_level
+- [ ] `#18849` (2026-11-20): Mod API: spawn category of an entity type by id
+- [ ] `#18850` (2026-11-20): Mod API: list a level's dropped items with their stacks
+- [ ] `#18853` (2026-11-20): mod API: the caught stack of a fish catch (PlayerFishEvent CAUGHT_FISH getCaught)
+- [ ] `#18855` (2026-11-24): mod API: read and replace a whole offline player file (players/data)
+- [ ] `#18856` (2026-11-20): mod API: the player behind a finished brew, and its bottles
+- [ ] `#18863` (2026-11-24): Native mod API: let player_item_mend change repair and experience
+- [ ] `#18866` (2026-11-20): Mod API: entity position history as the viewing client saw it (for lag-compensated checks)
+- [ ] `#18868` (2026-11-20): Mod API: per-level world border (read and set each level's border)
+- [ ] `#18869` (2026-11-20): Mod API: runtime levels from noise settings (RuntimeGenerator::Noise)
+- [ ] `#18870` (2026-12-22): Mod API: unload and delete vanilla or startup levels
+- [ ] `#18871` (2026-11-20): Mod API: adopt an existing world folder as a runtime level
+- [ ] `#18873` (2026-11-22): Native mod API: name the equipment slot in ShouldCauseReequipAnimationEvent
+- [ ] `#18875` (2026-11-20): mod API: name the exploding entity on explosion_detonate
+- [ ] `#18876` (2026-11-20): Mod API: read an entity's scoreboard team (entity_team)
+- [ ] `#18879` (2026-11-24): Mod API: is a block state in the fire tag (BlockTags.FIRE)
+- [ ] `#18884` (2026-11-20): Mod API: block_states().block_entity_type, the block entity type a block state gets
+- [ ] `#18885` (2026-11-20): Mod API: drop a player's selected stack from a mod (Paper's Player#dropItem)
+- [ ] `#18886` (2026-11-20): Mod API: swap a player's main and off hand from a mod (no key press)
+- [ ] `#18887` (2026-11-20): mod API: a hook to choose where a joining player is placed
+- [ ] `#18888` (2026-11-20): mod API: player_teleport_end_gateway hears where the traveller lands
+- [ ] `#18889` (2026-11-20): mod API: player_fish says which entity the bobber caught
+- [ ] `#18890` (2026-11-20): mod API: living_damage_post hears hits canceled by an incoming-damage listener
+- [ ] `#18891` (2026-11-20): mod API: a cancel on player_advancement_done withholds the completion's effects
+- [ ] `#18892` (2026-11-20): Mod API: a permission node that grants child nodes (Bukkit children)
+- [ ] `#18894` (2026-11-20): Mod API: read a chunk section's 4096 block states in one call
+- [ ] `#18895` (2026-11-20): Mod API: ask a permission name that no mod declared (design question)
+- [ ] `#18896` (2026-11-20): Mod API: read a holder's scoreboard score (scoreboard_score)
+- [ ] `#18898` (2026-11-20): Design: mod API for a server-side neighbour shape update and a block tick
+- [ ] `#18899` (2026-11-20): Design: mod API for block shape update and tick, the write side of the level reads
+- [ ] `#18900` (2026-11-20): mod API: game_protocol_version and protocol_name
+- [ ] `#18901` (2026-11-20): mod API: upgrade_block_state_nbt
+- [ ] `#18902` (2026-11-20): mod API: data_fix over block states, block entities and entities
+- [ ] `#18903` (2026-11-20): Mod API: read a stack's enchantments and stored enchantments
+- [ ] `#18904` (2026-11-20): Mod API: set a stack's glint override, tooltip hidden flag and leather colour
+- [ ] `#18905` (2026-11-20): Mod API: point one player's compass at a location (player_set_compass_target)
+- [ ] `#18906` (2026-11-20): Mod API: play a sound for one player at a position (player_play_sound_at)
+- [ ] `#18907` (2026-11-20): Mod API: set one player's view distance (player_set_view_distance)
+- [ ] `#18908` (2026-11-20): Mod API: set one player's simulation distance (player_set_simulation_distance)
+- [ ] `#18909` (2026-11-20): Mod API: natural_block_spread hook for vine and sculk spread
+- [ ] `#18910` (2026-11-20): Mod API: block_grow hook for natural in-place growth
+- [ ] `#18911` (2026-11-20): Mod API: structure_grow hook for blocks placed by grown trees and fungi
+- [ ] `#18912` (2026-11-20): Mod API: portal_create carries the blocks of a travel portal
+- [ ] `#18913` (2026-11-20): Mod API: list the mods loaded at startup (loaded_mod_ids)
+- [ ] `#18920` (2026-11-20): mod API: read the dedicated server's ban lists (Bukkit getBanList)
+- [ ] `#18921` (2026-11-20): mod API: a ban_changed hook for ban-list entries added or removed
+- [ ] `#18922` (2026-11-20): mod API: list the dedicated server's whitelist (getWhitelistedPlayers)
+- [ ] `#18923` (2026-11-20): Mod API: level.send_particles_forced, the force flag of sendParticles
+- [ ] `#18924` (2026-11-20): Mod API: level.set_spawn_limit, one category's natural spawning limit
+- [ ] `#18925` (2026-11-20): Mod API: level.set_ticks_per_spawn, one category's spawn interval
+- [ ] `#18928` (2026-11-20): Native mod API: read a hanging entity's facing (Hanging#getFacing)
+- [ ] `#18929` (2026-11-20): mod API: add a player to the dedicated server's whitelist (setWhitelisted true)
+- [ ] `#18930` (2026-11-20): mod API: remove a player from the dedicated server's whitelist (setWhitelisted false)
+- [ ] `#18931` (2026-11-20): Mod API: read the dedicated server's online mode (server_online_mode)
+- [ ] `#18932` (2026-11-20): Mod API: cancel an item despawn (Paper's ItemDespawnEvent cancel)
+- [ ] `#18933` (2026-11-20): Mod API: revert a shown block for one player (player.revert_block_change)
+- [ ] `#18934` (2026-12-16): Mod API: name the owner of an ender chest menu on container_opened
+- [ ] `#18935` (2026-11-20): Mod API: source slot and amount on inventory_move_item
+- [ ] `#18936` (2026-11-20): Mod API: item entity ID on hopper_pickup_item
+- [ ] `#18939` (2026-11-20): Mod API: level.new_map, create a map with a given centre, scale and colours
+- [ ] `#18940` (2026-11-20): Mod API: level.set_map_locked, set a saved map's locked flag
+- [ ] `#18942` (2026-11-20): Native mod API: check an entity type id against the registry (Registry ENTITY_TYPE)
+- [ ] `#18943` (2026-11-20): Mod API: read the entity broadcast range (entity_range_percent)
+- [ ] `#18951` (2026-11-20): Native mod API: whether an entity is still valid (Entity#isValid)
+- [ ] `#18953` (2026-11-20): Mod API: shear a mob from a mod (Shearable#shear, as the dispenser does)
+- [ ] `#18954` (2026-11-20): mod API: cancellable turtle egg trample hook
+- [ ] `#18956` (2026-11-20): mod API: cancellable big dripleaf tilt hook
+- [ ] `#18957` (2026-11-20): Native mod API: remove one profile property a mod set (PlayerProfile#removeProperty)
+- [ ] `#18958` (2026-11-20): mod API: cancellable raid trigger hook for a bad omen
+- [ ] `#18959` (2026-11-20): mod API: cancellable natural spawn position check that names the player
+- [ ] `#18960` (2026-11-20): mod API: listen-only hook after a player places a block
+- [ ] `#18961` (2026-11-20): mod API: living_set_sprinting sets a mob's sprinting flag
+- [ ] `#18962` (2026-11-20): mod API: living_set_tamed sets a tamable mob's tame flag
+- [ ] `#18963` (2026-11-20): mod API: menu_contents host method for menu_closed listeners
+- [ ] `#18964` (2026-11-20): mod API: entity_set_fuse sets a primed TNT's fuse
+- [ ] `#18965` (2026-11-20): mod API: entity_detonate explodes a primed TNT or a creeper now
+- [ ] `#18966` (2026-11-20): mod API: lend any open menu of a player, not only the container kinds
+- [ ] `#18967` (2026-11-20): mod API: break a block as a player with drops and tool damage
+- [ ] `#18968` (2026-11-20): mod API: per-viewer game mode packet for one player
+- [ ] `#18972` (2026-11-20): Mod API: zombify a piglin from a mod (AbstractPiglin.finishConversion)
+- [ ] `#18973` (2026-11-20): Mod API design: keep a player's inventory on death from a mod (PlayerDeathEvent#setKeepInventory)
+- [ ] `#18974` (2026-11-20): Mod API design: cancel a player's item use before the game finishes it (PlayerItemConsumeEvent)
+- [ ] `#18975` (2026-11-20): Mod API design: a creeper that is charged (powered), settable from a mod
+- [ ] `#19000` (2026-11-20): Native mod API: name the wearer in GetEnchantmentLevelEvent
+- [ ] `#19007` (2026-11-21): Intel macOS game refuses to start: the main thread's stack is judged by libpthread's soft-limit answer
+- [ ] `#19011` (2026-11-22): Native mod API: pre and committed hooks for a mod's own equipment slots
+- [ ] `#19042` (2026-11-24): Mod API: remove a block entity and keep its block (Level.removeBlockEntity)
+- [ ] `#19054` (2026-11-24): Mod API: a loaded chunk's full status and tickets (ChunkHolder.getFullStatus, DistanceManager.getTickets)
+- [ ] `#19055` (2026-11-24): Contained Blocks Become Invisible When Sulfur Cubes Receive the Invisibility Effect
+- [ ] `#19057` (2026-12-18): Mod API: render_level_stage pipelines that read mod GPU data and the scene depth, and write depth
+- [ ] `#19095` (2026-11-24): mod API: saved and client-synced potion data on vanilla water cauldrons
+- [ ] `#19105` (2026-11-22): mod API: cancellable animal love-mode entry for breeding quotas
+- [ ] `#19106` (2026-11-24): mod API: transform controller movement and look before input shaping
+- [ ] `#19132` (2026-11-24): bug(audio): shulker, hoglin, zoglin and creaking sounds are on neutral
+- [ ] `#19149` (2026-11-20): Nightly and dry-run Mac jobs don't read machine-shared caches
+- [ ] `#19151` (2026-11-20): tooling(ci): the Mac mini's runners compile at once and parity-main's probe prebuild takes hours
+- [ ] `#19157` (2026-11-23): mod API: a mod menu opened from an item (no block) never gets its screen
+- [ ] `#19197` (2026-11-22): Mod API: block tags in the worldgen context (WorldgenHost), for may_place_on_v2
+- [ ] `#19213` (2026-11-21): F2 screenshots on Linux are only saved at the next F2 press
+- [ ] `#19216` (2026-12-15): Every frame checks the shader pack folder on disk, about 0.1 ms of CPU per frame since 11-15
+- [ ] `#19219` (2026-11-24): Mod API: let a mod choose where a player's chunks stream from (single player included)
+- [ ] `#19220` (2026-12-22): mod API: player identity, connection and chat (tracking)
+- [ ] `#19221` (2026-12-22): mod API: whitelist and bans (tracking)
+- [ ] `#19222` (2026-12-22): mod API: permissions (tracking)
+- [ ] `#19223` (2026-12-22): mod API: scoreboard and teams (tracking)
+- [ ] `#19224` (2026-12-22): mod API: per-viewer views (tracking)
+- [ ] `#19226` (2026-12-22): mod API: entity actions (tracking)
+- [ ] `#19227` (2026-12-22): mod API: items and stacks (tracking)
+- [ ] `#19228` (2026-12-22): mod API: menus and containers (tracking)
+- [ ] `#19230` (2026-12-22): mod API: block and world reads and writes (tracking)
+- [ ] `#19235` (2026-12-12): mod API: saved data and data fixing (tracking)
+- [ ] `#19244` (2026-11-24): mod API: start, stop and read the status of a recording
+- [ ] `#19245` (2026-12-12): mod API: list the saved recordings and open their folder
+- [ ] `#19246` (2026-11-24): mod API: markers and a mod's own data inside a recording (.mcpr)
+- [ ] `#19247` (2026-11-21): mod API: replay playback service (open, pause, seek, speed, state) and an input lock while a replay plays
+- [ ] `#19283` (2026-11-22): mod API: read the tags an item, block or fluid is in
+- [ ] `#19286` (2026-11-21): feature(launcher): offline profiles can download and play without Microsoft sign-in
+- [ ] `#19302` (2026-12-22): bug(server): a world played with only HUD wasm mods is refused by a dedicated server as missing code and content mods
+- [ ] `#19304` (2026-12-22): bug(mods): the wasm hook budget counts wall time, so a descheduled game thread stops a mod's group for the session
+- [ ] `#19310` (2026-11-24): platform: deterministic offscreen video export (fixed-clock frames via horizon-ctl and mod API)
+- [ ] `#19349` (2026-12-12): mod API: no client screen render hook for the Blur+ port (blur application, gradient suppression, tiled menu background draw)
+- [ ] `#19351` (2026-11-21): launcher: an_app_bundle_updates_in_place fails on hosted macos-15
+- [ ] `#19377` (2026-12-17): mod API: let a structure set choose its candidate chunk from a mod's biome map
+- [ ] `#19382` (2026-12-15): mod API: let a mod register villager types, as `register_villager_professions` does for professions
+- [ ] `#19385` (2026-12-16): Mod API: invocation hook for native.module render code (world/cloud stage)
+- [ ] `#19389` (2026-11-21): mod API: recipe-book page hooks, book keybind, and declaring a book on a vanilla container menu
+- [ ] `#19394` (2026-11-22): spear swap Attribute dont work
+- [ ] `#19398` (2026-11-22): tooling: ignored_tests drops a Linux runner's signal name when it runs on Windows
+- [ ] `#19399` (2026-11-24): Mod API: tab-list render hook (per-entry latency draw and slot width)
+- [ ] `#19403` (2026-12-16): mod API: vanilla HUD layer layout hooks (row positions, render gates, the contextual bar choice)
+- [ ] `#19406` (2026-11-24): mod API: hurt cam surface (vanilla bobHurt, the hearts' blink argument, the action-bar overlay)
+- [ ] `#19409` (2026-11-21): ci: a Nightly's Mac leg waited 51 min behind a pull request's prebuild for the compile turn
+- [ ] `#19424` (2026-11-22): tooling: test_prebuilt_game fails on Windows (its Linux SDK fixture)
+- [ ] `#19431` (2026-12-16): Mod API: no surface to register a renderer on an existing entity type
+- [ ] `#19434` (2026-11-22): Mod API: read a level's environment attribute at a position (EnvironmentAttributeSystem.getValue)
+- [ ] `#19439` (2026-12-17): mod API: cancel an existing debug renderer's draw and read the per-view entity set
+- [ ] `#19457` (2026-12-16): mod API: HUD sprite draws over the crosshair region (crosshair indicator styles, cooldown bar)
+- [ ] `#19459` (2026-11-24): Mod API: hooks for swimming and fluid travel in lava (can_swim_in_fluid, living_fluid_travel)
+- [ ] `#19461` (2026-11-24): mod API: loading overlay hooks (brand background color, progress bar draw/border, logo blit, overlay setter)
+- [ ] `#19462` (2026-12-13): bug(mods): on a native mod's own screen the controller can only close it: its clicks, wheel, drags, B and on-screen keyboard never reach the screen hooks
+- [ ] `#19463` (2026-12-21): mod API: a mod's screen can register only buttons and text fields for a controller's focus, not sliders, list rows, tabs or scrolling lists
+- [ ] `#19464` (2026-11-21): bug(mods): a splitscreen guest who picks "Leave" after its controller drops logs out as P1 (seat 0)
+- [ ] `#19473` (2026-12-21): mod API: clear or replace the crafting result vanilla made
+- [ ] `#19474` (2026-12-13): mod API: refuse taking a stack out of a container slot
+- [ ] `#19488` (2026-11-22): mod API: the local player's abilities read on a client reports a stale flying flag
+- [ ] `#19491` (2026-12-12): Mod API: read the local player's fishing bite on the client
+- [ ] `#19493` (2026-11-21): ci: a failed Intel macOS build leg doesn't fail the Nightly build
+- [ ] `#19496` (2026-11-22): mod API: the local player's sprinting, fluid and pose reads answer None on a client
+- [ ] `#19545` (2026-11-24): mod API: current-screen query hook (enchanting-table-only tooltips)
+- [ ] `#19546` (2026-11-24): mod API: tooltip lines carry no source component key (name-line matching falls back to text + colors)
+- [ ] `#19548` (2026-11-22): bug(mods): enable Windows .cwasm module cache with handle-based owner and DACL verification
+- [ ] `#19552` (2026-11-24): mod API: a content block's `wall_block` for any standing/wall pair, not only signs (`StandingAndWallBlockItem`)
+- [ ] `#19553` (2026-11-24): mod API: `entity_inside` can't read the entity's position or whether it is crouching
+- [ ] `#19555` (2026-12-11): mod API: client reads for the local attack-indicator chain (attack strength scale, sleep timer, block breaking progress, item cooldowns, held-stack components)
+- [ ] `#19557` (2026-11-22): mod API: hotbar-mode attack indicator progress override
+- [ ] `#19575` (2026-11-24): mod API: first-person player model render surface
+- [ ] `#19578` (2026-12-16): mod API: client-parity entity hurt/knockback/damage-tick overrides
+- [ ] `#19604` (2026-11-24): mod API: client container-screen interaction (slot clicks, overlays)
+- [ ] `#19608` (2026-12-12): mod API: world render primitives (client draw into the world)
+- [ ] `#19609` (2026-12-22): mod API: client command surface with world read/write access
+- [ ] `#19610` (2026-11-24): mod API: chat history cap surface (override the chat component's capped call sites)
+- [ ] `#19614` (2026-12-17): feature(mods): creative tab read/edit APIs and Wasm doc/test parity for custom creative tabs
+- [ ] `#19615` (2026-11-24): mod API: client slot and menu interaction surface (hovered slot, slot stacks, carried stack, click-slot)
+- [ ] `#19618` (2026-11-22): feature(launcher): restore Modrinth for Resource Packs, Shader Packs, and Data Packs with per-kind filtering
+- [ ] `#19623` (2026-11-24): mod API: sky rendering hooks (star building / star, sun and moon render)
+- [ ] `#19643` (2026-11-23): mod API: register custom payload channels (client↔server) for native mods
+- [ ] `#19644` (2026-12-16): mod API: server-side tick hook on existing block entities for native mods
+- [ ] `#19646` (2026-11-22): verify (mod API) refuses an added host method
+- [ ] `#19694` (2026-12-14): tooling(tests): cargo test --workspace doesn't link on Windows: horizon-mod-api's tests lack __horizon_mod_hooks
+- [ ] `#19696` (2026-11-24): mod API: a content block on a growing-plant template (vines, kelp) gets no survival rule unless it is one of vanilla's four pairs
+- [ ] `#19697` (2026-12-12): mod API: deliver mouse-wheel scroll events to client mods and let them cancel vanilla scrolling
+- [ ] `#19744` (2026-12-12): mod API: container/recipe-book screen render points and hashed-stack reads for full swap wiring
+- [ ] `#19754` (2026-12-17): mod API: client particle surface for mod-driven cosmetic particles (Visuality port)
+- [ ] `#19756` (2026-11-24): mod API: read the Multiplayer server list and draw on its rows
+- [ ] `#19757` (2026-11-24): mod API: draw your own player model in first person
+- [ ] `#19759` (2026-11-24): mod API: a baked-geometry view at bake time for wrap-after-bake mods (ModifyBakingResult equivalent)
+- [ ] `#19770` (2026-11-24): mod API: tick a block entity inside a GUI scene
+- [ ] `#19771` (2026-11-24): mod API: fractional block positions (or a section transform) in a GUI scene
+- [ ] `#19772` (2026-11-24): mod API: a textured quad (sprite and UVs) in a GUI scene
+- [ ] `#19773` (2026-11-24): mod API: depth-tested overlay lines and quads in a GUI scene
+- [ ] `#19774` (2026-12-17): mod API: a mod-initiated Entity.move (MoverType.SELF)
+- [ ] `#19782` (2026-11-22): Golems and conduits treat the sulfur cube as an Enemy; in 26.3 it isn't one
+- [ ] `#19784` (2026-11-22): Mod API: a type's Enemy and Animal class, canSeeSkyFromBelowWater and an unspawned mob's age, for spawn rules
+- [ ] `#19789` (2026-12-11): mod API: no client hook for the entity events the server sends (totem pop, death, hurt)
+- [ ] `#19883` (2026-12-12): Mod API: a cancellable player-turn hook, so Freecam can go API-only
+- [ ] `#19900` (2026-11-24): bug(server): horizon-server does not type-check on Android after runtime lease change (#18406)
+- [ ] `#19904` (2026-11-24): mod API: draw the own arm (with the player's skin) under a held item
+- [ ] `#19920` (2026-12-12): Mod API: map-data reads for a Minimap rewrite (bulk surface columns, chunk deltas, LOD footprints, texture pages, GUI-only frame)
+- [ ] `#19958` (2026-11-22): Feature Request: Official Android Support and Integration of Community Android Ports (issue generated by ai)
+- [ ] `#19974` (2026-11-24): mod API: a mod's worn armour drawn in an entity layer can't show the enchantment glint
+- [ ] `#19975` (2026-11-24): mod API: render_player_pre can't hide a player's cape
+- [ ] `#20070` (2026-11-23): A wasm mod's log call makes the host copy and log a line as long as the mod's whole memory
+- [ ] `#20072` (2026-12-12): A wasm mod can read and replace the clipboard on any key or mouse event, with no sign that it did
+- [ ] `#20073` (2026-11-24): Native mod API: LevelHost can't name a block or read its own properties (block_signal, is_signal_source)
+- [ ] `#20074` (2026-11-23): docs/cosmetics.md says a player who owns no cosmetic asks the service nothing about other players, but the Horizon mark does by default
+- [ ] `#20080` (2026-11-23): A shader pack's deeply nested expression, in shaders.properties or an #if, ends the game with a stack overflow
+- [ ] `#20082` (2026-11-24): A shader pack's #include fan-out or doubling macros make the preprocessor's output grow without limit
+- [ ] `#20093` (2026-11-23): Shader packs: after the section arena grows, most faces lose their block (mc_Entity -1), so whole sections of water lose a pack's tint and caustics
+- [ ] `#20123` (2026-11-24): Launcher: links from links.json and a CurseForge project's website go to the system's opener whatever their scheme
+- [ ] `#20127` (2026-12-11): A wasm mod's data files have a size limit per file but none in total
+- [ ] `#20128` (2026-11-23): Shader pack GLSL goes to naga's GLSL front end with no limit on nesting
+- [ ] `#20183` (2026-11-23): tooling(tests): horizon-protocol's nested-bundle tests overflow the stack in a Windows debug build
+- [ ] `#20252` (2026-11-24): Mod API snapshot rejects additive native-only hooks that shift private guest record numbers
+- [ ] `#20292` (2026-11-24): Mod API guard: allow exact reviewed corrections to existing generated hook descriptions
+- [ ] `#20293` (2026-11-23): bug(port-pack): a NeoForge 26.x mod list is read as Minecraft 1.26.x
+- [ ] `#20299` (2026-11-23): bug(port-pack): a 26.3 recipe with a list of items is reported as a type Horizon doesn't have
+- [ ] `#20322` (2026-11-24): Shader packs: a pack image or buffer that finds no video memory stays in place invalid, and the next frame panics in validation
+- [ ] `#20373` (2026-11-24): Python tests leave a file in the checkout and fail on macOS, so pr_ready is red on every branch there
+- [ ] `#20376` (2026-11-24): Python tests that can't pass outside CI's Linux image: test_prebuilt_game, test_ci_runners, and test_crowdin_import on Python 3.14+
+- [ ] `#20390` (2026-11-24): mod API: a native package selects at most 511 source files, so a port laid out one file per class is refused
+- [ ] `#20392` (2026-11-23): tooling(tests): preserve the Linux SDK generator fixture paths on Windows
+- [ ] `#20394` (2026-12-14): The requirement to obtain this achievement is: Kill a Breeze with a deflected Wind Charge.
+- [ ] `#20466` (2026-11-24): Shader packs: changing a pack option with video memory nearly full turns the pack off, and picking it again does nothing until a restart
+- [ ] `#20470` (2026-11-23): Shears do not take horse or nautilus armor off a mob
+- [ ] `#20550` (2026-11-24): Python tests delete a desktop's X11 socket: with_xvfb.py's Xvfb takes :0 held by Xwayland
+- [ ] `#20557` (2026-11-24): Piglins and allays need to see an item to pick it up
+- [ ] `#20569` (2026-12-14): Parity regression: crafter
+- [ ] `#20595` (2026-12-12): mod API: a mod entity type is always MISC, and a template-copying type cannot say how big it is
+- [ ] `#20596` (2026-12-12): mod API: an entity type declared from a vanilla template hears no per-entity tick
+- [ ] `#20597` (2026-12-12): mod API: nothing announces a chunk or a level attachment, so a mod cannot keep per-chunk state
+- [ ] `#20616` (2026-11-24): Severe FPS drop and stutter on NVIDIA + Wayland with VSync off after #​13885
+- [ ] `#20629` (2026-11-24): launcher: the shared SDK patch test fails on macOS ("Cargo metadata: missing staged mod"); main's macOS launcher jobs are red since #20036
+- [ ] `#20661` (2026-12-12): A witch finishing a potion emits no drink game event, so sculk sensors miss it
+- [ ] `#20679` (2026-12-12): A warden's path cost counts height; vanilla's warden pathfinder costs steps by horizontal distance only
+- [ ] `#20682` (2026-12-10): A mace smash on another player pushes nothing around them and shows no dust, unlike a smash on a mob
+- [ ] `#20702` (2026-12-12): A Silent falling anvil or dripstone still plays its land and break sounds, which vanilla mutes
+- [ ] `#20707` (2026-12-12): A goat horn never loses durability from its instrument's durability_damage, where vanilla hurts it on every use
+- [ ] `#20709` (2026-12-10): A creaking chases past 32 blocks from its heart and crumbles, where vanilla's pathfinder stops it at the edge
+- [ ] `#20716` (2026-12-12): Goats never ram armor stands, which vanilla goats charge and knock back when mobGriefing is on
+- [ ] `#20726` (2026-12-12): The ender dragon's wing beats post no flap game event, so sculk sensors never hear it; vanilla's do
+- [ ] `#20734` (2026-12-12): Spiders flee from a rolled-up armadillo, where vanilla only avoids one that isn't scared
+- [ ] `#20736` (2026-12-10): A warden hit from range by a player's firework, splash potion or TNT targets them at once; vanilla's roars first (those hits aren't direct)
+- [ ] `#20739` (2026-12-10): Bees, parrots and allays that can't start a path where they are try only their box's corners; vanilla tries 10 random blocks around a small flyer
+- [ ] `#20740` (2026-12-12): A guardian targets a farther player over a nearer squid or axolotl, where vanilla takes the nearest
+- [ ] `#20742` (2026-11-24): A frog's pathfinder counts water below y 53 as deep in every world; vanilla uses the level's sea level minus 10
+- [ ] `#20756` (2026-12-12): A harnessed happy ghast and a saddled nautilus aren't moved by their rider's client: Horizon's server ignores the rider's move, and on a vanilla server a ridden nautilus doesn't move
+- [ ] `#20789` (2026-12-10): Wardens and sculk shriekers blame the player for redstone they set off: a lever-powered note block, door or TNT posts its game event as the player's, where vanilla posts it with no source
+- [ ] `#20815` (2026-12-12): Thorns answers a Warden's sonic boom and /damage hits, which vanilla never runs post-attack effects for
+- [ ] `#20817` (2026-12-12): Explosions post their explode game event with no source: a player's wind charge or a deflected fireball blast never sets off a sculk shrieker or angers a warden at the shooter, as vanilla's does
+- [ ] `#20819` (2026-12-12): Toggling a crafter slot clicks on the Interface volume; vanilla plays it as a Players sound at the player
+- [ ] `#20823` (2026-12-12): A dropped item or experience orb lying on a sculk sensor or shrieker never sets it off; in vanilla it keeps pulsing the sensor, and a player's item makes the shrieker shriek
+- [ ] `#20833` (2026-12-12): A spectator can't open a copper chest, where vanilla opens it as it does a chest
+- [ ] `#20841` (2026-11-24): On Linux, vanilla and Horizon can open the same world at once: Horizon's session.lock uses flock, vanilla's FileChannel lock uses fcntl, and the two don't block each other
+- [ ] `#20843` (2026-12-16): With two or more players, each mob's tick sees one player: creakings, piglins, endermen, tempting, targeting and a dozen other goals ignore the others
+- [ ] `#20848` (2026-12-12): A tame wolf's kill next to a sculk catalyst grants its owner "It Spreads"; vanilla credits only the mob's last attacker when it is a player
+- [ ] `#20849` (2026-12-16): A data pack's mob variants (wolf, cat, pig, cow, chicken, frog, sound variants) never spawn; Horizon reads the variant registries only from the game's own data
+- [ ] `#20870` (2026-12-10): A minecart rolling on rails makes no step vibration, so sculk sensors never hear it; vanilla's carts do
+- [ ] `#20872` (2026-12-12): A sniffer egg's hatch boost tests for a moss block, not the #sniffer_egg_hatch_boost tag a data pack can change
+- [ ] `#20884` (2026-12-10): Mobs wearing trimmed armour (zombies, skeletons, trial chamber mobs) show no armour trim where vanilla draws it
+- [ ] `#20886` (2026-12-10): Riding a mob the player doesn't steer (a llama, an untamed horse, a pig without a carrot on a stick) sets off sculk shriekers as the player; vanilla counts only a controlling rider
+- [ ] `#20891` (2026-12-12): A wind charge angers zombies, skeletons, spiders, slimes and breezes at its shooter; vanilla's #no_anger_from_wind_charge mobs don't retaliate
+- [ ] `#20892` (2026-12-10): On a vanilla server, dispensers, droppers and crafters click and smoke silently, and ghast, blaze, wither, bat and brewing sounds never play: Horizon's client has no arm for those level events
+- [ ] `#20896` (2026-11-24): A structure template entity saved without a Rotation tag, such as the desert village camel, keeps yaw 0 where vanilla turns it with the piece
+- [ ] `#20923` (2026-12-12): On a vanilla server an armadillo's peek out of its shell is silent: Horizon's client plays no sound for entity event 64
+- [ ] `#20924` (2026-11-24): Endermen, iron golems, snow golems, wardens and creakings draw a held item that vanilla never draws (no ItemInHandLayer)
+- [ ] `#20928` (2026-12-13): Splitscreen Setup on Wayland with several monitors: P1 can't be selected once a window fills the first monitor
+- [ ] `#20930` (2026-12-14): OpenGL on NVIDIA (Linux): startup panic creating the 'Flatten section draws' compute pipeline
+- [ ] `#20933` (2026-11-24): The greyed-out Multiplayer and Realms buttons have no tooltip saying why; vanilla explains a disabled account or a ban
+- [ ] `#20942` (2026-12-14): Controllers: a pad whose output fails is reopened in a loop, and the log can't tell an unlisted pad from a silent one
+- [ ] `#20951` (2026-12-10): Leaving or losing a Realm goes to the server list; vanilla returns to Realms and its disconnect button reads "Back"
+- [ ] `#20976` (2026-11-24): mod API: let a mod pick which matching crafting recipe is made (Polymorph)
+- [ ] `#20978` (2026-11-24): A wind charge's burst plays on the Friendly Creatures slider and a breeze's on Hostile; vanilla plays every explosion sound on Blocks
+- [ ] `#21020` (2026-11-24): bug(render): fullscreen on GNOME Wayland stays at the refresh rate with VSync off
+- [ ] `#21027` (2026-11-24): Shader packs: minecraft:textures/atlas/blocks_n.png and blocks_s.png bind the colour atlas
+- [ ] `#21080` (2026-11-24): tooling(tests): horizon-protocol's nested-bundle tests overflow the stack in an aarch64 Linux debug build
+- [ ] `#21087` (2026-12-12): Native mod API: no mayInteract check (spawn protection, world border) for a player at a block
+- [ ] `#21191` (2026-12-12): Mod API: setting categories for the mod config page
+- [ ] `#21224` (2026-12-12): Linux: /profiler start kills the game when RLIMIT_RTTIME is 0 (PipeWire without rtkit)
+- [ ] `#21254` (2026-12-12): Mod API for anti-bot mods
+- [ ] `#21259` (2026-12-12): Mod API: vanilla command takeover, ban lists, ban screen and block-change causes for server mods
+- [ ] `#21274` (2026-12-10): Bundle scroll selection has no highlight or item name
+- [ ] `#21284` (2026-12-10): Copper golem opens a trapped chest without powering redstone
+- [ ] `#21285` (2026-12-14): Spear charge on horseback still misses mobs after the mounted-motion fix
+- [ ] `#21286` (2026-12-10): Removed shader packs still show as installed and cannot be reinstalled
+- [ ] `#21343` (2026-12-10): Launcher releases need hosted macOS builds
+- [ ] `#21354` (2026-12-10): port-pack carry without the oracle turns stone slabs, stairs, buttons and pressure plates into oak
+- [ ] `#21356` (2026-12-11): wasm mods: host.tags() faults with Missing("tags") outside loot hooks
+- [ ] `#21398` (2026-12-16): mod API: tick_block's host has no neighbour updates or game time, and parts have no on_place
+- [ ] `#21411` (2026-12-10): Nightly: build the game without the Mac mini
+- [ ] `#21417` (2026-12-22): mod API: move the mouse pointer from a client mod's screen
+- [ ] `#21418` (2026-12-18): mod API: an unshaded textured quad in a block entity part (`RenderType.text`)
+- [ ] `#21421` (2026-12-18): mod API: a mod effect's tick can't act on the mob, and effects have no attribute modifiers
+- [ ] `#21495` (2026-12-19): Classic shader packs: the temporal filter's reprojection lags behind the camera while moving
+- [ ] `#21511` (2026-12-11): mod API: read the server's brand on the client
+- [ ] `#21518` (2026-12-10): Launcher release: Apple Silicon leg can't get a hosted macos-15 runner
+- [ ] `#21542` (2026-12-11): mod API: an entity's known UUID is readable without a writable host
+- [ ] `#21548` (2026-12-13): mod API: a goal reads a mob's known UUID (entity_known_uuid returns None inside a goal)
+- [ ] `#21557` (2026-12-16): mod API: a client mod can't show a toast of its own
+- [ ] `#21564` (2026-12-15): mod API: draw declared general entities with their registered EntityRenderer
+- [ ] `#21565` (2026-12-17): mod API: see-through block models or textured quads in the world (placement ghosts, holograms)
+- [ ] `#21566` (2026-12-22): mod API: connected textures a mod picks per position (multiblock casings, vaults, tank windows)
+- [ ] `#21567` (2026-12-19): mod API: make an explosion from code (Level.explode)
+- [ ] `#21568` (2026-12-14): mod API: text on map decorations and a per-map store
+- [ ] `#21569` (2026-12-15): mod API: a mirror hook for block states, like rotate
+- [ ] `#21570` (2026-12-15): mod API: award an advancement or a criterion from a server mod
+- [ ] `#21572` (2026-12-15): mod API: a hook when a client particle is added
+- [ ] `#21573` (2026-12-14): mod API: add a mod's own values to an entity's render state
+- [ ] `#21574` (2026-12-12): mod API: a block's random display tick (animateTick)
+- [ ] `#21575` (2026-12-12): mod API: answer Camera.isDetached
+- [ ] `#21576` (2026-12-14): mod API: grab and release the mouse pointer from a client mod
+- [ ] `#21584` (2026-12-21): mod API: content block menus need a container template, wasm log goes nowhere, set_no_gravity is mobs-only, and two doc notes
+- [ ] `#21592` (2026-12-10): mod API: a discarded general entity row is never removed
+- [ ] `#21593` (2026-12-10): mod API: required_features of a mod entity type is never enforced
+- [ ] `#21607` (2026-12-14): mod API: follow-ups to mod feature types (#21364)
+- [ ] `#21612` (2026-12-11): tooling(mods): the mod API check accepts a line for a new parts module
+- [ ] `#21706` (2026-12-13): feature: macOS optional fix for reversed hotbar scroll while Shift is held (MC-266429)
+- [ ] `#21733` (2026-12-11): compat: Rinaorc network (1.21.1 player_position, custom biome attributes, core-shader pack fixups, namespaced waypoint sprites)
+- [ ] `#21735` (2026-12-11): Area effects ask the player box index (splash potion, wind burst, explosion, mace smash, sword sweep)
+- [ ] `#21830` (2026-12-15): mod API: a destroy_progress hook, so a block's dig time can depend on its state
+- [ ] `#21843` (2026-12-14): bug(mods): a wasm mod's item model loader fails on the Item models bake-ahead worker (GuestStackUnavailable)
+- [ ] `#21896` (2026-12-15): Splitscreen: a controller can lose its owner or have two (switch on, one-poll presses, hand-offs, reconnects)
+- [ ] `#21993` (2026-12-12): Controllers: on a server a light diagonal stick stands still, and a resting thumb sprints by itself
+- [ ] `#22001` (2026-12-13): Leave out the stacks an older client lacks from bundles, crossbows and shulker boxes
+- [ ] `#22054` (2026-12-18): Linux Vulkan device loss panics while polling the lost wgpu device
+- [ ] `#22061` (2026-12-12): Horse, donkey, mule and camel saddles as a bit of the flags for clients through 1.21.4
+- [ ] `#22072` (2026-12-12): Shader packs draw banner pattern fades as a hard cutout edge
+- [ ] `#22074` (2026-12-12): Native mods' world quads disappear under a shader pack (Effortless Building preview)
+- [ ] `#22078` (2026-12-12): Mod API parts-source check uses Windows separators in Git tree lookups
+- [ ] `#22082` (2026-12-12): Mod API snapshot comparison fixtures use host line endings on Windows
+- [ ] `#22099` (2026-12-14): tooling(mod-api-gen): reuse one parsed Index across capability providers and wire generation
+- [ ] `#22123` (2026-12-15): Mod API: ask chat_recipient hook for console and command-block /say and /me broadcasts
+- [ ] `#22125` (2026-12-22): Controllers: the first press in a menu acts on an unseen slot, and the on-screen keyboard outlives the pad and its screen
+- [ ] `#22127` (2026-12-17): mod API: give BlockPart::neighbor_changed a LevelWriteHost
+- [ ] `#22151` (2026-12-15): Controllers: chat log links, the Mods list and creative's Destroy Item can't be reached
+- [ ] `#22155` (2026-12-15): Mod API: read the contextual bar, and pin the experience bar
+- [ ] `#22166` (2026-12-22): Mod API: a title line for client mods (Gui.setTitle)
+- [ ] `#22191` (2026-12-19): Shader packs with gbuffers_terrain_solid/_cutout run every solid terrain vertex twice
+- [ ] `#22196` (2026-12-14): CEM: part names Entity Model Features renames are missing for wolves, guardians, salmon, breezes, small pufferfish, tropical fish patterns, rabbits and the happy ghast harness
+- [ ] `#22197` (2026-12-14): CEM: layer files for the sheep undercoat, warden glow layers, breeze and creaking eyes and sulfur cube inner are never loaded
+- [ ] `#22251` (2026-12-12): fix(dispenser): brush armadillo loot rolls with the armadillo as target entity
+- [ ] `#22254` (2026-12-15): Controllers: a tap shorter than one frame is lost
+- [ ] `#22256` (2026-12-12): fix(mobs): run bee, wandering trader, camel and guardian aiStep under NoAI
+- [ ] `#22275` (2026-12-12): Warden sonic boom cooldown is not saved, and its brain target is handed out unvalidated
+- [ ] `#22299` (2026-12-15): Mod API: add world_save_start server hook before world save begins
+- [ ] `#22300` (2026-12-15): mod-api: let client mods read an entity's frozen tick count
+- [ ] `#22302` (2026-12-13): Mod API: expose village membership query (LevelRef::is_village) to server mods
+- [ ] `#22357` (2026-12-16): Mod API: expose visual block shapes to clipping and shape queries
+- [ ] `#22358` (2026-12-13): Mod API: let Text::translate construct a fallback template
+- [ ] `#22359` (2026-12-15): Mod API: read which point-of-interest type a block state belongs to
+- [ ] `#22360` (2026-12-15): mod API: support entity_no_gravity and entity_set_no_gravity on dropped items
+- [ ] `#22363` (2026-12-14): bug(mod-api-gen): rewrite elided lifetimes in returned trait-object bounds
+- [ ] `#22365` (2026-12-15): mod API: EntityRef::is_sitting reads each mob's own sitting test
+- [ ] `#22380` (2026-12-14): Mod API: return native pixels for oversized atlas sprites in sprite_pixels
+- [ ] `#22387` (2026-12-14): mod API: read and set a tamable animal's sitting pose on LivingRef
+- [ ] `#22388` (2026-12-15): Mod API: read physical key and mouse button state behind a mapping
+- [ ] `#22390` (2026-12-15): Mod API: read a player's last-move collision flags, supporting block, and on-position
+- [ ] `#22397` (2026-12-15): mod API: read a player's live advancement progress
+- [ ] `#22399` (2026-12-12): A sulfur cube's priming sound and prime_fuse event fire a tick late (and twice from a dispenser)
+- [ ] `#22400` (2026-12-15): feature(mod-api): pass the requesting player to clone_item_stack callbacks
+- [ ] `#22402` (2026-12-14): Mod API: allow custom per-state sprites and label offset on widget buttons
+- [ ] `#22404` (2026-12-14): feat(mod-api): VoxelShape boolean, rotation, and segment-clipping operations
+- [ ] `#22413` (2026-12-15): Mod API: let server mods preview a living entity's death loot
+- [ ] `#22422` (2026-12-14): feature(mod-api): let an item part name each stack of its item
+- [ ] `#22426` (2026-12-14): feature(mod-api): read a player's pick-block stack (PlayerRef::clone_item_stack)
+- [ ] `#22429` (2026-12-14): mod API: add block speed/jump factor reads, menu state id, item-frame invisibility, and RTL language check
+- [ ] `#22432` (2026-12-14): Mod API: allow mods to supply runtime translation entries
+- [ ] `#22436` (2026-12-14): feat(mod-api): allow mods to start gliding on server and client via flag setters
+- [ ] `#22445` (2026-12-17): mod api: allow server mods to set an entity's pose (EntityRef::set_pose)
+- [ ] `#22447` (2026-12-13): Prime sulfur cubes from burning projectiles during the hurt
+- [ ] `#22452` (2026-12-17): mod API: ItemResource::modify_knockback for knockback enchantment calculation
+- [ ] `#22459` (2026-12-17): fix(mod-api): recompute mod-supplied mob paths as vanilla's recomputePath does
+- [ ] `#22460` (2026-12-14): Mod API: expose integrated server owner reads (Players::singleplayer_profile, PlayerRef::is_singleplayer_owner)
+- [ ] `#22464` (2026-12-15): Large (high-bit) entity and player IDs dropped by mod API and client entity lookups
+- [ ] `#22471` (2026-12-15): mod-api: include eating player in can_eat callback on both sides
+- [ ] `#22478` (2026-12-15): mod-api: expose tick count for players through entity_tick_count
+- [ ] `#22488` (2026-12-15): Mod API: expose client tick rate, freeze state, and remaining frozen steps
+- [ ] `#22494` (2026-12-15): mod API: read an entity type's default attribute without spawning one
+- [ ] `#22499` (2026-12-15): mod API: allow entity-run commands to silence feedback
+- [ ] `#22503` (2026-12-14): Mod API: read the durability enchantments repair from experience
+- [ ] `#22506` (2026-12-15): Mod API: read damage-type tags through Tags::damage_type_in_tag
+- [ ] `#22507` (2026-12-14): Mod API: read an entity type's registered dimensions without spawning
+- [ ] `#22514` (2026-12-14): mod API: add BlockStates skylight, air, and bonemealable reads
+- [ ] `#22520` (2026-12-14): mod API: allow client mods to read entity damage timers
+- [ ] `#22524` (2026-12-14): Mod API: read installed packages' names and versions from any hook
+- [ ] `#22526` (2026-12-15): Mod API: allow client-side reads of MenuRef::kind
+- [ ] `#22530` (2026-12-16): mod-api: add vec2 and vec2_uncentered command argument kinds
+- [ ] `#22534` (2026-12-17): Mod API: fire entity_tick_pre and entity_tick_post for item frames, paintings, tridents, and armor stands
+- [ ] `#22536` (2026-12-14): Mod API: pure multiblock pattern validator
+- [ ] `#22541` (2026-12-15): Mod API: allow entity capability registration to cover an entity family
+- [ ] `#22544` (2026-12-17): Mod API: allow mods to decide whether monster spawners are active
+- [ ] `#22547` (2026-12-17): Mod API: notify client mods about pickups they can see
+- [ ] `#22552` (2026-12-15): mod API: read entity previous-tick position, rotation, position_at, and is_alive
+- [ ] `#22556` (2026-12-15): Mod API: draw a player head by UUID in gui_paint
+- [ ] `#22559` (2026-12-14): feat(mod-api): let client mods destroy the creative screen's carried stack
+- [ ] `#22563` (2026-12-15): Mod API (client): replace or remove a mod's own chat lines
+- [ ] `#22568` (2026-12-14): Mod API: read every pack's copy of a resource and list resources by suffix
+- [ ] `#22569` (2026-12-14): mod API: conditional visibility rules for native mod settings
+- [ ] `#22578` (2026-12-15): Mod API: per-state block collision, landing, and path type on BlockStates
+- [ ] `#22584` (2026-12-17): mod API: query destroy progress for a supplied block state
+- [ ] `#22585` (2026-12-15): Mod API: LevelRef::is_unobstructed for entity-obstruction checks
+- [ ] `#22598` (2026-12-17): Mod API: let block sound_type answers read the neighbouring level
+- [ ] `#22604` (2026-12-15): mod API: add MenuSlotKind::Input for machine feed slots
+- [ ] `#22610` (2026-12-13): parity(mobs): NoAI axolotl/nautilus lose loaded air above the cap on first tick
+- [ ] `#22612` (2026-12-13): Shader packs: supply the Iris bossBattle uniform value
+- [ ] `#22614` (2026-12-17): Mod API: ask a player's break and place vetoes without changing the level
+- [ ] `#22619` (2026-12-13): feat(shaders): give GLSL shader packs the lightningBoltPosition uniform
+- [ ] `#22622` (2026-12-15): mod API: living_model_posed hook for final pose edits after living-model animation
+- [ ] `#22626` (2026-12-14): Mod API: quotable string arguments, admin-broadcast command feedback, and executor entity/rotation
+- [ ] `#22627` (2026-12-17): mod API: expose BlockStates and wasm Tags on LevelHost
+- [ ] `#22633` (2026-12-15): Mod API: allow server mods to adjust sleepers needed and customize sleeping announcements
+- [ ] `#22635` (2026-12-15): Mod API: resource_or_tag command argument kind and client command permission levels
+- [ ] `#22636` (2026-12-18): mod API: add screen hover movement hook and screen-scoped pointer grab
+- [ ] `#22638` (2026-12-14): mod API: open a mod sub-screen over an open menu screen without closing the menu
+- [ ] `#22648` (2026-12-17): mod API: allow content mod menus to include player armour and off-hand slots
+- [ ] `#22657` (2026-12-15): Mod API: allow framerate_limit hook to raise the limit or skip frames
+- [ ] `#22660` (2026-12-14): Mod API: GuiDraw::Texture draws a standalone texture by resource id
+- [ ] `#22668` (2026-12-14): modding: honor Fabric fabric:load_conditions beside neoforge:conditions
+- [ ] `#22670` (2026-12-15): feat(mod-api): expose riding relationships on client entity handles
+- [ ] `#22673` (2026-12-14): mod API: entity base state reads and writes should work for every entity kind
+- [ ] `#22674` (2026-12-14): feat(mod-api): enumerate block-state properties through BlockMetadata
+- [ ] `#22680` (2026-12-14): mod API: draw special-renderer blocks in BlockEntityDrawContext::block
+- [ ] `#22681` (2026-12-13): fix(mobs): a loaded sulfur cube's fuse and Invulnerable flag are altered on load
+- [ ] `#22686` (2026-12-17): mod API: dispatch ItemPart::item_stacked_on_other during menu click stacking
+- [ ] `#22690` (2026-12-15): Mod API: read-only victim and attacker views (HitHost / LivingView) for damage listeners
+- [ ] `#22691` (2026-12-15): Mod API: support identifier-shaped custom command arguments
+- [ ] `#22699` (2026-12-15): Mod API: let client mods list the sprites an item's default model draws
+- [ ] `#22702` (2026-12-14): mod API: add client_break_progress hook for client block crack progress
+- [ ] `#22705` (2026-12-14): feature(mod-api): let custom anvil menus run anvil_update listeners via PlayerRef::anvil_update
+- [ ] `#22710` (2026-12-17): Mod API: Fire living_breathe with the owning host and living entity
+- [ ] `#22711` (2026-12-17): Mod API: allow tinting and fading items in BlockEntityDrawContext
+- [ ] `#22712` (2026-12-15): Mod API: LevelRef::destroy_block takes optional breaker EntityRef
+- [ ] `#22714` (2026-12-18): mod API: distinguish player and directional placement sources
+- [ ] `#22718` (2026-12-14): Mod API: allow block parts to decide a block's map colour at a position
+- [ ] `#22722` (2026-12-14): Mod API: apply durability wear to unequipped item stacks
+- [ ] `#22725` (2026-12-17): Mod API: ask get_arm_pose once per draw and expose is_swinging on HumanoidRenderState
+- [ ] `#22727` (2026-12-17): Mod API: allow setting living body yaw and reading client level tick rate
+- [ ] `#22729` (2026-12-15): Mod API: query portal destination and find or create portal exit on LevelRef
+- [ ] `#22736` (2026-12-17): mod API: redstone signal and collision-shape reads on LevelHost for placement and survival
+- [ ] `#22739` (2026-12-18): mod API: support nested item stack parts in special item model renderers
+- [ ] `#22748` (2026-12-17): mod API: LevelRef::state_for_placement asks a block's placement state without placing
+- [ ] `#22753` (2026-12-15): mod API: allow excluding a player in LevelRef::play_sound
+- [ ] `#22756` (2026-12-15): Mod API: declare block instrument, lava ignition, replaceability, and same-block face skipping
+- [ ] `#22766` (2026-12-14): Mod API: let testing::FakeHost return a test-supplied world_dir
+- [ ] `#22771` (2026-12-14): feat(mod-api): read an entity type's MobCategory without spawning an entity
+- [ ] `#22772` (2026-12-15): mod API: allow custom faded alpha and exact lighting in render_name_tag
+- [ ] `#22773` (2026-12-14): Mod API: let mods view their own detached block-entity data
+- [ ] `#22774` (2026-12-14): feature(mod-api): read an entity's pick-block stack (EntityRef::pick_result)
+- [ ] `#22778` (2026-12-15): Mod API (client): allow mods to draw coloured triangles on the GUI canvas
+- [ ] `#22785` (2026-12-14): Mod API: identify the player behind a living entity under a read-only host
+- [ ] `#22786` (2026-12-15): mod API: expose experience level cost on AnvilCraft for anvil_craft_pre and anvil_craft_post
+- [ ] `#22793` (2026-12-17): Mod API: read entity piston push reaction and hanging class
+- [ ] `#22795` (2026-12-15): Mod API: expose the local player's mount jump charge to client mods
+- [ ] `#22797` (2026-12-14): Mod API (client): read the local player's post-break mining delay
+- [ ] `#22798` (2026-12-16): feat(mod-api): pass block position and state in container admission event
+- [ ] `#22801` (2026-12-15): Mod API: ClientHost::reload_overlay_visible
+- [ ] `#22803` (2026-12-14): mod API: client mods can hold toasts and release them later
+- [ ] `#22805` (2026-12-14): Mod API (client): expose Text Background chat-only switch and vanilla resolution on ClientGuiOptions
+- [ ] `#22806` (2026-12-15): mod API: expose damage tilt strength, entity main arm, and server published state
+- [ ] `#22809` (2026-12-15): Mod API: add EntityRef::set_sprinting and host.tick_rate_is_frozen
+- [ ] `#22811` (2026-12-14): Mod API: list bound tag names on Tags without interning keys
+- [ ] `#22816` (2026-12-14): mod-api: expose packed map color decoding and debug overlay visibility
+- [ ] `#22823` (2026-12-14): Mod API: screen_files_dropped hook for observing files dropped onto open screens
+- [ ] `#22826` (2026-12-15): Mod API: let WorldgenHost read a block state property value
+- [ ] `#22828` (2026-12-17): feat(mod-api): add five client-side reads (window size, client tick_count, contextual bar facts, use animation, has_channel)
+- [ ] `#22833` (2026-12-16): Mod API: query block state light dampening, suffocation, and spawn validity
+- [ ] `#22843` (2026-12-14): feat(mod-api): add additive-blend particle layer for client mods
+- [ ] `#22844` (2026-12-14): Mod API: cancellable client hook for per-tick weather effects (tick_weather_effects)
+- [ ] `#22847` (2026-12-16): Mod API: allow drawing GUI items with an ARGB tint
+- [ ] `#22849` (2026-12-15): mod API: GUI icons for empty menu slots and block position in screen_draw
+- [ ] `#22857` (2026-12-17): feature(mod-api): expose client-local block face support and sky visibility to mods
+- [ ] `#22859` (2026-12-14): Mod API: let a player collect an item entity or experience orb immediately
+- [ ] `#22862` (2026-12-17): Mod API: add LevelRef::can_survive query
+- [ ] `#22864` (2026-12-17): Mod API: fluid clip modes in LevelRef::clip and include_fluids in EntityRef::pick
+- [ ] `#22866` (2026-12-17): Mod API: mod container loot tables and quiet block-entity data writes
+- [ ] `#22867` (2026-12-18): macOS: gamepad detected (“Controller connected” in log) but button presses never reach the game (“Press to use it” prompt never clears)
+- [ ] `#22870` (2026-12-15): feat(mod-api): negotiated ConnectionType and bundled clientbound payloads (PayloadBundle)
+- [ ] `#22872` (2026-12-17): Mod API: bounded integer/long command args, failure replies with custom result, and merged vanilla command branches
+- [ ] `#22877` (2026-12-15): feat(mod-api): generalize bundle contents to registered custom components
+- [ ] `#22878` (2026-12-17): Mod API: collided entity displacement (EntityRef::displace) and hanging entities in LevelRef::entities_in
+- [ ] `#22883` (2026-12-15): Mod API: fire entity_tick_pre/post for players, projectiles, and unsimulated entities
+- [ ] `#22884` (2026-12-17): mod API: support menu buttons, optional entity context, and recipe-book layouts for blockless menus
+- [ ] `#22886` (2026-12-15): mod API: add backing-slot identity for container slots (StorageSlot, ResourceHandler::backing, ItemPlace::backing)
+- [ ] `#22892` (2026-12-17): mod API: identify, hide, and conditionally redraw stock entity layers
+- [ ] `#22893` (2026-12-15): Mod API: add generic extra input and output wells to RecipeView
+- [ ] `#22901` (2026-12-14): fix(mod-api): defer server level effects until transaction root commit
+- [ ] `#22904` (2026-12-16): mod-api: recipe ingredient validation, per-recipe list skipping, crafting kind tag/remainder readers, and cake can_eat stack
+- [ ] `#22909` (2026-12-15): Mod API: run mod sprite sources in the GUI atlas and remove register_runtime_sprites
+- [ ] `#22914` (2026-12-15): Mod API: replace LevelRef::clip with CollisionContext and Result<ClipOutcome, ClipError>
+- [ ] `#22919` (2026-12-15): feat(mod-api): add retained prepared world text for repeated draws
+- [ ] `#22923` (2026-12-17): mod API: take-only result places and batched slot-change hook for backed blockless menus
+- [ ] `#22924` (2026-12-17): feature(mod-api): support vanilla-style GLSL core shaders for mod render pipelines
+- [ ] `#22927` (2026-12-22): feature(mod-api): draw mod geometry through the active shader pack
+- [ ] `#22965` (2026-12-14): fix(launcher): pin Linux window resize grips and add top-edge grip
+- [ ] `#22976` (2026-12-14): Goat horn use and prediction ignore pack-defined and overridden instruments
+- [ ] `#22998` (2026-12-14): docs(mod-api): list all block-entity draw-cache invalidation conditions
+- [ ] `#23012` (2026-12-14): Do not pick a block-holding sulfur cube from inside its box
+- [ ] `#23015` (2026-12-13): test(parity): compare allay delivery to the liked player in pickup cooldown corpus
+- [ ] `#23017` (2026-12-13): fix(lan): preserve high-bit frog tongue target IDs with Java wrapping arithmetic
+- [ ] `#23036` (2026-12-14): fix(client): match vanilla client block-click results for vault, redstone ore, pumpkin, copper golem statue, and beehive
+- [ ] `#23054` (2026-12-15): feature(shaders): toggle active shader pack from Extras key
+- [ ] `#23081` (2026-12-17): Renderer shutdown waits for in-flight shader pack builds
+- [ ] `#23141` (2026-12-13): Spear stabs ignore the cannot_be_dismounted_by_item_usage entity-type tag
+- [ ] `#23168` (2026-12-13): fix(mobs): run fish and tadpole flop before travel, including NoAI
+- [ ] `#23190` (2026-12-15): Creaking heart reaction completes at hurt time instead of a later mob tick
+- [ ] `#23343` (2026-12-13): cargo horizon-mod check: warn when a permissively licensed bundle lacks its license notice
+- [ ] `#23373` (2026-12-13): fix(sdk): Nightly sdk-publish fails on 14 stale unchanged IDs in mod-api change notes
+- [ ] `#23392` (2026-12-14): protocol: cat/frog variant reads never renumber up (≤1.21.4 builtin order)
+- [ ] `#23407` (2026-12-13): bug(multiplayer): standing on a Happy Ghast (or boat/shulker) in the air gets a player kicked for floating
+- [ ] `#23454` (2026-12-13): Native mods build fails on macOS Apple Silicon: missing SDK assets: api-aarch64-apple-darwin.tar.xz
+- [ ] `#23455` (2026-12-13): Noticeable FPS drop / stutter during sunrise and sunset transitions on macOS Apple Silicon
+- [ ] `#23527` (2026-12-15): game: port the frog's TryFindLand (nearest land, 60-tick cooldown, 1.5x)
+- [ ] `#23554` (2026-12-15): game: port the armadillo's SetWalkTargetFromLookTarget idle behaviour
+- [ ] `#23557` (2026-12-15): game: port the camel's SetWalkTargetFromLookTarget idle behaviour
+- [ ] `#23560` (2026-12-15): game: port the goat's SetWalkTargetFromLookTarget idle behaviour
+- [ ] `#23568` (2026-12-15): game: remove the goat's RandomLookAround goal vanilla never registers
+- [ ] `#23589` (2026-12-15): bug(input): the macOS Shift-scroll hotbar fix (#21790) isn't behind horizon-extras
+- [ ] `#23615` (2026-12-15): launcher: Modrinth icons past the first 100 are marked asked but never sent
+- [ ] `#23624` (2026-12-16): mod API: let a mod hide the vanilla sun, moon and sunrise glow in its own dimension (follow-up to #19623)
+- [ ] `#23625` (2026-12-14): Porting Create to Horizon: is the mod API ready for kinetic blocks and contraptions?
+- [ ] `#23732` (2026-12-15): mod API: entity-layer draws can't take vanilla's eyes look (full bright, no directional shading); Sunrise has unlit()
+- [ ] `#23765` (2026-12-15): mod API: replaceable gameplay knobs (food difficulty, peaceful regeneration, hive capacity, climbing)
+- [ ] `#23766` (2026-12-16): mod API: item_icon_draw, a client hook to replace or skip a stock item icon
+- [ ] `#23767` (2026-12-15): mod API: entity_footstep, a client hook to replace the local player's step sound
+- [ ] `#23768` (2026-12-16): mod API: MenuRef::discard_carried, destroy the carried stack of a survival menu
+- [ ] `#23771` (2026-12-15): Mod API: world border damage, safe zone and warning setters have no reader
+- [ ] `#23772` (2026-12-15): Mod API: sound_source_pause has no getter
+- [ ] `#23773` (2026-12-18): Mod API: level_is_raining and level_is_thundering server-only while level_weather is both-sides, deliberate?
+- [ ] `#23833` (2026-12-14): bug(launcher): macOS transaction rollback fails when moving a file from a read-only directory
+- [ ] `#23843` (2026-12-14): test(audio): mod-sound tests race the decoder thread and flake under CI load
+- [ ] `#23879` (2026-12-15): bug(mods): a dropped item's NoGravity set through the mod API is not saved
+- [ ] `#23977` (2026-12-16): Shader packs: gbuffers_line cannot read the supplied vaPosition and vaNormal without declarations
+- [ ] `#23978` (2026-12-17): mod API: read the last living target and attack tick of a living entity
+- [ ] `#23984` (2026-12-15): mod API: let an item open the player’s ender chest without a block
+- [ ] `#23986` (2026-12-15): mod API: notify client mods of block changes in loaded columns
+- [ ] `#24003` (2026-12-15): mod API: draw, click and tooltip callbacks for a menu type’s blockless screen
+- [ ] `#24025` (2026-12-15): Sound options: Directional Audio is disabled and never applies headphone filtering
+- [ ] `#24060` (2026-12-17): Sign letters bypass resource-pack core/text and share a single depth mode under shader packs
+- [ ] `#24063` (2026-12-15): mod API: let client BlockParts replace or omit mining and break debris
+- [ ] `#24073` (2026-12-17): World packs cannot bind timelines, pot patterns, block transformers, sulfur archetypes and game test registries
+- [ ] `#24108` (2026-12-16): mod API: rotate or mirror a block state as the game does (vanilla BlockState.rotate / mirror)
+- [ ] `#24122` (2026-12-15): Bundle bug
+- [ ] `#24221` (2026-12-17): tooling(ci): run native-clippy in parallel with Linux lint instead of after it
+- [ ] `#24292` (2026-12-21): perf(mod-api-gen): stop re-cloning module items when resolving wire views
+- [ ] `#24378` (2026-12-16): Mod API: a client hook when the recipe book entries change
+- [ ] `#24389` (2026-12-16): perf(launcher): retain only support-relevant versions/loaders from Modrinth browse results
+- [ ] `#24421` (2026-12-21): tooling(ci): run mod API compares together and parallelise the Windows Wasm cache legs
+- [ ] `#24589` (2026-12-21): feat(ci): compile-lock slots env knob (default 1) for parallel Mac compiles
+- [ ] `#24630` (2026-12-20): fix(26.4,protocol,save,world): constant-time login HMAC verification, safe save biome-upgrade coords, and stepped-interpolation overflow/zero-tick guards
+- [ ] `#24641` (2026-12-16): mod API: a cancellable big dripleaf tilt hook
+- [ ] `#24736` (2026-12-22): tooling(ci): update the windows-wasm pin in tests/test_ci_runners.py for #24533
+- [ ] `#24751` (2026-12-16): perf(mod-api-gen): narrow build-script rerun tracking per target (wave 3, W3-01)
+- [ ] `#24829` (2026-12-16): mod API: expose open-water flag on client fishing hook read
+- [ ] `#24830` (2026-12-16): mod API: client read for server dialog content
+- [ ] `#24831` (2026-12-16): mod API: microphone capture with permission declaration
+- [ ] `#24832` (2026-12-16): mod API: movement_input_update hook
+- [ ] `#24833` (2026-12-18): mod API: screen_init_pre hook
+- [ ] `#24834` (2026-12-16): mod API: client_pick hook
+- [ ] `#24840` (2026-12-17): mod API: a mod block's shape can't depend on its position or block entity (`getShape` / `getCollisionShape` overrides)
+- [ ] `#24841` (2026-12-16): mod API: chunk-mesh geometry can't read a block entity's data, and a data update never remeshes (`ModelData`, step 3 of #6303)
+- [ ] `#24844` (2026-12-16): mod API: client-side merchant/lectern reads and dig progress for tick-driven client automation (Auto Lectern)
+- [ ] `#24860` (2026-12-16): Mod API: let client mods replace the rain and snow columns
+- [ ] `#24881` (2026-12-16): mod API: a mod block reading a neighbour's signal crashes the server when the neighbour's Part reads its own state property
+- [ ] `#24899` (2026-12-16): Shader packs: block entities kept on the GPU cast no shadow into a Horizon pack's shadow map (#14583 step 5)
+- [ ] `#24900` (2026-12-16): docs(launcher): clarify when macOS builds use ad hoc signing
+- [ ] `#24930` (2026-12-21): mod API: auto-reconnect surface after disconnect
+- [ ] `#24931` (2026-12-22): mod API: UDP datagram socket for client mods
+- [ ] `#24933` (2026-12-17): Shader packs: instanced mod block-entity models (prepared draws) cast no shadow into a Horizon pack's shadow map
+- [ ] `#24942` (2026-12-16): WASM group stops during register_ticket_controller with "unknown ticket controller" on 7ec3f5b
+- [ ] `#24944` (2026-12-20): Mod API proposal: finish the built-in screen replacement contract (part of #9134)
+- [ ] `#24950` (2026-12-17): mod API: open a link, file or folder from a client mod
+- [ ] `#24951` (2026-12-16): mod API: ask for a mouse cursor shape from a mod's screen
+- [ ] `#24953` (2026-12-17): mod API: read environment attributes on the client, and ones that aren't floats
+- [ ] `#24968` (2026-12-16): fix(mobs): copper golem double-chest container halves can desync mid-interaction
+- [ ] `#24978` (2026-12-19): mod API: open a mod's own settings page from a key (ClientSetup::open_mod_settings)
+- [ ] `#24985` (2026-12-17): mod API: smokey_source block part hook (a mod block counts as a lit campfire under a beehive)
+- [ ] `#24988` (2026-12-16): mod API: menu and recipe-book hooks (menu_slot_changed, recipe_book_place, recipe_book_ghost, menu_button_valid)
+- [ ] `#24989` (2026-12-19): mod API: register_client_item_extensions
+- [ ] `#24990` (2026-12-16): mod API: screen pointer motion hooks (screen_mouse_moved_pre, screen_pointer_motion)
+- [ ] `#24993` (2026-12-16): mod API: warden warning reads (player_warden_warning_cooldown, player_warden_warning_level)
+- [ ] `#25028` (2026-12-17): perf(render): skip the block light colour grid for shader packs that never read it
+- [ ] `#25037` (2026-12-16): fix(launcher): macOS sibling game_home instance cache cleanup fails with NotADirectory
+- [ ] `#25059` (2026-12-21): Launcher: GitHub native import selects a Wasm .hmod from mixed releases
+- [ ] `#25069` (2026-12-19): bug(build): an unused `wheel` variable on macOS fails the prebuilt SDK build (-D warnings)
+- [ ] `#25129` (2026-12-18): Document the headless source build for Linux ARM64 hosts without a release archive
+- [ ] `#25154` (2026-12-18): The spear attack indicator picks from the player instead of an attached camera
+- [ ] `#25160` (2026-12-22): mod API: a block part's entity_inside AddEffect reaches creative players and every difficulty
+- [ ] `#25163` (2026-12-18): mod API: entity collision flags and fall distance reads
+- [ ] `#25168` (2026-12-18): tooling(mods): listener-only Wasm fixtures compile unused runtime helpers
+- [ ] `#25174` (2026-12-18): tooling(mods): the real Wasm guest test omits paper from its item registry
+- [ ] `#25191` (2026-12-18): The Wasm mod SDK builds native-only holder set helpers and an unused mutable binding
+- [ ] `#25195` (2026-12-18): Fresh Wasm group builds fail when a dependent is staged before its library
+- [ ] `#25222` (2026-12-21): mod API: 64-bit energy amounts in EnergyHandler and ModEnergyBuffer
+- [ ] `#25223` (2026-12-21): mod API: a block entity puts components on the item it drops (collectImplicitComponents)
+- [ ] `#25224` (2026-12-19): mod API: variable-size cuboid multiblock matching
+- [ ] `#25225` (2026-12-18): mod API: a fluid's, item's or block's registry name from its key
+- [ ] `#25227` (2026-12-18): mod API: block entity data in the testing host (BlockEntityRef::data, merge_data)
+- [ ] `#25231` (2026-12-21): Sculk Sensors Detecting Wool Breaking
+- [ ] `#25258` (2026-12-21): Bug Report: Taking Fall Damage After Using a Wind Charge While Jumping
+- [ ] `#25318` (2026-12-22): extra(mod-api): client_level_event hook, a client mod hears a vanilla level event before the game plays it
+- [ ] `#25346` (2026-12-21): Shader packs (Iris format): `layout(offset = N)` on buffer-block members and `local_size_x` from a named constant fail to translate
+- [ ] `#25356` (2026-12-19): mod API: expose the priming player UUID on explosion_detonate
+- [ ] `#25423` (2026-12-21): Hosted parity: cargo builds and test runs time out at 600-1800 s on the shards (breeze_hook, client_ingress, component_codec, arrow_contents_expiry, client_arrow, bed_poi, block_event_readiness, entity_obstruction, explosion_items, gateway_replacement, conversion_tags)
+- [ ] `#25440` (2026-12-19): port-pack: a carried loot table keeps names 26.3 dropped, and no world opens
+- [ ] `#25441` (2026-12-19): port-pack: a left-out block's loot table is still carried, and no world opens
+- [ ] `#25442` (2026-12-19): port-pack: a recipe taking a left-out item is still carried, and the game doesn't start
+- [ ] `#25443` (2026-12-19): port-pack: a block of class HorizontalDirectionalBlock is always left out
+- [ ] `#25474` (2026-12-19): mod API: replace_data removes the shapes a block entity published with set_shapes
+- [ ] `#25508` (2026-12-21): port-pack: a carried block has its template's outline and collision, not its own
+- [ ] `#25546` (2026-12-22): Iris deps error
+- [ ] `#25564` (2026-12-21): mod API: add new shapes beside the old ones so mods keep fitting the next nightly
+- [ ] `#25579` (2026-12-21): bug(rendering): disable Linux submit thread by default on OpenGL backend
+- [ ] `#25589` (2026-12-21): bug(rendering): macOS OCLP non-Metal-3 AMD GPUs crash compiling 'Still fluid' with -std=metal3.2
+- [ ] `#25603` (2026-12-22): Mod API: water bottles in ITEM_FLUIDS fluid capability
+- [ ] `#25604` (2026-12-21): Mod API: client lifecycle INIT moment
+- [ ] `#25605` (2026-12-22): Mod API: loot tables all-loaded notice
+- [ ] `#25627` (2026-12-21): Giving an item to an allay (or taking it back) plays its sound twice for the player who did it
+- [ ] `#25646` (2026-12-21): Mod API: storage wrapper adapters for ResourceHandler
+- [ ] `#25647` (2026-12-21): Mod API: validate nested config keys in SettingSpec
+- [ ] `#25648` (2026-12-22): Mod API: StorageView iterator adapter
+- [ ] `#25649` (2026-12-22): Mod API: chat send and receive contracts
+- [ ] `#25693` (2026-12-22): Mod API: let a mod keep join, leave, death, advancement and whisper lines from one player
+- [ ] `#25705` (2026-12-20): bug(launcher): remove Sculk partner card from sidebar to prevent cramped/overlapping layout
+- [ ] `#25738` (2026-12-21): Make the bundled KeepAlive lookahead test deterministic
+- [ ] `#25811` (2026-12-21): mod API: read a mod block entity from analog_output (comparator output from its contents)
+- [ ] `#25813` (2026-12-22): mod API: list the tags of an entity type and of a block entity type
+- [ ] `#25823` (2026-12-21): mod API: compute a crafting recipe's result from the grid (assemble), and special crafting recipe types
+- [ ] `#25824` (2026-12-21): Wasm transport fingerprint depends on the spelling of a JSON wire attribute
+- [ ] `#25828` (2026-12-21): Wasm block capability registration stops the mod with Decode(Eof)
+- [ ] `#25831` (2026-12-22): bug(memory): far terrain and generation caches grow until the allocator fails on a phone
+- [ ] `#25868` (2026-12-21): refactor(lang): list each bundled locale once
+- [ ] `#25882` (2026-12-21): Region split crashes the server if Linux refuses a helper thread
+- [ ] `#25896` (2026-12-21): refactor(mod-api): share owner type spelling between generator passes
+- [ ] `#25898` (2026-12-22): Horizon flake module is broken (wrong version and Microsoft sign in doesn't work)
+- [ ] `#25938` (2026-12-21): tooling(cargo-horizon-mod): extract command and Wasm group tests
+- [ ] `#25965` (2026-12-21): tooling(port-pack): separate the world generation port tests
+- [ ] `#25982` (2026-12-22): bug(port-pack): a carried recipe naming the mod's own data component stops the game at start
+- [ ] `#25983` (2026-12-22): bug(port-pack): a carried mod with no readable jar version is refused by the game ("invalid version")
+- [ ] `#25984` (2026-12-22): bug(port-pack): a mod rail extending BaseRailBlock is always left out
+- [ ] `#26105` (2026-12-22): test(mod API generator): separate the host generator tests
+- [ ] `#26119` (2026-12-22): test(wasm): reuse the default loopback module

@@ -1,10 +1,11 @@
 //! Fast Horizon-style culled voxel chunk mesher with smooth 4-corner AO,
+//! Vanilla-proportioned sub-box geometry for non-full `BlockShape`s,
 //! separate opaque & translucent buffers, and `ColumnHeader` frustum culling.
 
 use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Vec4};
 use mc116::biomes::BiomeId;
-use mc116::blocks::{BlockId, Face, TintKind};
+use mc116::blocks::{BlockId, BlockShape, Face, TintKind};
 use mc116::terrain::Chunk;
 
 use crate::assets::{face_to_index, AssetPack};
@@ -213,6 +214,208 @@ impl Frustum {
     }
 }
 
+/// Shared emission context passed to sub-box geometry builders.
+struct EmitCtx<'a> {
+    verts: &'a mut Vec<ChunkVertex>,
+    indices: &'a mut Vec<u32>,
+    assets: &'a AssetPack,
+    wx: f32,
+    fy: f32,
+    wz: f32,
+    sky: u8,
+    blk: u8,
+    tint: [u8; 3],
+    alpha: u8,
+    cutout: bool,
+    translucent: bool,
+}
+
+impl<'a> EmitCtx<'a> {
+    /// Emit a single axis-aligned sub-box `[x0,x1] x [y0,y1] x [z0,z1]` in local `[0,1]^3` coords.
+    /// Side faces automatically crop UVs to the box span so textures never squash.
+    fn emit_box(&mut self, block: BlockId, x0: f32, y0: f32, z0: f32, x1: f32, y1: f32, z1: f32) {
+        let layers = [
+            self.assets.layer_for(block, Face::Top),
+            self.assets.layer_for(block, Face::Bottom),
+            self.assets.layer_for(block, Face::South),
+            self.assets.layer_for(block, Face::North),
+            self.assets.layer_for(block, Face::East),
+            self.assets.layer_for(block, Face::West),
+        ];
+        self.emit_box_layers(layers, x0, y0, z0, x1, y1, z1, true);
+    }
+
+    /// Emit a sub-box with explicit per-face texture array layers and optional UV span cropping.
+    #[allow(clippy::too_many_arguments)]
+    fn emit_box_layers(
+        &mut self,
+        layers: [u16; 6],
+        x0: f32,
+        y0: f32,
+        z0: f32,
+        x1: f32,
+        y1: f32,
+        z1: f32,
+        crop_uv: bool,
+    ) {
+        let wx = self.wx;
+        let fy = self.fy;
+        let wz = self.wz;
+
+        let faces: [([f32; 3], [f32; 3], [f32; 3], [f32; 3], [[f32; 2]; 4], Face); 6] = [
+            // Up (+Y)
+            (
+                [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0],
+                if crop_uv { [[x0, 1.0 - z1], [x1, 1.0 - z1], [x1, 1.0 - z0], [x0, 1.0 - z0]] } else { FACE_UVS },
+                Face::Top,
+            ),
+            // Down (-Y)
+            (
+                [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1],
+                if crop_uv { [[x0, z0], [x1, z0], [x1, z1], [x0, z1]] } else { FACE_UVS },
+                Face::Bottom,
+            ),
+            // South (+Z)
+            (
+                [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1],
+                if crop_uv { [[x0, 1.0 - y0], [x1, 1.0 - y0], [x1, 1.0 - y1], [x0, 1.0 - y1]] } else { FACE_UVS },
+                Face::South,
+            ),
+            // North (-Z)
+            (
+                [x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0],
+                if crop_uv { [[1.0 - x1, 1.0 - y0], [1.0 - x0, 1.0 - y0], [1.0 - x0, 1.0 - y1], [1.0 - x1, 1.0 - y1]] } else { FACE_UVS },
+                Face::North,
+            ),
+            // East (+X)
+            (
+                [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1],
+                if crop_uv { [[1.0 - z1, 1.0 - y0], [1.0 - z0, 1.0 - y0], [1.0 - z0, 1.0 - y1], [1.0 - z1, 1.0 - y1]] } else { FACE_UVS },
+                Face::East,
+            ),
+            // West (-X)
+            (
+                [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0],
+                if crop_uv { [[z0, 1.0 - y0], [z1, 1.0 - y0], [z1, 1.0 - y1], [z0, 1.0 - y1]] } else { FACE_UVS },
+                Face::West,
+            ),
+        ];
+
+        for (fi, (p0, p1, p2, p3, uvs, face)) in faces.into_iter().enumerate() {
+            let pts = [p0, p1, p2, p3];
+            let face_id = face_to_index(face) as u8;
+            let layer = layers[fi];
+            let base = self.verts.len() as u32;
+            for c in 0..4 {
+                self.verts.push(ChunkVertex::pack(
+                    [wx + pts[c][0], fy + pts[c][1], wz + pts[c][2]],
+                    uvs[c][0],
+                    uvs[c][1],
+                    layer,
+                    self.sky,
+                    self.blk,
+                    face_id,
+                    3,
+                    self.alpha,
+                    self.cutout,
+                    self.translucent,
+                    self.tint,
+                ));
+            }
+            self.indices
+                .extend_from_slice(&[base, base + 1, base + 2, base, base + 2, base + 3]);
+        }
+    }
+
+    /// Emit a single sub-box face-by-face with custom `[u0, v0, u1, v1]` UV rect per face.
+    #[allow(clippy::too_many_arguments)]
+    fn emit_box_uv_rects(
+        &mut self,
+        layers: [u16; 6],
+        uv_rects: [[f32; 4]; 6],
+        x0: f32,
+        y0: f32,
+        z0: f32,
+        x1: f32,
+        y1: f32,
+        z1: f32,
+    ) {
+        let wx = self.wx;
+        let fy = self.fy;
+        let wz = self.wz;
+
+        let faces: [([[f32; 3]; 4], Face); 6] = [
+            ([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Face::Top),
+            ([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], Face::Bottom),
+            ([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Face::South),
+            ([[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], Face::North),
+            ([[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], Face::East),
+            ([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], Face::West),
+        ];
+
+        for (fi, (pts, face)) in faces.into_iter().enumerate() {
+            let [u0, v0, u1, v1] = uv_rects[fi];
+            let uvs = [[u0, v1], [u1, v1], [u1, v0], [u0, v0]];
+            let face_id = face_to_index(face) as u8;
+            let layer = layers[fi];
+            let base = self.verts.len() as u32;
+            for c in 0..4 {
+                self.verts.push(ChunkVertex::pack(
+                    [wx + pts[c][0], fy + pts[c][1], wz + pts[c][2]],
+                    uvs[c][0],
+                    uvs[c][1],
+                    layer,
+                    self.sky,
+                    self.blk,
+                    face_id,
+                    3,
+                    self.alpha,
+                    self.cutout,
+                    self.translucent,
+                    self.tint,
+                ));
+            }
+            self.indices
+                .extend_from_slice(&[base, base + 1, base + 2, base, base + 2, base + 3]);
+        }
+    }
+
+    /// Emit a double-sided quad (used for vines, ladders, cross plants, campfire fire).
+    fn emit_double_quad(&mut self, pts: [[f32; 3]; 4], uvs: [[f32; 2]; 4], layer: u16, face_id: u8) {
+        let base = self.verts.len() as u32;
+        for c in 0..4 {
+            self.verts.push(ChunkVertex::pack(
+                [self.wx + pts[c][0], self.fy + pts[c][1], self.wz + pts[c][2]],
+                uvs[c][0],
+                uvs[c][1],
+                layer,
+                self.sky,
+                self.blk,
+                face_id,
+                3,
+                self.alpha,
+                true,
+                false,
+                self.tint,
+            ));
+        }
+        self.indices.extend_from_slice(&[
+            base,
+            base + 1,
+            base + 2,
+            base,
+            base + 2,
+            base + 3,
+            base,
+            base + 2,
+            base + 1,
+            base,
+            base + 3,
+            base + 2,
+        ]);
+    }
+}
+
 /// Build a culled, AO-shaded voxel mesh for `chunk`.
 pub fn mesh_chunk(
     chunk: &Chunk,
@@ -260,13 +463,16 @@ pub fn mesh_chunk(
         for z in 0..16usize {
             for x in 0..16usize {
                 let block = chunk.get_block(x, y, z);
-                if block == BlockId::Air {
+                let shape = block.shape();
+                if shape == BlockShape::Air {
                     continue;
                 }
 
                 // Track live pie-chart block entity / particle emitter counts.
                 match block {
-                    BlockId::Furnace | BlockId::BlastFurnace => pie_counts.furnaces += 1,
+                    BlockId::Furnace | BlockId::BlastFurnace | BlockId::Smoker => {
+                        pie_counts.furnaces += 1;
+                    }
                     BlockId::Chest => pie_counts.chests += 1,
                     BlockId::Campfire => pie_counts.campfires += 1,
                     BlockId::MobSpawner => pie_counts.spawners += 1,
@@ -286,74 +492,24 @@ pub fn mesh_chunk(
                 let wx = world_x0 + x as f32;
                 let wz = world_z0 + z as f32;
                 let col_idx = z * 16 + x;
-
-                // Cross-shaped flora / torches.
-                if is_cross_model(block) {
-                    let layer = assets.layer_for(block, Face::North);
-                    let tint = match block.tint(Face::North) {
-                        TintKind::Grass => grass_tints[col_idx],
-                        TintKind::Foliage => foliage_tints[col_idx],
-                        TintKind::Water => [63, 118, 228],
-                        TintKind::None => [255, 255, 255],
-                    };
-                    let sl = light.get_sky(x, y, z);
-                    let bl = light.get_block(x, y, z).max(block.light_emission());
-                    emit_cross(
-                        &mut opaque_verts,
-                        &mut opaque_indices,
-                        [wx, fy, wz],
-                        layer,
-                        sl,
-                        bl,
-                        tint,
-                    );
-                    continue;
-                }
-
                 let is_trans = is_translucent_block(block);
                 let is_cutout = is_cutout_block(block);
                 let alpha: u8 = match block {
                     BlockId::Water => 176,
                     BlockId::Ice => 185,
-                    BlockId::Glass => 115,
+                    BlockId::Glass
+                    | BlockId::GlassPane
+                    | BlockId::WhiteStainedGlass
+                    | BlockId::OrangeStainedGlass
+                    | BlockId::YellowStainedGlass
+                    | BlockId::WhiteStainedGlassPane
+                    | BlockId::OrangeStainedGlassPane
+                    | BlockId::YellowStainedGlassPane => 115,
                     _ => 255,
                 };
 
-                // Slight height adjustments for fluid surfaces, snow layers, and slabs.
-                let y_top = match block {
-                    BlockId::Water | BlockId::Lava => {
-                        let above = get_block_rel(chunk, neighbors, x as i32, y as i32 + 1, z as i32);
-                        if above == block { 1.0 } else { 0.875 }
-                    }
-                    BlockId::Snow => 0.125,
-                    BlockId::CobblestoneSlab => 0.5,
-                    BlockId::Campfire => 0.44,
-                    _ => 1.0,
-                };
-
-                let (verts, indices) = if is_trans {
-                    (&mut translucent_verts, &mut translucent_indices)
-                } else {
-                    (&mut opaque_verts, &mut opaque_indices)
-                };
-
-                for f_idx in 0..6usize {
-                    let face = FACE_ORDER[f_idx];
-                    let (dx, dy, dz) = FACE_NORMALS[f_idx];
-                    let nx = x as i32 + dx;
-                    let ny = y as i32 + dy;
-                    let nz = z as i32 + dz;
-
-                    let neighbor = get_block_rel(chunk, neighbors, nx, ny, nz);
-                    if should_cull_face(block, neighbor, is_trans) {
-                        continue;
-                    }
-
-                    let (sl, bl) = get_light_rel(light, neighbors, nx, ny, nz);
-                    let bl = bl.max(block.light_emission());
-
-                    let layer = assets.layer_for(block, face);
-                    let tint = match block {
+                let tint_for = |face: Face| -> [u8; 3] {
+                    match block {
                         // Exact vanilla 1.16.1 constant foliage tints for spruce/birch leaves.
                         BlockId::SpruceLeaves => [97, 153, 97],
                         BlockId::BirchLeaves => [128, 167, 85],
@@ -363,10 +519,342 @@ pub fn mesh_chunk(
                             TintKind::Water => [63, 118, 228],
                             TintKind::None => [255, 255, 255],
                         },
+                    }
+                };
+
+                let sl = light.get_sky(x, y, z);
+                let bl = light.get_block(x, y, z).max(block.light_emission());
+
+                // Non-full custom shapes (Vanilla sub-boxes & auto-connecting fences/walls/panes).
+                if !matches!(shape, BlockShape::FullCube | BlockShape::Fluid) {
+                    let (verts, indices) = if is_trans {
+                        (&mut translucent_verts, &mut translucent_indices)
+                    } else {
+                        (&mut opaque_verts, &mut opaque_indices)
+                    };
+                    let mut ctx = EmitCtx {
+                        verts,
+                        indices,
+                        assets,
+                        wx,
+                        fy,
+                        wz,
+                        sky: sl,
+                        blk: bl,
+                        tint: tint_for(Face::North),
+                        alpha,
+                        cutout: is_cutout,
+                        translucent: is_trans,
                     };
 
-                    // Compute smooth 4-corner AO for opaque/cutout blocks (skip on translucent water).
-                    let ao_vals = if !is_trans && !is_cutout {
+                    match shape {
+                        BlockShape::CrossPlant => {
+                            let layer = assets.layer_for(block, Face::North);
+                            emit_cross(ctx.verts, ctx.indices, [wx, fy, wz], layer, sl, bl, ctx.tint);
+                        }
+                        BlockShape::SlabBottom => {
+                            ctx.emit_box(block, 0.0, 0.0, 0.0, 1.0, 0.5, 1.0);
+                        }
+                        BlockShape::Path15 => {
+                            let top_tint = tint_for(Face::Top);
+                            ctx.tint = top_tint;
+                            ctx.emit_box(block, 0.0, 0.0, 0.0, 1.0, 15.0 / 16.0, 1.0);
+                        }
+                        BlockShape::SnowLayer => {
+                            ctx.emit_box(block, 0.0, 0.0, 0.0, 1.0, 0.125, 1.0);
+                        }
+                        BlockShape::Carpet => match block {
+                            BlockId::OakPressurePlate
+                            | BlockId::SprucePressurePlate
+                            | BlockId::AcaciaPressurePlate
+                            | BlockId::StonePressurePlate => {
+                                ctx.emit_box(block, 1.0 / 16.0, 0.0, 1.0 / 16.0, 15.0 / 16.0, 1.0 / 16.0, 15.0 / 16.0);
+                            }
+                            BlockId::JungleButton | BlockId::StoneButton => {
+                                ctx.emit_box(block, 5.0 / 16.0, 0.0, 6.0 / 16.0, 11.0 / 16.0, 2.0 / 16.0, 10.0 / 16.0);
+                            }
+                            _ => {
+                                ctx.emit_box(block, 0.0, 0.0, 0.0, 1.0, 1.0 / 16.0, 1.0);
+                            }
+                        },
+                        BlockShape::Stairs => {
+                            ctx.emit_box(block, 0.0, 0.0, 0.0, 1.0, 0.5, 1.0);
+                            ctx.emit_box(block, 0.0, 0.5, 0.5, 1.0, 1.0, 1.0);
+                        }
+                        BlockShape::Fence => {
+                            // Center 4x16x4 post.
+                            ctx.emit_box(block, 6.0 / 16.0, 0.0, 6.0 / 16.0, 10.0 / 16.0, 1.0, 10.0 / 16.0);
+                            let connects = |nx: i32, nz: i32| {
+                                let nb = get_block_rel(chunk, neighbors, nx, y as i32, nz);
+                                nb.is_opaque()
+                                    || matches!(nb.shape(), BlockShape::Fence | BlockShape::Wall | BlockShape::ThinPane)
+                            };
+                            let (xi, zi) = (x as i32, z as i32);
+                            if connects(xi, zi - 1) {
+                                ctx.emit_box(block, 7.0 / 16.0, 6.0 / 16.0, 0.0, 9.0 / 16.0, 9.0 / 16.0, 6.0 / 16.0);
+                                ctx.emit_box(block, 7.0 / 16.0, 12.0 / 16.0, 0.0, 9.0 / 16.0, 15.0 / 16.0, 6.0 / 16.0);
+                            }
+                            if connects(xi, zi + 1) {
+                                ctx.emit_box(block, 7.0 / 16.0, 6.0 / 16.0, 10.0 / 16.0, 9.0 / 16.0, 9.0 / 16.0, 1.0);
+                                ctx.emit_box(block, 7.0 / 16.0, 12.0 / 16.0, 10.0 / 16.0, 9.0 / 16.0, 15.0 / 16.0, 1.0);
+                            }
+                            if connects(xi - 1, zi) {
+                                ctx.emit_box(block, 0.0, 6.0 / 16.0, 7.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0, 9.0 / 16.0);
+                                ctx.emit_box(block, 0.0, 12.0 / 16.0, 7.0 / 16.0, 6.0 / 16.0, 15.0 / 16.0, 9.0 / 16.0);
+                            }
+                            if connects(xi + 1, zi) {
+                                ctx.emit_box(block, 10.0 / 16.0, 6.0 / 16.0, 7.0 / 16.0, 1.0, 9.0 / 16.0, 9.0 / 16.0);
+                                ctx.emit_box(block, 10.0 / 16.0, 12.0 / 16.0, 7.0 / 16.0, 1.0, 15.0 / 16.0, 9.0 / 16.0);
+                            }
+                        }
+                        BlockShape::Wall => {
+                            // Center 8x16x8 pillar.
+                            ctx.emit_box(block, 4.0 / 16.0, 0.0, 4.0 / 16.0, 12.0 / 16.0, 1.0, 12.0 / 16.0);
+                            let connects = |nx: i32, nz: i32| {
+                                let nb = get_block_rel(chunk, neighbors, nx, y as i32, nz);
+                                nb.is_opaque()
+                                    || matches!(nb.shape(), BlockShape::Wall | BlockShape::Fence | BlockShape::ThinPane)
+                            };
+                            let (xi, zi) = (x as i32, z as i32);
+                            if connects(xi, zi - 1) {
+                                ctx.emit_box(block, 5.0 / 16.0, 0.0, 0.0, 11.0 / 16.0, 14.0 / 16.0, 4.0 / 16.0);
+                            }
+                            if connects(xi, zi + 1) {
+                                ctx.emit_box(block, 5.0 / 16.0, 0.0, 12.0 / 16.0, 11.0 / 16.0, 14.0 / 16.0, 1.0);
+                            }
+                            if connects(xi - 1, zi) {
+                                ctx.emit_box(block, 0.0, 0.0, 5.0 / 16.0, 4.0 / 16.0, 14.0 / 16.0, 11.0 / 16.0);
+                            }
+                            if connects(xi + 1, zi) {
+                                ctx.emit_box(block, 12.0 / 16.0, 0.0, 5.0 / 16.0, 1.0, 14.0 / 16.0, 11.0 / 16.0);
+                            }
+                        }
+                        BlockShape::ThinPane => {
+                            let (xi, zi) = (x as i32, z as i32);
+                            match block {
+                                BlockId::Chain => {
+                                    let layer = assets.layer_for(block, Face::North);
+                                    emit_cross(ctx.verts, ctx.indices, [wx, fy, wz], layer, sl, bl, [255, 255, 255]);
+                                }
+                                BlockId::Ladder | BlockId::Vine => {
+                                    let layer = assets.layer_for(block, Face::North);
+                                    let uvs = FACE_UVS;
+                                    let o = 0.04;
+                                    if get_block_rel(chunk, neighbors, xi, y as i32, zi - 1).is_opaque() {
+                                        ctx.emit_double_quad([[0.0, 0.0, o], [1.0, 0.0, o], [1.0, 1.0, o], [0.0, 1.0, o]], uvs, layer, 2);
+                                    } else if get_block_rel(chunk, neighbors, xi, y as i32, zi + 1).is_opaque() {
+                                        ctx.emit_double_quad([[1.0, 0.0, 1.0 - o], [0.0, 0.0, 1.0 - o], [0.0, 1.0, 1.0 - o], [1.0, 1.0, 1.0 - o]], uvs, layer, 3);
+                                    } else if get_block_rel(chunk, neighbors, xi - 1, y as i32, zi).is_opaque() {
+                                        ctx.emit_double_quad([[o, 0.0, 1.0], [o, 0.0, 0.0], [o, 1.0, 0.0], [o, 1.0, 1.0]], uvs, layer, 4);
+                                    } else {
+                                        ctx.emit_double_quad([[1.0 - o, 0.0, 0.0], [1.0 - o, 0.0, 1.0], [1.0 - o, 1.0, 1.0], [1.0 - o, 1.0, 0.0]], uvs, layer, 5);
+                                    }
+                                }
+                                BlockId::OakWallSign | BlockId::SpruceWallSign => {
+                                    ctx.emit_box(block, 1.0 / 16.0, 4.0 / 16.0, 14.0 / 16.0, 15.0 / 16.0, 12.0 / 16.0, 1.0);
+                                }
+                                BlockId::WhiteWallBanner | BlockId::BrownWallBanner => {
+                                    ctx.emit_box(block, 1.0 / 16.0, 0.0, 14.0 / 16.0, 15.0 / 16.0, 1.0, 1.0);
+                                }
+                                _ => {
+                                    // Glass panes & iron bars: 2px thin auto-connecting pane.
+                                    ctx.emit_box(block, 7.0 / 16.0, 0.0, 7.0 / 16.0, 9.0 / 16.0, 1.0, 9.0 / 16.0);
+                                    let connects = |nx: i32, nz: i32| {
+                                        let nb = get_block_rel(chunk, neighbors, nx, y as i32, nz);
+                                        nb.is_opaque()
+                                            || matches!(nb.shape(), BlockShape::ThinPane | BlockShape::Wall | BlockShape::Fence)
+                                    };
+                                    if connects(xi, zi - 1) {
+                                        ctx.emit_box(block, 7.0 / 16.0, 0.0, 0.0, 9.0 / 16.0, 1.0, 7.0 / 16.0);
+                                    }
+                                    if connects(xi, zi + 1) {
+                                        ctx.emit_box(block, 7.0 / 16.0, 0.0, 9.0 / 16.0, 9.0 / 16.0, 1.0, 1.0);
+                                    }
+                                    if connects(xi - 1, zi) {
+                                        ctx.emit_box(block, 0.0, 0.0, 7.0 / 16.0, 7.0 / 16.0, 1.0, 9.0 / 16.0);
+                                    }
+                                    if connects(xi + 1, zi) {
+                                        ctx.emit_box(block, 9.0 / 16.0, 0.0, 7.0 / 16.0, 1.0, 1.0, 9.0 / 16.0);
+                                    }
+                                }
+                            }
+                        }
+                        BlockShape::Torch => {
+                            // Authentic Vanilla 2x10x2 torch model with exact flame/shaft UV crop.
+                            let layer = assets.layer_for(block, Face::North);
+                            let layers = [layer; 6];
+                            let side_uv = [7.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0, 1.0];
+                            let uv_rects = [
+                                [7.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0, 8.0 / 16.0],  // Top (flame!)
+                                [7.0 / 16.0, 14.0 / 16.0, 9.0 / 16.0, 1.0],        // Bottom (stick)
+                                side_uv,
+                                side_uv,
+                                side_uv,
+                                side_uv,
+                            ];
+                            ctx.emit_box_uv_rects(
+                                layers,
+                                uv_rects,
+                                7.0 / 16.0,
+                                0.0,
+                                7.0 / 16.0,
+                                9.0 / 16.0,
+                                10.0 / 16.0,
+                                9.0 / 16.0,
+                            );
+                        }
+                        BlockShape::Lantern => {
+                            let layer = assets.layer_for(block, Face::North);
+                            let layers = [layer; 6];
+                            let above = get_block_rel(chunk, neighbors, x as i32, y as i32 + 1, z as i32);
+                            let below = get_block_rel(chunk, neighbors, x as i32, y as i32 - 1, z as i32);
+                            let hanging = !below.is_solid() && (above.is_solid() || above == BlockId::Chain);
+                            let dy = if hanging { 1.0 / 16.0 } else { 0.0 };
+
+                            let body_uvs = [
+                                [0.0, 9.0 / 16.0, 6.0 / 16.0, 15.0 / 16.0],
+                                [0.0, 9.0 / 16.0, 6.0 / 16.0, 15.0 / 16.0],
+                                [0.0, 2.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0],
+                                [0.0, 2.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0],
+                                [0.0, 2.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0],
+                                [0.0, 2.0 / 16.0, 6.0 / 16.0, 9.0 / 16.0],
+                            ];
+                            ctx.emit_box_uv_rects(
+                                layers,
+                                body_uvs,
+                                5.0 / 16.0,
+                                dy,
+                                5.0 / 16.0,
+                                11.0 / 16.0,
+                                dy + 7.0 / 16.0,
+                                11.0 / 16.0,
+                            );
+                            let cap_uvs = [
+                                [1.0 / 16.0, 10.0 / 16.0, 5.0 / 16.0, 14.0 / 16.0],
+                                [1.0 / 16.0, 10.0 / 16.0, 5.0 / 16.0, 14.0 / 16.0],
+                                [1.0 / 16.0, 0.0, 5.0 / 16.0, 2.0 / 16.0],
+                                [1.0 / 16.0, 0.0, 5.0 / 16.0, 2.0 / 16.0],
+                                [1.0 / 16.0, 0.0, 5.0 / 16.0, 2.0 / 16.0],
+                                [1.0 / 16.0, 0.0, 5.0 / 16.0, 2.0 / 16.0],
+                            ];
+                            ctx.emit_box_uv_rects(
+                                layers,
+                                cap_uvs,
+                                6.0 / 16.0,
+                                dy + 7.0 / 16.0,
+                                6.0 / 16.0,
+                                10.0 / 16.0,
+                                dy + 9.0 / 16.0,
+                                10.0 / 16.0,
+                            );
+                            if hanging {
+                                let chain_layer = assets.layer_for(BlockId::Chain, Face::North);
+                                ctx.emit_double_quad(
+                                    [[6.5 / 16.0, dy + 9.0 / 16.0, 0.5], [9.5 / 16.0, dy + 9.0 / 16.0, 0.5], [9.5 / 16.0, 1.0, 0.5], [6.5 / 16.0, 1.0, 0.5]],
+                                    FACE_UVS,
+                                    chain_layer,
+                                    2,
+                                );
+                            }
+                        }
+                        BlockShape::Bed => {
+                            // Mattress box (3..9/16 high) in matching wool color.
+                            ctx.emit_box(block, 0.0, 3.0 / 16.0, 0.0, 1.0, 9.0 / 16.0, 1.0);
+                            // 4 oak wooden corner legs.
+                            let leg = 3.0 / 16.0;
+                            ctx.emit_box(BlockId::OakPlanks, 0.0, 0.0, 0.0, leg, leg, leg);
+                            ctx.emit_box(BlockId::OakPlanks, 1.0 - leg, 0.0, 0.0, 1.0, leg, leg);
+                            ctx.emit_box(BlockId::OakPlanks, 0.0, 0.0, 1.0 - leg, leg, leg, 1.0);
+                            ctx.emit_box(BlockId::OakPlanks, 1.0 - leg, 0.0, 1.0 - leg, 1.0, leg, 1.0);
+                        }
+                        BlockShape::Chest => {
+                            ctx.emit_box(block, 1.0 / 16.0, 0.0, 1.0 / 16.0, 15.0 / 16.0, 14.0 / 16.0, 15.0 / 16.0);
+                            // Front iron latch nub.
+                            ctx.emit_box(BlockId::IronBlock, 7.0 / 16.0, 7.0 / 16.0, 0.0, 9.0 / 16.0, 11.0 / 16.0, 1.0 / 16.0);
+                        }
+                        BlockShape::Campfire => {
+                            let log_layer = assets.layer_for(BlockId::Campfire, Face::South);
+                            let fire_layer = assets.layer_for(BlockId::Campfire, Face::Top);
+                            ctx.emit_box_layers([log_layer; 6], 0.0, 0.0, 1.0 / 16.0, 1.0, 4.0 / 16.0, 5.0 / 16.0, true);
+                            ctx.emit_box_layers([log_layer; 6], 0.0, 0.0, 11.0 / 16.0, 1.0, 4.0 / 16.0, 15.0 / 16.0, true);
+                            ctx.emit_box_layers([log_layer; 6], 1.0 / 16.0, 3.0 / 16.0, 0.0, 5.0 / 16.0, 7.0 / 16.0, 1.0, true);
+                            ctx.emit_box_layers([log_layer; 6], 11.0 / 16.0, 3.0 / 16.0, 0.0, 15.0 / 16.0, 7.0 / 16.0, 1.0, true);
+                            ctx.emit_double_quad([[0.15, 0.05, 0.15], [0.85, 0.05, 0.85], [0.85, 0.95, 0.85], [0.15, 0.95, 0.15]], FACE_UVS, fire_layer, 0);
+                            ctx.emit_double_quad([[0.85, 0.05, 0.15], [0.15, 0.05, 0.85], [0.15, 0.95, 0.85], [0.85, 0.95, 0.15]], FACE_UVS, fire_layer, 0);
+                        }
+                        BlockShape::Door => {
+                            ctx.emit_box_layers(
+                                [assets.layer_for(block, Face::North); 6],
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0,
+                                1.0,
+                                3.0 / 16.0,
+                                false,
+                            );
+                        }
+                        BlockShape::Trapdoor => {
+                            ctx.emit_box_layers(
+                                [assets.layer_for(block, Face::Top); 6],
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0,
+                                3.0 / 16.0,
+                                1.0,
+                                false,
+                            );
+                        }
+                        BlockShape::Bell => {
+                            // Bell body + flared rim + wooden mounting crossbar.
+                            ctx.emit_box(block, 5.0 / 16.0, 3.0 / 16.0, 5.0 / 16.0, 11.0 / 16.0, 10.0 / 16.0, 11.0 / 16.0);
+                            ctx.emit_box(block, 4.0 / 16.0, 1.0 / 16.0, 4.0 / 16.0, 12.0 / 16.0, 3.0 / 16.0, 12.0 / 16.0);
+                            ctx.emit_box(BlockId::DarkOakPlanks, 0.0, 12.0 / 16.0, 7.0 / 16.0, 1.0, 15.0 / 16.0, 9.0 / 16.0);
+                        }
+                        BlockShape::Air | BlockShape::FullCube | BlockShape::Fluid => {}
+                    }
+                    continue;
+                }
+
+                // Slight height adjustments for fluid surfaces.
+                let y_top = match shape {
+                    BlockShape::Fluid => {
+                        let above = get_block_rel(chunk, neighbors, x as i32, y as i32 + 1, z as i32);
+                        if above == block { 1.0 } else { 0.875 }
+                    }
+                    _ => 1.0,
+                };
+
+                let (verts, indices) = if is_trans {
+                    (&mut translucent_verts, &mut translucent_indices)
+                } else {
+                    (&mut opaque_verts, &mut opaque_indices)
+                };
+
+                // Slight horizontal inset for Cactus so thorns silhouette authentically.
+                let inset = if block == BlockId::Cactus { 1.0 / 16.0 } else { 0.0 };
+
+                for f_idx in 0..6usize {
+                    let face = FACE_ORDER[f_idx];
+                    let (dx, dy, dz) = FACE_NORMALS[f_idx];
+                    let nx = x as i32 + dx;
+                    let ny = y as i32 + dy;
+                    let nz = z as i32 + dz;
+
+                    let neighbor = get_block_rel(chunk, neighbors, nx, ny, nz);
+                    if inset == 0.0 && should_cull_face(block, neighbor, is_trans) {
+                        continue;
+                    }
+
+                    let (nsl, nbl) = get_light_rel(light, neighbors, nx, ny, nz);
+                    let fbl = nbl.max(block.light_emission());
+
+                    let layer = assets.layer_for(block, face);
+                    let tint = tint_for(face);
+
+                    // Compute smooth 4-corner AO for opaque blocks (skip on translucent/cutout).
+                    let ao_vals = if !is_trans && !is_cutout && inset == 0.0 {
                         compute_face_ao(chunk, neighbors, x as i32, y as i32, z as i32, f_idx)
                     } else {
                         [3, 3, 3, 3]
@@ -379,14 +867,24 @@ pub fn mesh_chunk(
 
                     for c in 0..4 {
                         let [cx, cy, cz] = corners[c];
+                        let px = if inset > 0.0 {
+                            if cx > 0.5 { 1.0 - inset } else { inset }
+                        } else {
+                            cx
+                        };
+                        let pz = if inset > 0.0 {
+                            if cz > 0.5 { 1.0 - inset } else { inset }
+                        } else {
+                            cz
+                        };
                         let py = if cy > 0.5 { y_top } else { 0.0 };
                         verts.push(ChunkVertex::pack(
-                            [wx + cx, fy + py, wz + cz],
+                            [wx + px, fy + py, wz + pz],
                             uvs[c][0],
                             uvs[c][1],
                             layer,
-                            sl,
-                            bl,
+                            nsl,
+                            fbl,
                             face_id,
                             ao_vals[c],
                             alpha,
@@ -493,7 +991,19 @@ fn should_cull_face(self_block: BlockId, neighbor: BlockId, self_trans: bool) ->
 
 #[inline]
 pub fn is_translucent_block(b: BlockId) -> bool {
-    matches!(b, BlockId::Water | BlockId::Ice | BlockId::Glass)
+    matches!(
+        b,
+        BlockId::Water
+            | BlockId::Ice
+            | BlockId::Glass
+            | BlockId::GlassPane
+            | BlockId::WhiteStainedGlass
+            | BlockId::OrangeStainedGlass
+            | BlockId::YellowStainedGlass
+            | BlockId::WhiteStainedGlassPane
+            | BlockId::OrangeStainedGlassPane
+            | BlockId::YellowStainedGlassPane
+    )
 }
 
 #[inline]
@@ -507,19 +1017,24 @@ pub fn is_cutout_block(b: BlockId) -> bool {
             | BlockId::AcaciaLeaves
             | BlockId::DarkOakLeaves
             | BlockId::MobSpawner
-            | BlockId::Grass
-            | BlockId::DeadBush
-            | BlockId::SugarCane
-            | BlockId::Torch
+            | BlockId::IronBars
+            | BlockId::Chain
+            | BlockId::Ladder
+            | BlockId::Vine
+            | BlockId::Campfire
+    ) || matches!(
+        b.shape(),
+        BlockShape::CrossPlant
+            | BlockShape::Torch
+            | BlockShape::Lantern
+            | BlockShape::Door
+            | BlockShape::Trapdoor
     )
 }
 
 #[inline]
 pub fn is_cross_model(b: BlockId) -> bool {
-    matches!(
-        b,
-        BlockId::Grass | BlockId::DeadBush | BlockId::SugarCane | BlockId::Torch
-    )
+    matches!(b.shape(), BlockShape::CrossPlant)
 }
 
 #[inline]
@@ -626,7 +1141,6 @@ fn compute_face_ao(
 
     for c in 0..4 {
         let [cx, cy, cz] = corners[c];
-        // Tangent offsets from face center toward corner (-1 or +1 on the 2 tangent axes).
         let ox = if dx != 0 { 0 } else if cx > 0.5 { 1 } else { -1 };
         let oy = if dy != 0 { 0 } else if cy > 0.5 { 1 } else { -1 };
         let oz = if dz != 0 { 0 } else if cz > 0.5 { 1 } else { -1 };

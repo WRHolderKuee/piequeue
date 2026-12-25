@@ -52,6 +52,18 @@ fn main() {
             "--dx12" => {
                 cfg.prefer_dx12 = true;
             }
+            "--f5" => {
+                if let Some(val) = args.get(i + 1) {
+                    cfg.initial_f5 = val.parse::<u8>().unwrap_or(0).min(2);
+                    i += 1;
+                }
+            }
+            "--hide-hotbar" => {
+                cfg.show_hotbar = false;
+            }
+            "--show-hotbar" => {
+                cfg.show_hotbar = true;
+            }
             "--help" | "-h" => {
                 println!("Usage: piequeue-client --seed <i64> [--rd 8] [--fov 110] [--stretched 1.0] [--jar <path>] [--dx12|--vulkan]");
                 return;

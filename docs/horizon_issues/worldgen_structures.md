@@ -1,0 +1,258 @@
+# Horizon Issues — `worldgen_structures` (254 issues)
+
+Done: **3** / In-scope: **254** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#147` (2026-10-14): [gameplay] abandoned camp maps and buried treasure maps do not have functionality
+- [ ] `#334` (2026-10-16): Villager hats: honour the villager metadata (hat: full/partial)
+- [ ] `#386` (2026-10-16): [debug] control + pick block should copy an item and its nbt in creative mode
+- [ ] `#917` (2026-10-18): Villagers are missing from villages (only the Iron Golem spawns)
+- [ ] `#938` (2026-10-19): /locate structure #minecraft:village finds a farther village than vanilla
+- [ ] `#1365` (2026-10-25): [server-thread] Hero of the Village gives no trading discount
+- [ ] `#1439` (2026-11-11): [LOD] structures that have been loaded and then go into LOD such as end cities have end stone extending to fill the gap between the floor and the structure if it is floating. same for trees in the overworld
+- [ ] `#1519` (2026-10-25): [commands] Mob NBT omits live passengers from /data queries
+- [ ] `#1605` (2026-10-25): Projectiles loaded from NBT never move, except arrows (/summon fireball, saved chunks)
+- [ ] `#1639` (2026-10-27): villagers will become untradeable after destroying their first work bench
+- [ ] `#1998` (2026-10-26): Villagers don't get their profession with user placed workstations
+- [ ] `#2788` (2026-10-29): Structure reorient and mineshaft floor check use full collision instead of isSolidRender
+- [ ] `#2789` (2026-10-27): CatSpawner is missing: villages and swamp huts never get new cats
+- [ ] `#2790` (2026-10-27): VillageSiege (zombie siege) is not implemented
+- [ ] `#2802` (2026-10-28): The death message shows the raw template with %1$s and %2$s instead of the names
+- [ ] `#2900` (2026-10-27): Villagers ain't sleeping
+- [ ] `#3306` (2026-10-29): Zombifying a villager doesn't work
+- [ ] `#3320` (2026-10-28): Wither did not spawn after building the structure in the Overworld
+- [ ] `#3429` (2026-10-29): Zombie villagers with NoAI never finish curing
+- [ ] `#3431` (2026-10-29): [server-thread] Hitting or killing villagers doesn't hurt the player's reputation: the gossip goes to the world's UUID, not the player's
+- [ ] `#3521` (2026-10-31): CRUCIAL: Player-visible port gaps: Mob AI, villagers and raids (35)
+- [ ] `#3628` (2026-10-29): Structures from content mods are missing from command suggestions (/locate structure, /place structure)
+- [ ] `#3708` (2026-10-31): Template placement discards a replaced block entity
+- [ ] `#3821` (2026-10-31): Player and villager can sleep in one bed
+- [ ] `#4189` (2026-10-30): Villages don't spawn in superflat world
+- [ ] `#5064` (2026-11-21): Eight byte-lvl differences from vanilla: NBT, region files, Gaussian random
+- [ ] `#5108` (2026-10-31): Old chunks: structures crossing into new chunks keep their saved pieces (StructureStart.loadStaticStart)
+- [ ] `#5313` (2026-12-18): Native mods: moving block structures (design proposal)
+- [ ] `#5533` (2026-11-02): Native mods: villagers farming on a mod's farmland and crops
+- [ ] `#5549` (2026-11-01): Block entities for mod blocks whatever their template
+- [ ] `#5840` (2026-11-03): [BUG] Baby Villager oversized head in minecraft:desert_village
+- [ ] `#5985` (2026-11-03): Villager sleeping when it shouldn't
+- [ ] `#6068` (2026-11-11): villager face gone
+- [ ] `#6138` (2026-11-01): Native mods: random ticks on a mod block whose template doesn't tick
+- [ ] `#6139` (2026-11-01): Content mods: a declared state property named before a template property stops the game loading
+- [ ] `#6367` (2026-11-01): Mob effect NBT leaves out amplifier 0
+- [ ] `#6806` (2026-11-02): Baby villagers make the wrong sound after RMB click on them
+- [ ] `#7416` (2026-12-18): Native mods: a mod's own structure types, with pieces placed from code (StructureType)
+- [ ] `#7587` (2026-11-03): Villager command display names ignore profession
+- [ ] `#7602` (2026-11-03): Negative integer InLove values are clamped when writing entity NBT
+- [ ] `#7611` (2026-11-03): Manual structure placement fails in flat worlds with structures disabled
+- [ ] `#7724` (2026-11-03): NBT item counts above 99 retain an invalid oversized count
+- [ ] `#7821` (2026-11-03): Villagers ignore the villager_food component
+- [ ] `#7849` (2026-11-03): Raid captains omit the head drop chance from saved NBT
+- [ ] `#7862` (2026-11-03): Might be a structure gen issue
+- [ ] `#7875` (2026-11-03): A sleeping villager with NoAI never wakes when its bed is gone
+- [ ] `#8049` (2026-11-05): Entity NBT Team is ignored: /summon ... {Team:"red"} does not join the team
+- [ ] `#8094` (2026-11-03): LAN/dedicated: a guest's raider kill makes the host the Hero of the Village
+- [ ] `#8238` (2026-11-07): Pterodactyl egg and AMP template for horizon-server
+- [ ] `#8567` (2026-11-12): Feeding a dolphin fish neither swings the arm nor displays happy_villager treasure particles (EntityEvent 38)
+- [ ] `#8589` (2026-11-05): Villagers do not display splash sweat particles (EntityEvent 42) during a raid
+- [ ] `#8729` (2026-11-04): Tropical fish packed NBT colors wrap invalid byte values
+- [ ] `#8804` (2026-11-04): NBT turtle summons choose home after placement instead of during load
+- [ ] `#8842` (2026-11-04): Parrot saved NBT echoes a supplied raw Age field
+- [ ] `#8849` (2026-11-04): Illusioner Blindness spell fails to affect non-player targets (Villagers, Iron Golems, Wandering Traders)
+- [ ] `#8889` (2026-11-04): Striking a baby villager with lightning transforms it into a baby Witch (is_baby() == true)
+- [ ] `#8890` (2026-11-04): Villager and Zombie Villager conversion (carry_over) loses Silent, NoAI, LeftHanded, NoGravity, and Invulnerable
+- [ ] `#8934` (2026-11-04): Elder Guardian wander restriction sets unused extra.home instead of ai.home, allowing it to wander away from its monument room
+- [ ] `#8985` (2026-11-04): Slime and magma cube saved NBT retains supplied Age
+- [ ] `#8987` (2026-11-04): Villager wake leaves yaw and pitch unchanged
+- [ ] `#8992` (2026-11-04): Awake loaded villager retains stale sleeping_pos in saved NBT
+- [ ] `#9006` (2026-11-04): NBT numeric-array edits drop floating values and miscount rejected tags
+- [ ] `#9031` (2026-11-07): Summoned area-effect clouds retain raw NBT but do not apply potion effects
+- [ ] `#9102` (2026-11-04): Evaluate structured slot sources in item commands
+- [ ] `#9106` (2026-11-04): Native mods: a mod cannot change a trade's offer (trade_with_villager is listen-only)
+- [ ] `#9224` (2026-11-04): Loot in ruined portal chests reappears after re-entering the world (item duplication)
+- [ ] `#9236` (2026-11-04): Crafted deeply-nested SNBT crashes the game (server-thread stack overflow) - the command parser has no depth limit
+- [ ] `#9363` (2026-11-05): Mob NBT edits clear the internal damage cooldown
+- [ ] `#9404` (2026-11-05): Advancements: a block predicate's `nbt` is ignored, so it matches any block (and never inside `inverted`)
+- [ ] `#9488` (2026-11-05): Advancements: an entity predicate's `nbt` never matches (mob variants, villager professions, custom names, the player's inventory)
+- [ ] `#9502` (2026-11-05): Villagers wake up position does not match parity
+- [ ] `#9539` (2026-11-05): Serialize and restore generic mob home NBT
+- [ ] `#9582` (2026-11-05): Expose live moving-piston NBT to data reads
+- [ ] `#9692` (2026-11-05): Initialize wolf anger when live NBT is changed
+- [ ] `#9932` (2026-11-05): Advancements: a location predicate with a structure tag (`"structures": "#minecraft:village"`) never matches
+- [ ] `#9962` (2026-11-06): /summon with NBT ignores "equipment" and still rolls the mob's random gear
+- [ ] `#9985` (2026-11-06): Validate loaded claimed beds when identifying raid villages
+- [ ] `#10051` (2026-11-06): An item frame filled by `/item` or by NBT holds the whole stack
+- [ ] `#10106` (2026-11-07): Defer villager trade reputation until an eligible AI tick
+- [ ] `#10162` (2026-11-06): Structure templates in data packs are ignored
+- [ ] `#10163` (2026-11-06): A chest placed from a structure template loses its loot table
+- [ ] `#10260` (2026-12-21): Villagers forget the discount after a while 
+- [ ] `#10261` (2026-11-07): Villagers when wake up they stuck in the wall
+- [ ] `#10270` (2026-11-06): Villager trading error it forgets I cure them after a while
+- [ ] `#10381` (2026-11-06): Keep an XP orb’s registered UUID in command NBT reads
+- [ ] `#10401` (2026-11-06): SNBT prints the wrong decimal for tiny float and double values
+- [ ] `#10405` (2026-11-06): Custom model data flags select the false model after NBT conversion
+- [ ] `#10460` (2026-11-06): Report actual NBT types in function macro source errors
+- [ ] `#10462` (2026-11-06): Bind Evoker and Illusioner SpellTicks NBT to their live counter
+- [ ] `#10463` (2026-11-06): Compound SNBT sorts supplementary Unicode keys in the wrong order
+- [ ] `#10500` (2026-11-06): Cured Villager discount disappeared permanently
+- [ ] `#10516` (2026-11-06): Villagers curing discount not persisting
+- [ ] `#10543` (2026-11-06): main doesn't compile: raids.rs calls mob_to_nbt with four arguments
+- [ ] `#10558` (2026-11-06): Read entity NBT booleans from the numeric byte value
+- [ ] `#10568` (2026-11-07): NBT: strings are read and written one byte at a time
+- [ ] `#10783` (2026-11-06): Parity regression: item_template
+- [ ] `#10952` (2026-11-06): Parity regression: structure_density
+- [ ] `#10953` (2026-11-06): Parity regression: structure_start_nbt
+- [ ] `#10976` (2026-11-06): Mobs push a sleeping villager, fox or player that vanilla leaves alone
+- [ ] `#10987` (2026-11-06): Parity regression: villager_farming
+- [ ] `#11008` (2026-11-06): A villager killed while holding up a trade item can drop it
+- [ ] `#11039` (2026-11-06): NBT paths accept invalid quoted escapes and misread numeric index tokens
+- [ ] `#11126` (2026-11-08): Performance: loading a saved chunk regenerates every structure start it references, where vanilla reads them from the save
+- [ ] `#11146` (2026-11-07): Minecarts ignore numeric NBT of another type (fuse, Fuel, Push, DisplayOffset, flags)
+- [ ] `#11165` (2026-11-06): Expose loaded arrow Owner references in command NBT
+- [ ] `#11225` (2026-11-07): Preserve admitted modern SNBT values in data commands
+- [ ] `#11285` (2026-11-06): SNBT: a trailing comma in a compound, list or array is rejected
+- [ ] `#11307` (2026-11-07): Smithing transforms require optional slots and discard result template data
+- [ ] `#11327` (2026-11-24): Villager restocks do not reach the open trade menu and are lost on close
+- [ ] `#11329` (2026-12-18): Villager reputation reconstructs hurt events incompletely and uses the wrong murder witnesses
+- [ ] `#11332` (2026-11-06): Creeper blasts ignore the ExplosionRadius NBT value
+- [ ] `#11604` (2026-11-07): Canonicalize decorated-pot sherd string templates as item compounds
+- [ ] `#11616` (2026-11-07): Refresh loaded NoAI villager sleep position on its first tick
+- [ ] `#11938` (2026-11-08): A Piglin's or Villager's saved Inventory does not merge stacks of the same item
+- [ ] `#12030` (2026-11-08): execute if block ignores the NBT part of its block predicate
+- [ ] `#12415` (2026-11-08): Port pack: a mod model on `block/template_farmland` draws the missing model
+- [ ] `#12425` (2026-11-08): Port pack: every mod food item is left out ("no food template yet")
+- [ ] `#12487` (2026-11-08): An iron golem reads its villagers' reputation of the level's player, not of the guest it selects
+- [ ] `#12493` (2026-11-08): Villager and piglin item pickup animation makes the item disappear
+- [ ] `#12522` (2026-11-08): Skeletons save FreezingTime 0 instead of -1; zombified piglins and zombie villagers don't save DrownedConversionTime
+- [ ] `#12814` (2026-11-08): /fill ignores the block's NBT: the new block entity keeps its defaults
+- [ ] `#12845` (2026-11-08): End crystals, the dragon, primed TNT, signs, bees in hives and interactions read boolean NBT only as an exact byte
+- [ ] `#12877` (2026-11-08): perf: reuse region NBT decode scratch
+- [ ] `#12973` (2026-11-09): A mob summoned without NBT takes a level-random yaw, and a spawn egg's yaw isn't wrapped
+- [ ] `#13093` (2026-11-09): Native hooks: block entity NBT for bulk block edits
+- [ ] `#13198` (2026-11-09): A summoned zombie villager has profession minecraft:none and saves VillagerDataFinalized: 1b; vanilla rolls a profession and saves 0b
+- [ ] `#13208` (2026-11-09): A summoned zombie villager has profession minecraft:none and saves VillagerDataFinalized: 1b
+- [ ] `#13221` (2026-11-09): docs/resource-packs.md is stale: TTF fonts, interpolated animation, worn trims, villager hats, locator styles, post effects and credits are listed as missing
+- [ ] `#13619` (2026-11-09): NoAI villagers never decay their gossip: LastGossipDecay stays 0
+- [x] `#13654` (2026-11-09): A jigsaw loaded without joint defaults to rollable; vanilla picks it from the facing — *v1.09: jigsaw.rs exact joint/facing/range/size parity*
+- [ ] `#13673` (2026-11-09): A cured zombie villager keeps the zombie's armour and held items instead of dropping them
+- [ ] `#13717` (2026-11-09): Startup: the mod content root's tables wait for the mods' tags, worldgen and structure files to be read first
+- [ ] `#13902` (2026-11-09): Structure templates: every block pays 24 bytes for NBT it rarely has
+- [ ] `#13935` (2026-11-09): An iron golem offers its poppy through walls, offers it in the End, defends a village over a walled-in villager, and draws its repair pitch from the wrong random
+- [ ] `#14226` (2026-11-11): Native hooks: upgrade block entity and entity NBT from an older DataVersion
+- [ ] `#14231` (2026-11-11): Native hooks: merged NBT reloads text, block and item displays
+- [ ] `#14243` (2026-11-11): Native hooks: a public Text::from_json for JSON/SNBT text components
+- [ ] `#14460` (2026-11-24): A summoned villager saves VillagerDataFinalized: 1b where vanilla saves 0b
+- [ ] `#14614` (2026-11-10): Villager trading don't update when trade is out already
+- [ ] `#14700` (2026-11-11): Structure-template loading builds a redundant NBT tree
+- [ ] `#14765` (2026-11-12): Foxes hide from the sun inside villages and never defend the player they trust
+- [ ] `#14832` (2026-11-10): A zombie villager loaded with ConversionTime never starts curing, so the strength effect and its attack_damage modifier are missing
+- [ ] `#14857` (2026-11-15): A zombie villager's random profession comes from a made-up random, so it never matches vanilla's
+- [ ] `#14967` (2026-11-10): A villager loads FoodLevel without narrowing it to a byte
+- [ ] `#14994` (2026-11-11): Decode explicit SNBT bytes according to command and data codecs
+- [ ] `#15519` (2026-12-14): Parallel mob islands never run when any baby zombie or husk, tamed pet, speed effect or villager group is in the level
+- [ ] `#15850` (2026-11-13): Opt-in server setting: skip the brain of villagers that cannot move (villager_lobotomize)
+- [ ] `#15925` (2026-11-14): Cart riders: villagers float, and the dismount search faces backwards
+- [ ] `#16269` (2026-12-12): redstone_diff: run real builds (.schem/.nbt or a #4187 manifest) with lever and button inputs
+- [ ] `#16347` (2026-11-24): Tags read from NBT are not a set, and /tag remove suggests nothing
+- [ ] `#16407` (2026-11-14): Villagers leave minecarts and boats after zombification
+- [ ] `#16530` (2026-11-15): Imported swamp huts lose witch-only spawning when saved hut pieces are not loaded
+- [ ] `#16548` (2026-11-15): Ravagers crush template crops and leaves by name instead of class
+- [x] `#16682` (2026-11-15): The jigsaw screen defaults to replacing jigsaws and placement overwrites the joint — *v1.09: jigsaw.rs exact joint/facing/range/size parity*
+- [ ] `#16968` (2026-12-22): Breaking a barrier or a structure void sprays particles vanilla never shows
+- [ ] `#17176` (2026-11-16): Native mods: read a mob's health, max health, baby, owner, gravity, invulnerability and frozen ticks without its NBT (entity_state_reads)
+- [ ] `#17289` (2026-11-17): tooling(nbt): saved-world readers corrupt Java modified UTF-8 strings
+- [ ] `#17413` (2026-11-22): Mobs that look for a village rescan every villager and its points of interest each time they ask
+- [ ] `#17568` (2026-11-23): perf(server): move owned modeled NBT fields into raw save overlays
+- [ ] `#17607` (2026-11-23): refactor(horizon-client): extract Lot 1 mount and animal test suites from entity_nbt.rs
+- [ ] `#17619` (2026-11-23): refactor(horizon-client): extract Lot 2 projectile and explosive test suites from entity_nbt.rs
+- [ ] `#17623` (2026-11-23): refactor(horizon-client): extract Lot 3 AI, anger and memory test suites from entity_nbt.rs
+- [ ] `#17626` (2026-11-23): refactor(horizon-client): extract Lot 4 attributes, items and codecs test suites from entity_nbt.rs
+- [ ] `#17796` (2026-11-18): server_bench.pumpkin_config silently drops declared settings that are absent from the config template
+- [ ] `#18063` (2026-11-18): Port pack: carry writes content the game refuses (renamed chain template, helper scripts)
+- [ ] `#18111` (2026-11-17): parity(raids): raid_village: Horizon's NoAI write changes live POI/claimed-position inputs
+- [ ] `#18164` (2026-11-24): Random entity textures skip rules with `nbt.<n>.<path>` conditions
+- [ ] `#18179` (2026-11-24): Villagers stop healing from zombification discount
+- [ ] `#18435` (2026-11-20): Parity regression: raid_village
+- [ ] `#18505` (2026-11-20): Native mods: which structures contain a position (StructureManager.getStructureAt)
+- [ ] `#18519` (2026-11-19): bug(mods): a turned-off code mod's blocks take their template's ticks
+- [ ] `#18525` (2026-11-19): bug(mods): a mod package can't add blocks to the villagers' work-block tags
+- [ ] `#18854` (2026-12-16): Native mods: write a stack as SNBT (item_to_snbt), the inverse of item_from_snbt
+- [ ] `#19192` (2026-11-24): bug(mobs): gossip heard by a trading villager leaves open prices stale
+- [ ] `#19419` (2026-11-22): Native mods: #[replaceable] on the farmer's harvest task (`villager_brain::harvest_tick`, `farmland_valid`) and `villager::ai_step`
+- [ ] `#19420` (2026-11-23): bug(mods): a LAN guest's trade screen with a villager of a mod-registered profession closes at once
+- [ ] `#19421` (2026-11-22): bug(entities): a content mod's animal type built on a template loses `InLove` and `LoveCause` on every NBT read
+- [ ] `#19469` (2026-11-24): Raiders do not move towards villages during raids
+- [ ] `#19727` (2026-11-22): perf(multiplayer): serialize each network NBT straight into the packet buffer
+- [ ] `#19790` (2026-11-24): bug(mods,worldgen): a content block on a double-plant template is placed by features without its upper half
+- [ ] `#19855` (2026-12-18): perf(chunks): avoid 4,096 set() replays and full compound clones in BlockSection::from_nbt
+- [ ] `#19868` (2026-11-24): perf(chunks): avoid per-cell Tag hashing and cloning in PalettedContainer::to_nbt, compact, and BlockSection::compact
+- [ ] `#19933` (2026-11-24): /locate structure with an unknown structure or tag says "could not find" instead of "no such structure"
+- [ ] `#19996` (2026-11-22): perf(memory): every dimension reads its own copy of the structure mob data
+- [ ] `#20023` (2026-11-23): A saved NBT list of empty compounds takes 32 bytes of memory per byte of file, with no cap on the tags
+- [ ] `#20410` (2026-12-11): extra(mods,worldgen): #[replaceable] on the stronghold's ring positions
+- [ ] `#20465` (2026-11-24): Untraded villager trades do not reset after a full day cycle
+- [ ] `#20513` (2026-11-23): Some equipment drops and zombie villager cures ignore curse effects from packs
+- [ ] `#20640` (2026-11-24): perf(snbt): add ASCII fast paths and avoid intermediate allocations in SNBT parser
+- [ ] `#20642` (2026-11-24): perf(json-nbt): avoid per-number string and per-object Vec allocations in json_nbt
+- [ ] `#20660` (2026-12-11): A villager or zombie villager spawn egg ignores its villager/variant component
+- [ ] `#20690` (2026-12-10): Structures in a superflat world taller than 320 layers sit on the layers, where vanilla caps their base height at Y 256
+- [ ] `#20746` (2026-12-10): An item with a hidden tooltip still shows the advanced lines and a smithing template's text, where vanilla shows no tooltip
+- [ ] `#20758` (2026-12-10): Village siege zombies roll their gear and door breaking at the siege spot's difficulty; vanilla finalizes them at the world origin
+- [ ] `#20881` (2026-11-24): Paintings in a rotated structure template keep their old facing, and item frames in a mirrored and rotated one turn in a different order than vanilla
+- [ ] `#21075` (2026-12-15): feature(mods): a content item templated on minecraft:bow is a bow
+- [ ] `#21252` (2026-12-12): Dedicated server: RSS creeps up over hours (structure starts kept, freed memory not returned while players are on)
+- [ ] `#21626` (2026-12-11): security: saved NBT caps allow 1 GiB / 33M-node expansion from crafted chunks and level.dat
+- [ ] `#21829` (2026-12-14): A content block copying an experience-dropping template (diamond_ore) drops no experience
+- [ ] `#21930` (2026-12-15): bug(network): an unreadable network tag's disconnect names neither its packet nor its NBT path
+- [ ] `#21969` (2026-12-14): bug(mods): a synced enchantment whose holder set resolves past the network NBT quota keeps the world from loading
+- [ ] `#22100` (2026-12-15): Villager hurt gossip should record each hit's own attacker
+- [ ] `#22317` (2026-12-12): fix(protocol): read vanilla trusted clientbound NBT fields under unlimited-heap limits
+- [ ] `#22370` (2026-12-14): Network NBT has no accounted 2 MiB quota (vanilla NbtAccounter): oversized tags are accepted and relayed
+- [ ] `#22372` (2026-12-14): Template pool element weight is not range-checked: a data pack weight of 2e9 allocates ~32 GB on a worldgen worker
+- [ ] `#22493` (2026-12-13): fix(containers): stock container behaviour only for vanilla blocks and declared vanilla templates
+- [ ] `#22586` (2026-12-13): /summon minecraft:lightning_bolt with NBT spawns a permanent entity instead of a transient bolt
+- [x] `#22645` (2026-12-13): Jigsaw structures: require size and enforce the total-range limit — *v1.09: jigsaw.rs exact joint/facing/range/size parity*
+- [ ] `#22738` (2026-12-14): feature(mods): add skeleton and drowned living entity templates for content mods
+- [ ] `#22900` (2026-12-15): feature(mods): expose pending block-entity NBT and biome creation to chunk generators
+- [ ] `#23105` (2026-12-15): parity(saves): upgrade older structure templates before placement
+- [ ] `#23175` (2026-12-13): Ender dragon left-handed flag is discarded on spawn, omitted from NBT, and clobbered in guest metadata sync
+- [ ] `#23203` (2026-12-13): fix(world,client): tolerant per-property block-state NBT reading shared by palette and entity readers
+- [ ] `#23301` (2026-12-18): Changing a throwable item's NBT data to make it display as another item doesn't work as it does on J
+- [ ] `#23306` (2026-12-13): Villager trades display incorrect items when using Horizon
+- [ ] `#23310` (2026-12-13): Falling block BlockState NBT is a string, not vanilla's {Name, Properties}: vanilla /summon gives sand
+- [ ] `#23415` (2026-12-15): protocol: append jigsaw priorities for <=1.20.2 set_jigsaw_block up
+- [ ] `#23423` (2026-12-13): parity(tooling): update villager_witness expected test count after #23337
+- [ ] `#23445` (2026-12-15): protocol: convert tag_query NBT text when writing down
+- [ ] `#23490` (2026-12-15): Worldgen resolves all stronghold ring searches when a single chunk approaches one
+- [ ] `#23623` (2026-12-14): Parity: a gliding player's FallFlying reads 0b in /data get and nbt= selectors (vanilla: 1b)
+- [ ] `#23676` (2026-12-14): client: a synced attack_range is written with invented NBT field names, losing its creative reach
+- [ ] `#23962` (2026-12-15): Tooling: compare exact saved entity NBT between two worlds
+- [ ] `#23963` (2026-12-15): Preserve the full bat flags byte and signed experience orb age in entity NBT
+- [ ] `#23964` (2026-12-17): parity(commands): /place template can use filtered and deselected data
+- [ ] `#24050` (2026-12-15): SNBT output merges distinct unpaired UTF-16 keys and replaces string values
+- [ ] `#24130` (2026-12-18): parity(items): component values keep the given SNBT tag type instead of the codec type
+- [ ] `#24153` (2026-12-18): bench(save): NBT and region read/write instruments for save-load perf swarm
+- [ ] `#24162` (2026-12-21): perf(memory): deterministic protocol/NBT/item allocation bench (phase 0)
+- [ ] `#24208` (2026-12-15): perf(core): single-pass ASCII fast path for NBT string write
+- [ ] `#24225` (2026-12-21): perf(memory): cut wide NBT clone/roundtrip allocations (P1-3)
+- [ ] `#24243` (2026-12-18): perf(save): speed up entity NBT encode/decode for mobs, items and projectiles
+- [ ] `#24254` (2026-12-15): perf(worldgen): structures stage scales poorly with threads (shared cache contention)
+- [ ] `#24397` (2026-12-16): perf(core): faster NBT Reader parse with exact semantics
+- [ ] `#24441` (2026-12-15): perf(worldgen): avoid RwLock read on structure_terrain provider check in chunk structures step
+- [ ] `#24459` (2026-12-21): perf(worldgen): tune structure-start halo helping gate/cap in generator_structures
+- [ ] `#24496` (2026-12-15): perf(structures): cheaper reaches_in tests in natural spawn attempts
+- [ ] `#24512` (2026-12-15): perf(world): bulk-pack Tag paletted container saves in to_nbt/compact
+- [ ] `#24562` (2026-12-15): perf(save): optimise section palette NBT path in section_nbt.rs (wave-2)
+- [ ] `#24723` (2026-12-15): perf(core): faster NBT read_named parse (crates/horizon-core/src/nbt.rs read path)
+- [ ] `#24724` (2026-12-16): perf(world): scan small palettes linearly for duplicates in PalettedContainer::from_nbt
+- [ ] `#24865` (2026-12-22): parity(advancements): an entity predicate's nbt never matches a projectile
+- [ ] `#25022` (2026-12-16): feature(mods): replaceable knobs for villager food, villager pickups and berry bush pricks
+- [ ] `#25118` (2026-12-19): feat(server,worldgen): add optional frontier-safe horizon-structure-seed-salt
+- [ ] `#25172` (2026-12-18): bug(core): the SNBT nesting regression test overflows the default Windows debug stack
+- [ ] `#25247` (2026-12-19): Villagers never give Hero of the Village gifts in singleplayer even when trade discounts apply
+- [ ] `#25272` (2026-12-18): bug(mobs): a mod entity type on a template cannot declare attack_damage / attack_knockback the template's row lacks
+- [ ] `#25422` (2026-12-19): Parity (26.4 consolidation): mob_attribute_nbt bee HasNectar differs
+- [ ] `#25544` (2026-12-21): perf(spawning): skip unnecessary structure and distance checks in small regions
+- [ ] `#25837` (2026-12-21): bug(mods): a content block on the scaffolding template stops the game when touched
+- [ ] `#25852` (2026-12-21): tooling(core): move inline NBT test modules alongside the NBT code
+- [ ] `#25910` (2026-12-21): tooling(worldgen): reuse the structure test block registry builder
+- [ ] `#26202` (2026-12-22): refactor(nbt): share the initial reader state across decoding paths
+- [ ] `#26204` (2026-12-22): bug(mobs): ZombieVillager entity data is one index low, disconnecting vanilla 26.4.1 clients

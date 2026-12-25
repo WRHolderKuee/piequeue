@@ -1,0 +1,1441 @@
+# Horizon Issues — `server_physics_entities` (1,436 issues)
+
+Done: **0** / In-scope: **1,436** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#61` (2026-10-14): [gameplay] fire is not animated and there is no fire animation for players/mobs/entities
+- [x] `#66` (2026-10-14): [visual] there is no hand sway on the player's hand — *v1.09: `overlay.rs` adds subtle idle sway to 1P Vanilla `steve.png` right hand*
+- [ ] `#97` (2026-10-14): [ui] The crosshair is white in game, whereas it should be dynamically transluscent. There is also no hit cooldown indicator
+- [ ] `#130` (2026-10-14): [sound] a ping sound is played when the player is hit with an arrow
+- [ ] `#157` (2026-10-14): [misc] creepers dont have an animation as they prepare to explode
+- [ ] `#208` (2026-10-15): [mob] bees dont fly and they dont appear to have any bee functionality
+- [ ] `#209` (2026-10-15): [misc] There is no F3 + F4 gamemode switcher
+- [ ] `#215` (2026-10-15): [mobs] bats dont fly and they don't have animations
+- [ ] `#227` (2026-10-15): [audio] there are no minecart sounds
+- [ ] `#365` (2026-10-16): Multiplayer server icon and MOTD formatting do not work.
+- [ ] `#374` (2026-10-16): Joining and leaving a singleplayer world repeatedly causes extreme lag/performance leaks
+- [ ] `#375` (2026-10-16): [parity] F3 menu is missing the debug crosshair axis indicator
+- [ ] `#378` (2026-10-16): [Parity] Multiplayer server player count is wrong colors
+- [ ] `#380` (2026-10-16): [Parity] Multiplayer delete server is missing confirmation dialogue
+- [ ] `#381` (2026-10-16): [Parity] Multiplayer direct connection has slighly wrong formatting
+- [ ] `#399` (2026-10-16): [anvil] falling anvils don't take damage to the anvil and do not damage mobs when they fall on them
+- [ ] `#400` (2026-10-17): tools lack Attack Damage and Attack Speed in their description
+- [ ] `#458` (2026-10-16): [chat] Arrow keys turn the camera while singleplayer chat is open
+- [ ] `#499` (2026-10-16): [Parity] classic ui singleplayer nitpicks
+- [ ] `#534` (2026-10-17): Swimming animation and movement missing
+- [ ] `#564` (2026-10-17): [debug] F3 tx/rx always 0 in single player and missing on servers
+- [ ] `#568` (2026-10-17): [server] ui on multiplayer server shows "Save and Quit to Title" and World Options can be accessed even though they dont have any effect since its a server
+- [ ] `#573` (2026-10-16): [multiplayer] crash joining a server: registries.json not found next to the resources
+- [ ] `#621` (2026-10-17): [gameplay] players retains 100% xp on death
+- [ ] `#687` (2026-10-17): Other players opening containers causes cursor to appear and camera movement to stop in LAN/multi
+- [ ] `#696` (2026-10-18): Multiple multiplayer desynchronization and gameplay issues when playing as a guest (LAN/server)
+- [ ] `#729` (2026-10-18): World not saved when leaving from the death screen: rejoin restores the player alive with all items
+- [ ] `#750` (2026-10-17): Enchanted Golden Apples, MultiPlayer Server and Commands
+- [ ] `#810` (2026-10-19): [multiplayer] player cant scroll chat in multiplayer. it just scrolls the hotbar
+- [ ] `#843` (2026-10-22): Server: the locator bar ignores levels (players in another dimension stay tracked)
+- [ ] `#848` (2026-10-21): Multiple LAN synchronization issues with player animations, interactions, combat, and world time
+- [ ] `#868` (2026-10-22): [multiplayer] LAN guests can't use workstation menus (anvil, enchanting table, stonecutter, ...)
+- [ ] `#903` (2026-10-18): [multiplayer] Grim anticheat flags Horizon's movement packets (Timer, TickTimer, BadPacketsN/V, AimDuplicateLook)
+- [ ] `#935` (2026-10-22): Player phasing through sticky pistons while using redstone clock to drive them facing each other
+- [ ] `#947` (2026-10-19): After a command teleport to the Nether and back, Overworld entities summoned before are missing and a new summon reports the wrong entity
+- [ ] `#986` (2026-10-19): No sound when the player equips an armour piece
+- [ ] `#1033` (2026-10-21): Creative mode: the player starves (hunger drains and kills in creative)
+- [ ] `#1037` (2026-10-21): Chunks below the player unload when above y350
+- [ ] `#1045` (2026-10-22): Multiple LAN/multiplayer synchronization issues with tool animations, eating sounds, sleeping player
+- [ ] `#1046` (2026-10-21): Elytras can deal damage based on how much you distant you were from top to bottom of the new floor
+- [ ] `#1052` (2026-10-21): Skeletons ignore obisidians
+- [ ] `#1053` (2026-10-21): Spectator players can drop items
+- [ ] `#1072` (2026-10-22): Single player on its server thread by default (was #731): send every entity type to server clients first
+- [ ] `#1218` (2026-10-22): Server tick stalls with many mobs on a scoreboard team
+- [ ] `#1219` (2026-10-22): Server tick work grows with each player: view requeue, chunk tickets, player-area checks
+- [ ] `#1220` (2026-10-22): Hoppers scan every item entity each tick
+- [ ] `#1221` (2026-10-22): Mob pushes in a crowded pen cost the square of the crowd
+- [ ] `#1222` (2026-10-22): [Regression] Boats cannot be entered or broken in beta 2026.10.22.01
+- [ ] `#1255` (2026-10-22): Taking fall damage or playing the damage sound when climbing down ladders
+- [ ] `#1279` (2026-10-26): [server-thread] Auto Jump remains disabled when the option is enabled
+- [ ] `#1286` (2026-10-26): [server-thread] Dropped items freeze between movement updates and then jump
+- [ ] `#1295` (2026-10-23): [server-thread] Boats and minecarts cannot be boarded
+- [ ] `#1303` (2026-10-26): [server-thread] Sprint-swimming ignores upward and downward look direction
+- [ ] `#1305` (2026-10-23): [server-thread] Grown sweet berry bushes slow the player but deal no damage
+- [ ] `#1307` (2026-10-23): [singleplayer] Remaining absorption is lost when reopening a world
+- [ ] `#1313` (2026-10-23): [singleplayer] Walking against a cactus causes no contact damage
+- [ ] `#1319` (2026-10-25): [singleplayer] Wither roses do not apply Wither to players
+- [ ] `#1322` (2026-10-25): [singleplayer] Slow Falling slows descent but does not prevent fall damage
+- [ ] `#1323` (2026-10-23): [server-thread] Saving and reopening extinguishes a burning player
+- [ ] `#1327` (2026-10-23): [both singleplayer modes] Saving during a fall discards accumulated fall distance
+- [ ] `#1329` (2026-10-25): [both singleplayer modes] Cursor-held items survive death with keep_inventory disabled
+- [ ] `#1335` (2026-10-25): [both singleplayer modes] Crafting tables stay usable after removal or moving away
+- [ ] `#1338` (2026-10-27): [server-thread] Resistance is ignored for the first fall during dimension arrival
+- [ ] `#1339` (2026-10-23): [both singleplayer modes] New dimensions ignore disabled natural health regeneration
+- [ ] `#1349` (2026-10-23): [both singleplayer modes] Mending ignores damaged equipment in the offhand
+- [ ] `#1351` (2026-10-25): [both singleplayer modes] Ender pearls survive death despite the vanish-on-death rule
+- [ ] `#1354` (2026-10-23): [server-thread] Equipping an armor stand puts the helmet on the player instead
+- [ ] `#1362` (2026-10-23): [both singleplayer modes] Cows ignore buckets and wheat held in the offhand
+- [ ] `#1364` (2026-10-23): [both singleplayer modes] Splash potions keep moving and applying effects during tick freeze
+- [ ] `#1369` (2026-10-23): [both singleplayer modes] Sheep lose dyed color and sheared state after reopening
+- [ ] `#1373` (2026-10-24): [server-thread] Commands echo their own admin feedback back to the player
+- [ ] `#1385` (2026-10-23): [server-thread] Wither health bar stays full after damage
+- [ ] `#1399` (2026-10-23): [server-thread] Players outside the world border take no damage
+- [ ] `#1400` (2026-10-23): [no-server-thread] Sprint-jumping lets the player escape the world border
+- [ ] `#1404` (2026-10-23): Threaded singleplayer keeps the default heart capacity after max-health changes
+- [ ] `#1406` (2026-10-23): Threaded singleplayer never displays a command-created scoreboard sidebar
+- [ ] `#1474` (2026-10-30): [both singleplayer modes] Saving and reopening while riding a horse loses the riding state
+- [ ] `#1477` (2026-10-26): [both singleplayer modes] Nearby firework explosions hurt mobs but not the player
+- [ ] `#1481` (2026-10-26): [server-thread] Evoker fangs hurt nearby mobs but not the player
+- [ ] `#1483` (2026-10-25): [both singleplayer modes] Summoned cows ignore supplied attribute values
+- [ ] `#1484` (2026-10-26): [server-thread] Mob status effects are lost for the player
+- [ ] `#1491` (2026-10-26): [server-thread] Guardian attack beams are invisible
+- [ ] `#1493` (2026-10-26): [server-thread] Shulker bullets fail to home on the player
+- [ ] `#1496` (2026-10-27): [singleplayer] Extending pistons do not push the player, including server-thread
+- [ ] `#1500` (2026-10-26): [singleplayer] Vehicle storage loses deposits and duplicates withdrawals
+- [ ] `#1504` (2026-10-25): [singleplayer] Hardcore death allows another survival life
+- [ ] `#1515` (2026-10-27): [singleplayer] Mobs and dropped items do not enter End portals
+- [ ] `#1516` (2026-10-26): [singleplayer] Empty boats and minecarts do not enter Nether portals
+- [ ] `#1517` (2026-10-27): [singleplayer] End gateways ignore their configured exit
+- [ ] `#1518` (2026-10-29): [singleplayer] End gateways ignore mobs and dropped items
+- [ ] `#1520` (2026-10-25): [commands] /ride rejects non-player riders and cannot dismount mob passengers
+- [ ] `#1524` (2026-10-27): [commands] Unbounded entity selectors ignore other loaded dimensions
+- [ ] `#1527` (2026-10-26): [singleplayer] Force-loaded chunk flags disappear after normal restart
+- [ ] `#1528` (2026-10-28): [server-thread] Nether portal arrivals freeze until a player follows
+- [ ] `#1533` (2026-10-25): [singleplayer] Explosion-destroyed End crystals incorrectly explode again
+- [ ] `#1592` (2026-10-24): [singleplayer] Air keeps draining while the game is paused
+- [ ] `#1593` (2026-10-27): [both singleplayer modes] Sprint does not survive the sprint key: swimming needs it held, a sprint jump loses its impulse
+- [ ] `#1598` (2026-10-27): even when still holding W, the player stops sprinting when not holding control if you jump
+- [ ] `#1602` (2026-10-25): [server-thread] Client mods never tick, never get their commands and never hear chat in single player
+- [ ] `#1603` (2026-10-25): /tp drops the pitch for mobs
+- [ ] `#1643` (2026-10-25): [multiplayer] Server transfers on BungeeCord/proxy networks kick the client
+- [ ] `#1644` (2026-10-25): [multiplayer] Some player skins never load; player nametags not shown above heads
+- [ ] `#1680` (2026-10-27): When flying in sprint, holding control increases speed
+- [ ] `#1706` (2026-10-26): Chicken doesnt flap its wings when falling
+- [ ] `#1750` (2026-12-18): Preparing a version without Java on the player's machine: publish the computed tables, assemble locally
+- [ ] `#1759` (2026-10-27): riding a zombie horse while another entity is on it(zombie)
+- [ ] `#1825` (2026-10-25): [server-thread] Death messages ignore the damage source (always "X died")
+- [ ] `#1835` (2026-10-27): Skeletons don't aim bows at players when shooting
+- [ ] `#1899` (2026-10-26): Collision hitbox wrong when swimming upwards
+- [ ] `#1962` (2026-10-26): Wrong player animation at boat
+- [ ] `#2055` (2026-11-02): Add a main-menu control to change the player name, like In-Game Account Switcher
+- [ ] `#2064` (2026-10-27): Fire has no animations, even on mobs or when on the ground
+- [ ] `#2091` (2026-10-26): Craft book tab switching does not work
+- [ ] `#2141` (2026-10-27): Death, couldn't die when shot by skeleton.
+- [ ] `#2161` (2026-10-26): W key cannot be used for both walking and sprinting
+- [ ] `#2273` (2026-10-27): Chickens disappear a lot sooner than other mobs
+- [ ] `#2276` (2026-10-27): Death camera shake is looped infinitely
+- [ ] `#2471` (2026-10-27): Player keeps eating animation after having full food bar
+- [ ] `#2628` (2026-10-28): weird enderman behaviour towards the player
+- [ ] `#2639` (2026-10-27): Please prioritise #2350 (double mining sound) and #2279 (death camera shake)
+- [ ] `#2702` (2026-10-27): Toggle Sprint treats key as being held down
+- [ ] `#2717` (2026-10-27): Fall damage after flying down in creative and switching to survival
+- [ ] `#2743` (2026-11-01): player can teleport beyond word border and build/mine in it and other problems
+- [ ] `#2755` (2026-10-30): Crystal doesn't knock player back enough
+- [ ] `#2780` (2026-10-31): problems in many Mobs:
+- [ ] `#2782` (2026-10-28): projectiles not shooting as intended after riptiding (which also dont work)
+- [ ] `#2784` (2026-10-29): Neutral mobs lose their anger on unload: anger_end_time and angry_at are never saved or loaded
+- [ ] `#2806` (2026-10-29): Bad performance and some weird things with the boat
+- [ ] `#2810` (2026-10-31): Auto sprint doesn't work properly
+- [ ] `#2827` (2026-10-29): Player not turning red after getting hit
+- [ ] `#2832` (2026-10-28): "Return to Sender" advancement always given to player on first ghast kill
+- [ ] `#2867` (2026-10-27): horse not throwing off player when not tamed
+- [ ] `#2881` (2026-10-29): Singleplayer world preview icons dont exist
+- [ ] `#2893` (2026-10-29): Ender Dragon pushes the player from every side no matter what.
+- [ ] `#2978` (2026-10-28): Explosion death message names the last attacker instead of the creeper
+- [ ] `#2983` (2026-10-28): Camera jitters when looking past max angle in boat
+- [ ] `#3008` (2026-10-29): Phantom hitbox is off
+- [ ] `#3059` (2026-10-29): Player nicknames appear reversed in third-person front view
+- [ ] `#3061` (2026-10-31): No player skin icon when opening tab on private server
+- [ ] `#3109` (2026-11-08): Player Knockback gets launched downwards when jumping
+- [ ] `#3114` (2026-10-31): Excessive mob collision forces when many mobs gather in one place
+- [ ] `#3122` (2026-10-31): Player skin missing after reloading resource packs
+- [ ] `#3154` (2026-10-29): Mobs walk through webs without slowing down
+- [ ] `#3155` (2026-10-31): the gamerule forgive_dead_players doesn't work
+- [ ] `#3223` (2026-10-29): /tp doesn't suggest the UUID of the entity under the crosshair
+- [ ] `#3226` (2026-10-29): Camera movement bug
+- [ ] `#3278` (2026-10-30): Riptide III trident doesn't launch the player in rain
+- [ ] `#3280` (2026-10-29): single player doesnt save when you pause
+- [ ] `#3289` (2026-10-29): Mobs with invisibility potion effect cast shadows
+- [ ] `#3297` (2026-11-03): Piston launcher does not launch minecart/boats as in vanilla w/honey
+- [ ] `#3299` (2026-10-30): Can't catch pearls with windcharge in single player
+- [ ] `#3301` (2026-10-30): zombie horses don't catch on fire during the day (they do in java)
+- [ ] `#3332` (2026-11-03): Docs (website): Multiplayer page says Horizon can't join online-mode servers; it can
+- [ ] `#3333` (2026-11-01): Prepare: detect Mojang's 26.3 republishes before players hit them (5th time: #3318)
+- [ ] `#3381` (2026-10-29): Projectiles acts weird with seated enderman
+- [ ] `#3382` (2026-10-30): Player collisions on servers: walking into a player/entity rubberbands me back
+- [ ] `#3420` (2026-10-31): [multiplayer] can't see other people using their shield
+- [ ] `#3421` (2026-10-31): [multiplayer anticheat parity] when flying with an elytra and landing with a shield in the offhand being held up, many anticheat flags go off
+- [ ] `#3422` (2026-10-29): Shield does not slowdown the player
+- [ ] `#3505` (2026-10-29): ender eye doesn't slow the player
+- [ ] `#3512` (2026-11-01): CRUCIAL: Player-visible port gaps: Animals (110)
+- [ ] `#3513` (2026-10-31): CRUCIAL: Player-visible port gaps: Monsters and bosses (53)
+- [ ] `#3514` (2026-11-01): CRUCIAL: Player-visible port gaps: Entities, projectiles, vehicles and decorations (64)
+- [ ] `#3515` (2026-10-31): CRUCIAL: Player-visible port gaps: Items, enchantments and inventories (21)
+- [ ] `#3517` (2026-11-01): CRUCIAL: Player-visible port gaps: World, world generation and saves (32)
+- [ ] `#3518` (2026-10-31): CRUCIAL: Player-visible port gaps: Screens, HUD and client packets (197)
+- [ ] `#3520` (2026-10-31): CRUCIAL: Player-visible port gaps: Server and players on the server (106)
+- [ ] `#3530` (2026-10-30): Leather armor shows brown on other players instead of their dyed color
+- [ ] `#3549` (2026-10-29): Pumpkin not displayed on player's head
+- [ ] `#3588` (2026-10-30): Crossbow and tnt minecart issue
+- [ ] `#3601` (2026-11-01): CRUCIAL: Vanilla parity, every player-visible gap by area (833)
+- [ ] `#3615` (2026-10-29): Invisibility potion does not make the player visually invisible
+- [ ] `#3616` (2026-10-29): Player movement glitches at high speed with Levitation level 255
+- [ ] `#3631` (2026-10-29): Fish random swimming picks different targets than vanilla (RandomSwimmingGoal position search drifts from vanilla's draws)
+- [ ] `#3633` (2026-10-29): Withers can damage and attack each other
+- [ ] `#3665` (2026-10-30): /damage on another player says "Target is invulnerable" (LAN guests, dedicated servers)
+- [ ] `#3715` (2026-10-31): crossbow auto-fire (only on multiplayer
+- [ ] `#3754` (2026-10-30): Wither skeleton: its piglin target goal is registered after the others, so its random draws drift from vanilla's
+- [ ] `#3755` (2026-10-30): Zombified piglin: it lacks the turtle egg goal Zombie.registerGoals adds
+- [ ] `#3772` (2026-10-30): Cat: the player-avoidance goal is registered first, and a dashing cat does not sprint
+- [ ] `#3796` (2026-10-31): Minecart Movement Bug – Player Appears Frozen Until Dismounting
+- [ ] `#3807` (2026-10-30): Players appear to disappear and reappear quickly, causing nausea
+- [ ] `#3823` (2026-11-10): fullbright and multiplayer compliance
+- [ ] `#3829` (2026-10-29): Players flicker and nametags stay in the air, player heads in inventory flicker too
+- [ ] `#3836` (2026-10-30): [multiplayer] Survival inventory slots are shifted down by 36px (2 rows) outside the window and player doll is missing after server transfer
+- [ ] `#3843` (2026-10-29): Armour stands (and humanoid mobs) don't draw a worn elytra
+- [ ] `#3860` (2026-10-31): Players on a LAN world see each other with default skins (the LAN server runs in offline mode)
+- [ ] `#3886` (2026-10-30): Scoreboard team collision rule PushOtherTeams is implemented backwards
+- [ ] `#3887` (2026-10-29): Mobs ignore Weakness and Slowness (effect attribute modifiers missing)
+- [ ] `#3910` (2026-11-19): Roadmap: Servers that hold 20 TPS with 50 to 100 players
+- [ ] `#3912` (2026-11-19): Roadmap: Vanilla parity: closing the player-visible gaps
+- [ ] `#3914` (2026-11-19): Roadmap: Single player as a server: the last differences
+- [ ] `#4001` (2026-10-31): Drowning in boat
+- [ ] `#4118` (2026-10-30): /attribute ignores the main hand's modifiers (diamond sword: attack_damage 1.0, vanilla 8.0)
+- [ ] `#4127` (2026-10-31): Name tags float away from player and freeze in place
+- [ ] `#4133` (2026-10-31): Upon alt tab, toggle sprint gets disabled
+- [ ] `#4135` (2026-11-03): Breaking and placing End crystals feels super slow in single player
+- [ ] `#4149` (2026-10-30): Damage has no/wrong sound
+- [ ] `#4179` (2026-10-30): Server: one client can exhaust memory by flooding packets (unbounded per-player inbox)
+- [ ] `#4191` (2026-10-31): Melee damage ignores the attack_damage attribute: /attribute base set and modifiers don't change a hit
+- [ ] `#4293` (2026-11-06): Horizon falls back to llvmpipe despite working OpenGL on Intel HD Graphics 4000
+- [ ] `#4318` (2026-10-30): Entity shadow doesn't appear on the tiled dirt
+- [ ] `#4350` (2026-11-06): Major Player-visible Projectile Behaviour Parity Errors
+- [ ] `#4361` (2026-10-30): Players cannot pick up arrows
+- [ ] `#4416` (2026-11-01): Armor stand falls choppy
+- [ ] `#4421` (2026-10-31): Boat's don't slide on ice.
+- [ ] `#4425` (2026-10-30): Player attribute scale doesn't stick between exits and rejoining.
+- [ ] `#4427` (2026-10-31): Player still takes suffocation damage when entering a boat from a swimming state.
+- [ ] `#4432` (2026-11-01): player state
+- [ ] `#4454` (2026-10-31): Multiplayer error
+- [ ] `#4463` (2026-10-31): boats and elytra landing not vanila, crafting recipes broken sometimes
+- [ ] `#4476` (2026-10-31): The oxygen bar doesnt dissappear after entreing boat
+- [ ] `#4496` (2026-10-31): Looting III enchantment doesn't increase loot dropped by mobs
+- [ ] `#4513` (2026-10-30): Item Physics
+- [ ] `#4541` (2026-11-03): Boat does not sink in magma bubble columns
+- [ ] `#4545` (2026-11-06): Boat oars twitch violently when exiting the boat while holding W
+- [ ] `#4556` (2026-11-03): Dialogues don't work, boat clutching doesn't work, and other gameplay bugs
+- [ ] `#4558` (2026-10-31): Item dropped into bubble column does not jump smoothly
+- [ ] `#4562` (2026-10-31): Minecart and activator rail
+- [ ] `#4565` (2026-10-31): Enderman stands upright instead of sitting when inside a boat
+- [ ] `#4586` (2026-10-31): i've got no sound and overlay that shows that player is on fire is not visible
+- [ ] `#4591` (2026-10-30): Creeper bug
+- [ ] `#4616` (2026-10-31): Clean up content registry identity parsing and errors
+- [ ] `#4618` (2026-10-31): elytra physics
+- [ ] `#4623` (2026-10-30): Moving a player to another team sends the join before the leave, which vanilla clients reject
+- [ ] `#4627` (2026-10-31): Leaving while riding doesn't save the vehicle with the player, and it stays in the world
+- [ ] `#4629` (2026-10-31): Display entities with a matrix `transformation` stay at the identity
+- [ ] `#4647` (2026-10-31): Native mods: a hook point for right-clicking an entity
+- [ ] `#4651` (2026-10-31): Server Interact re-picks the entity instead of using the packet entity id
+- [ ] `#4663` (2026-10-31): Native mods: a hook point for each player's server tick
+- [ ] `#4673` (2026-10-31): Native mods: hook points for item behaviour (hitting a mob, inventory tick, equipping)
+- [ ] `#4689` (2026-11-01): TNT death message omits igniter player
+- [ ] `#4694` (2026-10-31): Dedicated server: slimes stay and kill players with difficulty=peaceful in server.properties
+- [ ] `#4759` (2026-11-06): Add a visible opt-out for the live-player heartbeat
+- [ ] `#4776` (2026-10-31): Melee damage is `1.0 + the item's damage` instead of the `minecraft:attack_damage` attribute
+- [ ] `#4781` (2026-11-01): Ender Dragon XP orbs fall too slowly and float in the air
+- [ ] `#4818` (2026-10-31): /item can't reach a connected player's slots
+- [ ] `#4831` (2026-10-31): You can sprint while having blindness
+- [ ] `#4846` (2026-10-31): Dedicated server world saves overwrite player data and remove saved position
+- [ ] `#4858` (2026-10-31): Fake player NPCs (scaled lobby NPCs) can't be clicked
+- [ ] `#4917` (2026-10-31): TNT Minecarts Don't Explode
+- [ ] `#4929` (2026-10-31): Phantoms track players through roofs and hover above them
+- [ ] `#4943` (2026-10-31): Server: a joining player reads its own join line (dedicated_server and secure_chat fail on main)
+- [ ] `#4965` (2026-10-31): Entity shadows visible from below in Spectator Mode
+- [ ] `#4966` (2026-10-31): Commands: a UUID target (/tp, /kill, /data get) finds only players, not displays or other entities
+- [ ] `#4968` (2026-11-03): /ride refuses every vehicle that is not a mob (display entities, armor stands, minecarts...)
+- [ ] `#4974` (2026-10-31): [Bug] A key or mouse button held when a server dialog opens stays down: the player keeps walking and use-clicking until it is pressed again
+- [ ] `#4992` (2026-10-31): TNT Minecarts Explode Through Obsidian
+- [ ] `#4993` (2026-10-31): Bring the Vita frontend from the title screen into a playable single-player world
+- [ ] `#5024` (2026-10-31): Dedicated server: a second, stale player save after disconnect overwrites the correct one (position lost, inventory rolled back)
+- [ ] `#5065` (2026-10-31): Player position and inventory reset after using "Save and Quit" and re-entering world in Creative Mode
+- [ ] `#5086` (2026-10-31): Feature Request : Add compatibility for cracked player
+- [ ] `#5097` (2026-10-31): Player skins turn invisible after unloading a resource pack
+- [ ] `#5119` (2026-10-31): Native mods: the recipe helpers return nothing on a server's Game (no player)
+- [ ] `#5128` (2026-10-31): Native mods: hook points for chunks and players coming and going
+- [ ] `#5147` (2026-11-04): Server admin API: players, events and metrics (roadmap: server-admin)
+- [ ] `#5162` (2026-11-03): Native mods: entities joining and leaving a level (EntityJoinLevelEvent, EntityLeaveLevelEvent)
+- [x] `#5206` (2026-10-31): Held sneak or sprint stays down after a short focus loss: the player keeps sneaking until the key is tapped — *v1.09: `engine.rs` clears `InputFlags` on `WindowEvent::Focused(false)`*
+- [ ] `#5207` (2026-10-31): Mobs generated in packs share a UUID: vanilla clients see them frozen
+- [ ] `#5212` (2026-11-03): Content mods: their own entity types (throwables first)
+- [ ] `#5216` (2026-10-31): Player data does not persist between sessions
+- [ ] `#5223` (2026-10-31): Native mods: changing an item entity from the pickup hook crashes the server thread
+- [ ] `#5225` (2026-11-03): Push projectiles with moving pistons
+- [ ] `#5240` (2026-10-31): Pack inventory ignores legacy Forge mcmod.info identity
+- [ ] `#5246` (2026-10-31): Native mods: menu_button lacks vanilla clickMenuButton's player (carried stack)
+- [ ] `#5249` (2026-10-31): Native mods: messages sent from native_server_stopping never reach players
+- [ ] `#5316` (2026-10-31): Dedicated server: /op, /deop, /pardon and /whitelist suggest only "Player" (the answer uses the host's registries)
+- [ ] `#5363` (2026-10-31): Anticheat: ban players a certain check keeps catching
+- [ ] `#5419` (2026-10-31): A sprinting player walks after a movement speed change; the anticheat replay drops the sprint modifier
+- [ ] `#5435` (2026-11-01): F3 + B not showing Interaction entity hitbox
+- [ ] `#5444` (2026-10-31): Anticheat: ground (no-fall, jesus) should act on the official server, from its first two hours of logs
+- [ ] `#5465` (2026-10-31): Single-player/LAN item sync drops minecraft:custom_data
+- [ ] `#5515` (2026-10-31): Anticheat ground: walking off an edge flags vanilla players (Y-first collision)
+- [ ] `#5526` (2026-11-01): lan_e2e boats and minecarts: ten punches two ticks apart don't break a vehicle
+- [ ] `#5572` (2026-11-01): Anticheat ground: enforcing still kicks honest players (floating kick after a setback, claims over server air)
+- [ ] `#5604` (2026-11-01): F3 debug crosshair stays on the title screen after leaving a world
+- [ ] `#5608` (2026-11-01): heal_hold_latches clears active sneak key when sneak is rebound away from Shift
+- [ ] `#5611` (2026-11-01): Skeleton arrows incorrectly pass through portals
+- [ ] `#5614` (2026-11-09): Sleeping camera is incorrectly positioned in first and third person
+- [ ] `#5615` (2026-11-01): Spectator mode player ghost head is missing
+- [ ] `#5631` (2026-11-01): Server: hitting a boat, minecart, armor stand or cushion doesn't reset the attack strength (Player.onAttack)
+- [ ] `#5655` (2026-11-01): Native mods: give a whole stack to any player from a server hook
+- [ ] `#5656` (2026-11-01): lunge_motion parity fails on unrelated PRs: Horizon falls faster after a lunge (-0.3015 vs -0.2277)
+- [ ] `#5660` (2026-11-01): Native mods: native_tell loses messages to the acting player inside hooks
+- [ ] `#5666` (2026-11-06): Ingame bugs with other players
+- [ ] `#5709` (2026-11-03): Colored 3D debug crosshair floats around title screen panorama when F3 is enabled
+- [ ] `#5738` (2026-11-01): feat(mods): native mods can push the player and set their flying speed
+- [ ] `#5747` (2026-11-01): Native mods: read experience orbs, give experience and levels to a player
+- [ ] `#5785` (2026-11-01): docs/server.md still says a player's projectiles don't hit other players
+- [ ] `#5786` (2026-11-01): Auto-jump isn't in the client's input packet: the server sees jumps without the jump key
+- [ ] `#5788` (2026-11-01): Dedicated server: save players and levels after a crash, as vanilla's runServer does
+- [ ] `#5798` (2026-11-01): A RAM limit players can set in the launcher and in game
+- [ ] `#5846` (2026-11-01): Hands and held items violently wobble like slime after steering a boat
+- [ ] `#5849` (2026-11-01): Anticheat prediction: a client still loading the level is flagged for not falling
+- [ ] `#5851` (2026-11-04): Player Visible: Enchantment Glint is at incorrect scale
+- [ ] `#5876` (2026-11-01): Splash potions pass through the player when thrown upwards
+- [ ] `#5908` (2026-11-01): Explosions don't push projectiles, so TNT minecart arrow launchers do nothing
+- [ ] `#5912` (2026-11-01): No animation plays when painting is placed by the player
+- [ ] `#5935` (2026-11-01): Anticheat prediction: honest sprinting players flagged 0.045 off after a quick sprint restart
+- [ ] `#5936` (2026-11-03): no multiplayer chat
+- [ ] `#5943` (2026-11-01): Opening a shulker box does not push the player upwards
+- [ ] `#5947` (2026-11-01): Boat paddle animations get stuck when dismounting while moving
+- [ ] `#5948` (2026-11-01): Anticheat prediction: a sprint the server stopped after a hit is played as a walk
+- [ ] `#5953` (2026-11-01): Boat keeps rotating after re-entering while steering on ice
+- [ ] `#5969` (2026-11-01): Native mods: change the world field of view (ViewportEvent.ComputeFov)
+- [ ] `#5971` (2026-11-01): Player is not ejected from boats when they become fully submerged
+- [ ] `#5978` (2026-11-01): Native mods: change third-person camera distance before collision clipping
+- [ ] `#5999` (2026-11-01): Ender Dragon does not flash red when taking damage
+- [ ] `#6013` (2026-11-01): TNT minecarts do not explode when colliding with each other
+- [ ] `#6021` (2026-11-03): Minecarts do not travel through Nether portals with the player inside
+- [ ] `#6036` (2026-11-03): Player inventory and position are not saving on worlds (Cyrillic username bug)
+- [ ] `#6077` (2026-11-01): Native mods: mod container viewers miss the host's own player and golems
+- [ ] `#6079` (2026-11-01): Single player: a world whose level.dat has no singleplayer_uuid gives the owner the newest other player's inventory and position, and the owner's saves overwrite that player's file
+- [ ] `#6084` (2026-11-01): Native mods: a player picking up an experience orb, and the mending repair
+- [ ] `#6085` (2026-11-01): Minecarts with a mob or guest aboard keep their speed
+- [ ] `#6087` (2026-11-01): Mobs feel instant health and damage, Resistance, Absorption and Slow Falling
+- [ ] `#6088` (2026-11-01): Launcher: Servers tabs (Players, Settings, Backups) and UI layouts localization
+- [ ] `#6110` (2026-11-01): A mob's melee Knockback (weapon or attack_knockback attribute) ignores knockback resistance and is a plain push; the attribute adds nothing
+- [ ] `#6111` (2026-11-01): Ender Dragon Head does not animate when worn by the player
+- [ ] `#6124` (2026-11-02): Crash: collision scan candidate budget exhausted
+- [ ] `#6134` (2026-11-11): Arrow from crossbow through fire only detonates one of two TNT minecarts
+- [ ] `#6145` (2026-11-02): Native mods: a crossbow's loading sounds are skipped when a tick hook jumps its charge
+- [ ] `#6152` (2026-11-01): Player is not ejected from a pig when it becomes fully submerged
+- [ ] `#6188` (2026-11-01): Native mods: a player opening and closing a menu, PlayerContainerEvent
+- [ ] `#6203` (2026-11-01): Native mods: a projectile's impact, ProjectileImpactEvent
+- [ ] `#6205` (2026-11-03): Boat momentum isn't stopped when exiting the boat
+- [ ] `#6222` (2026-11-01): Anticheat ground check bans players standing on a boat while anyone is in another dimension
+- [ ] `#6223` (2026-11-01): Server: no check on vehicle moves (boat fly): vanilla's floating-vehicle kick is missing
+- [ ] `#6229` (2026-11-01): Button, slider and cycle-button labels that are wider than their widget are cut off (Options, Key Binds) or spill over their neighbours (Create World, Select World, Multiplayer) instead of scrolling like vanilla
+- [ ] `#6231` (2026-11-01): Native mods: a player starting and stopping tracking an entity, PlayerEvent.StartTracking
+- [ ] `#6242` (2026-11-01): Native mods: equipment changes of mobs, LivingEquipmentChangeEvent
+- [ ] `#6249` (2026-11-01): Native mods: entities ticking, EntityTickEvent.Pre and .Post
+- [ ] `#6255` (2026-11-01): Selectors: @a[tag=…] finds no players on a server (dedicated/LAN guests)
+- [ ] `#6273` (2026-11-01): Native mods: an entity mounting or dismounting a vehicle, EntityMountEvent
+- [ ] `#6276` (2026-11-19): Native mods: an entity's size, EntityEvent.Size (design needed, not claimed)
+- [ ] `#6355` (2026-11-01): Protection applies to generic damage on mobs
+- [ ] `#6365` (2026-11-01): Native mods: entity mount hook gaps (player id 0, boat and minecart pickup, cushion after a cancelled dismount)
+- [ ] `#6366` (2026-11-03): Native mods: a cancelled arrow impact still sticks, and a player's trident never fires the impact hook
+- [ ] `#6373` (2026-11-01): Hopper takes a falling item on entry
+- [ ] `#6388` (2026-11-01): Native mods: a boat's EntityTickEvent.Post is sent before the rest of its tick
+- [ ] `#6402` (2026-11-01): Native mods: LivingEquipmentChangeEvent doesn't cover players
+- [ ] `#6431` (2026-11-04): TNT MINECARTS DONT EXPLODE
+- [ ] `#6464` (2026-11-01): XP orbs and thrown projectiles go through portals
+- [ ] `#6467` (2026-11-01): Tags stay on summoned projectiles, orbs and End crystals
+- [ ] `#6479` (2026-11-01): Arrows, orbs, TNT, items, boats and minecarts honour NoGravity
+- [ ] `#6487` (2026-11-02): Boat EntityTickEvent.Post now batched after every boat ticks (follow-up to #6429)
+- [ ] `#6494` (2026-11-02): Elytra collision damage isn't working properly.
+- [ ] `#6509` (2026-11-03): Design: one shared way to reach every entity
+- [ ] `#6511` (2026-11-07): Minecarts make no rolling sound while moving
+- [ ] `#6536` (2026-11-02): Entity interface 1: add the trait, move pistons onto it
+- [ ] `#6537` (2026-11-03): Entity interface 2: a stable id for every kind
+- [ ] `#6538` (2026-11-02): Entity interface 3: one walk over every entity, plates first
+- [ ] `#6539` (2026-11-02): Entity interface 4: move explosions onto the walk
+- [ ] `#6540` (2026-11-02): Entity interface 5: move wind onto the walk
+- [ ] `#6542` (2026-11-02): Entity interface 7: move portals onto the walk
+- [ ] `#6543` (2026-11-02): Entity interface 8: move selectors onto the walk
+- [ ] `#6545` (2026-11-03): Entity interface 10: saves through the interface
+- [ ] `#6546` (2026-11-03): Entity interface 11: mod hooks through the interface
+- [ ] `#6557` (2026-11-02): `native_acting_player` is None and `native_give_stack` reaches no one inside `native_menu_button_v2`
+- [ ] `#6558` (2026-11-02): /data get entity @s UUID prints the world owner's UUID, not the player's (server thread, LAN guests)
+- [ ] `#6573` (2026-11-02): Fishing rod doesn't hook armor stands and boats
+- [ ] `#6589` (2026-11-03): Boat keeps moving after getting back in even though it had stopped
+- [ ] `#6610` (2026-11-02): Creeper killed by TNT lit by a skeleton's flaming arrow doesn't drop a music disc
+- [ ] `#6727` (2026-11-02): A falling TNT minecart's blast grows with the fall
+- [ ] `#6763` (2026-11-07): Single player: may the integrated server send the first view faster than 64 chunks per tick? (~0.45 s of the world's open)
+- [ ] `#6776` (2026-11-02): Mobs walking into a minecart don't push it
+- [ ] `#6781` (2026-11-02): Iron golems aggro all players.
+- [ ] `#6803` (2026-11-02): Can't leash/unleash mobs with a lead
+- [ ] `#6876` (2026-11-03): Can't unleash a mob after re-entering the world
+- [ ] `#6885` (2026-11-03): Guest and server-thread player deaths don't count the deaths statistic or the deathCount criterion
+- [ ] `#6890` (2026-11-02): Commands format numbers with Rust {:.N} instead of Java %.Nf (worldborder, spreadplayers, debug, tp)
+- [ ] `#6896` (2026-11-02): Minecarts: experimental speed gamerule and rotate-with-minecart option are not connected
+- [ ] `#6989` (2026-11-02): Native mods: PlayerDestroyItemEvent hook
+- [ ] `#6990` (2026-11-02): Minecarts and boats cross Nether portals with mob riders, and carts keep their speed
+- [ ] `#6996` (2026-11-02): Native mods: hide a player from lower-permission players (native_hide_player)
+- [ ] `#7019` (2026-11-02): Explosions and wind bursts use a mob's real size
+- [ ] `#7065` (2026-11-02): Boats can pass through the world border
+- [ ] `#7067` (2026-11-02): Minecarts can pass through the world border
+- [ ] `#7083` (2026-11-03): Chorus Fruit can teleport players outside the world border
+- [ ] `#7115` (2026-11-02): Parity regression: server_player_targets
+- [ ] `#7128` (2026-11-02): Armor stands honour NoGravity: no fall, no plates, no catching fire
+- [ ] `#7136` (2026-11-02): Parrots are invisible when sitting on the player's shoulder
+- [ ] `#7160` (2026-11-02): test_pr_ready: the launcher fallback test runs WSL's bash on Windows and fails
+- [ ] `#7184` (2026-11-02): /summon reports success for a minecart or mob whose join a mod cancelled
+- [ ] `#7189` (2026-11-06): entity body components are misplaced
+- [ ] `#7194` (2026-11-02): Clients are sent an entity added late in the tick one tick late, after its first move
+- [ ] `#7231` (2026-11-03): Mob UI is higher than me
+- [ ] `#7283` (2026-11-02): Summoned spectral arrows, shulker bullets, spit and bottles fall
+- [ ] `#7302` (2026-11-03): Baby zombie with armor on looks incorrect.
+- [ ] `#7353` (2026-11-02): Native mods: entity join gaps after #7267 (/summon end_crystal, spike crystal fire, repeated join walks)
+- [ ] `#7413` (2026-11-02): Mob max_health command ignores effective bounds and reduces current health
+- [ ] `#7417` (2026-11-07): Native mods: add and remove AI goals on mobs (GoalSelector.addGoal / removeGoal)
+- [ ] `#7435` (2026-11-02): Custom creeper Fuse is ignored by explosion timing
+- [ ] `#7443` (2026-11-07): Fishing bobber falls too slowly compared to vanilla Minecraft
+- [ ] `#7480` (2026-11-03): Player armor wear ignores unbreakable and custom max_damage
+- [ ] `#7484` (2026-12-18): Proposal: a proxy for several horizon-server instances, and what a seamless player transfer needs from the server
+- [ ] `#7487` (2026-11-03): Native mods: a mod enchantment that changes a hit's damage
+- [ ] `#7494` (2026-11-03): Mob damage ignores modified armor and armor-toughness attributes
+- [ ] `#7507` (2026-11-03): Projectiles do not travel through Nether portals
+- [ ] `#7534` (2026-11-03): Armor stands ignore climbing movement on ladders and vines
+- [ ] `#7543` (2026-11-03): /loot ignores set_damage modifiers
+- [ ] `#7553` (2026-11-03): Falling scaffolding breaks instead of stacking on existing scaffolding
+- [ ] `#7572` (2026-11-03): Mobs ignore Fire Resistance when damaged by commands
+- [ ] `#7614` (2026-11-03): Mob command damage drops a connected guest causing entity
+- [ ] `#7623` (2026-11-03): Blazes when they shoot fire balls at you do not show that you are on fire but you still take fire damage.
+- [ ] `#7637` (2026-11-03): Management protocol: PlayerDto ids like "abc" or "+1..." are accepted as UUIDs
+- [ ] `#7647` (2026-11-03): Horse cannot jump when colliding with other mobs in Horizon-hosted worlds/servers
+- [ ] `#7692` (2026-11-03): Autosave player files off the tick thread
+- [ ] `#7713` (2026-11-03): Dedicated server: tick costs that grow with spread-out players, carts and loaded chunks
+- [ ] `#7755` (2026-11-03): Mob knockback ignores the knockback resistance from equipment (full netherite pushes as far as no armour)
+- [ ] `#7760` (2026-11-04): Splitscreen: hand launcher Microsoft accounts to local players
+- [ ] `#7814` (2026-11-03): Dedicated server: benchmark remaining chunk ticket and encoding tick costs for separated players
+- [ ] `#7817` (2026-11-03): LAN guest can't break a minecart with its fists (lan_e2e minecarts fails on main)
+- [ ] `#7837` (2026-11-03): Swimming animation on rise
+- [ ] `#7853` (2026-11-09): Player-on-player sitting does not display correctly in the local client
+- [ ] `#7877` (2026-11-03): /attribute on mobs writes stores the mob's attribute values don't read: lost speed/damage bases, no modifiers on three core attributes, synced records drop equipment
+- [ ] `#7883` (2026-11-03): Mobs with a body slot keep the body item in the head slot: a horse, llama or wolf can't hold both
+- [ ] `#7948` (2026-11-03): Mob effect ticks run with the effect list taken out: Resistance, Infested and totem effects are skipped, and Wither hurts with Magic
+- [ ] `#7985` (2026-11-11): Mob equipment loses its stack's count and components on save, drops, shearing, conversion and equip paths
+- [ ] `#7997` (2026-11-03): Wither skeleton shooting test fails with prepared resources: it looks for MobEvent::Projectile, the shot now emits BowShot
+- [ ] `#8013` (2026-11-03): Profile and index entity persistence for spread-out players
+- [ ] `#8016` (2026-11-03): Profile remaining entity tracking hub cost
+- [ ] `#8017` (2026-11-03): Investigate read-only mob AI pathfinding and sensor pre-pass
+- [ ] `#8022` (2026-11-03): Launcher: offline names let one owner run several players at once on offline-mode servers
+- [ ] `#8028` (2026-11-04): Launcher: native mod build caches grow without bound (one player's build folder reached ~460 GB)
+- [ ] `#8038` (2026-11-05): Breeding experience is drawn with mob_drops off, and mostly from the level's random
+- [ ] `#8046` (2026-11-03): Peaceful: hit wolves, iron golems, polar bears and other neutral mobs still target and chase the player
+- [ ] `#8051` (2026-11-03): reduced_debug_info game rule never reaches clients (Login hard-coded false, entity events 22/23 missing)
+- [ ] `#8053` (2026-11-22): No arrow-hit ding for the shooter when an arrow hits another player (game event 6 never sent)
+- [ ] `#8120` (2026-11-03): Native mods: a player's chat message, cancellable (player_chat)
+- [ ] `#8124` (2026-11-04): Implement live entity broadcast range management
+- [ ] `#8127` (2026-11-03): Sand disappears or fails to duplicate when falling into an End portal
+- [ ] `#8138` (2026-11-03): Implement live hide-online-players management
+- [ ] `#8140` (2026-11-03): Mobs fall at normal speed instead of being slowed down by vines
+- [ ] `#8142` (2026-11-03): Leads disappear when detaching animals or boats
+- [ ] `#8153` (2026-11-03): Boats rotate very jerkily when being pulled with a lead
+- [ ] `#8158` (2026-11-19): Server tick: hub work per player and mob ticks in parallel
+- [ ] `#8206` (2026-11-03): horizon-server config set: motd and max_players apply live on a running server
+- [ ] `#8209` (2026-11-03): A fixed pool of network threads instead of two per player
+- [ ] `#8212` (2026-11-03): Native mods: damage/knockback hooks give entity ids that cannot be matched to players
+- [ ] `#8213` (2026-11-04): Native mods: a player's IP address is not available to server mods
+- [ ] `#8223` (2026-11-03): Riptide spin attack never damages or bounces off mobs it touches
+- [ ] `#8224` (2026-11-03): Server admin API: expose online player positions
+- [ ] `#8225` (2026-11-03): Fire Aspect never ignites a player hit in PvP
+- [ ] `#8229` (2026-11-09): Thrown projectile and placed item sounds are missing
+- [ ] `#8232` (2026-11-03): Server admin API: edit player lists while stopped
+- [ ] `#8279` (2026-11-04): Mob air and negative frozen ticks are not synchronized
+- [ ] `#8280` (2026-11-03): Player frozen ticks are not sent as entity data
+- [ ] `#8367` (2026-11-03): Player death drops the off-hand stack after armor instead of before it
+- [ ] `#8384` (2026-11-04): /rotate uses teleport side effects and does not consistently clamp entity pitch
+- [ ] `#8430` (2026-11-04): Parity: Pistons appear to jump to their target position at slow tick rates
+- [ ] `#8586` (2026-11-04): Player can board again immediately after dismounting (vanilla's 60-tick boardingCooldown is missing)
+- [ ] `#8593` (2026-11-04): Zombie horse refuses to eat red_mushroom while tamed horses, donkeys, and mules eat it
+- [ ] `#8622` (2026-11-19): Native mods: living entity types, goals and navigation
+- [ ] `#8624` (2026-11-04): Shorter Minecart momentum / Powered Rail acceleration bug
+- [ ] `#8668` (2026-11-05): Container-to-hopper-minecart transfer speed exceeds 1 tick per item
+- [ ] `#8686` (2026-11-04): Advancements: `type_specific/player` `looking_at` only sees mobs, and only in `using_item`
+- [ ] `#8717` (2026-11-04): Mobs (or just chickens?) throw shadow over hopper
+- [ ] `#8721` (2026-11-04): Mob effects loaded with zero duration become infinite
+- [ ] `#8740` (2026-11-05): Ender Dragon death animation emits no GameEvent.ENTITY_DIE vibration
+- [ ] `#8741` (2026-11-04): Dragon Fireball and breath pass through and ignore non-player Living Entities
+- [ ] `#8750` (2026-11-05): Proposal: a dev switch for bit-identical screenshots of a frozen scene
+- [ ] `#8772` (2026-11-04): Command minecart loading retains SuccessCount for nonempty commands
+- [ ] `#8790` (2026-11-04): Minecarts can scoop up Wither bosses as passengers (WitherBoss.canRide returns false in Vanilla)
+- [ ] `#8795` (2026-11-04): Native mods: preserve named damage types and tags for mob damage
+- [ ] `#8809` (2026-11-04): Native mods: a camera to draw the world from (ViewportEvent.ComputeCameraAngles)
+- [ ] `#8823` (2026-11-04): pr_ready on Windows: the launcher fallback test writes CRLF shebangs, so its fake uname is ignored
+- [ ] `#8850` (2026-11-04): Raider celebration jump executes while riding a vehicle (e.g. Ravager)
+- [ ] `#8851` (2026-11-04): Raid horn sound is only computed and played for the first player instead of all players in range
+- [ ] `#8862` (2026-11-04): Effect give counts unchanged mob effects as successful updates
+- [ ] `#8865` (2026-11-04): TNT minecarts never broadcast entity event 70, so the fuse smoke and flash never show
+- [ ] `#8870` (2026-11-04): A defending fox never plays entity.fox.aggro for a server-thread player
+- [ ] `#8891` (2026-11-04): Silent witches (Silent: 1b) still play potion drinking and throw sounds
+- [ ] `#8892` (2026-11-04): Zombie infection and cure sounds ignore isSilent() and do not broadcast LevelEvents 1026 and 1027 to other players
+- [ ] `#8897` (2026-11-04): /execute on origin omits loaded non-mob projectile owners
+- [ ] `#8911` (2026-11-04): Trident use ignores stack max_damage
+- [ ] `#8917` (2026-11-05): Player damage: load custom world damage types and tags
+- [ ] `#8919` (2026-11-04): Native mods: a dying player's inventory cannot be taken or changed (native_loot_drops ignores player deaths)
+- [ ] `#8926` (2026-11-04): /damage rejects live dropped-item targets
+- [ ] `#8928` (2026-11-04): Dedicated server: SIGTERM/Ctrl-C on the engine stop it without saving players or levels
+- [ ] `#8932` (2026-11-04): Silent Elder Guardian (Silent: 1b) plays curse sound when applying Mining Fatigue due to hardcoded GameEvent param: 1.0
+- [ ] `#8933` (2026-11-04): Silent Guardians and Elder Guardians (Silent: 1b) still play flop sound when on land
+- [ ] `#8948` (2026-11-04): Reduce per-tick allocation and scanning in creature and projectile updates
+- [ ] `#8958` (2026-11-04): Enable large-fireball explosion fire when mob_griefing allows it
+- [ ] `#8963` (2026-11-04): Hurting projectile inertia uses double literals instead of widened floats
+- [ ] `#8980` (2026-11-04): Mob attribute reads omit the transient baby speed modifier
+- [ ] `#8982` (2026-11-04): Replay Studio: finish recorded-player composition controls
+- [ ] `#8998` (2026-11-04): Projectile data getters expose a fresh UUID on every read
+- [ ] `#9008` (2026-11-04): Fully resisted mob hits are rejected instead of setting hurt state
+- [ ] `#9021` (2026-11-04): Player's minecraft:mining_efficiency attribute modifiers are ignored when mining
+- [ ] `#9050` (2026-11-04): Potion effect strength resets to level 1 after rejoining singleplayer world
+- [ ] `#9058` (2026-11-04): Mobs jump at full height on honey and ignore Jump Boost (LivingEntity.getJumpPower)
+- [ ] `#9074` (2026-11-04): Wither skeletons appear on the main menu after quitting the game
+- [ ] `#9109` (2026-11-07): The mouse not focus on player 1 when i start the splitscreen
+- [ ] `#9132` (2026-11-04): Fishing rods cannot hook or reel in Minecarts (AbstractMinecart)
+- [ ] `#9152` (2026-11-04): Clamp item-entity stacks inserted into empty hopper slots
+- [ ] `#9185` (2026-11-04): A bee sting does not poison mobs
+- [ ] `#9241` (2026-11-09): PvP & HUD page: wave 1 (crosshair, outline, HUD widgets, visual tweaks, chat)
+- [ ] `#9284` (2026-11-05): Server sends entity-bound vanilla sounds as positional sounds (no ClientboundSoundEntityPacket)
+- [ ] `#9289` (2026-11-04): /tp: a riding mob stays seated, and passengers don't take the vehicle's rotation
+- [ ] `#9295` (2026-11-04): Execute an advancement reward function when the player completes it
+- [ ] `#9313` (2026-11-05): Mob command display names omit scoreboard team decorations
+- [ ] `#9330` (2026-11-05): Native mods: health HUD state and local player attributes for health_hud mods
+- [ ] `#9335` (2026-11-08): Passengers after #8733: mob passengers on /tp, passenger rotation, vehicles across dimensions, gateway riders
+- [ ] `#9347` (2026-11-05): Wearing a mob head does not shorten that mob's detection range
+- [ ] `#9353` (2026-11-05): Armor stands do not push overlapping rideable minecarts
+- [ ] `#9375` (2026-11-05): Dropped items and end crystals draw their phase from the client's shared random, not the entity's
+- [ ] `#9399` (2026-11-07): Feature request: Absolute Multiplayer Parity
+- [ ] `#9410` (2026-11-05): Mob riders do not share vehicle navigation outside combat
+- [ ] `#9425` (2026-11-05): Accepted command damage defers zombie reinforcements until a world tick
+- [ ] `#9437` (2026-11-05): Hand swings on a CONSUME mob interaction (vanilla: only SUCCESS)
+- [ ] `#9454` (2026-11-05): `minecraft:started_riding` fires only for the player who mounts, not every player on the vehicle
+- [ ] `#9471` (2026-11-05): Make execute loaded respect entity-ticking status after ticket removal
+- [ ] `#9490` (2026-11-05): /data merge and /data modify on a minecart or boat answer "Nothing changed"
+- [ ] `#9520` (2026-11-05): Let execute on leasher follow a boat’s live holder
+- [ ] `#9546` (2026-11-05): Native mods: GUI callbacks see a stale camera and lack a final foreground overlay
+- [ ] `#9558` (2026-11-05): Advancements: entity_killed_player never fires
+- [ ] `#9559` (2026-11-05): Advancements: the player predicate ignores stats, advancements, recipes and level; inventory_changed ignores its player conditions
+- [ ] `#9569` (2026-11-05): Multiple players mount the same seat position on Friendly Ghast
+- [ ] `#9573` (2026-11-05): Native mods: entity handles and server menu stacks on a client
+- [ ] `#9590` (2026-11-05): Use exact boat-item POV hit location for placement
+- [ ] `#9594` (2026-11-05): A far move freezes the server thread while the collision scan walks every cell of the swept box
+- [ ] `#9599` (2026-11-05): Dispatch pufferfish player contact independently of mob AI with its effect source
+- [ ] `#9607` (2026-11-05): Mobs do not see through the underside of scaffolding
+- [ ] `#9636` (2026-11-05): Dispatch NoAI pufferfish stings through the actual mob tick
+- [ ] `#9641` (2026-11-05): Entity-bound sounds use the dragon mob copy and repeat entity lookups
+- [ ] `#9653` (2026-11-05): Collision scan: mobs on the ground pay for the empty-section skip
+- [ ] `#9660` (2026-11-05): Spectating any entity causes a F5 desync with the player and the entity being spectated
+- [ ] `#9672` (2026-11-05): Pufferfish sting poison starts one tick late on mobs (119 vs 118)
+- [ ] `#9715` (2026-11-05): Poison drops a player below half a heart and can kill (vanilla floors at 1.0 HP)
+- [ ] `#9728` (2026-11-05): [BUG] Joining with second account in splitscreen makes the first player invisible
+- [ ] `#9732` (2026-11-05): The "Social Interactions" tutorial toast never shows on the first multiplayer session
+- [ ] `#9745` (2026-11-06): Shulker box stays open and player gets stuck when standing on it
+- [ ] `#9759` (2026-11-06): Golem Bug On peaceful other mobs might be affected too
+
+- [ ] `#9789` (2026-11-05): Sweeping attacks don't apply Fire Aspect (post-attack effects) to swept players
+- [ ] `#9793` (2026-11-05): Player body does not face/follow the direction the entity they are riding/controling, Able to open inventory in nether portals by spam pressing the inventory open key.
+- [ ] `#9808` (2026-11-05): Zombified piglins attack the player if hit by another mob
+- [ ] `#9817` (2026-11-05): Client applies gravity over unloaded chunks (`LivingEntity.travelInAir` hasChunkAt branch)
+- [ ] `#9826` (2026-11-05): Populate active mob effects for entity predicates
+- [ ] `#9851` (2026-11-07): Box selectors ignore stored bounds of supported entity kinds
+- [ ] `#9858` (2026-11-05): Elytra wear comes one glide tick early (`fallFlyTicks` counted before `aiStep`)
+- [ ] `#9867` (2026-11-05): Advancement commands resolve target players but apply to the acting player instead
+- [ ] `#9877` (2026-11-05): Game entity-property predicates omit actual effective team membership
+- [ ] `#9899` (2026-11-05): The player character is able to move around inside the boat.
+- [ ] `#9935` (2026-11-05): Naming a mob with a name tag or dyeing a sheep fires no player_interacted_with_entity
+- [ ] `#9954` (2026-11-08): Thorns on a mob's armor never hurts whoever hits it, and the dragon never takes a player's thorns
+- [ ] `#9955` (2026-11-06): A player's death never counts toward "Killed By" and makes no vibration
+- [ ] `#9956` (2026-11-07): Putting a saddle, harness or other gear on a mob makes no equip vibration, and saddles play at half volume
+- [ ] `#9976` (2026-11-06): Projectiles do not go through the underside of scaffolding
+- [ ] `#9981` (2026-11-07): Boat entity data omits live leash holders
+- [ ] `#9999` (2026-11-06): A projectile owned by an armor stand or another non-mob entity ignores mob_griefing
+- [ ] `#10008` (2026-11-06): Native hooks: ClientPlayerNetworkEvent.LoggingIn / .LoggingOut
+- [ ] `#10048` (2026-11-06): A mob standing in a ladder or vine is still pushed, and hitting a mob while sliding down a ladder is a critical hit
+- [ ] `#10060` (2026-11-07): [Feature Request] Overhaul Multiplayer Server List reordering with Drag-and-Drop support
+- [ ] `#10073` (2026-11-06): Horse jumping animation finishes before landing
+- [ ] `#10132` (2026-11-06): Native hooks: LivingDamageEvent.Pre and .Post, the damage a living entity's health takes
+- [ ] `#10179` (2026-11-05): Splitscreen: a player's pack reload deletes P1's resource pack overlay
+- [ ] `#10205` (2026-11-05): horizon-report: per-mob-type cost, level shares, tick_lan breakdown, network and worker stats
+- [ ] `#10252` (2026-11-06): Server: ~12 ms a tick of the mob phase is outside the mobs' own ticks (tick_creature_entities)
+- [ ] `#10253` (2026-11-06): Server: rebuild an entity's client state only when it changed (lan_entity_states, 5 ms a tick)
+- [ ] `#10265` (2026-11-06): /damage says the Ender Dragon and End crystals are invulnerable
+- [ ] `#10276` (2026-11-06): Lead becomes bugy when I used it on a boat first person pov
+- [ ] `#10284` (2026-11-07): Empty command Tags remain in saved entity data
+- [ ] `#10317` (2026-11-06): Narrate an incompatible server in the server list (Ping::Incompatible falls into "Pinging")
+- [ ] `#10325` (2026-11-06): docs/README.md: index the player and launcher docs it misses
+- [ ] `#10355` (2026-11-06): Boat momentum when sprint hitting
+- [ ] `#10374` (2026-11-06): Mob conversions lose command Tags at the new entity ID
+- [ ] `#10378` (2026-11-06): Mobs outside the simulation distance pick up items
+- [ ] `#10420` (2026-11-06): Mobs retain old fall distance with Levitation and Slow Falling
+- [ ] `#10421` (2026-11-06): Native mod build fails after nightly switch (stale horizon-core reused)
+- [ ] `#10428` (2026-11-06): Decode numeric damage components with Codec.INT semantics
+- [ ] `#10431` (2026-11-06): Save an armor stand's actual fall distance
+- [ ] `#10461` (2026-11-07): Native mods: server hook points for plugin ports (console lines, handshake, plugin channels, logout, PvP damage, chunk tickets, per-level border)
+- [ ] `#10464` (2026-11-06): Native hooks: PlayerTickEvent.Pre, the start of a player's server tick
+- [ ] `#10479` (2026-11-11): A zombified piglin reacts to being hit by a projectile from a ghast (that was not deflected) by becoming aggressive toward the player.
+- [ ] `#10487` (2026-11-06): Second boat passenger gets driver authority on the remote client
+- [ ] `#10505` (2026-11-07): Native mods: run commands as a player, capture output, look up commands
+- [ ] `#10517` (2026-11-06): Keep mob LocalSound events out of shared server sound capture
+- [ ] `#10519` (2026-11-06): Play HappyGhast ambient sounds at the entity position
+- [ ] `#10534` (2026-11-06): Omit the default zero amplifier from saved Player effects
+- [ ] `#10536` (2026-11-06): the friends button brings you to multiplayer screen instead of main menu
+- [ ] `#10550` (2026-11-06): Server: a player's thrown trident doesn't hurt other players
+- [ ] `#10561` (2026-11-09): Experience-orb sprites are prepared even when entirely outside the camera view
+- [ ] `#10563` (2026-11-06): Native hooks: PlayerInteractEvent.EntityInteractSpecific, a right-click on an entity with the point clicked
+- [ ] `#10590` (2026-11-06): Parity regression: auto_jump
+- [ ] `#10629` (2026-11-06): Parity regression: boat_authority
+- [ ] `#10630` (2026-11-06): Parity regression: boat_item_hit
+- [ ] `#10631` (2026-11-06): Parity regression: boat_leasher
+- [ ] `#10632` (2026-11-06): Parity regression: boat_paddle_reset
+- [ ] `#10633` (2026-11-06): Parity regression: boat_submerged
+- [ ] `#10639` (2026-11-06): Parity regression: camera
+- [ ] `#10654` (2026-11-06): Parity regression: climbing
+- [ ] `#10656` (2026-11-06): Parity regression: collision
+- [ ] `#10657` (2026-11-06): Parity regression: collision_context
+- [ ] `#10669` (2026-11-06): Parity regression: contextual_collision
+- [ ] `#10678` (2026-11-06): Parity regression: damage_catalog
+- [ ] `#10679` (2026-11-06): Parity regression: damage_immunity
+- [ ] `#10680` (2026-11-06): Parity regression: damage_reduction
+- [ ] `#10681` (2026-11-06): Parity regression: damage_source
+- [ ] `#10712` (2026-11-06): Parity regression: entity_attribute
+- [ ] `#10713` (2026-11-06): Parity regression: entity_bound_sound
+- [ ] `#10714` (2026-11-06): Parity regression: entity_collision
+- [ ] `#10715` (2026-11-06): Parity regression: entity_components
+- [ ] `#10716` (2026-11-06): Parity regression: entity_death_loot
+- [ ] `#10720` (2026-11-06): Parity regression: entity_move
+- [ ] `#10721` (2026-11-06): Parity regression: entity_obstruction
+- [ ] `#10723` (2026-11-06): Parity regression: entity_sound_packet
+- [ ] `#10728` (2026-11-06): Parity regression: fall_damage
+- [ ] `#10791` (2026-11-06): Parity regression: java_identity_map
+- [ ] `#10794` (2026-11-06): Parity regression: late_entity_pair
+- [ ] `#10798` (2026-11-06): Parity regression: liquid_collision
+- [ ] `#10802` (2026-11-06): Parity regression: living_damage
+- [ ] `#10803` (2026-11-06): Parity regression: living_fall
+- [ ] `#10826` (2026-11-06): Parity regression: mob_ai
+- [ ] `#10827` (2026-11-06): Parity regression: mob_air
+- [ ] `#10828` (2026-11-06): Parity regression: mob_attributes
+- [ ] `#10829` (2026-11-06): Parity regression: mob_home
+- [ ] `#10830` (2026-11-06): Parity regression: mob_quad_leash
+- [ ] `#10831` (2026-11-06): Parity regression: mob_rider_navigation
+- [ ] `#10866` (2026-11-06): Parity regression: player_equipment
+- [ ] `#10867` (2026-11-06): Parity regression: player_food
+- [ ] `#10868` (2026-11-06): Parity regression: player_health
+- [ ] `#10869` (2026-11-06): Parity regression: player_hurt
+- [ ] `#10870` (2026-11-06): Parity regression: player_inventory
+- [ ] `#10871` (2026-11-06): Parity regression: player_sync
+- [ ] `#10872` (2026-11-06): Parity regression: player_travel
+- [ ] `#10875` (2026-11-06): Parity regression: pufferfish_mob_contact
+- [ ] `#10886` (2026-11-06): Parity regression: registered_player_combat
+- [ ] `#10887` (2026-11-06): Parity regression: registry_collision_scan
+- [ ] `#10888` (2026-11-06): Parity regression: registry_fall_ray
+- [ ] `#10902` (2026-11-06): Parity regression: scaffolding_collision
+- [ ] `#10911` (2026-11-06): Parity regression: server_dimension_players
+- [ ] `#10918` (2026-11-06): Parity regression: server_player_combat
+- [ ] `#10919` (2026-11-06): Parity regression: server_player_damage
+- [ ] `#10921` (2026-11-06): Parity regression: server_player_targets
+- [ ] `#10939` (2026-11-06): Parity regression: sprint_input
+- [ ] `#10956` (2026-11-06): Parity regression: swimming
+- [ ] `#10995` (2026-11-06): Parity regression: world_collision_check
+- [ ] `#11006` (2026-11-06): Parity regression: zombie_cure_sound
+- [ ] `#11018` (2026-11-06): Save common Entity fields for registered Markers
+- [ ] `#11055` (2026-11-06): A player sitting on the cushion is visually bugged for other players
+- [ ] `#11058` (2026-11-06): Expose live mob custom names to entity component predicates
+- [ ] `#11091` (2026-11-07): Dropped items rest on minecarts; in vanilla they fall through
+- [ ] `#11094` (2026-11-06): Native mods: run item interaction after a mob passes the click
+- [ ] `#11103` (2026-11-07): Content mods: declare outline and collision shapes by entity context
+- [ ] `#11124` (2026-11-06): Discarded mobs remain selectable and can be saved as passengers
+- [ ] `#11132` (2026-11-06): docs/server-levels: remove stale End credits for server players note
+- [ ] `#11140` (2026-11-06): A sprint from a frozen world advances one extra world tick
+- [ ] `#11148` (2026-11-06): Gateway passenger oracle skips the player tick and poisons later advancement counts
+- [ ] `#11158` (2026-11-06): Delay When Attempting to Ride a Mob Again After Dismounting
+- [ ] `#11161` (2026-11-06): Mob command damage vibrations follow a same-tick teleport
+- [ ] `#11163` (2026-11-06): Continue execute unless function when an admitted function falls through
+- [ ] `#11167` (2026-11-12): TNT minecarts ignore explosion_power and explosion_speed_factor
+- [ ] `#11174` (2026-11-06): Evaluate named entity_scores predicates using the actual target holder
+- [ ] `#11195` (2026-11-10): A placed or dispensed minecart or boat ignores its item's custom name and entity_data
+- [ ] `#11213` (2026-11-06): Mob load keeps duplicate Tags and strings past Java's input cap
+- [ ] `#11220` (2026-11-06): please add 1.8.9 version and controls like pojavluancher to give mobile player the ability to drag click 
+- [ ] `#11231` (2026-11-07): Visible mob skinning repeatedly calculates identical bone rotations
+- [ ] `#11241` (2026-11-11): Mob.removed cannot say why an entity left: no RemovalReason
+- [ ] `#11252` (2026-11-06): Autosprint interfering with signs
+- [ ] `#11277` (2026-11-06): Respect Mob command body-slot admission and saddle access
+- [ ] `#11286` (2026-11-07): Preserve standard Mob equipment stacks in item commands
+- [ ] `#11308` (2026-11-06): Mob Protection reduces sonic booms and runs before Resistance
+- [ ] `#11309` (2026-11-09): Player enchantment and anvil rolls use the wrong random stream or equipment order
+- [ ] `#11314` (2026-11-07): Player predicates accept food and saturation requirements without checking them
+- [ ] `#11321` (2026-11-07): Pistons and natural mob placement ignore the world border
+- [ ] `#11334` (2026-12-15): End-crystal and TNT-minecart explosions lose their causing entity
+- [ ] `#11337` (2026-11-12): Successful attacks on decorations and special entities skip Player.attack follow-up behavior
+- [ ] `#11339` (2026-11-06): Huge damage incorrectly saturates the Damage Taken statistic
+- [ ] `#11349` (2026-11-06): Damage commands reject boats and minecarts before their actual damage route
+- [ ] `#11359` (2026-11-07): ItemEntity saved stacks retain prototype-equivalent max_stack_size patches
+- [ ] `#11380` (2026-11-11): Minecart collisions use pre-impact TNT speed and ignore the moving cart’s team
+- [ ] `#11384` (2026-11-11): Hidden potion effects are lost on player saves and never retained for mobs
+- [ ] `#11385` (2026-11-07): Darkness displays an icon because player effects discard show_icon
+- [ ] `#11386` (2026-11-07): Mob Absorption does not refill on reapplication and high-amplifier instant effects use the wrong shifts
+- [ ] `#11387` (2026-11-07): Beacon effects test player feet instead of bounding-box overlap
+- [ ] `#11408` (2026-11-07): Leading a mob whose saved lead holder never loaded drops a second lead
+- [ ] `#11412` (2026-11-07): A LAN guest or server player keeps gliding after reaching a ladder or scaffolding
+- [ ] `#11417` (2026-11-11): Native mods: no float-position sprite draw for HUD (the crosshair is locked to integer centres)
+- [ ] `#11430` (2026-11-07): Loaded falling air survives its first entity tick
+- [ ] `#11470` (2026-11-11): execute as <entity>: a failed if/unless test reports "Test failed" to the player, not to the source
+- [ ] `#11471` (2026-11-11): Advancement criteria never pass an entity_scores condition
+- [ ] `#11489` (2026-11-07): Item commands accept effective damageable and stackable combinations
+- [ ] `#11501` (2026-11-08): Player data getter omits empty Brain and live fall-state fields
+- [ ] `#11530` (2026-11-12): Move the mining speed formula (Player.getDestroySpeed / getDestroyProgress) into horizon-items
+- [ ] `#11541` (2026-11-07): Boat bug in multiplayer 
+- [ ] `#11554` (2026-11-07): Server tick: every vault lists every player every tick, but reads them once a second
+- [ ] `#11602` (2026-11-07): /ride can't seat a player when someone else runs it (console, functions, other players)
+- [ ] `#11646` (2026-11-09): Native hooks: MobEffectEvent.Applicable, a mod's say in whether an effect lands (mob_effect_applicable)
+- [ ] `#11663` (2026-11-09): Native hooks: LivingExperienceDropEvent, a mod's say in a dying entity's experience (living_experience_drop)
+- [ ] `#11665` (2026-11-07): Named mob equipment predicates ignore typed custom_data requirements
+- [ ] `#11674` (2026-11-08): A mob hurt by a guest who has left drops no experience (dropExperience keys on the memory timer)
+- [ ] `#11696` (2026-11-08): Broken player armor still reduces the hit that breaks it
+- [ ] `#11700` (2026-11-07): Direct attribute commands reject another connected player
+- [ ] `#11704` (2026-11-07): /damage refuses a content mod's or a world pack's damage type
+- [ ] `#11712` (2026-11-08): Server: a stop waits for a proxy to move the players out first
+- [ ] `#11715` (2026-11-08): Command damage subpredicates ignore typed damage ranges
+- [ ] `#11719` (2026-11-08): Riders on plugin seats (invisible vehicle chains) float or fall instead of following the carrier
+- [ ] `#11733` (2026-11-07): Save omitted item-display transformation from actual identity state
+- [ ] `#11754` (2026-11-21): Server: the hub's per-player work grows as N^2 and worse (locator bar, guest turns, packet bodies copied per player)
+- [ ] `#11760` (2026-11-08): Decode loaded Mob effect amplifiers through the unsigned-byte codec
+- [ ] `#11768` (2026-11-08): Boat data reads omit actual mob passengers
+- [ ] `#11774` (2026-11-08): Older servers: sign_update is sent in 26.3's field order, kicking the player on Done
+- [ ] `#11800` (2026-11-08): Keep the projectile breaker context for chorus-flower drops
+- [ ] `#11809` (2026-11-07): Mobs keep FallFlying when they cannot glide, and a gliding mob's elytra never wears
+- [ ] `#11810` (2026-11-07): execute on passengers omits actual mounted mob and boat children
+- [ ] `#11819` (2026-11-19): Player able to move in some kind of third person cinema camera when it shouldn't be possible
+- [ ] `#11840` (2026-11-07): A mob keeps its Absorption effect after the absorption is used up
+- [ ] `#11851` (2026-11-07): can you add 1.8.9 version and a conteol like pojavluancher to give mobile players ability to drag click (swababl)
+- [ ] `#11854` (2026-11-08): A mob with Health Boost cannot heal above its normal maximum
+- [ ] `#11865` (2026-11-08): execute on passengers misses the players riding an entity on a server
+- [ ] `#11866` (2026-11-08): A vehicle teleported every tick snaps its rider's camera back
+- [ ] `#11872` (2026-11-07): Studio B2: camera paths and free camera
+- [ ] `#11895` (2026-11-08): Minecart pressure plate clock doesn't work
+- [ ] `#11915` (2026-11-07): Perf platform C2: single player captures both sides; horizon-ctl profile server
+- [ ] `#11935` (2026-11-08): Mob Speed effects discard weaker hidden instances instead of promoting them
+- [ ] `#11952` (2026-11-11): Items outside of player POV
+- [ ] `#11960` (2026-11-07): Server: mobs past the simulation distance go through nether portals
+- [ ] `#11966` (2026-11-07): HDR: entities and the hand lost their marks to the entity pipeline's depth bias
+- [ ] `#11975` (2026-11-08): A mob saves a movement_speed attribute instance before its first tick
+- [ ] `#11994` (2026-11-11): /attribute modifier add and remove ignore a baby zombie's minecraft:baby speed modifier
+- [ ] `#11999` (2026-11-07): lan_e2e sprint-hit-slowdown fails on main: an absolute /tp zeroes the speed before the hit
+- [ ] `#12020` (2026-11-08): Primed TNT's hitbox and eye height are not vanilla's
+- [ ] `#12026` (2026-11-07): A destroyed boat drops its item straight up at 0.1 instead of with vanilla's drop motion
+- [ ] `#12037` (2026-11-08): /kill posts a mob's entity_die vibration one tick late
+- [ ] `#12042` (2026-11-08): Translatable component fallback is translated as a key instead of kept literal
+- [ ] `#12045` (2026-11-07): NoAI mobs stay grounded after a horizontal honey-piston move and drag twice
+- [ ] `#12099` (2026-11-08): A destroyed minecart drops its item and its contents straight up at 0.1 instead of with vanilla's drop motion
+- [ ] `#12102` (2026-11-08): /test pos ignores the source player under execute as another player
+- [ ] `#12120` (2026-11-08): A mob's hurt cooldown compares the damage after armor and Resistance, not the incoming damage
+- [ ] `#12122` (2026-11-08): /loot kill under execute as another player is not a kill by that player
+- [ ] `#12131` (2026-11-08): /data edits do not reach a live interaction entity
+- [ ] `#12188` (2026-11-08): Preserve command-loaded arrow can_break for resolved Mob permissions
+- [ ] `#12199` (2026-11-08): Unbounded arbitrary entity selectors group interleaved Pig/Stand/Item candidates by kind
+- [ ] `#12217` (2026-11-08): A new entity's random skips vanilla's construction draws (UUID, item bob offset and yaw), so a dropped item's motion is out of step
+- [ ] `#12256` (2026-11-08): Completed /test run feedback loses its player source and cross-dimension coordinates
+- [ ] `#12287` (2026-11-08): save_roundtrip fails on Windows: the expected max_entity_cramming change is looked up under a / path
+- [ ] `#12297` (2026-11-08): A killed mob's scores and team are dropped when it dies, not when its body is removed 20 ticks later
+- [ ] `#12317` (2026-11-11): Parity oracle: send a move packet after /tp so player chunk tickets follow (world_test_def_lifecycle 'if loaded')
+- [ ] `#12380` (2026-11-09): /damage on an armor stand ignores the side effects of explosion, in_fire and on_fire
+- [ ] `#12385` (2026-11-08): Investigate remote disconnects when another player joins translated server
+- [ ] `#12406` (2026-11-08): Named movement predicates reject an admitted stationary mob
+- [ ] `#12435` (2026-11-08): DirectX 12 crashes at start since #12282: FXC fails on fs_entity ("argument pulled into unrelated predicate")
+- [ ] `#12436` (2026-11-08): Parity: a player-steered horse jumps short (LivingEntity.getFlyingSpeed ignores the controlling player)
+- [ ] `#12450` (2026-11-11): Extras: a Server-safe switch that holds off every extra that acts or sees for the player beyond vanilla
+- [ ] `#12485` (2026-11-08): Eligible gliding mobs use ordinary air travel instead of glide travel
+- [ ] `#12513` (2026-11-11): Camera looking around becomes stuttery over time, while the game otherwise runs well
+- [ ] `#12514` (2026-11-11): A broken armor stand never rolls its entity loot table
+- [ ] `#12517` (2026-11-08): Boats and minecarts always save OnGround: 0b and fall_distance: 0, and ignore both when loaded
+- [ ] `#12523` (2026-11-09): Boats, minecarts and cushions save boolean flags as the raw byte given (NoGravity:2b stays 2b)
+- [ ] `#12534` (2026-11-08): Launcher: native mod version follow-ups (kept versions, build fallback, changelogs)
+- [ ] `#12546` (2026-11-08): A mob in scaffolding or on a ladder is pushed by other mobs on its first tick
+- [ ] `#12558` (2026-11-08): Equine and ravager attributes: loaded donkeys and mules jump at 0.7, extra saved instances, a roaring ravager's speed isn't saved
+- [ ] `#12561` (2026-11-11): Mobs, projectiles and armor stands skip their own random's UUID draw, so constructor draws and shots are out of step
+- [ ] `#12607` (2026-11-08): Firework does no damage to ender dragon
+- [ ] `#12612` (2026-11-08): Single-player owner's player attachments are not in its autosaved player file
+- [ ] `#12623` (2026-11-08): Minecart collision on sloped rails differs from vanilla
+- [ ] `#12633` (2026-11-11): A recipe with several displays never reaches a player's recipe book
+- [ ] `#12662` (2026-11-08): Minecart not effected by cobweb
+- [ ] `#12668` (2026-11-08): `/kill` on a dropped item, a cushion, an end crystal or a marker makes no `entity_die` vibration, and a blast's kills credit no one
+- [ ] `#12671` (2026-11-08): A young projectile hits entities it only passes near (flat 0.3 hit margin instead of computeMargin)
+- [ ] `#12689` (2026-11-08): A mob's projectile moves on the tick it is fired (vanilla: the next tick)
+- [ ] `#12691` (2026-11-08): Paddling a boat still allows attacks on the server-thread client
+- [ ] `#12745` (2026-11-08): datafix: prepare the 1.13 data fixer tables from the player's jar
+- [ ] `#12749` (2026-11-08): Agent control: events don't report damage, healing or hunger
+- [ ] `#12758` (2026-11-08): execute store … score @s fails for an experience orb: No entity was found
+- [ ] `#12762` (2026-11-08): Afri-Network is still added to every player's server list
+- [ ] `#12774` (2026-11-08): A projectile in a cobweb's reach is never stuck, so a piston's push doesn't stop it
+- [ ] `#12830` (2026-11-11): A mob hurt by a mob does not save last_hurt_by_mob, and a loaded one never ends
+- [ ] `#12844` (2026-11-08): A hurt mob saves its hurt cooldown as invulnerable_time
+- [ ] `#12855` (2026-11-08): perf: reuse pickable projectile hitbox scratch
+- [ ] `#12863` (2026-11-08): perf: reuse remote guardian eye scratch
+- [ ] `#12871` (2026-11-12): Server tick: per-player and per-item costs on a 120-player server
+- [ ] `#12895` (2026-11-09): Mobs ignore an attribute whose base is a whole number: {attributes:[{id:"minecraft:scale",base:3}]} does nothing
+- [ ] `#12911` (2026-11-08): A bubble column pushes no projectile but ender pearls on a server
+- [ ] `#12937` (2026-11-10): Dispensers do not equip server players and ignore armor stand slot locks
+- [ ] `#12974` (2026-11-09): Moving pistons push-check every entity in the level, every tick
+- [ ] `#12981` (2026-11-09): Save connected-player statistics before save-all completes
+- [ ] `#13003` (2026-11-09): Entity selectors read every entity's tags before testing type=
+- [ ] `#13019` (2026-11-09): Send connected players their own crouch and stand Pose metadata
+- [ ] `#13042` (2026-11-09): On a LAN host, a horse a guest rides keeps no fall: no fall damage when it lands
+- [ ] `#13049` (2026-11-09): A cushion always saves fall_distance: 0d and ignores it when loaded
+- [ ] `#13053` (2026-11-09): Boat leash reuses player displacement after walking stops
+- [ ] `#13054` (2026-11-09): A mob with DeathTime 20 or more is removed on its next tick, even at full health
+- [ ] `#13074` (2026-11-09): An entity's PortalCooldown never counts down outside a portal
+- [ ] `#13076` (2026-11-09): A loaded anger_end_time is rewritten from the tick counter, so a mob's anger outlasts its saved end
+- [ ] `#13078` (2026-11-09): A hurt mob keeps absorption above max_absorption instead of clamping it to the maximum
+- [ ] `#13084` (2026-11-09): Native hooks: can_build, may a player build or break at a position
+- [ ] `#13113` (2026-11-09): A mob leashed to a leash knot by UUID (summon or load) is never tied to it
+- [ ] `#13189` (2026-11-09): A mob takes revenge on an attacker outside its home
+- [ ] `#13199` (2026-11-09): A mob summoned or loaded with Health: 0 is dropped instead of dying with its body
+- [ ] `#13201` (2026-11-12): A thrown potion or bottle o' enchanting is not a level entity, so selectors and /data get cannot find it
+- [ ] `#13203` (2026-11-09): A dropped item always saves fall_distance: 0d and drops a loaded value
+- [ ] `#13204` (2026-11-09): A minecart's saved Rotation uses the platform atan2 instead of Mth.atan2
+- [ ] `#13537` (2026-11-09): lang: the English-fallback test pins la_la, which #13356 makes complete
+- [ ] `#13649` (2026-11-14): PARTIAL: one accepted upward guest move keeps its old fall distance and criteria
+- [ ] `#13652` (2026-11-09): A named mob's name loses its colour and style on every client
+- [ ] `#13667` (2026-11-11): Other players' fishing rods never show as cast while their bobber is out
+- [ ] `#13702` (2026-11-09): A projectile summoned or loaded with fall_distance loses it
+- [ ] `#13846` (2026-11-09): A mob's negative DeathTime or HurtTime saves as 0; vanilla keeps the short
+- [ ] `#13868` (2026-11-10): A gliding mob keeps its whole fall; vanilla caps it at 1 unless diving
+- [ ] `#13883` (2026-11-09): stations prepared_vanilla_data test fails on prepared data: the anvil part has no item max damage
+- [ ] `#13936` (2026-11-09): A player riding a horse or boat cannot pick up items at their feet, and a partial pickup plays the pickup sound and counts a statistic
+- [ ] `#13964` (2026-11-09): A piston's push doesn't give a projectile its bubble column's push
+- [ ] `#13972` (2026-11-11): Native mods: an injection into native_interact_entity sees a mob copy (changes lost, start_riding client-only), undocumented
+- [ ] `#13973` (2026-11-11): Native mods: Mob.extra.saddled on a mod mob makes Horizon drive it as a saddled mount
+- [ ] `#13974` (2026-11-11): Native mods: open_menu returns None when called from the interact_entity hook
+- [ ] `#13975` (2026-11-11): Native mods: passenger seat position for content mod entity types
+- [ ] `#13976` (2026-11-09): Native mods: content mod entity types from wandering_trader can't be babies or age
+- [ ] `#13980` (2026-11-09): A stuck arrow a piston pushes off its support falls a tick late on a server
+- [ ] `#14000` (2026-11-09): An arrow that bounces off an entity moves to the back of the tick order
+- [ ] `#14053` (2026-11-09): Client tick with many mobs: remote_pushes and effect_swirls do their lookups before the cheap skip
+- [ ] `#14099` (2026-11-11): command_exec groups see the entities earlier groups left, which makes the summoned-mob persistence check flaky
+- [ ] `#14109` (2026-11-09): A body a piston pushes goes through a boat
+- [ ] `#14114` (2026-11-24): A player's hit on an end crystal hurts and pushes only that player, not the others in the blast
+- [ ] `#14220` (2026-11-10): Command replies name a mob without its show_entity hover and UUID insertion
+- [ ] `#14233` (2026-11-10): Native hooks: read-only entity lookup by UUID and entity data in any level
+- [ ] `#14235` (2026-11-10): Pressure plate doesn't re-trigger from minecart
+- [ ] `#14241` (2026-11-11): Native hooks: exempt a player from the anticheat
+- [ ] `#14242` (2026-11-11): Native hooks: player visibility query (native_player_visible_to)
+- [ ] `#14244` (2026-11-10): Native hooks: living_death_message (mob death message)
+- [ ] `#14250` (2026-11-11): Native hooks: say why a player left (quit reason)
+- [ ] `#14251` (2026-11-10): Native hooks: read the vehicle an entity rides and its passengers
+- [ ] `#14254` (2026-11-11): Native hooks: set a server player invulnerable
+- [ ] `#14256` (2026-11-11): Native hooks: a chunk sent to a player, and a chunk forgotten
+- [ ] `#14287` (2026-11-10): command_exec: boat float height and vehicle fall clip wait for one chunk, not their entity-ticking neighbourhood
+- [ ] `#14318` (2026-11-11): Firework rockets never build up fall_distance, save it as 0 and ignore it on load
+- [ ] `#14321` (2026-11-10): Server tick: each minecart and boat walks every mob of the level for its collision query
+- [ ] `#14327` (2026-11-11): port map: rows naming moved fns, and player gaps main already closed
+- [ ] `#14370` (2026-11-12): 50 prepared-data tests fail since #13953: their fixtures don't load the 2-column neighbourhood entity ticking now needs
+- [ ] `#14424` (2026-11-11): Minecarts and other entities stored inside legacy chunks are not loaded
+- [ ] `#14443` (2026-11-10): Minecart on powered rail with soul sand next to it doesn't accelerate
+- [ ] `#14454` (2026-11-12): Minecarts don't pick up shulkers on the side of the rail
+- [ ] `#14457` (2026-11-14): Design: parallel mob tick in islands (part 7 of #13644)
+- [ ] `#14493` (2026-11-10): mob_landing_support_tests fail: the pig never ticks with only chunk (0, 0) loaded
+- [ ] `#14497` (2026-11-10): A geyser doesn't launch projectiles, boats or minecarts
+- [ ] `#14517` (2026-11-11): Native hooks: send one clientbound play packet to one player
+- [ ] `#14518` (2026-11-11): Native hooks: per-player simulation distance
+- [ ] `#14520` (2026-11-11): Native hooks: set an entity's glowing flag on the server
+- [ ] `#14524` (2026-11-11): Native hooks: a player starts spectating an entity
+- [ ] `#14539` (2026-11-11): A mob, item or vehicle keeps its loaded PortalCooldown in saved data; only projectiles write the live countdown
+- [ ] `#14544` (2026-11-10): Thrown projectiles and llama spit face their motion at once; vanilla turns them a fifth of the way each tick
+- [ ] `#14546` (2026-11-11): Two players can edit one sign at once, and the editor opens on signs vanilla will not edit
+- [ ] `#14568` (2026-11-10): horizon-discord tests don't compile on Windows: #[cfg(unix)] slid onto the switch test
+- [ ] `#14597` (2026-11-12): Unit tests reload the prepared resources for every mob test
+- [ ] `#14620` (2026-11-10): Only the first wind burst of a tick pushes a TNT that ticks after the projectiles
+- [ ] `#14622` (2026-11-10): Projectiles fly through primed TNT
+- [ ] `#14626` (2026-11-10): A cactus doesn't prick a boat or a minecart a piston pushes
+- [ ] `#14641` (2026-11-12): Single player: stack tool and attribute_modifiers components have no effect (client copy drops them, melee ignores modifiers)
+- [ ] `#14647` (2026-12-13): A mob landing on farmland or turtle eggs rolls from its own random, not the level's
+- [ ] `#14671` (2026-11-12): An end crystal saves fall_distance 0 and OnGround 0b instead of what it loaded
+- [ ] `#14738` (2026-11-22): Minecarts are immune to fire
+- [ ] `#14752` (2026-11-10): A minecart keeps its loaded pitch; vanilla's old behaviour resets Rotation[1] to 0 every tick
+- [ ] `#14805` (2026-11-24): A mob saved while dead is dropped from its chunk, so its body is gone after a reload
+- [ ] `#14806` (2026-11-12): A negative Fire is never cleared; vanilla resets an entity's Fire to 0 on its first tick
+- [ ] `#14809` (2026-11-13): Far detail: LOD tiles keep old samples after switching Full/Reduced
+- [ ] `#14812` (2026-11-22): Boat Passenger Synchronization Bug – Passenger Teleporting
+- [ ] `#14823` (2026-12-22): A trident always saves damage 2.0d, crit 0b and PierceLevel 0b, ignoring loaded values
+- [ ] `#14824` (2026-11-11): A llama spit or shulker bullet loses its saved Air, Fire and fall_distance
+- [ ] `#14846` (2026-11-12): A trident saves fall_distance 0.0d instead of the value it loaded
+- [ ] `#14847` (2026-11-12): Evoker fangs save fall_distance 0.0d instead of the value they loaded
+- [ ] `#14874` (2026-11-10): Perf: the advancement tick builds the player's entity view every tick with no tick criteria loaded
+- [ ] `#14876` (2026-11-11): A mob loads HurtTime and DeathTime without narrowing them to a short
+- [ ] `#14879` (2026-11-11): A mob or armor stand loads Fire without narrowing it to a short
+- [ ] `#14918` (2026-11-15): Servers: the client's own attack speed replaces the server's, so sprint hits skip vanilla's slowdown (Hypixel setbacks)
+- [ ] `#14922` (2026-11-13): Perf: entity tracking copies every encoded packet body once per viewer
+- [ ] `#14924` (2026-11-12): Perf: player equipment is converted to network stacks every tick for every guest
+- [ ] `#14999` (2026-11-11): Native hooks: turn the local player from a client mod (lock-on, facing a target)
+- [ ] `#15034` (2026-11-11): Delay when dropping an item while sprinting and jumping
+- [ ] `#15099` (2026-11-11): Client locks up on a multiplayer server near many moving pistons (sync_moving_pistons is quadratic and runs per packet)
+- [ ] `#15122` (2026-11-11): (SMP SERVER) Mob Cap
+- [ ] `#15132` (2026-11-11): Magma cubes take full damage: their armor is stored but never read
+- [ ] `#15156` (2026-11-11): Entity ticking: keep the ring around ticketed chunks resident, then bring back #13953's 2-column gate
+- [ ] `#15157` (2026-11-11): invulnerable_time parity: vanilla's attribute save order is identity-hash order, so it differs per machine
+- [ ] `#15175` (2026-11-11): port_ledger.py falls back to a literal "26.3" instead of the pinned version
+- [ ] `#15207` (2026-11-11): Measure packet compression tradeoffs for 50 players
+- [ ] `#15268` (2026-11-11): A flying player sneaking on a ladder stops sliding; vanilla's client only stops when not flying
+- [ ] `#15270` (2026-11-12): Alt+Space opens the Windows system menu in windowed mode (sprint on Left Alt + jump)
+- [ ] `#15280` (2026-11-12): Dedicated server crashes or hangs loading a deeply fallen End boat
+- [ ] `#15299` (2026-11-11): mobs: Seen.player_rep is written for every mob and never read
+- [ ] `#15323` (2026-11-12): fishing_hook_entities fails on main since 2026-11-10: a summoned boat moves away and is not hooked
+- [ ] `#15334` (2026-11-24): An incorrect flag drops from the mob
+- [ ] `#15339` (2026-11-21): Single player's window reaches into its server thread with closures; make it a typed request enum
+- [ ] `#15351` (2026-11-12): A player who attacks a dropped item, an experience orb, themselves or an arrow is not disconnected
+- [ ] `#15355` (2026-11-11): A player's /waypoint modify icon is lost when the world is saved and loaded
+- [ ] `#15374` (2026-12-18): Pack formats: the mob and item glue in horizon-client and horizon-client-lib joins the platform crate
+- [ ] `#15451` (2026-11-14): A /tp'ed player's chunk tickets move at once; vanilla's move with the client's next position
+- [ ] `#15459` (2026-11-12): entity_save_reload harness: a relative --binary fails because servers run in the temp world
+- [ ] `#15461` (2026-11-11): Restore test compilation after mob RNG and network data refactors
+- [ ] `#15473` (2026-12-17): Hitbox problem
+- [ ] `#15484` (2026-11-12): Parity regression: pufferfish_mob_contact
+- [ ] `#15517` (2026-12-21): Mobs that aren't really there
+- [ ] `#15541` (2026-12-12): Boat damage animation bug (vibrating when hit)
+- [ ] `#15565` (2026-11-15): Pure move: Seen out of mobs.rs, so the next change to it fits the file-size rule
+- [ ] `#15581` (2026-11-15): A hosted or dedicated server's status sample names a player who turned off "Allow Server Listings"
+- [ ] `#15584` (2026-11-12): anticheat_e2e: nothing tests that a player's anticheat kicks survive a server restart
+- [ ] `#15591` (2026-11-12): A /tick sprint on an empty dedicated server is paused by pause-when-empty and stops until a player joins
+- [ ] `#15598` (2026-11-12): A dedicated server kicks a player for idling while the End poem and credits are showing
+- [ ] `#15613` (2026-11-12): Management protocol: a PlayerDto id of 32 undashed hex digits is accepted; vanilla's codec refuses it
+- [ ] `#15620` (2026-11-15): Dedicated server: the management protocol's view and simulation distance changes reach the players but not the server's own chunk tickets
+- [ ] `#15645` (2026-11-12): A cookie response from a player in the play state is dropped by the LAN and dedicated server; vanilla disconnects them
+- [ ] `#15651` (2026-11-15): An entity that starts ticking keeps its old place in the tick order
+- [ ] `#15662` (2026-11-12): A grindstone accepts an item that has `max_damage` but no `damage` component
+- [ ] `#15675` (2026-11-15): The idle kick is held off by packets vanilla does not count as the player acting, and by a vehicle that stands still
+- [ ] `#15678` (2026-11-15): A command with no target acts on the player in place for every non-player source (`execute as <pig> run kill` kills the player)
+- [ ] `#15685` (2026-11-22): With no server-ip, a dedicated server (and Open to LAN) listens on IPv4 only; vanilla takes IPv6 players too
+- [ ] `#15689` (2026-11-12): Dedicated console and RCON run commands as the player in place ("* Player waves"), not as the server
+- [ ] `#15691` (2026-11-15): horizon-ctl control-socket 'command' bypasses client-side mod command hooks in single player
+- [ ] `#15709` (2026-11-21): Infinite collision sound loop while flying with Elytra and fireworks
+- [ ] `#15727` (2026-11-13): /tp of a server player into an unloaded chunk: hold them until it loads
+- [ ] `#15755` (2026-11-12): Parity regression: boat_void
+- [ ] `#15759` (2026-11-12): Parity regression: mob_ai
+- [ ] `#15766` (2026-11-14): Guardian spikes never hurt anyone, and an elder guardian never swims home
+- [ ] `#15796` (2026-11-24): Server tick: entity states and the tracker's sweep on the tick-helper pool
+- [ ] `#15847` (2026-11-13): horizon-report splits one mob type over many rows and drops others
+- [ ] `#15849` (2026-11-13): Opt-in server setting: run mob AI less often far from players (DAB)
+- [ ] `#15852` (2026-11-13): Server setting: cap how many other mobs one mob pushes per tick ([entities] max_collisions)
+- [ ] `#15888` (2026-11-20): lead on a boat 
+- [ ] `#15905` (2026-11-14): Explosions lose the mob that caused them
+- [ ] `#15907` (2026-11-14): Breach never thins a player's armour
+- [ ] `#15913` (2026-11-14): Another player's name loses its team formatting in replies, and /trigger completion uses the host's locks
+- [ ] `#15919` (2026-11-15): A player's Score never grows, so the death screen shows the wrong number
+- [ ] `#15921` (2026-11-14): A TNT minecart can be lit by flint and steel, and a silent one still hisses
+- [ ] `#15923` (2026-11-14): Hitting or breaking a minecart: no vibration, no name on the drop, no angry piglins
+- [ ] `#15941` (2026-11-24): Boats visual bug
+- [ ] `#15963` (2026-11-21): Studio: right-drag turns the recorded player's view in a replay with the free camera off
+- [ ] `#15983` (2026-11-14): Anticheat prediction: a player in spectator mode near a player excuses all its moves
+- [ ] `#15991` (2026-11-15): A vehicle move with an infinite coordinate disconnects the player on the LAN and dedicated server; vanilla clamps it
+- [ ] `#15995` (2026-11-14): The port map says the client sends no Rot reply to a PlayerRotation packet; it does
+- [ ] `#16037` (2026-11-18): Older clients on 26.1: spectate_entity (id 62) is dropped
+- [ ] `#16047` (2026-11-14): A sting that does no damage still costs the bee its stinger and its life
+- [ ] `#16049` (2026-11-14): A hopper minecart loads nothing while a player rides it
+- [ ] `#16067` (2026-11-18): Older clients 1.21 to 1.21.4: a wolf variant in entity data must be a holder
+- [ ] `#16090` (2026-11-22): A riding mob saves its own x and z as Pos; vanilla saves its vehicle's
+- [ ] `#16093` (2026-11-14): An `/attribute` modifier added to a player is lost on reload
+- [ ] `#16103` (2026-11-22): /kill doesn't hurt a mob, and a dying mob stays in @e until its first death tick
+- [ ] `#16119` (2026-11-22): Projectiles fly through armor stands; vanilla's hit them, and arrows break them
+- [ ] `#16125` (2026-11-13): Parallel mob tick: lanes wait on every level-random draw, so the loop runs serially
+- [ ] `#16134` (2026-11-13): Command dimension teleports can leave a player unticked after arrival
+- [ ] `#16135` (2026-11-17): anticheat_e2e: the ground and combat log checks pass on another player's kick line
+- [ ] `#16158` (2026-11-14): Anticheat: no test covers a player already past a lowered ban_after
+- [ ] `#16162` (2026-11-18): docs/native-mods.md documents native_explosion_detonate without its source argument and a native_projectile_hit hook that does not exist
+- [ ] `#16177` (2026-11-24): Another player's elytra-boost rocket sits at their center, not their hand (getHandHoldingItemAngle)
+- [ ] `#16178` (2026-11-22): FOV and eye height react to a glide start/end one tick early: tick_fov runs after the player tick
+- [ ] `#16205` (2026-11-14): `/attribute … modifier add` on an attribute the entity does not have says it worked
+- [ ] `#16251` (2026-11-22): Dedicated server: restart the game without disconnecting players (/restart, an opt-in pass-through proxy, a hold through the restart)
+- [ ] `#16252` (2026-11-24): xbox: four motors, impulse triggers and the pad the player uses
+- [ ] `#16260` (2026-11-18): A Horizon server never sends a gliding player's motion to other clients (vanilla ServerEntity.sendChanges sends it while fall flying)
+- [ ] `#16292` (2026-11-19): A creative stack of 100 no longer disconnects the player (vanilla's 1 to 99 count bound)
+- [ ] `#16300` (2026-11-22): Parity regression: boat_void
+- [ ] `#16310` (2026-11-17): living_death docs: attacker is the player's entity id for player kills, not 0
+- [ ] `#16354` (2026-11-14): A hit that does no damage still hurts, knockback ignores ATTACK_KNOCKBACK, and creative cannot hurt an Invulnerable mob
+- [ ] `#16368` (2026-11-14): Boss bar names have no insertion and player lists show bare names
+- [ ] `#16370` (2026-11-14): Boats are not slowed by cobwebs
+- [ ] `#16382` (2026-12-13): /damage refuses decorations and bypass damage; boat hits make no vibration
+- [ ] `#16413` (2026-11-14): /tag list feedback and saved entity tags differ from vanilla
+- [ ] `#16432` (2026-11-14): A player-typed `horizon:finalize` tag finalizes a mob vanilla would build as-is
+- [ ] `#16448` (2026-12-14): Team messages, whispers and non-player emotes reach the wrong recipients
+- [ ] `#16463` (2026-11-14): /ride` seats you at the wrong height, refuses a mob in a minecart, and accepts a marker
+- [ ] `#16468` (2026-11-14): An egg on a mob raises no interaction, and a mooshroom's egg child never flips
+- [ ] `#16487` (2026-11-14): A spectator cannot see invisible entities, spectate only works on mobs, and becoming one closes your inventory
+- [ ] `#16531` (2026-11-19): feature(launcher): a mouse wheel's notch glides instead of jumping
+- [ ] `#16551` (2026-11-15): Placing a sapling fails when the player's eyes are inside an existing sapling
+- [ ] `#16575` (2026-11-24): Death messages lose the damage type, the fall comparison and the link style
+- [ ] `#16579` (2026-11-15): fov effect scale
+- [ ] `#16582` (2026-11-22): A player never gives a mob its second push, a climbing player is pushable, and a parrot on a ladder is not
+- [ ] `#16602` (2026-11-15): tooling(mobs): a lobotomy restock test expects a restock from a lectern out of WorkAtPoi's reach
+- [ ] `#16605` (2026-11-24): An End gateway outside the End takes nobody, and a fast fall skips one
+- [ ] `#16609` (2026-11-17): parity(entities): a shot projectile's Rotation uses the exact atan2 and pi, not Mth.atan2 and the float pi
+- [ ] `#16611` (2026-11-19): A mob named with plain text rewrites its saved CustomName on every save
+- [ ] `#16634` (2026-12-21): camera flickering rapidly and player freezing
+- [ ] `#16638` (2026-11-15): Sprint dust: drawn while flying, missing for sprinting cats
+- [ ] `#16654` (2026-11-15): A mob summoned or loaded with more Health than its max health keeps it; vanilla's setHealth clamps it
+- [ ] `#16670` (2026-11-15): Native mods: change a client-side entity's data field by field (client_entity_update)
+- [ ] `#16686` (2026-11-15): A leashed mob keeps its lead when it mounts a vehicle
+- [ ] `#16694` (2026-12-15): Commands' entity selectors don't see fishing bobbers
+- [ ] `#16706` (2026-11-15): Guardians never look at each other, and a mob looks at the player riding it
+- [ ] `#16713` (2026-12-21): /defaultgamemode reports 0, LAN worlds don't force their mode, /gamemode runs without a player
+- [ ] `#16720` (2026-12-21): Another player's footsteps, swim and splash sounds are never sent
+- [ ] `#16722` (2026-11-24): A refused end crystal placement lets the off hand act, and anything but a mob can stand in the way
+- [ ] `#16736` (2026-11-15): A minecart loaded with Fire above 0 saves Fire 0; vanilla keeps it
+- [ ] `#16745` (2026-11-24): A mob's melee swing ignores its weapon, and /swing restarts a swing vanilla ignores
+- [ ] `#16766` (2026-12-22): Hurt and death sounds never vary, and nearby players cannot hear deaths
+- [ ] `#16773` (2026-11-15): Lowering a mob's max_health never lowers its Health, and /attribute … get ignores its gear
+- [ ] `#16877` (2026-11-15): pr_ready's launcher tests run in the player's own launcher data: they empty the native build log, take the build lease and can trim the native build cache
+- [ ] `#16909` (2026-12-22): Entity base fields, every kind against vanilla: a sweep's results (TicksFrozen, PortalCooldown, Rotation, Fire per kind)
+- [ ] `#16939` (2026-11-21): Crash with 0xC0000005 when falling back to OpenGL on Intel GMA 4500M
+- [ ] `#16970` (2026-11-24): A silent fox still bites, and a hit with zero attack damage still deals half a heart
+- [ ] `#16976` (2026-12-12): Stop defending foxes and unhurt burning mobs from fleeing
+- [ ] `#16987` (2026-11-24): Fix playerless and multiplayer /playsound behavior
+- [ ] `#17043` (2026-11-22): parity(locator-bar): a served world ignores the waypoint_transmit_range / waypoint_receive_range attributes of remote players
+- [ ] `#17160` (2026-11-16): Native mods: seat a viewer's client-side entities on one another (`native_client_entity_set_passengers`)
+- [ ] `#17162` (2026-11-16): Docs: `native_living_equipment_change` says players only keep `native_on_equip`, but the game tells it about them too
+- [ ] `#17164` (2026-11-16): Docs: `native_player_stacks` should point to `native_player_equipment` for the armour and the off hand
+- [ ] `#17178` (2026-11-16): Native mods: give a mob a status effect (entity.add_effect), as native_add_effect does for a player
+- [ ] `#17194` (2026-11-16): Native mods: read what is left of a player's item cooldown (native_item_cooldown)
+- [ ] `#17200` (2026-11-16): Native mods: where a hit comes from and where its victim stands, on every damage route (native_living_incoming_damage_v4)
+- [ ] `#17202` (2026-11-16): Native mods: give a mob a target, as Mob.setTarget does (native_mob_set_target)
+- [ ] `#17210` (2026-11-16): Native mods: give a player's client a velocity (native_player_set_velocity)
+- [ ] `#17213` (2026-11-24): Fall damage increases in proportion to the time spent floating above the geyser
+- [ ] `#17220` (2026-11-16): `feature(mods): take an item from a given player with native_clear_items` (corps : `ISSUE.body.md`, puis `/claim`).
+- [ ] `#17221` (2026-11-17): parity(entities): a mob's fireball starts with the shooter's Rotation
+- [ ] `#17253` (2026-11-22): A shulker bullet's Owner is missing from /data get and from a chunk save when its owner is a mob
+- [ ] `#17254` (2026-11-22): /damage ... by <shulker bullet> never makes a shulker teleport and duplicate
+- [ ] `#17261` (2026-11-17): The advanced tooltip's Durability line ignores a stack's own max_damage
+- [ ] `#17292` (2026-11-17): tooling(review): Git replacement refs substitute recorded source identity
+- [ ] `#17293` (2026-11-19): tooling(releases): quoted filenames hide player-facing changes
+- [ ] `#17361` (2026-11-19): parity(end): an entity through an End gateway arrives with no motion
+- [ ] `#17366` (2026-11-24): player_simulate_move: two linear guest scans per call (O(N^2) with many bots)
+- [ ] `#17376` (2026-11-17): launcher: the binary's tests resolve the player's real launcher folder (test_home() covers library tests only)
+- [ ] `#17383` (2026-11-19): perf(server): a guest's turn re-reads every player's box twice, for every guest
+- [ ] `#17410` (2026-11-23): parity(mobs,multiplayer): a vanilla client's owner can't make a tamed wolf or cat sit: entity data 19 (owner) is never sent, so one click toggles twice
+- [ ] `#17484` (2026-11-24): Mobs are able to climb ladders
+- [ ] `#17485` (2026-11-24): End portal does not teleport boats with the player
+- [ ] `#17542` (2026-11-23): refactor(commands): extract teleport_player_rider_tests from mod.rs
+- [ ] `#17564` (2026-11-21): refactor(horizon-client): extract enchanted_entity_loot_tests from creatures/mod.rs
+- [ ] `#17565` (2026-11-17): parity(entities): a minecart's known movement keeps a NaN component, which vanilla turns into zero motion
+- [ ] `#17577` (2026-11-17): refactor(horizon-client): extract entity loot and projectile test modules from creatures/mod.rs
+- [ ] `#17662` (2026-11-18): hot_paths: published workload identity mixes samples and invalid records are accepted
+- [ ] `#17703` (2026-11-23): Hypixel: sprint hits still cause setbacks on main after #14947
+- [ ] `#17724` (2026-11-18): nightly.rotate builds its fallback release tag from local time while every other date in the tool is UTC
+- [ ] `#17777` (2026-11-18): parity_fuzz.witness() labels every reload-guard divergence "chunk", merging entity-guard failures
+- [ ] `#17826` (2026-12-10): Game crashes when switching to exclusive fullscreen on dual-monitor setup (RX 5500 XT / i5-12400F)
+- [ ] `#17877` (2026-11-23): bug(multiplayer): a guest's own main arm is not synced
+- [ ] `#17897` (2026-11-19): bug(advancements): the location trigger is read on the game's tick, not every 20 ticks of each player's own count
+- [ ] `#18013` (2026-11-24): Once a scoreboard team exists, every entity pays about 22,000 instructions a tick to find it is on no team
+- [ ] `#18016` (2026-11-19): With a scoreboard team that has members, every entity pays about 22,000 instructions a tick to format its name and look it up
+- [ ] `#18019` (2026-11-22): An armor stand at rest runs its whole physics and environment tick every tick
+- [ ] `#18028` (2026-11-19): A mob looking for a target of one species reads every mob near it
+- [ ] `#18032` (2026-11-22): perf(server): each guest's view for the mobs is made in a turn that swaps a hundred fields to read a dozen
+- [ ] `#18040` (2026-11-19): perf(hub): the tracker re-checks every entity in reach when a client moves, though none changed
+- [ ] `#18069` (2026-12-13): Pig cannon loses its lazy minecart passenger after a piston push
+- [ ] `#18085` (2026-11-17): A merged launcher fix can wait 6 hours before players get it
+- [ ] `#18096` (2026-11-17): parity(items): explicit components equal to the item's prototype are kept (banner_patterns:[], damage:0, max_damage, enchantments:{}, writable_book_content)
+- [ ] `#18098` (2026-11-17): parity(combat): non-finite float records differ (NaN vs +Inf, FLT_MAX vs NaN) in damage harnesses
+- [ ] `#18099` (2026-11-17): parity(combat): server_player_damage diverges at output line 249973
+- [ ] `#18105` (2026-11-17): tooling(parity): damage_catalog doesn't set HORIZON_TEST_RESOURCES for a test that runs fresh child cases
+- [ ] `#18113` (2026-11-17): parity(mobs): an enderman hurt twice in one tick (wither + poison) teleports differently
+- [ ] `#18115` (2026-11-17): parity(projectiles): bounced_projectile_tick_order: a bounced arrow ticks out of order
+- [ ] `#18117` (2026-11-18): parity(server): dedicated_crash_save: a panic in a player's turn or a console line now writes the player file
+- [ ] `#18124` (2026-11-18): parity(mobs): the dragon's path nodes use f32 cos/sin where vanilla uses Mth's table
+- [ ] `#18129` (2026-11-17): tooling(parity): the fuzzer can't find a missed comparator update (no player actions, no output strength)
+- [ ] `#18227` (2026-11-18): Mismatch Vanilla Logic Parity: Unable to mount while player is already mounted
+- [ ] `#18231` (2026-11-18): bug(mobs): serialise the mob turn only for hooks that run in it
+- [ ] `#18232` (2026-12-14): perf(hub): a tick's entity changes go on the tick's pool, not on threads started for each call
+- [ ] `#18248` (2026-11-18): Port pack: a damage type with a death message type or effects a mod added in Java stops the world
+- [ ] `#18274` (2026-11-19): bug(save): mobs and general entities load past the position clamp vanilla applies in Entity.load
+- [ ] `#18289` (2026-11-19): An empty dedicated server keeps about 300 MB more after its players have left
+- [ ] `#18316` (2026-11-21): Unable to join singleplayer world
+- [ ] `#18362` (2026-11-19): The portal palette cache is shared by every level, so a server with players in two dimensions reads every palette again each tick
+- [ ] `#18380` (2026-11-19): Single player: a stall while the world loads ends it with "Disconnected" (the client's incoming queue is full), and Back opens the multiplayer list
+- [ ] `#18420` (2026-11-24): bug(mobs): the parallel mob loop no longer compiles with upstream-parallel-mobs
+- [ ] `#18427` (2026-11-22): Parity regression: damage_catalog
+- [ ] `#18432` (2026-11-24): Parity regression: mob_ai
+- [ ] `#18433` (2026-11-22): Parity regression: mob_quad_leash
+- [ ] `#18434` (2026-12-12): Parity regression: numeric_damage_component
+- [ ] `#18472` (2026-11-19): Mods: the single-player owner's item places read nothing outside their own turn
+- [ ] `#18494` (2026-12-11): Stacks keep a damage or max_damage component equal to the item's prototype (commands, repair recipe)
+- [ ] `#18513` (2026-12-12): bug(mods): back_mod_menu_slots refuses NoPlayerOrWindow during the player's own turn
+- [ ] `#18514` (2026-11-21): bug(mods,server): between turns, single player's server names the world owner as the player in place, so their places read empty
+- [ ] `#18546` (2026-11-19): Exports carry the servers the player joined through Direct Connection
+- [ ] `#18552` (2026-11-19): bug(mods): a scoped fake-player action panics on a stack the API can't express
+- [ ] `#18565` (2026-12-15): Launcher: exports and bug reports can still carry server addresses and player data
+- [ ] `#18570` (2026-12-15): execute ... run say says the text whatever the condition, and as the player
+- [ ] `#18579` (2026-11-19): bug(mods): the Wire derive breaks where prelude names are shadowed; server_players doc says single player is empty
+- [ ] `#18614` (2026-11-24): A player-facing Ray Tracing setting (Auto / On / Off) next to Shadow Cache
+- [ ] `#18626` (2026-11-22): An end crystal ticks outside entity-ticking chunks
+- [ ] `#18635` (2026-11-24): Options: switching No AI moves the button away from the cursor
+- [ ] `#18659` (2026-11-20): Launcher: a native build tells the player to run a terminal command instead of preparing the version itself
+- [ ] `#18693` (2026-11-21): ### [Bug / Architecture] Launcher unnecessarily couples local single-player execution to Microsoft authentication
+- [ ] `#18701` (2026-11-24): With several players on, a mob alerted by a hurt neighbour targets its own nearest player instead of the attacker
+- [ ] `#18714` (2026-11-20): Parity shims fail on a cold oracle cache: concurrent WAL switch locks the database
+- [ ] `#18730` (2026-11-20): bug(saves): a player's stats and advancements files can be left half-written
+- [ ] `#18771` (2026-11-22): bug(world): an interrupted upgrade can truncate a player's stats or advancements file
+- [ ] `#18804` (2026-11-20): Design: may a server mod intercept or rewrite the clientbound play packets sent to one player?
+- [ ] `#18838` (2026-11-24): Third person: the player's own glowing outline shows only with the Glowing effect
+- [ ] `#18857` (2026-11-20): Native mods: a canceled item toss can hand its stack back (item_entity_return_on_cancel)
+- [ ] `#18877` (2026-11-20): Native mods: entity_set_persistent sets or clears a mob's persistence
+- [ ] `#18878` (2026-11-20): Native mods: entity_set_swimming sets a player's swimming flag
+- [ ] `#18880` (2026-11-20): Native mods: read an entity's fall distance
+- [ ] `#18881` (2026-11-20): Native mods: set an entity's fall distance
+- [ ] `#18882` (2026-11-20): Native mods: player_set_sneaking crouches a player or a fake player
+- [ ] `#18883` (2026-11-20): Design: a cancellable entity_toggle_swim hook needs a cancel point in the swim update
+- [ ] `#18897` (2026-11-20): Mod hooks: living_incoming_damage names no level (dimension)
+- [ ] `#18937` (2026-11-20): Design: a cause on player_inventory_changed
+- [ ] `#18938` (2026-11-20): Design: a hook when a player's client announces or withdraws a plugin channel
+- [ ] `#18941` (2026-11-20): Mods need a mob melee attack on a target (Paper LivingEntity#attack)
+- [ ] `#18946` (2026-11-24): Commands: text answered to a player below the command level
+- [ ] `#18947` (2026-11-24): Commands: a player-name argument kind (online or not)
+- [ ] `#18949` (2026-11-20): Native mods: ender pearl fall damage as Option (None skips the hurt call)
+- [ ] `#18950` (2026-11-20): Design: cancellable player projectile launch (player_launch_projectile -> Flow)
+- [ ] `#18952` (2026-11-20): Design: entity removal with its cause (entity_remove hook)
+- [ ] `#18969` (2026-11-20): Design: read a player's last known name and UUID from saved player data
+- [ ] `#18971` (2026-11-20): Design: query whether a player's client has anti-xray on
+- [ ] `#19010` (2026-11-24): parity(entities,multiplayer): a server's own interaction entity can't be right-clicked: the click is refused before entity_interact
+- [ ] `#19028` (2026-11-22): horizon-server init: a rate-limited name lookup (HTTP 429) stops the first start and says the player doesn't exist
+- [ ] `#19051` (2026-11-21): Shulker Hitbox Does Not Expand When Opening, and Shulker Bullets Are Harder to Hit
+- [ ] `#19117` (2026-11-24): FOV changes when riding a boat through a portal
+- [ ] `#19128` (2026-11-22): bug(audio): llama carpet unequip plays on neutral instead of player
+- [ ] `#19129` (2026-11-22): bug(mobs): a locked armor stand slot refuses the item instead of holding it
+- [ ] `#19135` (2026-11-20): Multiplayer strider riding isn't working
+- [ ] `#19164` (2026-11-20): bug(mobs): invisibility does not hide the player from locator bars
+- [ ] `#19190` (2026-11-24): feature(mods): world geometry draws beacon beams and camera-facing text
+- [ ] `#19215` (2026-11-24): bug(mobs): witch can drop a potion type ID as an item
+- [ ] `#19241` (2026-11-20): @a, @p and @r type every entity of every loaded level before dropping all but the players
+- [ ] `#19251` (2026-12-14): Player cloned themselves on the official server
+- [ ] `#19340` (2026-11-22): Agent control: widget ids follow the client language, so the documented ids (singleplayer, options, done) only exist on an English client
+- [ ] `#19350` (2026-11-21): horizon-ctl give on a survival multiplayer guest only edits the window copy: the items are gone after a rejoin
+- [ ] `#19353` (2026-11-24): The command-style control tools answer success without reaching the player or world the game saves: xp (single player too), and on a guest give, potion, enchant, summon, time, container
+- [ ] `#19445` (2026-11-21): FOV bug
+- [ ] `#19460` (2026-11-21): living_drops is not heard for a player death with no recorded hit (/kill)
+- [ ] `#19499` (2026-11-22): parity(mobs): a burning NoAI witch never drinks fire resistance
+- [ ] `#19570` (2026-11-22): parity(entities): a player's crosshair does not pick a primed TNT (PrimedTnt.isPickable)
+- [ ] `#19690` (2026-11-23): Parity regression: mob_rider_navigation
+- [ ] `#19691` (2026-11-22): Parity regression: registered_player_combat
+- [ ] `#19692` (2026-11-22): Parity regression: server_player_damage
+- [ ] `#19701` (2026-11-22): spreadplayers can't find ground in a dimension with no generated chunks
+- [ ] `#19791` (2026-12-11): bug(mods): an entity_inside part's StuckIn never slows the player (the part runs only for the server's copy)
+- [ ] `#19934` (2026-11-23): Server console: say ignores selectors, msg and me never reach the players
+- [ ] `#19998` (2026-12-14): bug(commands): execute store into entity data accepts values vanilla rejects
+- [ ] `#20039` (2026-12-12): install.sh and install.ps1 install a release whose signature files are missing, and fall back to an older release when the Nightly lookup fails
+- [ ] `#20068` (2026-12-12): A modpack whose overrides fail partway deletes the files of the player it had already replaced
+- [ ] `#20106` (2026-11-23): POST /api/v1/update accepts ".." as the release to switch to
+- [ ] `#20114` (2026-11-23): server.toml: a number above 2147483647 for max_players or a view distance is accepted and the game silently uses its default
+- [ ] `#20130` (2026-11-23): Proxy: one player who reads slowly holds the keep-alive thread, and the players after them drop during a restart
+- [ ] `#20159` (2026-11-24): With the chat filter on, a sign update with refused text closes another player's sign editor
+- [ ] `#20214` (2026-11-23): A server's host name stays in the log a player attaches to a bug report
+- [ ] `#20220` (2026-11-23): docs/benchmark-report.md says a report is never sent anywhere, while telemetry uploads it when benchmarks are switched on
+- [ ] `#20363` (2026-12-21): feature(items,entities): ice balls thrown as velocity-scaled projectiles, brewing into Freezing potions
+- [ ] `#20374` (2026-12-13): A dead player keeps its 2x2 crafting grid, and with a menu open its cursor stack and the menu's inputs
+- [ ] `#20400` (2026-12-12): Expose the locally controlled boat simulation to client mods
+- [ ] `#20418` (2026-12-21): Server after ~30h: all players reconnect in waves, old sessions stay as ghosts (tripled players, chat validation errors, commands dead)
+- [ ] `#20433` (2026-11-23): bug(entities): a mob's hidden effect with an amplifier of 128 to 255 loads back as level I
+- [ ] `#20437` (2026-11-23): bug(multiplayer): the guests' world border keeps moving when a change is cut short at its target
+- [ ] `#20451` (2026-12-15): Thrown Splash Potions Pass Through the Player Instead of Breaking on Contact
+- [ ] `#20498` (2026-12-13): A dead player's sign text, held slot, menu clicks and recipe placements are ignored by the server
+- [ ] `#20506` (2026-12-18): A dead player whose body was removed: /data can't read it, world-limited selectors and UUIDs still find it
+- [ ] `#20510` (2026-11-24): Crossbow charge and projectiles ignore enchantment effect components
+- [ ] `#20575` (2026-12-13): Ender dragon's part hitboxes move once per tick instead of smoothly
+- [ ] `#20635` (2026-11-24): Singleplayer can time out before the client receives its local connection
+- [ ] `#20657` (2026-12-18): With universalAnger on, a piglin hit by a gold-wearing player doesn't fight back, and nearby piglins don't each pick their nearest player
+- [ ] `#20659` (2026-12-12): A witch throws Poison at a low-health player where vanilla throws Harming
+- [ ] `#20665` (2026-12-12): /enchant on another player says they are not a valid entity: only the player running the command is enchanted
+- [ ] `#20668` (2026-12-12): /summon minecraft:ender_dragon reports "Summoned new entity." where vanilla says "Summoned new Ender Dragon"
+- [ ] `#20669` (2026-12-12): /spreadplayers with respectTeams ignores the teams of every player except the one running it
+- [ ] `#20670` (2026-12-12): A player with low or zero gravity is kicked for floating after 80 ticks; vanilla scales the limit by the player's gravity attribute
+- [ ] `#20671` (2026-12-12): /fetchprofile entity says another player or a mannequin has no profile: only the player running it is answered
+- [ ] `#20674` (2026-12-12): The floating kick exempts creative players instead of players with may_fly, so a survival player a mod lets fly is kicked
+- [ ] `#20675` (2026-12-12): A melee hit on another player shows no damage indicator hearts and doesn't count Damage Dealt
+- [ ] `#20678` (2026-12-12): An invisible mob hides its armour, held items, head item and glowing eyes, where vanilla still draws them
+- [ ] `#20683` (2026-12-12): The server's move check ignores the world border and boats or shulkers, so a client that walks through them isn't sent back
+- [ ] `#20686` (2026-12-12): A moving world border stops in a dimension with no players; vanilla keeps ticking every level
+- [ ] `#20692` (2026-12-12): On Peaceful the dragon never targets players, and a perched dragon sees invisible or sneaking players at full range; vanilla does the opposite on both
+- [ ] `#20693` (2026-12-10): A spectator watching through a player stays in the old dimension when that player changes dimension; vanilla takes them along
+- [ ] `#20694` (2026-12-10): A player's ender pearls stay in the world when they log out; vanilla saves them with the player and brings them back at login
+- [ ] `#20695` (2026-12-10): A shulker on a team never shoots hostile mobs, so team shulker turrets do nothing
+- [ ] `#20701` (2026-12-12): Hitting a mob that has Resistance never counts the Damage Dealt (Resisted) statistic
+- [ ] `#20705` (2026-12-12): Time with World Open stops counting while single player is paused, where vanilla keeps counting it
+- [ ] `#20710` (2026-11-24): Ender pearls in a stasis chamber vanish after 5 minutes, and fireballs after 1 minute; vanilla gives projectiles no lifetime
+- [ ] `#20717` (2026-12-12): A zombifying piglin, brute or hoglin plays its converted sound at a fixed pitch, babies and Silent mobs included
+- [ ] `#20718` (2026-12-12): A mob's held weapon component doesn't decide whether its hit disables a shield; only the item's default does
+- [ ] `#20725` (2026-12-12): A punch that deals no damage (bare hand under Weakness) still hits boats, minecarts, shulker bullets and players
+- [ ] `#20728` (2026-12-12): A standing mob carrying a mob passenger (jockeys, ravager riders) turns its body after its head; vanilla keeps it still
+- [ ] `#20730` (2026-11-24): /spectate <target> <player> checks whether the command's source is a spectator, not the named player
+- [ ] `#20733` (2026-12-10): A mob's step_height attribute is ignored: it steps, jumps and paths by its type's default height
+- [ ] `#20743` (2026-12-12): A selector's predicate= can't read a player's food, level, stats, recipes or advancements; /execute if predicate can
+- [ ] `#20759` (2026-12-12): The sneak_time statistic counts the crouching pose, not a held sneak key as vanilla does
+- [ ] `#20760` (2026-12-12): A player's Nether entry point is not restored after a reload, so Subspace Bubble can't be earned across a rejoin
+- [ ] `#20770` (2026-12-10): Explosions push mobs at full strength, ignoring Blast Protection and explosion_knockback_resistance
+- [ ] `#20774` (2026-12-10): /ride mount accepts a vehicle in another dimension: vanilla's "Can't mount entity in different dimension" never appears
+- [ ] `#20778` (2026-12-12): Boat paddle sounds are played on each client instead of by the server: vanilla clients on a Horizon server hear none, and Horizon on a vanilla server hears each stroke twice
+- [ ] `#20780` (2026-12-12): Respiration and Depth Strider on a mob's armor do nothing: mobs never get enchantment attribute effects
+- [ ] `#20781` (2026-12-12): Reeling in a hooked dropped item, boat or player fires no fishing_rod_hooked trigger (Fishy Business misses a hooked fish item)
+- [ ] `#20782` (2026-12-12): A player in adventure mode can break an armor stand by punching it; vanilla refuses players who may not build
+- [ ] `#20784` (2026-12-12): A ridden horse's hoof sounds are played only on the rider's client: other players on a Horizon server hear none, and on a vanilla server the rider hears each step twice
+- [ ] `#20793` (2026-12-12): A player who dies on fire or frozen keeps burning or freezing through the death animation; vanilla clears both in ServerPlayer.die
+- [ ] `#20794` (2026-12-12): A shulker box opens with a shulker mob or a boat in the way of its lid, where vanilla keeps it shut
+- [ ] `#20803` (2026-12-12): A player in another dimension stops the Overworld from skipping the night; vanilla counts only the level's own players
+- [ ] `#20804` (2026-12-10): Single player shows "Sleeping through this night" on the action bar; vanilla shows sleep messages only once the world is open to LAN
+- [ ] `#20809` (2026-12-12): The reduced_debug_info game rule never reaches a server's players (the hub is never told the rule)
+- [ ] `#20810` (2026-12-12): Armor or a held item a dispenser puts on a mob is no guaranteed drop, so the mob rarely drops it
+- [ ] `#20814` (2026-12-12): A ridden mob's effects never reach its rider's client: a levitating or slow-falling horse moves normally while a player drives it
+- [ ] `#20818` (2026-12-10): Splash potions give their effects to players in spectator mode; vanilla's splash skips spectators
+- [ ] `#20832` (2026-12-10): A data pack's function that fails to parse falls back to a lower pack's copy; vanilla drops the function
+- [ ] `#20836` (2026-12-12): A zombie or skeleton loaded with Poison or Regeneration is never hurt or healed by it; vanilla ticks a saved effect on undead too
+- [ ] `#20837` (2026-12-12): World border damage lands only on every tenth server tick: the first hurt is delayed and short trips outside go unhurt
+- [ ] `#20845` (2026-11-24): A player's wind-charge impact point isn't saved or loaded, so a rejoin mid-launch takes full fall damage, and a stale vanilla impact point is written back forever
+- [ ] `#20857` (2026-12-12): Boarding a boat doesn't turn the view to the boat's heading as vanilla does
+- [ ] `#20860` (2026-12-13): A dedicated server never converts banned-players.txt, banned-ips.txt, ops.txt, white-list.txt or old players/<name>.dat files: their bans and ops are lost
+- [ ] `#20862` (2026-12-10): A server's correction of the boat or horse a player drives stops it dead and isn't answered; vanilla keeps its speed and replies with a vehicle move
+- [ ] `#20869` (2026-12-12): Players never take entity-cramming damage: max_entity_cramming only applies to mobs
+- [ ] `#20878` (2026-12-10): On the console and RCON, op, deop, ban, pardon and whitelist add take no selector: whitelist add @a looks up a player named @a
+- [ ] `#20883` (2026-12-10): Holding a key doesn't repeat its mapping: F5, F, F1, E and the hotbar keys act once where vanilla's key repeat clicks them again
+- [ ] `#20902` (2026-12-12): Hide Matched Names is ignored: a hidden player's <Name> system chat lines still show
+- [ ] `#20903` (2026-12-13): A player file older than level.dat is never upgraded: a player who missed vanilla's upgrade joins Horizon with their old-format inventory misread and then saved over
+- [ ] `#20905` (2026-12-12): A relative teleport freezes the player's view for the rest of the tick; vanilla shifts the interpolation by the same offset so movement stays smooth
+- [ ] `#20907` (2026-12-12): A punched armor stand never wobbles: Horizon sends no entity event 32 and its client has no arm for it, so on a vanilla server the hit sound is missing too
+- [ ] `#20908` (2026-12-12): Zombies, skeletons, piglins and other humanoid mobs wearing an elytra show no wings (leftover of #3843)
+- [ ] `#20909` (2026-11-24): Walking inside scaffolding, vines or at a ladder's foot counts as Distance Walked; vanilla's onClimbable branch awards nothing there
+- [ ] `#20934` (2026-12-12): On a vanilla server another player's fishing rod never pulls a Horizon player in: the client has no arm for the hook's entity event 31
+- [ ] `#20950` (2026-12-13): Silent mobs still attack, shoot, cast and roar audibly: creeper fuse, skeleton and drowned shots, shulker clicks, ravager, vex, evoker, golem and wolf sounds ignore Silent:1b
+- [ ] `#20966` (2026-12-12): A pillager's or piglin's crossbow plays one full-volume loading click when charging starts, then loads and fires on the Players slider; vanilla clicks twice at half volume during the charge and uses Hostile
+- [ ] `#21076` (2026-12-12): Mods: a client-to-server payload handler doesn't run as the sending player
+- [ ] `#21117` (2026-12-13): Hurting projectiles whose owner is gone are never discarded (vanilla drops them)
+- [ ] `#21188` (2026-12-18): A stack a dead creative player throws out of the creative screen is lost instead of dropped
+- [ ] `#21276` (2026-12-10): Mouse bindings treat Toggle Sprint and Toggle Sneak as hold actions
+- [ ] `#21277` (2026-12-10): Dedicated offline server chat reaches console and host but misses other players
+- [ ] `#21279` (2026-12-10): A native mod in the content-mod folder gets a permission switch that cannot enable it
+- [ ] `#21280` (2026-12-10): Duplicate loaded entity ID panics when an incoming entity changes kind
+- [ ] `#21308` (2026-12-12): Toggle turns darker when switched off, and its position is off
+- [ ] `#21332` (2026-12-11): extra(mods,entities): a host call that moves an entity with what it is tied to
+- [ ] `#21399` (2026-12-10): Other players and mannequins keep the default skin while chat is open or the HUD is hidden
+- [ ] `#21403` (2026-12-11): Billboarded display entities orient to player look instead of the active camera
+- [ ] `#21427` (2026-12-10): horizon-ctl close dismisses the death screen, leaving a dead player on the playing screen
+- [ ] `#21435` (2026-12-15): Players are kicked on multiplayer servers when they put sticks in a crafting table
+- [ ] `#21438` (2026-12-10): Launcher: a mod toggle keeps the wrong colour after it is switched off
+- [ ] `#21530` (2026-12-18): feature(protocol,server): carry the head rotation in the entity sync packet at full precision
+- [ ] `#21582` (2026-12-11): The local player's air regenerates on the client, so a server-held air of 0 shows as a refilling bar
+- [ ] `#21619` (2026-12-11): Launcher: bind native-mod consent to mod identity/content (hpack path bypasses prompt)
+- [ ] `#21717` (2026-12-11): perf(mobs): skip state checks for mobs whose box is the type box
+- [ ] `#21722` (2026-12-11): Per-tick passes over all players edit only the rows that change
+- [ ] `#21731` (2026-12-14): Player gets stuck in a pre-login state after switching clusters
+- [ ] `#21737` (2026-12-11): A player's dimension is an interned name
+- [ ] `#21750` (2026-12-16): A level's stable uuid, pre-login permission level and applying a skin to the player's own view
+- [ ] `#21751` (2026-12-18): Player control calls and milking and empty-hand right-click hooks
+- [ ] `#21813` (2026-12-15): bug(server): the integrated server times out its own player; vanilla never does
+- [ ] `#21816` (2026-12-12): perf(commands): look up a mob target type from the mob index, not a scan per candidate
+- [ ] `#21832` (2026-12-21): Explicit saves can report success after a playerdata write fails
+- [ ] `#21855` (2026-12-12): refactor(server): consolidate leave, player save and disconnect on stop
+- [ ] `#21856` (2026-12-12): refactor(server): tick_server and native tick/entity hooks read ExecutionRole
+- [ ] `#21860` (2026-12-12): refactor(server): separate the legacy window fallthrough from authoritative ticks
+- [ ] `#21877` (2026-12-15): Splitscreen: P1 isn't told when a player couldn't join
+- [ ] `#21960` (2026-12-12): A hotbar switch with no main-hand use to stop enters no turn
+- [ ] `#21967` (2026-12-12): When I press offhand switch button in the inventory when mouse is on an item it doesn't go to offhand.
+- [ ] `#22011` (2026-12-15): Damage_resistant as a bare tag before 26.1
+- [ ] `#22013` (2026-12-15): Direct instruments have no durability_damage before 26.3
+- [ ] `#22026` (2026-12-12): The 1.21.4 click and hover spelling in boss bars, scores, resource packs and entity text
+- [ ] `#22095` (2026-12-13): A world pack's own damage type is refused in its functions ("Can't find element ... of type minecraft:damage_type")
+- [ ] `#22102` (2026-12-15): Keep a dead mob's player kill credit until its memory expires
+- [ ] `#22114` (2026-12-15): Add a server fallback hook for non-hand death-protection items
+- [ ] `#22122` (2026-12-15): feature(mods): ask entity_size hook for all simulated server entity families
+- [ ] `#22146` (2026-12-15): Single player: a world pack's stonecutting recipes are missing from the stonecutter, and its buttons make the wrong item
+- [ ] `#22244` (2026-12-12): parity(mobs): wolf and cat collars dye by dye component and collar-dye tags
+- [ ] `#22245` (2026-12-12): fix(mobs): tamed pets target players hurt by their owner
+- [ ] `#22252` (2026-12-12): fix(world): redstone wire climbs by positioned support beside it
+- [ ] `#22258` (2026-12-12): fix(mobs): a ridden NoAI mount still turns and travels under its rider
+- [ ] `#22318` (2026-12-13): Launcher Multiplayer list shows servers with floating-point hidden flags
+- [ ] `#22339` (2026-12-12): Remote players require roster info before joining the client world
+- [ ] `#22362` (2026-12-12): fix(saves): preserve entity records when a region read fails
+- [ ] `#22371` (2026-12-14): Selector type=#tag misses nested and data-pack tags (@e[type=#minecraft:undead] skips zombies) and reads the tag file per candidate
+- [ ] `#22377` (2026-12-13): Brain sensors ignore a target mob's visibility (invisibility, armour cover, mob heads)
+- [ ] `#22415` (2026-12-13): Player-target feedback keeps the item-name translation key
+- [ ] `#22416` (2026-12-13): fix(projectiles): redirectable tag drives every path
+- [ ] `#22455` (2026-12-14): feat(mods): add LevelRef::entity_by_uuid
+- [ ] `#22482` (2026-12-13): fix(launcher): stop build switch when installed-mod list is unreadable
+- [ ] `#22487` (2026-12-15): feature(mods): expose an entity's custom display name
+- [ ] `#22510` (2026-12-13): Save single-player owner mod attachments at autosaves too
+- [ ] `#22527` (2026-12-14): fix(mods): return None from camera() and project() after leaving a world
+- [ ] `#22535` (2026-12-17): feature(mods): dispatch post-attack enchant_effect for player targets and mob wielders
+- [ ] `#22551` (2026-12-15): feature(mods): let mods run Player.attack and Mob.doHurtTarget, and read/set the attack strength ticker
+- [ ] `#22597` (2026-12-13): fix(entity): strip obsolete legacy save keys when saving entities
+- [ ] `#22601` (2026-12-15): Let a mod goal read and set its mob's velocity via GoalContext
+- [ ] `#22603` (2026-12-14): feature(mods): let content mob declarations tune step and voice sounds
+- [ ] `#22641` (2026-12-13): horizon-ctl: interact --sneak isn't seen as sneaking by the server
+- [ ] `#22688` (2026-12-13): fix(entity): mobs save their live PortalCooldown, and /data merge refreshes it
+- [ ] `#22707` (2026-12-17): Client entity copies ignore mod-resized entity_size dimensions
+- [ ] `#22720` (2026-12-13): fix(entity): low-health armor stands break only from damage; zero-health stands tick DeathTime and expire without drops
+- [ ] `#22787` (2026-12-13): Fake-player creation rejects entity IDs past i32::MAX
+- [ ] `#22834` (2026-12-14): fix(mods): honour entity_set_saved for general entities and pending portal arrivals
+- [ ] `#22850` (2026-12-14): fix(mods): fire entity_join_level for display, marker, and interaction entities
+- [ ] `#22853` (2026-12-15): Preserve mob kill credit and last attacker across dimension changes
+- [ ] `#22952` (2026-12-13): tooling(lan_e2e): reset_for_case does not restore the Overworld landing arena before teleporting players back
+- [ ] `#22961` (2026-12-13): tooling: log both minecart lists when world-reopen check fails
+- [ ] `#22985` (2026-12-13): Baby skeleton and zombie horses must never grow up (vanilla canAgeUp)
+- [ ] `#23042` (2026-12-13): Client player freezes or falls at 0.1/tick over unloaded chunks instead of ticking and falling under gravity
+- [ ] `#23044` (2026-12-13): fix(client): send chat session update at tick start before player movement
+- [ ] `#23046` (2026-12-14): Client ignores SetEntityMotion packets for boats
+- [ ] `#23047` (2026-12-13): Boat rider view clamp rounds differently from vanilla AbstractBoat.clampRotation
+- [ ] `#23063` (2026-12-13): parity(commands): /data merge entity on arrows reloads every saved arrow field
+- [ ] `#23069` (2026-12-15): tooling(state-digest): cover players, vehicle seats/owners, and retained entities in state digest and compare tool
+- [ ] `#23079` (2026-12-13): fix(mobs): a drinking witch sends her own DATA_USING_ITEM, not LivingEntity item-use flags
+- [ ] `#23112` (2026-12-17): Sync NoGravity metadata for dropped items and mobs to clients
+- [ ] `#23123` (2026-12-14): Mob effect pass does not stop after a structural edit during a tick
+- [ ] `#23136` (2026-12-15): parity(commands): /enchant should apply to a targeted mob's held item
+- [ ] `#23137` (2026-12-13): Make default entity selectors skip dead entities consistently
+- [ ] `#23148` (2026-12-13): Locator bar uses the local player instead of the camera entity while spectating
+- [ ] `#23151` (2026-12-13): fix(lan): keep a guest's started dig when they switch to creative mid-dig
+- [ ] `#23188` (2026-12-13): Death loot does not see boat and minecart vehicles
+- [ ] `#23245` (2026-12-14): perf(explosions): a blast with thousands of primed TNT scans every entity list for each id lookup
+- [ ] `#23246` (2026-12-13): perf(explosions): the join order and the leave check walk every entity list per blast
+- [ ] `#23248` (2026-12-13): perf(explosions): a blast's box query walks every entity twice to find primed TNT
+- [ ] `#23256` (2026-12-13): fix(entity): armor stands advance and persist living counters in vanilla order
+- [ ] `#23269` (2026-12-13): Server spectator camera (ClientboundSetCameraPacket) only follows some entity kinds
+- [ ] `#23271` (2026-12-13): fix(projectiles): shulker bullets run the fire timer and burn up like vanilla
+- [ ] `#23308` (2026-12-14): Mods: a client mod can't read the local player's air supply (air_supply is server-only)
+- [ ] `#23340` (2026-12-13): perf(passengers): skip lazy-vehicle map rebuilds when no mob is mounted
+- [ ] `#23389` (2026-12-15): protocol: pinned-only mob effect 39 written raw in stew effects
+- [ ] `#23391` (2026-12-13): protocol: 1.20.2 entity-data layouts (vibration identifier, JSON components) never written back
+- [ ] `#23400` (2026-12-15): protocol: pinned-only mob effects leak in potion/consumable tails when written down
+- [ ] `#23405` (2026-12-16): Mods: a vehicle a player rides loses its saved entity attachments across a save
+- [ ] `#23406` (2026-12-14): Mods: in single player, the host's own player attachments are lost on a relaunch
+- [ ] `#23448` (2026-12-14): protocol: convert entity-data CustomName/sign text in raw components when writing down
+- [ ] `#23473` (2026-12-15): protocol: decode entity-data OPTIONAL_GLOBAL_POS (serializer 33)
+- [ ] `#23475` (2026-12-15): protocol: renumber synced variant entity-data ids defensively for future registries
+- [ ] `#23481` (2026-12-15): protocol: reject direct painting-variant holders instead of misparsing entity data
+- [ ] `#23508` (2026-12-15): launcher: switch_from_auto must follow the last graphicsApi line
+- [ ] `#23512` (2026-12-15): launcher: scrub 1-2 character player names from shared logs too
+- [ ] `#23588` (2026-12-14): launcher: profile-head retry throttle ignored when there is no fallback face
+- [ ] `#23640` (2026-12-14): server: backup restore reports a raw OS error and leaks its scratch on a same-second collision
+- [ ] `#23665` (2026-12-15): perf(explosions): cast rays, list removals and entity lookups in a mass-TNT blast
+- [ ] `#23684` (2026-12-15): server: after a stopped whitelist edit, GET /api/v1/players still reports the old value
+- [ ] `#23733` (2026-12-15): launcher: relocating data does not remap a switched-away Java instance's kept home
+- [ ] `#23739` (2026-12-15): server: enforce-whitelist kicks bypass players that login admits
+- [ ] `#23758` (2026-12-16): Protocol adapter: a pre-1.21.5 server's chat index doesn't start over after a reconfiguration (kick after a proxy server switch)
+- [ ] `#23761` (2026-12-21): perf(mobs): Mob::seen recomputes dims() three times per snapshot
+- [ ] `#23762` (2026-12-18): lan_entity_states rebuilds discarded attribute reads and duplicate variant lookups per mob per tick
+- [ ] `#23775` (2026-12-21): perf(mobs): brain sensors clone entity lists and POI scans over-scan chunks
+- [ ] `#23779` (2026-12-21): Dedicated server: per-mob fixed overhead in the creature tick loop (borrowed_tick)
+- [ ] `#23780` (2026-12-15): Dedicated server: per-mob fixed overhead in the creature tick loop (borrowed_tick)
+- [ ] `#23793` (2026-12-18): perf(server): cheaper entity-vs-entity queries in the mob tick (SeenGrid, nearest-player, push_entities)
+- [ ] `#23795` (2026-12-15): perf(mobs): stop reallocating per-tick scratch in the mob tick
+- [ ] `#23796` (2026-12-15): Regions: chat and player-name tab completion only reach the local region
+- [ ] `#23810` (2026-12-15): bug(mods): the server reads the acting player's box as a scale-1 standing box
+- [ ] `#23812` (2026-12-15): parity(mods): a player's pose-fit test uses an entity_size answer, so the pose flips every tick
+- [ ] `#23822` (2026-12-21): perf(mobs): cache walk static path type across path searches
+- [ ] `#23840` (2026-12-15): bug(game): End gateway trip does not hold the player at the tentative destination, who falls into the void
+- [ ] `#23844` (2026-12-21): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23845` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23846` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23847` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23848` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23849` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23850` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23851` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23852` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23853` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23855` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23856` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23857` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23858` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23859` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23860` (2026-12-15): perf(server): dense/sparse SeenGrid cell layout for mob-tick sight queries
+- [ ] `#23876` (2026-12-15): perf(mobs): AvoidEntity species search reads species slots instead of scanning the grid box
+- [ ] `#23877` (2026-12-16): perf(mobs): random-position picks validate all ten attempts past the walk-target ceiling
+- [ ] `#23882` (2026-12-21): perf(server): JoinList locate misses and ordered-tick batch minima walk whole entity lists
+- [ ] `#23887` (2026-12-14): perf(mobs): design review and ceiling for a parallel creature_loop (islands are compiled but never called)
+- [ ] `#23907` (2026-12-21): perf(mobs): AvoidEntity species search reads species slots instead of scanning the grid box
+- [ ] `#23911` (2026-12-15): perf(mobs): the path finder's A* search costs 0.4 ms a tick with a few hunting foxes
+- [ ] `#23916` (2026-12-17): perf(server): per-player tick constant costs — stat award event strings and pufferfish scans
+- [ ] `#23982` (2026-12-17): Resource pack reload jumps between stages and disappears without fading
+- [ ] `#24020` (2026-12-15): Client-driven mounts and boats lose server interpolation and skip passenger travel
+- [ ] `#24027` (2026-12-18): Multiplayer client predicts the wrong player and container state between server updates
+- [ ] `#24054` (2026-12-17): Client pistons push the local player before travel and miss the movement flags
+- [ ] `#24062` (2026-12-15): parity(commands): /damage by an armor stand is not recorded as last_hurt_by_mob
+- [ ] `#24064` (2026-12-15): Client entity kind is unavailable in AddEntity construction callbacks
+- [ ] `#24065` (2026-12-17): Mob damage reactions lose the direct and causing entities across /damage and blasts
+- [ ] `#24081` (2026-12-15): feature(mods): send a player a title and subtitle (vanilla's title packets) from the server
+- [ ] `#24298` (2026-12-15): bug(save): a player's OnGround is the value the world was loaded with, not the live flag (vanilla Entity.saveWithoutId)
+- [ ] `#24302` (2026-12-15): World open: a current level.dat with older player files rewrites every region file (and can fail the open)
+- [ ] `#24330` (2026-12-15): bench(perf): player-tick hot-path workloads (server guests at 1/16/64)
+- [ ] `#24331` (2026-12-15): bench(lan): deterministic tracked-entity encode bench (128/2048 entities, per-phase ns/tick, wire-hash oracle)
+- [ ] `#24369` (2026-12-21): perf(mobs): cheaper Mob::sees line-of-sight rays in the creature loop
+- [ ] `#24412` (2026-12-15): perf(world): index collision shapes in build_with_gameplay instead of linear same_identity scan
+- [ ] `#24416` (2026-12-16): perf(client): deterministic entity tick bench and per-tick alloc/scan win
+- [ ] `#24423` (2026-12-15): Local singleplayer can throttle delivery of saved chunks to 10 per second after a teleport
+- [ ] `#24450` (2026-12-21): perf(client): single-pass section flags in cells_without_collision (W2-13)
+- [ ] `#24451` (2026-12-16): tooling(ci): cargo_jobs.limits() falls back where sched_getaffinity/sysconf are missing (#19198)
+- [ ] `#24457` (2026-12-15): tooling: profile_shared_json falls back where getloadavg/wait4 are missing (#19198)
+- [ ] `#24494` (2026-12-15): perf(server): fuse guest scans in Game::with_level_players (player-scaling LAN cost)
+- [ ] `#24503` (2026-12-15): perf(memory): cut retained bytes per tracked entity (W2-05)
+- [ ] `#24507` (2026-12-18): perf(save): speed up saved-data reads (level.dat/player/saved-data round trips)
+- [ ] `#24508` (2026-12-15): perf(memory): cut retained bytes per tracked entity (W2-05)
+- [ ] `#24520` (2026-12-15): perf(items): build ItemEntity::bounds from ordered corners
+- [ ] `#24522` (2026-12-18): perf(memory): cut retained bytes per tracked entity (W2-05)
+- [ ] `#24543` (2026-12-15): perf(persist): index mob riders and boat/cart lookups in the entity save
+- [ ] `#24559` (2026-12-15): perf(persist): index mob riders and boat/cart lookups in the entity save
+- [ ] `#24565` (2026-12-16): perf(commands): cheaper entity selector execution for type filters
+- [ ] `#24611` (2026-12-16): test(client): the save-projection daily test is red on main: its owner body is never resident, so /data get entity @s finds no entity
+- [ ] `#24632` (2026-12-16): perf(assets): don't allocate the missingno fallback material for every baked face
+- [ ] `#24861` (2026-12-18): parity(advancements): inventory_changed doesn't fire when only an item's damage or components change
+- [ ] `#24862` (2026-12-17): parity(advancements): parrot, rabbit and fox variant components never match in entity predicates
+- [ ] `#24863` (2026-12-16): parity(advancements): entity_scores conditions in a criterion's player/entity never pass
+- [ ] `#24864` (2026-12-16): parity(advancements): the movement sub-predicate never matches the player
+- [ ] `#24871` (2026-12-16): Boat clutching is broken
+- [ ] `#24886` (2026-12-16): fix(regions): dimension registry enumeration, ChunkMap take_back membership, console /ban-ip kicks, guest_combat handoffs, and entity_count
+- [ ] `#24976` (2026-12-16): bug(mods): EntityRef::is_on_fire and fire_ticks are false/0 for a burning arrow
+- [ ] `#24983` (2026-12-16): Launcher: fix problems itself instead of asking players to run commands
+- [ ] `#25016` (2026-12-17): item in the 2x2 crafting grid lost when single-player stops
+- [ ] `#25019` (2026-12-16): bug(mods): prepare_smithing is never asked for the player's own smithing table
+- [ ] `#25020` (2026-12-18): feature(mods): climb_motion knob cannot see the player's state (pitch, input, sneaking)
+- [ ] `#25063` (2026-12-18): Windows launcher fallback test requires a python3 alias in Git Bash
+- [ ] `#25132` (2026-12-17): Restore compilation of tracked general entity initializers
+- [ ] `#25149` (2026-12-17): Windows loopback test waits for the five-second session shutdown fallback
+- [ ] `#25193` (2026-12-18): Daily entity pick and profile tests miss server setup and queued command execution
+- [ ] `#25274` (2026-12-19): extra(mobs): MeleeAttackTimed goal, a melee blow that lands at a tick of an attack animation
+- [ ] `#25278` (2026-12-18): Zombified piglins reloaded on a server are angry at the wrong player and go for turtle eggs
+- [ ] `#25329` (2026-12-19): feature(multiplayer,mods): optional proxy for in-game server connections, and a hook for mods to choose it
+- [ ] `#25333` (2026-12-19): perf: raise the maximum sprint TPS (void-world profile, tracker)
+- [ ] `#25335` (2026-12-19): perf(players): cheaper per-player server tick for idle players
+- [ ] `#25336` (2026-12-19): perf(lan): cheaper per-tick snapshot and entity tracking when little changes
+- [ ] `#25352` (2026-12-19): Server performance captures lose players, chunks and entities assigned to regions
+- [ ] `#25353` (2026-12-19): test(anticheat): exercise reach at hitbox faces, edges and corners
+- [ ] `#25416` (2026-12-19): Parity: player_tick_world_edge client counts differ on main
+- [ ] `#25418` (2026-12-19): Parity (26.4 consolidation): entity_death_loot drops differ in 2 cases
+- [ ] `#25420` (2026-12-19): Parity (26.4 consolidation): mount_control native_entity_moves test fails
+- [ ] `#25429` (2026-12-21): Secondary melee and projectile hits bypass AttackEntity protections
+- [ ] `#25456` (2026-12-19): Give players a warning and brief reconnect protection on supervised /restart
+- [ ] `#25465` (2026-12-19): LAN entity events reach the wrong viewers when tracking changes in the same tick
+- [ ] `#25553` (2026-12-21): perf(regions): measure and reduce CPU per player relative to serial ticking
+- [ ] `#25554` (2026-12-21): Reduce resident worker CPU spent in LAN guest processing and entity tracking
+- [ ] `#25559` (2026-12-22): Missing "view bobbing" toggle - unplayable for motion-sickness players
+- [ ] `#25597` (2026-12-21): perf(regions): a single region of 900 players ticks on one thread at ~685 ms
+- [ ] `#25609` (2026-12-21): perf(mobs): bypass path_type cache when no mob hooks are active
+- [ ] `#25635` (2026-12-21): Share read-only vehicle and passenger queries across player and mob riders
+- [ ] `#25636` (2026-12-21): Centralize the blast entity ID fallback in ResidentEntities
+- [ ] `#25638` (2026-12-21): Reduce tick stalls when a dedicated server confirms a burst of arriving players
+- [ ] `#25804` (2026-12-21): Switch to C++
+- [ ] `#25850` (2026-12-21): tooling(mobs): share the AI test builder
+- [ ] `#25881` (2026-12-21): tooling(mobs): extract inline mobs tests
+- [ ] `#25901` (2026-12-21): refactor(mobs): share the native behavior registration adapter
+- [ ] `#25903` (2026-12-21): refactor(modding): share live mob lookup for native references
+- [ ] `#25915` (2026-12-21): refactor(entities): share rotation normalization across entity kinds
+- [ ] `#25934` (2026-12-21): tooling(entities): separate lead and boat passenger tests
+- [ ] `#25992` (2026-12-22): refactor(projectiles): remove the discarded pre-sweep position read
+- [ ] `#26004` (2026-12-22): test(mobs): count contact cells without collecting temporary lists
+- [ ] `#26009` (2026-12-22): refactor(commands): share item and entity hover ID normalization
+- [ ] `#26041` (2026-12-22): test(native mobs): separate the native mob reference tests
+- [ ] `#26057` (2026-12-22): perf(movement): cheaper collider collection and support search for mobs on ordinary ground
+- [ ] `#26074` (2026-12-22): refactor(protocol): drop the unused kind from the entity value writer
+- [ ] `#26079` (2026-12-22): test(mobs): share living entity world setup
+- [ ] `#26104` (2026-12-22): test(remote projectiles): move the two projectile test modules alongside the implementation
+- [ ] `#26111` (2026-12-22): refactor(options): share the empty row fallback
+- [ ] `#26112` (2026-12-22): refactor(mobs): remove the redundant ambient world discard
+- [ ] `#26126` (2026-12-22): test(potions): ignore the unused entity ID in the healing loop
+- [ ] `#26147` (2026-12-22): test(living flags): remove a discarded mob reference
+- [ ] `#26220` (2026-12-22): test(mobs): remove the unused tick fixture flag

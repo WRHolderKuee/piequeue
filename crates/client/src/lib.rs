@@ -32,6 +32,10 @@ pub struct ClientConfig {
     pub stretched_aspect: f32,
     pub prefer_dx12: bool,
     pub seed_bank: Vec<i64>,
+    /// Starting perspective (`0` = 1P, `1` = F5 Back, `2` = F5 Front).
+    pub initial_f5: u8,
+    /// Show the Survival hotbar (`F1` toggles in-game).
+    pub show_hotbar: bool,
 }
 
 impl Default for ClientConfig {
@@ -46,6 +50,8 @@ impl Default for ClientConfig {
             stretched_aspect: 1.0,
             prefer_dx12: true,
             seed_bank: Vec::new(),
+            initial_f5: 0,
+            show_hotbar: true,
         }
     }
 }

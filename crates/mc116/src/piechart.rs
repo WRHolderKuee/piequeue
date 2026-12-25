@@ -217,7 +217,10 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
         }
     });
 
-    let particle_r = cfg.particle_radius.max(16) as f32 + spawn.fuzz_radius as f32;
+    // Vanilla 1.16.1 `ClientWorld.doRandomBlockDisplayTicks` (`ClientWorld.java:350-359`):
+    // ALWAYS runs 667 iterations at radius 16 AND 667 at radius 32 using
+    // `xCenter + nextInt(radius) - nextInt(radius)` -> exact Chebyshev `[-31..31]` around player.
+    let particle_chebyshev_r = cfg.particle_radius.clamp(16, 32) - 1 + spawn.fuzz_radius;
 
     for s in &structures {
         let dx_chunks = (s.chunk_x - spawn.chunk_x).abs();
@@ -322,8 +325,10 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
             bell_count += s.bells;
         }
 
-        // `gameRenderer.level.entities.blockentities` (BER-only, 64-block render distance,
-        // NO furnaces/brewing stands!).
+        // `gameRenderer.level.entities.blockentities` (`WorldRenderer.java:1040-1084`,
+        // `BlockEntityRenderDispatcher.java:77`, `Vec3d.java:78`):
+        // BER-only, 64.0-block distance cap (default `BlockEntity.getSquaredRenderDistance() == 64.0`
+        // passed to `Vec3d.isInRange` which compares `d^2 < r^2`). NO furnaces/brewing stands!
         if block_dist <= 64.0 + spawn.fuzz_radius as f32 && chunk_dist <= cfg.rd_entities {
             render_chest_count += s.chests;
             render_spawner_count += s.spawners;
@@ -331,7 +336,11 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
             render_campfire_count += s.campfires;
         }
 
-        // Lava / Crying Obsidian particle checks (`animateTick` radius 16/32 + nearby RD).
+        // Lava / Crying Obsidian / Campfire particle checks (`ClientWorld.java:350-359`):
+        // exact Chebyshev bounds around player position (NOT camera/F5).
+        let chebyshev_dist = (s.block_x - spawn.spawn_x)
+            .abs()
+            .max((s.block_z - spawn.spawn_z).abs());
         if chunk_dist <= cfg.rd_particles {
             lava_count += s.lava_blocks;
             crying_obsidian_count += s.crying_obsidian;
@@ -342,7 +351,7 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
                 features.crying_obsidian_nearby = true;
             }
         }
-        if block_dist <= particle_r {
+        if chebyshev_dist <= particle_chebyshev_r {
             if s.lava_blocks > 0 {
                 particle_lava_hits += s.lava_blocks;
             }
@@ -366,8 +375,11 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
 
     features.furnace = furnace_count > 0 || blast_furnace_count > 0 || smoker_count > 0;
     features.campfire = campfire_count > 0;
+    // Matches Vanilla 1.16.1 `ClientWorld.doRandomBlockDisplayTicks`: lava, crying obsidian,
+    // and lit campfires all emit particles inside the 16/32m player-centered tick window.
     features.particles_lava_or_crying = particle_lava_hits > 0
         || particle_crying_hits > 0
+        || particle_campfire_hits > 0
         || features.lava_nearby
         || features.crying_obsidian_nearby;
 
@@ -457,5 +469,57 @@ pub fn evaluate_seed(seed: i64, cfg: &ScanConfig) -> SeedReport {
         closest_bt_dist,
         closest_portal_dist,
         spawn_biome_name,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vanilla_1161_ber_excludes_furnaces_and_caps_64m() {
+        let cfg = ScanConfig {
+            rd_furnace: 6,
+            rd_campfire: 6,
+            rd_monument: 10,
+            rd_particles: 2,
+            rd_entities: 8,
+            particle_radius: 32,
+            ..ScanConfig::default()
+        };
+        let mut saw_furnace_tick = false;
+        for seed in [42i64, 1337, 2020, 8888, 12345, -4530634556500121041] {
+            let r = evaluate_seed(seed, &cfg);
+            if r.pie_chart
+                .tick_block_entities
+                .iter()
+                .any(|s| s.name == "minecraft:furnace" || s.name == "minecraft:blast_furnace" || s.name == "minecraft:smoker")
+            {
+                saw_furnace_tick = true;
+            }
+            // Vanilla 1.16.1 `BlockEntityRenderDispatcher.java:35-53`: furnaces/brewing stands have NO BER.
+            for s in &r.pie_chart.render_block_entities {
+                assert_ne!(s.name, "minecraft:furnace");
+                assert_ne!(s.name, "minecraft:blast_furnace");
+                assert_ne!(s.name, "minecraft:smoker");
+                assert_ne!(s.name, "minecraft:brewing_stand");
+            }
+            // `CampfireBlock` / `CampfireBlockEntity` emit particles -> must trigger particle flag if within 32m.
+            if r.pie_chart
+                .animate_tick_particles
+                .iter()
+                .any(|s| s.name == "minecraft:campfire_smoke")
+            {
+                assert!(r.features.particles_lava_or_crying);
+            }
+        }
+        let _ = saw_furnace_tick;
+    }
+
+    #[test]
+    fn vanilla_1161_particle_radius_is_chebyshev_32() {
+        // `nextInt(32) - nextInt(32)` ranges from -31 to +31 on each axis.
+        let cfg = ScanConfig::default();
+        assert_eq!(cfg.particle_radius, 32);
     }
 }

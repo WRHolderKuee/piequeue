@@ -1,0 +1,1270 @@
+# Horizon Issues — `blocks_models_mesh_fluids` (1,266 issues)
+
+Done: **0** / In-scope: **1,266** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#62` (2026-10-14): [gameplay] powdered snow has no functionality
+- [ ] `#69` (2026-10-14): [gameplay] interacting with items in the inventory while in an active furnace gui resets the smelting progress.
+- [ ] `#72` (2026-10-14): [misc] texturepacks do not work
+- [ ] `#75` (2026-10-14): [gameplay] no water/lava collision or physics system with the player
+- [ ] `#101` (2026-10-14): [gameplay] beds do not blow up when right clicked in the Nether and End
+- [ ] `#102` (2026-10-14): [blocks] Ender Crystals are rendered strangely, almost with no lighting. They also do not use the proper model in the end when on the end pillars.
+- [ ] `#107` (2026-10-14): [misc] The Dragon Egg transforms into a full size block when it is falling
+- [ ] `#125` (2026-10-14): [gameplay] arrows do not catch fire when shot through lava
+- [ ] `#127` (2026-10-14): [gameplay] arrows do not have water physics
+- [ ] `#180` (2026-10-14): Falling into water still deals fall damage to the player
+- [ ] `#217` (2026-10-15): [gameplay] you can interact with chest(probably more things) through entites (players, mobs, etc.)
+- [ ] `#221` (2026-10-15): [misc] spectator mode has weird collisions and slows down while flying through blocks
+- [ ] `#256` (2026-10-15): [gameplay] striders are continually jumping up and down in lava (perhaps their logic is not wired correctly)
+- [ ] `#270` (2026-10-15): [performance] ~20k section remeshes over 150 s after a world finishes loading
+- [ ] `#273` (2026-10-15): [render] Settings see through leaves to off makes some leaves in your fov extremely washed out
+- [ ] `#283` (2026-10-15): [recipes] recipe unlocks lack the small crafting table icon in the top left of the plaque and the animation of the blocks that were unlocked
+- [ ] `#332` (2026-10-21): [extras] Mouse Tweaks-style inventory controls and inventory/chest sorting (optional, off by default)
+- [ ] `#335` (2026-10-23): Resource packs: texture blur/clamp flags from .png.mcmeta
+- [ ] `#337` (2026-10-23): Armour trims on worn armour (paletted textures)
+- [ ] `#366` (2026-10-15): [multiplayer] LAN guest: shown the host's armour and chest animation, invisible to himself, can't take damage, craft or open chests, no nametags
+- [ ] `#367` (2026-10-15): [gameplay] Pick Block (middle click) doesn't work in survival
+- [ ] `#368` (2026-10-21): [rendering] Shulker texture flickers
+- [ ] `#435` (2026-10-21): [LAN] Guest leftovers after #366: mob targeting, environmental damage, PvP, ender chest, double chests…
+- [ ] `#444` (2026-10-16): [Parity] Command blocks
+- [ ] `#484` (2026-10-22): [LAN] Guest leftovers after #435: item used twice on blocks, recipe book, status effects, arrow owners, team friendly fire
+- [ ] `#500` (2026-10-17): Server block desync causing deaths and random gameplay freezes
+- [ ] `#525` (2026-10-16): Items become invisible in slot 10 of double chests
+- [ ] `#535` (2026-10-17): [gameplay systems] Sprint-swimming missing: no swim speed and no swimming pose in water
+- [ ] `#540` (2026-10-17): Cannot interact with a furnace on a server
+- [ ] `#542` (2026-10-17): [mob_ai] Many mobs bounce in water instead of floating or sinking like vanilla
+- [ ] `#543` (2026-10-17): Cannot put a torch in the second hand (off-hand) on a server
+- [ ] `#549` (2026-10-17): Hoes cannot till dirt or grass blocks into farmland while shield equipped in offhand
+- [ ] `#550` (2026-10-21): [suggestion] maybe rethink having mouse tweaks embedded in the client since it's considered a cheat in the pvp scene
+- [ ] `#563` (2026-10-17): [rendering] block outline is nearly invisible when targeting ice
+- [ ] `#588` (2026-10-17): [gameplay] opening the inventory while mining a block preserves the break progress of the block until the inventory gui is closed, then it resets. the reset should happen as soon as the inventory opens
+- [ ] `#611` (2026-10-17): [particles] no breaking animation and no break particles on a chest and
+- [ ] `#613` (2026-10-17): Beds issues thread
+- [ ] `#617` (2026-10-21): [render] vertical water columns dont cull their top and bottom face so it looks like blocks of water
+- [ ] `#711` (2026-10-18): [parity/bug] Falling blocks do not behave correctly.
+- [ ] `#717` (2026-10-31): [performance] A large field of block entities is CPU-bound: 46 FPS, 21.8 ms CPU on M4 Pro
+- [ ] `#720` (2026-10-17): [Parity] Shield blocking animation does not work.
+- [ ] `#741` (2026-10-17): Hopper minecarts draw their hopper about 0.23 blocks too high
+- [ ] `#803` (2026-10-21): [multiplayer] Guest doors don't open until the server answers, and remote players' eating isn't shown
+- [ ] `#844` (2026-10-18): Items disappear when you remove a furnace thats been loaded.
+- [ ] `#853` (2026-10-21): [compilation] this error on compilation of main "Horizon: using the missing texture for minecraft:missingno: No such file or directory (os error 2)"
+- [ ] `#856` (2026-10-21): streaming_meshes: relit_columns_keep_every_mesh_current fails on main
+- [ ] `#869` (2026-10-22): [multiplayer] Guest block uses wait for the server: predict doors, trapdoors, fence gates, levers
+- [ ] `#890` (2026-10-18): Server: no block ticks without a local player (dedicated server, --server-thread)
+- [ ] `#891` (2026-10-18): Server thread: light from a block in an untracked chunk never reaches the border chunk (lan_e2e light)
+- [ ] `#933` (2026-10-21): Cobwebs don't slow falling blocks down like they do in vanilla
+- [ ] `#997` (2026-10-21): [performance] Persistent GPU-side table of resident section meshes instead of rebuilding the indirect draw list each frame
+- [ ] `#1016` (2026-10-22): Boat water rendering issue and choppy movement
+- [ ] `#1034` (2026-10-22): Break particles of grass blocks and foliage use the wrong texture (look like moss)
+- [ ] `#1050` (2026-10-21): You can place blocks and entities while shielding
+- [ ] `#1055` (2026-10-20): Breaking furnace with items in, disappears all items
+- [ ] `#1057` (2026-10-21): Barrier blocks doesnt appear upon holding them in creative
+- [ ] `#1076` (2026-10-21): Prepare: Prism's republished 26.3 asset index blocks the panorama and sounds
+- [ ] `#1096` (2026-10-22): Server multiplayer issues: block placement freezes, incorrect animation speeds, and missing block-br
+- [ ] `#1233` (2026-10-31): Singleplayer water-bucket clutch softlock and multiple gameplay/UI bugs
+- [ ] `#1252` (2026-10-23): Broken block drops get stuck inside newly placed blocks
+- [ ] `#1254` (2026-10-23): Blocks cannot be broken underwater
+- [ ] `#1266` (2026-10-25): Wrong hand animation when using a shovel with a torch in the offhand
+- [ ] `#1283` (2026-10-24): [server-thread] Closing inventory drops the cursor stack and leaves a ghost copy
+- [ ] `#1287` (2026-10-23): [server-thread] Underwater mining repeatedly removes and restores the block before it breaks
+- [ ] `#1289` (2026-10-25): [server-thread] Making a dirt path swings the offhand torch instead of the shovel
+- [ ] `#1291` (2026-10-26): Resting block drops remain embedded inside newly placed solid blocks in both singleplayer modes
+- [ ] `#1299` (2026-10-25): [server-thread] Spectator collides with blocks after changing dimension
+- [ ] `#1300` (2026-10-24): [server-thread] Shield continues blocking damage after use is released
+- [ ] `#1309` (2026-10-23): [server-thread] Nether lava currents push the player at Overworld strength
+- [ ] `#1311` (2026-10-23): [singleplayer] Standing on magma blocks causes no damage in either mode
+- [ ] `#1312` (2026-10-23): [singleplayer] Lit campfires do not damage survival players
+- [ ] `#1320` (2026-10-25): [singleplayer] Players inside lava cauldrons take no damage
+- [ ] `#1321` (2026-10-27): [server-thread] Reopening underwater refills the player's remaining air
+- [ ] `#1330` (2026-10-26): [both singleplayer modes] Water cauldrons do not extinguish burning players
+- [ ] `#1331` (2026-10-23): [no-server-thread] A solid block around the player's head causes no suffocation damage
+- [ ] `#1332` (2026-10-23): [both singleplayer modes] Replacing a slot with air leaves a phantom occupied slot
+- [ ] `#1334` (2026-10-25): [both singleplayer modes] Chest and furnace menus remain usable 20 blocks away
+- [ ] `#1336` (2026-10-23): [no-server-thread] Chest and furnace screens stay open after their block is removed
+- [ ] `#1340` (2026-10-27): [server-thread] Creative mining keeps destroying replacement blocks after releasing attack
+- [ ] `#1395` (2026-10-23): [singleplayer] Bone meal grows crops without green growth particles
+- [ ] `#1431` (2026-10-30): Funky behavior with block breaking and item dropping, critical hit effects not rendering
+- [x] `#1440` (2026-10-25): [visual] there is strong z fighting on entity shadows (such as a chickens feet on its shadow) and many blocks. pots included — *v1.09: `engine.rs` lifts player ground contact shadow +0.015m above block top*
+- [ ] `#1473` (2026-10-25): [both singleplayer modes] /tp while riding a horse reports success but leaves the player on the horse
+- [ ] `#1492` (2026-10-25): [server-thread] Trampling farmland leaves wheat growing on dirt
+- [ ] `#1497` (2026-10-26): [server-thread] Block-container edits roll back on reload, losing or duplicating items
+- [ ] `#1503` (2026-10-25): [server-thread] Chest inventory changes leave comparator output stale
+- [ ] `#1505` (2026-10-25): [server-thread] Double chests ignore hotbar and lower inventory clicks
+- [ ] `#1506` (2026-10-24): [commands] Placing an already-powered hopper with /setblock omits its block entity
+- [ ] `#1523` (2026-10-26): [server-thread] Teleporting away during dimension arrival blocks later portal travel
+- [ ] `#1525` (2026-10-26): [server-thread] Force-loaded chunks stop ticking when the player leaves their dimension
+- [ ] `#1543` (2026-10-31): Custom shader's water reflections get offset when viewbobbing
+- [ ] `#1589` (2026-10-25): [bug] Items no selectable when opening a large chest
+- [ ] `#1591` (2026-10-24): [server-thread] Fish in water are drawn rolled onto their side
+- [ ] `#1608` (2026-10-27): slime blocks with pistons dont behave correctly
+- [ ] `#1609` (2026-10-27): slime blocks moved by pistons dont interact with the player. they just go into the player and dont p
+- [ ] `#1645` (2026-10-30): [multiplayer] Plugin chest-GUI titles and item names lose all text styling
+- [ ] `#1649` (2026-10-26): Enabling Resource Pack shows "Unbound Gallery Block State"
+- [ ] `#1683` (2026-10-26): Dripleafs dont work
+- [ ] `#1704` (2026-10-26): Piston pushed blocks teleport
+- [ ] `#1732` (2026-10-25): The furnace does not grant experience when collecting cooked food or when broken
+- [ ] `#1737` (2026-10-27): After using Shift + Right-Click to move items in chests, it stops working and prevents interaction
+- [ ] `#1768` (2026-10-27): Ghost blocks/items appear in the inventory crafting grid when exiting a crafting table
+- [ ] `#1791` (2026-10-25): Can't put the cobble to my chest
+- [ ] `#1826` (2026-10-26): Projectiles and block entities don't visually update until they land
+- [ ] `#1882` (2026-10-26): Block breaking texture moves a few pixels while breaking a block
+- [ ] `#1889` (2026-10-27): Distant LOD's are not correct with floating blocks
+- [ ] `#1923` (2026-10-26): Textures of campfire smoke glitching after removing resource-packs (also after update)
+- [ ] `#1956` (2026-10-26): Water does not carry items
+- [ ] `#1988` (2026-10-26): Can't place food on campfire
+- [ ] `#2035` (2026-10-26): Creative players can break blocks while holding a sword
+- [ ] `#2040` (2026-10-26): Japanese text rendering bug
+- [ ] `#2174` (2026-10-26): Placing sound plays when right-clicking a wooden block with an attached torch
+- [ ] `#2463` (2026-10-27): Lagging back when breaking block
+- [ ] `#2487` (2026-10-27): Water is invisible through stained glass item
+- [ ] `#2488` (2026-10-27): Blocks don't animate in the inventory
+- [ ] `#2494` (2026-10-27): Can't access command blocks
+- [ ] `#2546` (2026-10-27): Entities not effected by soul sand water bubble elevators/columns
+- [ ] `#2549` (2026-10-27): Mobs not correctly affected by flowing water
+- [ ] `#2578` (2026-10-27): vexes suffocate in walls
+- [ ] `#2600` (2026-10-27): Couldn't interact with command block
+- [ ] `#2740` (2026-10-30): The game crashes whenever the user load any texturepack
+- [ ] `#2751` (2026-10-27): A mob summoned with NoAI is completely frozen: it does not fall, and the water and the bubble columns do not move it
+- [ ] `#2786` (2026-10-30): Stale block and sky light saved at chunk borders in generated worlds (air 0 next to air 6)
+- [ ] `#2846` (2026-10-30): hand animation while opening door on a vanilla server
+- [ ] `#3002` (2026-10-29): Blocks pushed by a piston flicker black before they move
+- [ ] `#3006` (2026-10-30): cannot replace a block with left click + right click
+- [ ] `#3025` (2026-11-03): Water not properly connecting between real and LOD chunks
+- [ ] `#3027` (2026-10-29): Blocks placed in adventure mode disappear
+- [ ] `#3031` (2026-10-29): Middle mouse block selection not working.
+- [ ] `#3039` (2026-10-30): Block Displays and Text Displays do not work correctly + colored item names cant be seen
+- [ ] `#3073` (2026-10-29): [visuals] animated kelp blocks flickering at distances of more than 10 blocks
+- [ ] `#3093` (2026-10-30): Player is in swimming mode and inside the boat at the same time after boarding from water
+- [ ] `#3115` (2026-10-28): Shulker projectiles use the wrong texture
+- [ ] `#3128` (2026-10-31): Sheep wool models are off
+- [ ] `#3132` (2026-10-30): Straw beds doesn't break after you sleep
+- [ ] `#3153` (2026-10-29): Wither destroys water
+- [ ] `#3159` (2026-10-29): No autocomplete in command blocks
+- [ ] `#3170` (2026-10-31): Opening Chest on Server doesn't play Right click Animation (Right click being broken in general too)
+- [ ] `#3185` (2026-10-29): Angry wolf model not showing on other wolves nearby
+- [ ] `#3196` (2026-11-03): Hypixel skyblock custom items/textures don't load properly
+- [ ] `#3236` (2026-10-30): Red mooshroom keeps its red texture after being struck by lightning
+- [ ] `#3291` (2026-10-31): treasure chest map shows wrong position
+- [ ] `#3308` (2026-10-29): Player remains underwater after entering a boat while swimming
+- [ ] `#3310` (2026-10-29): Pistons and blocks in motion get deleted when you leave and join a world
+- [ ] `#3313` (2026-10-29): Pick Block does not select the matching hotbar slot
+- [ ] `#3385` (2026-10-29): Game freezes for 3-5 minutes loading a texture pack, then skins disappear
+- [ ] `#3387` (2026-10-30): Sprint-swimming into an upper tunnel edge blocks movement and destabilizes the view
+- [ ] `#3389` (2026-10-29): Right click animation delayed when opening a door
+- [ ] `#3414` (2026-10-29): Cant open loaded chest in spectator mode
+- [ ] `#3427` (2026-10-29): Coordinate suggestions use the block behind an entity under the crosshair; /summon-style (Vec3/Vec2) arguments never suggest the hit point
+- [ ] `#3495` (2026-10-29): Block outline disappears when opening chat
+- [ ] `#3516` (2026-11-01): CRUCIAL: Player-visible port gaps: Blocks, redstone and fluids (86)
+- [ ] `#3519` (2026-10-31): CRUCIAL: Player-visible port gaps: Entity and block rendering, models (129)
+- [ ] `#3536` (2026-10-30): Offhand interaction with torch
+- [ ] `#3568` (2026-10-30): Block placement sound plays inconsistently when building upward (pillar jumping)
+- [ ] `#3592` (2026-10-30): Cannot Collect Water from Waterlogged Blocks
+- [ ] `#3610` (2026-10-29): the bell
+- [ ] `#3614` (2026-10-30): Command block does not retain typed commands
+- [ ] `#3692` (2026-10-31): PvP feels like Bedrock more than Java
+- [ ] `#3695` (2026-10-29): Chicken: PathType.WATER malus should be 0, as in vanilla's constructor
+- [ ] `#3707` (2026-10-29): Chunk loading silently replaces an existing block entity
+- [ ] `#3787` (2026-10-29): Bucket picks up water from the lower block, can't make an air pocket underwater
+- [ ] `#3788` (2026-10-30): GSit poses (lay, crawl, spin): the player's own model shows sitting under the pose
+- [ ] `#3816` (2026-10-29): Bug: Command Blocks Don't Save GUI Input or Remember "Always Active" Setting
+- [ ] `#3899` (2026-10-29): Content block registry mismatch lets LAN guests see the wrong block
+- [ ] `#3919` (2026-10-30): Native mods: read loaded server block states
+- [ ] `#3962` (2026-10-30): [server-thread / LAN / server] Furnace, blast furnace and smoker recipe books are empty: the recipe book packets carry no cooking recipes
+- [ ] `#3966` (2026-10-30): Native mods: block entities for mod blocks (create, tick, save)
+- [ ] `#3980` (2026-10-30): Native mods: observe committed server block changes
+- [ ] `#4006` (2026-10-29): Bed bug
+- [ ] `#4013` (2026-10-29): Blocked blaze projectiles still set player on fire
+- [ ] `#4028` (2026-11-01): Native mods: draw mod block entities on the client
+- [ ] `#4034` (2026-10-30): Native mods: inventories for mod block entities (slots, hoppers, drops)
+- [ ] `#4039` (2026-10-30): Retiring fine LOD leaves can retain meshes without requesting replacement data
+- [ ] `#4041` (2026-10-31): Reuse worker meshing scratch and bounded SectionMesh capacity to reduce allocation churn
+- [ ] `#4080` (2026-10-31): Effect panels are drawn over item tooltips in the inventory
+- [ ] `#4088` (2026-10-30): Native mods: a mod block entity's tick reaches its neighbours (energy between machines)
+- [ ] `#4094` (2026-10-30): Attribute minecraft:block_break_speed has no effect
+- [ ] `#4104` (2026-10-31): Player model jitters when turning while flying with elytra in third person
+- [ ] `#4105` (2026-10-30): Native mods: mod-drawn screens for mod blocks (own GUI textures, layout, data)
+- [ ] `#4124` (2026-10-31): original glitch in java not possible on horizon (breaking blocks too high)
+- [ ] `#4147` (2026-10-31): Fast block replace doesn't work in single player
+- [ ] `#4169` (2026-11-03): Connected textures
+- [ ] `#4182` (2026-10-30): Command blocks: two data paths after #3582 and #3748; every client gets the command in chunk data
+- [ ] `#4223` (2026-10-31): Render: Tight chunk section bounds and view-prioritized meshing
+- [ ] `#4280` (2026-10-31): Player model dissapears after changing resource packs
+- [ ] `#4303` (2026-10-30): Thrown eye of ender is drawn 0.125 blocks below where vanilla puts it
+- [ ] `#4312` (2026-10-30): Mouse Tweaks wheel and drags do nothing in furnaces, crafting tables, hoppers and dispensers
+- [ ] `#4334` (2026-10-31): Shader API: the material stage cannot see what lies behind water or glass
+- [ ] `#4338` (2026-11-01): [Bug] Players of Korean, Japanese and Chinese can't type in chat or any text box: no input method (IME) events are handled
+- [ ] `#4351` (2026-10-30): Client-side block picker functionality missing
+- [ ] `#4360` (2026-10-31): Water color shimmers at distance
+- [ ] `#4365` (2026-10-30): Thrown trident stops in mid-air next to a block (hitbox seems too large)
+- [ ] `#4369` (2026-11-03): Texture oddly lacks detail at certain angles
+- [ ] `#4374` (2026-10-30): Bug: Sugar cane can be placed completely submerged underwater
+- [ ] `#4378` (2026-10-31): Shader API: water cannot reflect what is off screen
+- [ ] `#4397` (2026-10-31): Shader API: packs cannot turn the water mirror off, and it draws every solid quad
+- [ ] `#4422` (2026-10-30): Route server block changes through Level.setBlock
+- [ ] `#4429` (2026-10-31): End gateway exits are stored twice: in the block entity and in a JSON side file
+- [ ] `#4430` (2026-10-31): Two block pattern finders: golems.rs and block_pattern.rs
+- [ ] `#4469` (2026-10-30): Unable to check containers in spectator gamemode and possibility to start breaking blocks
+- [ ] `#4474` (2026-10-30): Native mods: hook points for breaking and placing a block
+- [ ] `#4480` (2026-10-30): Haste and Efficiency doesn't let you insta-mine blocks
+- [ ] `#4493` (2026-10-31): Shader API: material stage can't tell which block or what weather it is
+- [ ] `#4499` (2026-10-31): `default_block_use` and `any_block_use` advancement triggers never fire
+- [ ] `#4508` (2026-10-31): Slime block and Honey block
+- [ ] `#4510` (2026-10-31): Ghost block appears and disappears when placing falling blocks on or next to each other in the air
+- [ ] `#4550` (2026-10-31): TNT doesn't bounce on slime blocks
+- [ ] `#4572` (2026-11-01): Broken blocks drop items late
+- [ ] `#4583` (2026-10-31): Boat: false suffocation, boat jitters out of water, hands jitter when turning
+- [ ] `#4615` (2026-10-31): Native mods: send mod block-entity data to clients
+- [ ] `#4654` (2026-10-31): Native mods: a hook point for left-clicking a block
+- [ ] `#4684` (2026-10-31): Missing sound effects when emptying water and lava buckets
+- [ ] `#4711` (2026-10-31): Native mods: hook points for redstone signals from a mod's block
+- [ ] `#4743` (2026-10-31): Fluid ticks cost ~10x a block tick: spread's slope search clones shapes and locks a global mutex per step
+- [ ] `#4807` (2026-10-31): Native mods: tag checks for blocks and items (BlockState.is(TagKey), ItemStack.is(TagKey))
+- [ ] `#4808` (2026-10-31): Native mods: a server helper to set a block to another block or state (Level.setBlock)
+- [ ] `#4812` (2026-10-31): Launcher: Mods browser, filters, and GitHub mods panel are not localized
+- [ ] `#4815` (2026-10-31): Launcher: Servers dashboard, overview, and Tailscale panel are not localized
+- [ ] `#4842` (2026-10-31): can't waterlog
+- [ ] `#4847` (2026-10-31): Straw bed doesn't explode after sleeping in it
+- [ ] `#4849` (2026-10-31): Armor stands are not pushed by flowing water
+- [ ] `#4855` (2026-11-01): Big Dripleaf texture looks incorrect when held in hand
+- [ ] `#4859` (2026-10-31): Cull offscreen animated texture uploads and clamp vertical occlusion search
+- [ ] `#4887` (2026-10-31): Offhand in chests/barrels
+- [ ] `#4889` (2026-10-31): Block Items not showing up correctly in some menus.
+- [ ] `#4913` (2026-10-31): Port ledger: the BlockPattern and golem-pattern rows still point at the merged-away matcher
+- [ ] `#4916` (2026-10-31): Item renderer ignores minecraft:custom_model_data (tints and select both fall back)
+- [ ] `#4928` (2026-11-03): Phantoms can damage players through glass panes
+- [ ] `#5028` (2026-10-31): Crosshair fades out when zooming or pointing at c​lose blocks
+- [ ] `#5029` (2026-10-31): Native mods: read and take a block's items through a side, and move them between blocks
+- [ ] `#5030` (2026-10-31): you cant open minecart chests
+- [ ] `#5038` (2026-10-31): Server thread: building light views converts generated chunks block by block (~28% of the thread while flying)
+- [ ] `#5051` (2026-11-02): Minecart motion drifts from vanilla: float drags and size, and a water check one tick early
+- [ ] `#5056` (2026-10-31): Native mods: follow-ups from the reviews of the block entity and screen hooks
+- [ ] `#5080` (2026-10-31): Items bouncing on slime blocks
+- [ ] `#5121` (2026-10-31): The skin darkens when sleeping, after sleeping player stands inside the bed block
+- [ ] `#5134` (2026-10-31): Native mods: fill, drain and read a block's fluids through a side
+- [ ] `#5136` (2026-11-01): While the rain is falling, the water texture gets erased
+- [ ] `#5150` (2026-10-31): Native mods: read and change item entities near a block
+- [ ] `#5178` (2026-10-31): Food that can't be placed on the clicked block shows no eating (sweet berries, carrots...)
+- [ ] `#5179` (2026-11-01): Texture Filtering/RGSS/Anisotropic Filtering breaks LOD's Textures
+- [ ] `#5194` (2026-10-31): Native mods: move a block's fluids to another block, refused fluid returned to the source
+- [ ] `#5197` (2026-11-11): custom resource pack display entity textures have severe flickering on movement
+- [ ] `#5276` (2026-11-02): Native mods: read the camera and block collision shapes (for a loopback "link" mod)
+- [ ] `#5288` (2026-11-01): Water evaporates instantly in the Nether without effects
+- [ ] `#5290` (2026-11-02): Native mods: a mod block declares its own state properties
+- [ ] `#5307` (2026-10-31): chest minecarts do not open
+- [ ] `#5309` (2026-10-31): upon applying any resource pack, even if marked "works", it makes the player model disappear in f5 and makes the hand always of steve and ignore skin customization
+- [ ] `#5322` (2026-11-01): Renderer: reduce see-through leaves frame cost without changing pixels
+- [ ] `#5367` (2026-11-03): Native mods: custom ingredient types in recipes, and fluid ingredients
+- [ ] `#5376` (2026-11-01): Horizon ignores some player head's profile texture field
+- [ ] `#5378` (2026-10-31): Pick block custom keybind does nothing in creative inventory
+- [ ] `#5379` (2026-11-01): Content mods: a block with state_properties makes resources fall back to vanilla (model-states not expanded)
+- [ ] `#5385` (2026-10-31): Block Breaking Texture Is Different To Java
+- [ ] `#5393` (2026-10-31): [official server] Chest minecarts cannot be opened. In singleplayer they are able to be opened, but there is no opening animation.
+- [ ] `#5421` (2026-11-01): Flower textures flicker in endermans' hands
+- [ ] `#5437` (2026-10-31): Fire isnt effective at campfire
+- [ ] `#5464` (2026-10-31): Content mods: connecting blocks (cables, pipes) joined by a tag
+- [ ] `#5486` (2026-11-01): Native mods: a mod block decides if it can stay where it is
+- [ ] `#5488` (2026-11-01): Native mods: bone meal on mod blocks
+- [ ] `#5489` (2026-11-01): Native mods: a mod block chooses the state it's placed in
+- [ ] `#5497` (2026-10-31): Native mods: a mod block's comparator output
+- [ ] `#5498` (2026-11-01): Native mods: an entity stepping on, inside or falling on a mod block
+- [ ] `#5499` (2026-11-01): Native mods: a mod block catches fire, and a campfire smokes over it
+- [ ] `#5517` (2026-10-31): Release tridents when their embedded block is removed
+- [ ] `#5532` (2026-11-02): Native mods: mod blocks that are signs
+- [ ] `#5539` (2026-11-01): Native mods: native_summon returns None for TNT, falling blocks and firework rockets
+- [ ] `#5548` (2026-11-07): Native hook to draw baked block models at a block every frame
+- [ ] `#5550` (2026-11-03): Content-mod blocks: render shape, composed shapes and a state chosen on placement
+- [ ] `#5551` (2026-11-03): OBJ and NeoForge composite model loaders, and models no blockstate names
+- [ ] `#5552` (2026-11-07): Native helpers for machines: break with drops, move item entities, the targeted block, text in the world
+- [ ] `#5553` (2026-11-09): Fluids declared by content mods
+- [ ] `#5556` (2026-11-19): Fake players, mod entity types and moving groups of blocks
+- [ ] `#5662` (2026-11-01): Shader API: a native pack can't colour rain and snow
+- [ ] `#5664` (2026-11-01): Mobs and falling blocks fail to travel through the End exit portal
+- [ ] `#5669` (2026-11-01): Native mods: draw items in mod block entities, read their block state's properties
+- [ ] `#5671` (2026-11-01): Native mods: keep a mod block entity's geometry while it doesn't change
+- [ ] `#5676` (2026-11-01): Blocks take about 4 seconds to break while sitting in a boat in water
+- [ ] `#5680` (2026-11-01): Shader API: a native pack can't ship textures
+- [ ] `#5683` (2026-11-01): Sound: a flood of block-break sounds silences UI clicks and sounds played at the player
+- [ ] `#5684` (2026-11-01): perf(commands): /fill re-matches its filter per block and rewrites blocks already placed
+- [ ] `#5698` (2026-11-01): Option to disable block-break particles (or hook name for a native mod)
+- [ ] `#5720` (2026-11-01): Item models are invisible when their texture is in a folder that the pack adds to the blocks atlas (e.g. assets/minecraft/textures/custom/): such textures are never packed
+- [ ] `#5732` (2026-11-01): perf(world): bulk block edits into chunk sections; resent columns relit only where they changed
+- [ ] `#5734` (2026-11-01): feat(mods): native server mods can edit blocks in bulk
+- [ ] `#5752` (2026-11-01): Shader API: a native pack can't colour block light
+- [ ] `#5772` (2026-11-01): Cannot attack mobs through slabs / trapdoors (breaks mob farms)
+- [ ] `#5803` (2026-11-01): Native mods: cancel the targeted block highlight (RenderHighlightEvent.Block)
+- [ ] `#5812` (2026-11-02): Cannot open chest in a minecart
+- [ ] `#5813` (2026-11-01): Block textures are held to 256 MiB, with no way to give them more
+- [ ] `#5833` (2026-11-01): Flowing lava becomes transparent when the player is partially inside it
+- [ ] `#5834` (2026-11-01): Chests in boats cannot be opened while sneaking or riding the boat
+- [ ] `#5852` (2026-11-01): Content mod docs describe the old blocks-and-items-only scope
+- [ ] `#5861` (2026-11-01): Native mods: draw a mob with the mod's own model
+- [ ] `#5879` (2026-12-18): Anticheat prediction: honest players are flagged in water on the official server
+- [ ] `#5893` (2026-11-01): Shader API: a native material can't read its block texture elsewhere on the sprite
+- [ ] `#5911` (2026-11-09): Windows 11 25H2 blocks Native Mods build — error 4551
+- [ ] `#5919` (2026-11-01): Shader API: [[materials]] can't name a block, or move glass into the translucent pass
+- [ ] `#5924` (2026-11-01): Graphics: add opt-in leaf culling modes
+- [ ] `#5939` (2026-11-01): Add asynchronous mode to entity occlusion culling
+- [ ] `#5950` (2026-11-03): Trapdoors are visible through the bottom of boats
+- [ ] `#5967` (2026-11-01): Boats can be placed on the player's head underwater
+- [ ] `#5987` (2026-11-01): Flower pots remove snow layers when placed on top
+- [ ] `#5994` (2026-11-08): torch texture glitch and sun
+- [ ] `#6001` (2026-11-01): Ender Dragon death animation is missing the model disintegration effect
+- [ ] `#6032` (2026-11-01): Windows: benchmark reports and telemetry name the CPU by family and model, not its name
+- [ ] `#6039` (2026-11-02): Performance: Batch static block entity geometry with chunk sections
+- [ ] `#6044` (2026-11-01): Wind bursts push orbs, falling blocks, boats and minecarts
+- [ ] `#6056` (2026-11-01): Mobs follow each block's landing rule
+- [ ] `#6066` (2026-11-01): [server-thread] Command block Done confirmation does not reach the editing player
+- [ ] `#6067` (2026-11-01): [server-thread] Command block execution feedback does not reach operators
+- [ ] `#6072` (2026-11-03): Options: Horizon's own captions hard-code ": " between label and value, so French, Chinese and Japanese get the wrong separator
+- [ ] `#6099` (2026-11-01): Lava and fire hit mobs on time, and wither roses wither them
+- [ ] `#6107` (2026-11-01): Superflat Preset screen features uncolored grass textures
+- [ ] `#6109` (2026-11-02): Shield: a hit the shield only partly blocks pushes the holder the wrong way (the shield's push runs after the hit's push, vanilla runs it before)
+- [ ] `#6122` (2026-11-01): Experience sound does not play when taking items out of furnaces
+- [ ] `#6144` (2026-11-01): Sheeps grazing does not display particles when Grass is Consumed and replaced with Dirt.
+- [ ] `#6147` (2026-11-03): Mounted horses sink in water instead of swimming
+- [ ] `#6197` (2026-11-02): Native mods: a mod's loot functions on block and entity drops, with the block entity
+- [ ] `#6199` (2026-11-02): Native mods: a block's drops don't reach a mod's loot function
+- [ ] `#6200` (2026-11-01): Native mods: a mod loot kind sees no position, block entity or level
+- [ ] `#6221` (2026-11-01): Sheep graze with mobGriefing off: EatBlockGoal changes the block without the game rule
+- [ ] `#6227` (2026-11-01): Native mods: energy handler on blocks, Capabilities.Energy.BLOCK
+- [ ] `#6244` (2026-11-01): Native mods: a revision on mod block entities, so kept geometry isn't compared in full each frame
+- [ ] `#6278` (2026-11-01): Native mods: fluid handler on items, Capabilities.FluidHandler.ITEM
+- [ ] `#6300` (2026-11-03): Native mods: blocks, items and block-entity types registered from code, `DeferredRegister` / `RegisterEvent` (design proposal)
+- [ ] `#6301` (2026-11-19): Native mods: mod fluids (registration, flowing, buckets, rendering), `FluidType` / `BaseFlowingFluid` (design proposal)
+- [ ] `#6303` (2026-11-03): Native mods: model changes at bake time, `ModelEvent.RegisterStandalone` / `ModifyBakingResult` / `ModelData` (design proposal)
+- [ ] `#6413` (2026-11-01): Pistons and shulker lids push falling blocks, XP orbs and projectiles
+- [ ] `#6489` (2026-11-02): Water streams push minecarts and boats, and bubble columns move minecarts
+- [ ] `#6524` (2026-11-02): Furnace: a fuel with a crafting remainder leaves it, as vanilla's consumeFuel does
+- [ ] `#6544` (2026-11-03): Entity interface 9: fluids and gravity in one place
+- [ ] `#6564` (2026-11-02): Helper to name a block state's block, for `native_state_for_placement`
+- [ ] `#6567` (2026-11-03): Broken grass, flowers, bushes, seaweed and sugar cane reappear for 1-2 ticks
+- [ ] `#6583` (2026-11-03): Elytra wall crash deals too little damage
+- [ ] `#6644` (2026-11-02): Entity culling bypasses block-entity caches and adds per-block CPU work
+- [ ] `#6683` (2026-11-02): Shader translator: keep the buffer keyword in extension-enabled legacy SSBO blocks
+- [ ] `#6684` (2026-11-03): Graphics: add particle culling modes
+- [ ] `#6706` (2026-11-02): Water splash particles and sound play when entering water in Spectator Mode
+- [ ] `#6742` (2026-11-02): World open: finished chunk meshes wait for the 2 ms upload slice and hold back the full view
+- [ ] `#6777` (2026-11-02): Data packs: a block a player breaks ignores the world's loot table when the table has a random sequence
+- [ ] `#6782` (2026-11-02): Water bucket on a double slab does nothing
+- [ ] `#6794` (2026-11-09): sugarcane under the water
+- [ ] `#6814` (2026-11-07): Primed TNT, falling blocks, items and thrown projectiles drift from vanilla: their drags are floats in 26.3
+- [ ] `#6816` (2026-11-08): texture not rendeering properly
+- [ ] `#6950` (2026-11-02): Mobs that land from a fall throw up no block dust
+- [ ] `#6963` (2026-11-02): Right-clicking a block while flying with elytra uses two fireworks
+- [ ] `#6981` (2026-11-03): Flowing Water don't move boats or minecarts
+- [ ] `#6995` (2026-11-03): Baby slimes' bottom texture glitching
+- [ ] `#7010` (2026-11-03): Chest on a boat won't open
+- [ ] `#7013` (2026-11-02): Server resource packs: a pack's blockstate file replaces vanilla's instead of stacking per state (CraftEngine packs fail with "unbound gallery block state")
+- [ ] `#7024` (2026-11-02): Native hook stamping fails on main (server_event and state_block fragments), and 89 hook markers match no fragment
+- [ ] `#7026` (2026-11-02): Dropped slime blocks appear too transparent from certain angles
+- [ ] `#7031` (2026-11-02): Dropped slime block becomes almost invisible on ice
+- [ ] `#7033` (2026-11-02): Dropped glass blocks become almost invisible on ice
+- [ ] `#7042` (2026-11-02): F3 + S: dump the texture atlas (TextureManager.dumpAllSheets)
+- [ ] `#7060` (2026-11-02): Redstone torches do not ignite TNT when placed against or on top of it
+- [ ] `#7074` (2026-11-03): gets stuck in the Elytra flying/gliding animation when landing directly into water
+- [ ] `#7130` (2026-11-08): Excessive Z-fighting between overlapping mob textures
+- [ ] `#7139` (2026-11-02): Z-fighting on bat ear textures
+- [ ] `#7156` (2026-11-03): Z-fighting on baby turtle feet textures
+- [ ] `#7211` (2026-11-03): Bed explosions create fire on Bedrock and Obsidian
+- [ ] `#7225` (2026-11-03): Bed explosion damage differs from vanilla Minecraft depending on bed orientation
+- [ ] `#7251` (2026-11-02): Fire Resistance effect does not protect against damage or death in lava
+- [ ] `#7255` (2026-11-12): Particles: cull against the view frustum like vanilla (Frustum.pointInFrustum)
+- [ ] `#7256` (2026-11-02): Note blocks placed by /setblock initially keep the wrong instrument
+- [ ] `#7294` (2026-11-07): Greedy Meshing
+- [ ] `#7303` (2026-11-02): Native mods: the FOV modifier and the tooltip background, ComputeFovModifierEvent and RenderTooltipEvent.Texture
+- [ ] `#7314` (2026-11-02): Bucket protection hooks don't hear the block a refused bucket pours into
+- [ ] `#7318` (2026-11-03): Native mods: block textures for a client mod's own pass (where a block's sprites are, and the arrays)
+- [ ] `#7394` (2026-11-02): Startup: versioned snapshot cache for the block-state registry
+- [ ] `#7404` (2026-11-12): Black block outline is not visible or renders wrong while shaders are on
+- [ ] `#7424` (2026-11-02): `/loot … mine` says a content mod's block has no loot table
+- [ ] `#7439` (2026-11-05): Lava renders incorrect while shaders are on
+- [ ] `#7442` (2026-11-02): Experience orbs are not pushed by flowing water
+- [ ] `#7450` (2026-11-03): Snowballs are missing bubble particles when traveling underwater
+- [ ] `#7456` (2026-11-03): Snowballs do not appear on fire when passing through flames
+- [ ] `#7461` (2026-11-03): Arrow impact animation is missing when shooting directly against a wall
+- [ ] `#7464` (2026-11-02): Content mods: a block shape from several properties, and its own collision shape
+- [ ] `#7467` (2026-11-09): Dropped items do not bounce on slime blocks after sliding down honey blocks
+- [ ] `#7488` (2026-12-18): Native mods: a mod's own conditional item model property and special model
+- [ ] `#7490` (2026-11-02): Item models: a mod's own types and properties fall back instead of dropping the item
+- [ ] `#7491` (2026-11-03): Content mods: sprites a mod adds to vanilla's atlases
+- [ ] `#7492` (2026-11-03): Content mods: per-face light and render types in block models
+- [ ] `#7524` (2026-12-18): Proposal: Deep rendering & animation hooks for first-person view-model replacement
+- [ ] `#7549` (2026-11-05): Entity occlusion still builds fully hidden mob models before culling
+- [ ] `#7590` (2026-11-08): Far Detail switching is not working,enabled LOD generates strange shadows on th water with flickerin
+- [ ] `#7607` (2026-11-05): Dedicated server: do not retain entity render models
+- [ ] `#7632` (2026-11-03): Drowned go-to-water goal heads for kelp, seagrass and waterlogged blocks, not only water blocks
+- [ ] `#7661` (2026-11-03): Summoned snowballs miss their first-tick projectile_shoot event
+- [ ] `#7691` (2026-11-03): setblock destroy to air reports failure and replaces air variants
+- [ ] `#7699` (2026-11-03): Armor stands sink in lava and ride bubble columns as in vanilla
+- [ ] `#7743` (2026-11-03): Falling chests land without a block entity or supplied inventory
+- [ ] `#7754` (2026-11-03): Block targeting ignores interaction shapes (cauldron, composter, hopper, scaffolding)
+- [ ] `#7764` (2026-11-03): Server resource packs with a wrong PNG header checksum lose their GUI textures and font sheets
+- [ ] `#7767` (2026-11-03): Projectile hits do not tilt big dripleaves fully down
+- [ ] `#7810` (2026-11-03): Wind pushes land on the tick vanilla gives them for TNT, falling blocks and orbs
+- [ ] `#7823` (2026-11-03): Saved InWaterTime ignores whether zombie eyes are in water
+- [ ] `#7843` (2026-11-11): Clients ignore the server's block and item tags (UpdateTags)
+- [ ] `#7863` (2026-11-03): Replacing a moving piston with setBlock also removes the extended piston base
+- [ ] `#7871` (2026-11-03): Mobs in a rising bubble column get the full lift in water
+- [ ] `#7892` (2026-11-11): Z-fighting / texture flickering when chest lid opens into adjacent chest
+- [ ] `#7900` (2026-11-03): Arrows, tridents and snowballs strike boats and minecarts as in vanilla
+- [ ] `#7915` (2026-11-03): Tag add reaches tridents, rockets and falling blocks
+- [ ] `#7926` (2026-12-18): Shader block.properties render-layer overrides are ignored
+- [ ] `#7977` (2026-11-03): In-world content-mod toggle + pack reload silently remaps live block-state ids
+- [ ] `#7986` (2026-11-03): Sheep model parts render detached (head and wool floating) with Fresh Animations pack
+- [ ] `#7992` (2026-11-04): An open shulker box still supports torches and levers on its lid: placement and survival read closed-box support facts
+- [ ] `#8012` (2026-11-03): Profile remaining block-tick cost for spread-out players
+- [ ] `#8025` (2026-11-11): Rendering: preserve nearby texture detail within the block sprite budget
+- [ ] `#8045` (2026-11-04): AvoidEntityGoal ignores line of sight, sneaking/invisibility and Peaceful: animals flee through walls
+- [ ] `#8050` (2026-11-04): Minecart DisplayState and DisplayOffset are not supported (custom block in a minecart)
+- [ ] `#8055` (2026-11-05): Silent sounds from wrong IDs: turtle egg break, conduit short ambient, campfire doused by water
+- [ ] `#8111` (2026-11-03): Rails break when activating a slime-block machine
+- [ ] `#8180` (2026-11-04): cant interact with blocks through hollow blocks (like torch)
+- [ ] `#8211` (2026-11-03): Behind Velocity + Floodgate, Bedrock players can never pass white-list=true
+- [ ] `#8222` (2026-11-03): Fonts: #7550 drops a glyph whose advance leaves 0..32 instead of keeping it as vanilla's plain source
+- [ ] `#8227` (2026-11-07): [Feature Request] Movable block entities gamerule
+- [ ] `#8265` (2026-11-03): Arrows on a remote client show no underwater bubbles or crit trail
+- [ ] `#8269` (2026-11-07): Photon/Bliss shaders take 1/4 of screen; Nostalgia turns textures one color
+- [ ] `#8272` (2026-11-03): Pick block on a potted plant gives nothing
+- [ ] `#8297` (2026-11-06): Crops don't work
+- [ ] `#8309` (2026-11-05): Add Japanese (ja_jp) game translation
+- [ ] `#8383` (2026-11-04): Teleporting a vehicle leaves its passengers out of the teleport transition
+- [ ] `#8386` (2026-11-04): Ender-pearl teleport and successful bed entry dismount only at guest-turn teardown
+- [ ] `#8390` (2026-11-07): Some block entities render too dark or have some texture glitches
+- [ ] `#8426` (2026-11-10): CEM: baby armor layers of six mobs and the rabbit hind feet are unreachable (names_reach_horizons_models fails)
+- [ ] `#8465` (2026-11-04): Debug hitboxes render behind clouds and water
+- [ ] `#8517` (2026-11-03): Containers (Chests, Shulker Boxes, Barrels) open and trigger animations/sounds in Spectator mode
+- [ ] `#8558` (2026-12-18): Idle block entities that sleep: furnaces, brewing stands, campfires and hoppers skip ticks that change nothing
+- [ ] `#8570` (2026-11-11): Add compatibility for Nexo, ItemsAdder, BetterModel and plugin-generated custom resource packs
+- [ ] `#8583` (2026-11-05): Two ignored LOD tests fail on main: near-chunk mesh area, and the decoration worker's fixed deadline on a loaded host
+- [ ] `#8612` (2026-11-04): Adult turtle carrying an egg (has_egg) still accepts seagrass and enters love mode
+- [ ] `#8617` (2026-11-04): /ban-ip feedback leaves the affected player names blank
+- [ ] `#8627` (2026-11-04): Flaky GPU test: optical_flow finds_a_shift_and_a_scene_change misses the scene change on lavapipe
+- [ ] `#8642` (2026-11-07): Shift and right-click don't work to put item in chest
+- [ ] `#8653` (2026-11-04): Advancements: a snowball, egg or ender pearl hit doesn't fire `player_hurt_entity`, scooping a mob into a bucket doesn't fire `player_interacted_with_entity`
+- [ ] `#8675` (2026-11-04): Native mods: open a mod menu type from a block with extra data (NeoForge openMenu with an extra-data writer)
+- [ ] `#8682` (2026-11-04): Advancements: potion and cloud kills don't fire player_killed_entity, falling-block hits don't fire entity_hurt_player
+- [ ] `#8685` (2026-11-04): /item ... block only reaches chest slots: furnaces, brewing stands and other containers answer "does not have slot"
+- [ ] `#8706` (2026-11-09): HDR switched off in game leaves SDR midtones a little brighter until the next start
+- [ ] `#8743` (2026-11-04): Dedicated server: skip client-only Custom Item Textures loading
+- [ ] `#8744` (2026-11-04): Dedicated server: load font metrics without packing a texture atlas
+- [ ] `#8752` (2026-11-04): setblock and data merge drop a container's CustomName on the server
+- [ ] `#8867` (2026-11-04): Rabbit hop plays the animation but not the block-dust sprint particle
+- [ ] `#8882` (2026-11-04): Dropped items and mobs do not splash when they enter water
+- [ ] `#8896` (2026-11-04): Pouring a water bottle onto a block shows no splash particles
+- [ ] `#8899` (2026-11-04): Going through an end portal never plays block.portal.travel
+- [ ] `#8906` (2026-11-05): A glide into a wall does not play the fall sound for the glider
+- [ ] `#8914` (2026-11-05): Native mods: depth-tested world text and atlas quads
+- [ ] `#8920` (2026-11-04): Chest data load keeps existing items when a LootTable is supplied
+- [ ] `#8955` (2026-11-04): Primed TNT saves raw block_state instead of the decoded state
+- [ ] `#8972` (2026-11-04): Mob suffocation adapter ignores partial blocks such as farmland and mud
+- [ ] `#9027` (2026-11-04): Management protocol: server/stop leaves horizon-server running (management_protocol harness times out)
+- [ ] `#9036` (2026-11-06): Jumping on crops breaks them without trust or ownership
+- [ ] `#9039` (2026-11-06): The textures glitched out after the game
+- [ ] `#9164` (2026-11-04): Expose live comparator OutputSignal through block data commands
+- [ ] `#9182` (2026-11-04): Expose decorated pot state through block data commands
+- [ ] `#9204` (2026-11-04): Launcher: a refused Shop claim leaves the Wardrobe stuck until restart
+- [ ] `#9216` (2026-11-04): Launcher: the Shop bakes every catalogue item on the UI thread, and its name tag mark grows the sprite atlas
+- [ ] `#9270` (2026-11-04): Tick server bell resonance and raider effects without a renderer
+- [ ] `#9316` (2026-11-04): An ender dragon with NoAI still flies (and leaves its force-loaded chunk, so a save can lose it)
+- [ ] `#9325` (2026-11-09): Release embedded arrows and tridents after piston movement
+- [ ] `#9336` (2026-11-05): Landing on a honey block plays no slide sound and no honey particles
+- [ ] `#9337` (2026-11-05): Slime block piston behavior with entities inconsistent with vanilla
+- [ ] `#9387` (2026-11-11): Resource packs: a pack's core/position_tex_color doesn't draw the GUI's texture blits (Wynncraft's inventory is cut to 176×166)
+- [ ] `#9390` (2026-11-05): Breaking a game-master block (command block etc.) doesn't check game-master permission
+- [ ] `#9409` (2026-11-05): Native mods: a machine's fake player leaves what it opens half open
+- [ ] `#9411` (2026-11-05): Native mods: machine block breaks apply the tool to neighbours and give silk touch XP
+- [ ] `#9413` (2026-11-05): C:/Program Files/Git/data remove LootTable leaves the table in the saved chest, so it refills
+- [ ] `#9422` (2026-11-05): Native mods: block scenes shade mod block entities twice and cull them unlike the world
+- [ ] `#9423` (2026-11-04): Native mods: kept block entity text goes stale, and its styles and clock are lost
+- [ ] `#9438` (2026-11-05): Loot tables: #9189's chest fix is missing for barrels, shulkers, hoppers, dispensers
+- [ ] `#9439` (2026-11-05): Mod fluid tanks: let a tank refuse a fluid (after #9227)
+- [ ] `#9489` (2026-11-05): Chest minecarts draw their chest 2/16 too low (default display offset 6 instead of 8)
+- [ ] `#9501` (2026-11-08): execute if block: #minecraft:dirt doesn't match grass_block
+- [ ] `#9506` (2026-11-05): Widen float constants in experience-orb underwater movement
+- [ ] `#9509` (2026-11-05): Block-breaking cracks draw as opaque gray pixels instead of blending with the block
+- [ ] `#9526` (2026-11-05): XP orbs omit server lava-contact damage
+- [ ] `#9540` (2026-11-05): Animated item textures outside item/ and block/ draw every frame squashed into the slot
+- [ ] `#9564` (2026-11-07): Server panel: the launcher's Glass look, and pages for settings, whitelist, operators and backups
+- [ ] `#9572` (2026-11-07): Cull dynamic block entities before generating render geometry
+- [ ] `#9574` (2026-11-05): LabPBR normal/specular maps ignore textureBudgetMiB (always 64 px)
+- [ ] `#9585` (2026-11-05): Modpacks: a mod block tagged as a trapdoor without an open property stops the game from starting
+- [ ] `#9604` (2026-11-05): XP orbs in lava: play the generic burn sound when lava hurts them
+- [ ] `#9605` (2026-11-06): Mods need QUIC in the locked build graph + auto re-auth support (blocks e4mc port)
+- [ ] `#9619` (2026-11-05): Right clicking on fence after using a leash on horse doesn’t work
+- [ ] `#9642` (2026-11-05): Multiplayer player place block bug
+- [ ] `#9650` (2026-11-08): Container loot: chest boats, guests, double chests and spectators (from #9280's review)
+- [ ] `#9673` (2026-11-05): Armor stands miss honey-block side-slide movement
+- [ ] `#9680` (2026-11-05): /tick freeze keeps animating textures but stops light flicker, the opposite of vanilla
+- [ ] `#9685` (2026-11-05): Windows: repeated firewall permission prompts across builds and automated tests
+- [ ] `#9778` (2026-11-05): Missing or fixed sounds and particles: evoker fangs, powered wither, fireballs in water, advancement rewards, /xp levels
+- [ ] `#9787` (2026-11-05): "Damage Dealt (Absorbed)" statistic is never awarded
+- [ ] `#9822` (2026-11-05): Expose live guarded-block piglin anger UUID and remaining TTL
+- [ ] `#9887` (2026-11-07): Hand swing animation replays multiple times when placing or using blocks
+- [ ] `#9963` (2026-11-07): "Damage Dealt (Absorbed)" isn't counted for a player's projectiles (follow-up to #9787)
+- [ ] `#9972` (2026-11-11): Invisible leaves with Chocapic 13 Shaders
+- [ ] `#10044` (2026-11-07): Bubble columns and waterlogged blocks don't count as vanilla's `liquid()` in three ports
+- [ ] `#10049` (2026-11-07): Putting on Frost Walker boots while standing still doesn't freeze the water around you
+- [ ] `#10063` (2026-11-06): Duped TNT explodes one tick later than vanilla, so TNT-duper cobblestone farms stop breaking blocks
+- [ ] `#10069` (2026-11-08): Emotes: an emote wheel, played on your model, seen by other Horizon players
+- [ ] `#10146` (2026-11-07): Furnaces: preserve loaded cooking totals until completion
+- [ ] `#10149` (2026-11-06): Native mods: block state facts and the client's resource files and pixels
+- [ ] `#10150` (2026-11-07): Native mods: the client's entity types, textures, dropped items and skins
+- [ ] `#10176` (2026-11-06): Furnaces: reject output with different components
+- [ ] `#10184` (2026-11-06): minecraft:enter_block never fires when the player walks into a block
+- [ ] `#10198` (2026-11-06): Native hooks: PlayerEvent.BreakSpeed, how fast a player digs a block
+- [ ] `#10255` (2026-11-08): Server: second-long use_block freezes on the SMP with no culprit in the slow-tick line
+- [ ] `#10258` (2026-11-06): Water doesn't push the board away
+- [ ] `#10281` (2026-11-06): Water flow doesn't push the boat away
+- [ ] `#10287` (2026-11-06): Shulkers pushed by pistons are not aligned to the center of the block
+- [ ] `#10324` (2026-11-06): Remove stale "not ported" notes (narrator.md suggestion list, turtle.rs travelInWater)
+- [ ] `#10356` (2026-11-06): Use the neutral category for ordinary arrow block-hit sounds
+- [ ] `#10371` (2026-11-06): Omit prototype-equivalent hive block state from saved item patches
+- [ ] `#10396` (2026-11-06): Save the modeled mob CanPickUpLoot flag instead of stale raw data
+- [ ] `#10425` (2026-11-06): Native mods: entity model layers (EntityRenderersEvent.RegisterLayerDefinitions)
+- [ ] `#10444` (2026-11-07): Native mods: sound playback hook so mods can intercept and attenuate played sounds (blocks Sound Physics Remastered client glue)
+- [ ] `#10485` (2026-11-06): Honor water breathing in generic mob air ticks
+- [ ] `#10486` (2026-11-07): Generic mobs ignore Water Breathing and Conduit Power when submerged
+- [ ] `#10498` (2026-11-07): Burning mobs extinguish before scheduled fire damage in water or rain
+- [ ] `#10518` (2026-11-19): Weird shader texture glitch
+- [ ] `#10567` (2026-11-07): Region loading: a saved chunk's zlib stream is inflated through a stack block and a growing Vec
+- [ ] `#10569` (2026-11-07): Omit Mob-only flags from modeled boat, stand and Item saves
+- [ ] `#10593` (2026-11-06): Parity regression: bed_explosion
+- [ ] `#10603` (2026-11-06): Parity regression: block_blob
+- [ ] `#10604` (2026-11-06): Parity regression: block_collision_scan
+- [ ] `#10605` (2026-11-06): Parity regression: block_column
+- [ ] `#10607` (2026-11-06): Parity regression: block_entity_anim
+- [ ] `#10608` (2026-11-06): Parity regression: block_entity_render
+- [ ] `#10609` (2026-11-06): Parity regression: block_entity_storage
+- [ ] `#10610` (2026-11-06): Parity regression: block_entity_tickers
+- [ ] `#10611` (2026-11-06): Parity regression: block_landing
+- [ ] `#10612` (2026-11-06): Parity regression: block_particles
+- [ ] `#10613` (2026-11-06): Parity regression: block_pile
+- [ ] `#10614` (2026-11-06): Parity regression: block_properties
+- [ ] `#10615` (2026-11-06): Parity regression: block_push
+- [ ] `#10616` (2026-11-06): Parity regression: block_removal
+- [ ] `#10617` (2026-11-06): Parity regression: block_state_codec
+- [ ] `#10618` (2026-11-06): Parity regression: block_support
+- [ ] `#10619` (2026-11-06): Parity regression: block_survival
+- [ ] `#10620` (2026-11-06): Parity regression: block_tint
+- [ ] `#10621` (2026-11-06): Parity regression: block_transformer
+- [ ] `#10622` (2026-11-06): Parity regression: block_update
+- [ ] `#10623` (2026-11-06): Parity regression: blocking_item_damage
+- [ ] `#10624` (2026-11-06): Parity regression: blocking_rules
+- [ ] `#10625` (2026-11-06): Parity regression: blockstate_binding
+- [ ] `#10626` (2026-11-06): Parity regression: blockstate_model
+- [ ] `#10627` (2026-11-06): Parity regression: blockstate_transform
+- [ ] `#10634` (2026-11-06): Parity regression: bonus_chest
+- [ ] `#10635` (2026-11-06): Parity regression: breaking_model
+- [ ] `#10646` (2026-11-06): Parity regression: chest_load
+- [ ] `#10647` (2026-11-06): Parity regression: chest_pair
+- [ ] `#10670` (2026-11-06): Parity regression: conversion_water_save
+- [ ] `#10675` (2026-11-06): Parity regression: cuboid_model
+- [ ] `#10698` (2026-11-06): Parity regression: dripleaf_projectiles
+- [ ] `#10717` (2026-11-06): Parity regression: entity_fluid
+- [ ] `#10718` (2026-11-06): Parity regression: entity_fluid_tick
+- [ ] `#10719` (2026-11-06): Parity regression: entity_model
+- [ ] `#10729` (2026-11-06): Parity regression: falling_chest
+- [ ] `#10744` (2026-11-06): Parity regression: fluid
+- [ ] `#10745` (2026-11-06): Parity regression: fluid_box
+- [ ] `#10746` (2026-11-06): Parity regression: fluid_flow
+- [ ] `#10747` (2026-11-06): Parity regression: fluid_occupancy
+- [ ] `#10748` (2026-11-06): Parity regression: fluid_shape
+- [ ] `#10776` (2026-11-06): Parity regression: item_blocking
+- [ ] `#10780` (2026-11-06): Parity regression: item_model
+- [ ] `#10804` (2026-11-06): Parity regression: living_fluid
+- [ ] `#10832` (2026-11-06): Parity regression: model_baking
+- [ ] `#10833` (2026-11-06): Parity regression: model_choice
+- [ ] `#10834` (2026-11-06): Parity regression: model_resolution
+- [ ] `#10850` (2026-11-06): Parity regression: orb_lava
+- [ ] `#10851` (2026-11-06): Parity regression: orb_water
+- [ ] `#10859` (2026-11-06): Parity regression: pick_block_data
+- [ ] `#10873` (2026-11-06): Parity regression: powder_snow_collision
+- [ ] `#10885` (2026-11-06): Parity regression: registered_entity_fluid
+- [ ] `#10889` (2026-11-06): Parity regression: registry_fluid
+- [ ] `#10894` (2026-11-06): Parity regression: replace_block
+- [ ] `#10907` (2026-11-06): Parity regression: section_mesh
+- [ ] `#10926` (2026-11-06): Parity regression: simple_block
+- [ ] `#10929` (2026-11-06): Parity regression: snow_freeze
+- [ ] `#10948` (2026-11-06): A mob's damaging fall doesn't play the fall sound of the block it lands on
+- [ ] `#10978` (2026-11-06): Parity regression: underwater_magma
+- [ ] `#10989` (2026-11-06): Parity regression: water_splash
+- [ ] `#11005` (2026-11-06): Using an item, a block or an entity doesn't reset the attack charge
+- [ ] `#11015` (2026-11-07): Keep offscreen flame preparation culling active with TAA
+- [ ] `#11045` (2026-12-15): Feature Request: GPU-driven chunk rendering / mesh shaders (like Nvidium)
+- [ ] `#11048` (2026-11-06): Avoid preparing falling-block models entirely behind the camera
+- [ ] `#11060` (2026-11-06): WATER
+- [ ] `#11063` (2026-11-08): Content mods: choose light emission per block state
+- [ ] `#11066` (2026-11-06): Native mods: select the stack returned by Pick Block
+- [ ] `#11073` (2026-11-06): Native mods: expose custom storage through the existing block fluid helpers
+- [ ] `#11093` (2026-11-07): Native mods: create block entities from the actual block state
+- [ ] `#11097` (2026-11-06): Content mods: let an item place an existing mod block
+- [ ] `#11102` (2026-11-07): Native mods: queue one-shot fields for a block entity client update
+- [ ] `#11104` (2026-11-07): Native mods: draw still fluid in block entity renderers
+- [ ] `#11105` (2026-11-07): Native mods: expose material and UV options for standalone block entity models
+- [ ] `#11110` (2026-11-06): Native mods: helpers for server-side player bots (simulate one movement tick, block collision boxes)
+- [ ] `#11119` (2026-11-07): Data commands replace live mod block entities on same-type edits
+- [ ] `#11164` (2026-11-11): Weird import of block breaking animation of a custom resource pack
+- [ ] `#11187` (2026-11-06): Entities inside of blocks pushed by pistons do not behave correctly
+- [ ] `#11271` (2026-11-06): Armor trim textures do not appear on the armor inside of the smithing table
+- [ ] `#11280` (2026-11-06): Section meshing repeats per-block work it could do once per row or per model
+- [ ] `#11288` (2026-11-11): Performance: ~1% of wall time is kernel page-fault/page-zeroing from large allocations (clear_highpages_kasan_tagged)
+- [ ] `#11289` (2026-11-09): Performance: atlas packing thread spends ~1% of run time in LZ4 compression of mipmaps
+- [ ] `#11294` (2026-11-07): Apple M4: the worker pool crowds the 4 performance cores, and leaf faces dominate GPU time (measurements)
+- [ ] `#11310` (2026-11-06): Bone meal spreading particles originate one block below vanilla
+- [ ] `#11311` (2026-11-07): Water stops spreading over waterlogged scaffolding
+- [ ] `#11315` (2026-11-07): Mining XP ignores block_drops and skips Silk Touch sampling
+- [ ] `#11317` (2026-11-07): Other players' block cracks lag behind vanilla and travel twice as far
+- [ ] `#11320` (2026-11-07): Comparators and hoppers lose live block-entity state across saves
+- [ ] `#11330` (2026-11-12): Explosions skip block post-break callbacks and dropped-item hurt state
+- [ ] `#11338` (2026-11-15): Shield blocking loses arrow piercing, use statistics and stack durability rules
+- [ ] `#11340` (2026-11-07): Falling anvil and block damage omits the separate helmet durability hit
+- [ ] `#11347` (2026-11-06): Native mods: a block default state by name
+- [ ] `#11377` (2026-11-07): Bees retain Peaceful anger, drop overflow honey incorrectly and omit crop growth particles
+- [ ] `#11381` (2026-12-18): Boat steering and water-entry height differ from vanilla movement
+- [ ] `#11391` (2026-11-07): Falling entities need modern BlockState decoding and sand fallback
+- [ ] `#11394` (2026-11-06): Paintings and item frames can overlap on the same wall
+- [ ] `#11398` (2026-11-07): Dolphins overlook breathable blocks in neighboring columns
+- [ ] `#11424` (2026-11-07): Adopt live falling-block Time and DropItem command updates
+- [ ] `#11438` (2026-11-19): Recipes: align the furnace card timing, experience and progress
+- [ ] `#11439` (2026-11-19): Recipes: pin and reopen an exact recipe from the left panel
+- [ ] `#11440` (2026-11-09): Recipes: expose the furnace fuel alternatives and match their order
+- [ ] `#11450` (2026-11-07): Droppers ignore chest boats and container minecarts: items drop out instead of going in
+- [ ] `#11460` (2026-11-09): Texture glitched stretched
+- [ ] `#11494` (2026-11-07): Port pack: carried models still name 1.21.1's minecraft:block/chain
+- [ ] `#11505` (2026-11-11): Shaders' water missing on mac
+- [ ] `#11517` (2026-11-07): Loot mine omits actual executor presence from block loot context
+- [ ] `#11521` (2026-11-07): Server tick: minecart pushes clone a chest cart's whole loot roll every tick
+- [ ] `#11552` (2026-11-08): Torch outline bleeds through inventory screen
+- [ ] `#11611` (2026-11-10): Shulker block drops lose the actual external lock component
+- [ ] `#11630` (2026-11-11): [Feature Request] Chroma / Animated RGB Rainbow mode for Block Selection Outline
+- [ ] `#11632` (2026-11-08): Preserve fully inline armor-trim holders in modeled item stacks
+- [ ] `#11677` (2026-11-08): Loot mine ignores block-state location checks at offsets
+- [ ] `#11726` (2026-11-08): Normalize explicitly summoned leash knots and check their fence support
+- [ ] `#11734` (2026-11-07): Using a block outside the world border reports the maximum build height
+- [ ] `#11772` (2026-11-08): Normalize note-block instruments on the fill command route
+- [ ] `#11804` (2026-11-07): Block outline draws even when an entity is the crosshair pick (attack hits the mob, not the block)
+- [ ] `#11817` (2026-11-08): Sword blocking on multiplayer servers not possible
+- [ ] `#11841` (2026-11-08): Keep directly placed bells in the actual block-entity command model
+- [ ] `#11873` (2026-11-07): Water placed in a frozen level's newly loaded chunk before its next tick never flows
+- [ ] `#11881` (2026-11-07): Server: block contact (entityInside) runs for entities past the simulation distance
+- [ ] `#11886` (2026-11-08): Trident lacks gravity and remains floating in mid-air when its supporting block is destroyed
+- [ ] `#11887` (2026-11-08): A mob's max_absorption leaves out Absorption, and the amount ignores it when the effect goes
+- [ ] `#11912` (2026-11-07): Perf platform D1: horizon-perf diff with block statistics, and summary --baseline
+- [ ] `#11924` (2026-11-07): Perf platform UI1: web UI: health bar and metadata panel
+- [ ] `#11963` (2026-11-07): /clone does not copy the block ticks pending in its source box
+- [ ] `#11973` (2026-11-08): Canonicalize two saved adventure block-predicate forms
+- [ ] `#12009` (2026-11-07): Recipe book placement skips actual furnace menus
+- [ ] `#12018` (2026-11-08): An item pushed out of a solid block applies gravity after the escape push instead of before
+- [ ] `#12022` (2026-11-08): A piston pushing primed TNT in a chunk that doesn't tick entities keeps its velocity into walls, ceilings and slime
+- [ ] `#12025` (2026-11-07): Boats don't burn: no fire timer, no fire damage, one block-effect pass instead of two
+- [ ] `#12027` (2026-11-08): Saved scheduled block ticks resume a tick late after loading, and startup doesn't wait for ticket chunks
+- [ ] `#12028` (2026-11-08): Block entities tick before their chunk's entities have loaded
+- [ ] `#12029` (2026-11-08): A sideways piston push leaves an item or primed TNT marked on ground
+- [ ] `#12039` (2026-11-08): Web panel on `0.0.0.0` with `allow_public = true` rejects LAN browsers with `403 wrong Host`
+- [ ] `#12057` (2026-11-08): A failed wildcard set on a storage array leaves the array as it was
+- [ ] `#12074` (2026-11-08): Styled container names are lost from the live block-name model
+- [ ] `#12091` (2026-11-11): Downwards piston push delays bounce from slime block
+- [ ] `#12100` (2026-11-08): A sideways piston push leaves an experience orb marked on ground
+- [ ] `#12121` (2026-11-08): A destroyed chest boat drops its contents without the container scatter, and a container minecart's contents follow doEntityDrops
+- [ ] `#12135` (2026-11-08): A mannequin saves Mob fields and leaves out its own default fields
+- [ ] `#12146` (2026-11-08): Port pack: a mod block made with `noOcclusion()` hides its neighbours' faces (sky holes)
+- [ ] `#12218` (2026-11-08): Items don't burn in lava cauldron
+- [ ] `#12221` (2026-11-08): The item flowing-water unit test still expects f64 drags after #11794
+- [ ] `#12261` (2026-11-08): /loot give gives nothing to a player from the console, a command block or another player
+- [ ] `#12288` (2026-11-08): The outer ring of a portal ticket never runs scheduled ticks or block events
+- [ ] `#12323` (2026-11-08): A potion a chest's loot table rolls with set_components gives no effect
+- [ ] `#12378` (2026-11-08): Skins: take the valid texture URIs from the services discovery document
+- [ ] `#12382` (2026-11-08): Cobweb doesn't block fall damage.
+- [ ] `#12384` (2026-11-08): Efficiency 3 shovel doesn't have effect on grass blocks
+- [ ] `#12387` (2026-11-08): Japanese IME input vanishes when pressing Enter to convert characters
+- [ ] `#12429` (2026-11-11): Port pack: mod blocks whose class or states no vanilla block has are left out (with their items and recipes)
+- [ ] `#12430` (2026-11-11): Content mods: a block's own `state_properties` always place in their default state and never connect
+- [ ] `#12491` (2026-11-08): perf: reuse server States pool for non-mob entities and reduce meshing/lighting allocations
+- [ ] `#12518` (2026-11-08): A boat under water uses buoyancy 0.01 where vanilla uses 0.01F
+- [ ] `#12519` (2026-11-08): A conduit or enchanting table placed with /setblock has no block entity
+- [ ] `#12536` (2026-11-08): A mob landing on the edge of a lower block takes that block's fall, not its support's
+- [ ] `#13985` (2026-11-11): [WORLD GEN] Bug grass
+- [ ] `#12547` (2026-11-08): A mob in waterlogged scaffolding or on an underwater ladder doesn't climb when it hits a wall
+- [ ] `#12552` (2026-11-08): Particle textures over 1024x512 never reach the atlas
+- [ ] `#12557` (2026-11-08): An empty shulker box saves Items: [] where vanilla leaves Items out
+- [ ] `#12568` (2026-11-09): Water bucket places water when right-clicking a wolf to tame it
+- [ ] `#12647` (2026-11-11): Let client-side content mods override vanilla item model definitions (bow and crossbow)
+- [ ] `#12648` (2026-11-11): Water renders incorrect textures on AMD
+- [ ] `#12666` (2026-11-09): Enchantment glint fails to render on player preview model for equipped armor
+- [ ] `#12696` (2026-11-08): Port pack: a block state with "uvlock": "true" or "x": "90" fails whole, so the block has no model
+- [ ] `#12705` (2026-11-08): Agent control: interact replies screen "playing" when it opened a crafting table or furnace (single player)
+- [ ] `#12706` (2026-11-08): Agent control: break reports ok with no drops when the block changes state while mined (dirt turning to grass)
+- [ ] `#12725` (2026-11-08): Agent control: no way to place against (or use an item on) a crafting table or chest
+- [ ] `#12734` (2026-11-08): A mob's aiStep hurts run in a different order than vanilla's (block contact, freezing, cramming, water)
+- [ ] `#12752` (2026-11-08): An ender chest or end portal placed with /setblock has no block entity
+- [ ] `#12778` (2026-11-08): Snow golems don't save or load Pumpkin: a sheared golem gets its pumpkin back after a reload
+- [ ] `#12779` (2026-11-11): Phantom blocks appear when placing a block at the moment a piston activates
+- [ ] `#12898` (2026-11-09): Projectiles and falling blocks always save OnGround: 0b and ignore it when loaded
+- [ ] `#12915` (2026-11-11): Features of a new chunk write ordinary blocks into a full neighbour chunk
+- [ ] `#12917` (2026-11-08): Items: decoding a stack's components does one map lookup per modelled ID
+- [ ] `#12932` (2026-11-08): Spectator: water vision ramps up as slowly as for other players
+- [ ] `#12936` (2026-11-09): Fishing bobbers skip bell, target and other block projectile-hit callbacks
+- [ ] `#12971` (2026-11-09): Block sprites: mip chains are made one layer at a time on a single thread
+- [ ] `#12991` (2026-11-09): Falling blocks shift the whole falling list twice each per tick
+- [ ] `#13005` (2026-11-09): A falling boat or minecart keeps its fall through water and vines a fast move passes
+- [ ] `#13007` (2026-12-13): Client stalls with thousands of falling blocks: linear entity removal, passenger seating, per-frame block geometry
+- [ ] `#13013` (2026-11-09): Successful block placement does not start the item use cooldown group
+- [ ] `#13022` (2026-11-09): A boat that falls into one block of water hanging in the air floats about 3e-6 off vanilla's height
+- [ ] `#13034` (2026-11-09): A piston push leaves a boat or minecart marked OnGround: 1b
+- [ ] `#13036` (2026-11-11): Commands do not see the knot a restored fence leash ties
+- [ ] `#13043` (2026-11-09): An item escaping a solid block draws its push speed from the level's random, not its own
+- [ ] `#13056` (2026-11-09): An area effect cloud with no potion saves potion_contents with the water colour; vanilla leaves the key out
+- [ ] `#13057` (2026-11-09): A live area effect cloud's /data get leaves out Motion, Air, OnGround, Invulnerable, PortalCooldown and fall_distance
+- [ ] `#13075` (2026-11-09): A command block loaded with auto:1b never runs its command
+- [ ] `#13077` (2026-11-09): A command block saves LastOutput as the rendered chat line, not the component
+- [ ] `#13080` (2026-11-09): /tp doesn't put an arrow, trident, firework rocket or falling block on the ground
+- [ ] `#13085` (2026-11-09): Native hooks: cancellable physical block trigger by a player (pressure plates, tripwire, ...)
+- [ ] `#13086` (2026-11-09): Native hooks: request a chunk load without blocking, poll it, release it
+- [ ] `#13090` (2026-11-09): Cloud mesh: snap its origin to a grid so a flight re-uploads it 4x less often
+- [ ] `#13171` (2026-11-09): A trident stuck in a block does not save or load inBlockState
+- [ ] `#13172` (2026-11-09): A trident that has hit a block still saves SoundEvent: minecraft:item.trident.hit_ground
+- [ ] `#13202` (2026-11-09): An End gateway's Age never reaches its block entity data: /data get block keeps the placed Age
+- [ ] `#13224` (2026-11-09): Native mods: let a recipe viewer's item panel use the viewer page buttons and search box
+- [ ] `#13259` (2026-11-09): Launcher: the 211 strings Japanese still shows in English
+- [ ] `#13282` (2026-11-09): Launcher: the 111 strings Chuvash still shows in English
+- [ ] `#13343` (2026-11-09): Chuvash: the 557 keys it still missed
+- [ ] `#13648` (2026-11-13): A crossbow arrow keeps its crossbow hit sound after its first block hit, and saves entity.arrow.hit before it
+- [ ] `#13663` (2026-11-09): Campfire smoke ignores the Particles setting and camera distance (Minimal still shows every puff)
+- [ ] `#13664` (2026-11-09): Statistics → Items: mined crops, redstone dust, tripwire and wall torches show "-" instead of the mined count
+- [ ] `#13666` (2026-11-12): Hoppers and breaking a chest boat ignore its loot table; a partly filled chest boat loses its loot
+- [ ] `#13672` (2026-11-09): A cushion in lava does not burn: it stays where it is instead of breaking
+- [ ] `#13701` (2026-11-09): A falling block adds its fall without narrowing each step to a float
+- [ ] `#13705` (2026-11-09): Explosions: each ray step looks its block up again, about three times per block
+- [ ] `#13757` (2026-11-09): Streaming: finished meshes waiting for upload don't count against the meshing room, so a slow frame rate piles up gigabytes of them
+- [ ] `#13775` (2026-11-09): Match typed block-state ranges in named location predicates
+- [ ] `#13793` (2026-11-09): A falling block that lands in a moving piston's block disappears instead of being pushed
+- [ ] `#13817` (2026-11-10): OptiFine CEM: a pre-1.21.5 pack's pig, cow and chicken models draw the renamed 26.3 textures through their old UVs
+- [ ] `#13827` (2026-11-11): faint sound when breaking or placing a block
+- [ ] `#13828` (2026-11-11): Native mods: a cancellable hook for a fluid's scheduled tick
+- [ ] `#13870` (2026-11-11): A comparator placed with OutputSignal by /setblock reads 0
+- [ ] `#13900` (2026-11-09): A guest's horse keeps its fall through a cobweb or water that a long move passes
+- [ ] `#13939` (2026-11-12): In the Nether and the End, items fall 64 blocks deeper into the void before they are removed
+- [ ] `#13963` (2026-11-09): A mob keeps its fall through a vine or water that a move of a block or more passes
+- [ ] `#14106` (2026-11-12): Small z-fighting on straw bed in Horizon.
+- [ ] `#14180` (2026-11-11): A harness that dies leaves its games, servers and builds running
+- [ ] `#14206` (2026-12-18): Spec: splitscreen leaves the engine on a game runner and an app hook (layer plan M6)
+- [ ] `#14230` (2026-11-11): Native hooks: block state properties (block entity, fluid)
+- [ ] `#14232` (2026-11-11): Native hooks: acknowledge a client's predicted block changes
+- [ ] `#14236` (2026-12-13): Native hooks: a block written for a player with placed-by rules and neighbour shapes
+- [ ] `#14238` (2026-12-14): A resource pack whose shared atlas is larger than the GPU allows fails to load
+- [ ] `#14240` (2026-11-11): Native hooks: per-tick budget for bulk block edit relights and resends
+- [ ] `#14245` (2026-11-11): Native hooks: show a client-only block to one player
+- [ ] `#14253` (2026-11-10): Native hooks: line of sight between entities and a clear-sight block ray
+- [ ] `#14259` (2026-11-12): Players, mobs and projectiles fall 64 blocks too deep into the void in the Nether and the End
+- [ ] `#14278` (2026-11-10): Connected textures: a rule matching a texture by name also takes the faces of identical textures (grass gets plant tiles)
+- [ ] `#14295` (2026-11-11): Endermen: a carried block lands on items and on you, the stare sound ignores Silent, and they reach blocks through flowers
+- [ ] `#14358` (2026-11-10): Breeding animals select partners more than eight blocks away
+- [ ] `#14371` (2026-11-12): Lightning rod: a strike never updates the neighbours of the block in front of it unless redstone experiments are on
+- [ ] `#14440` (2026-11-15): Primed TNT, falling blocks and experience orbs post no hit_ground when they land
+- [ ] `#14469` (2026-12-13): Projectiles miss honey slide movement, breaking piston snowball catchers
+- [ ] `#14485` (2026-11-12): Nexo server pack (First Sky): atlas `single` sprite renames are looked up as files (missing textures) and text turns into boxes
+- [ ] `#14503` (2026-11-10): Assets::load leaks a BlockRegistry on every call (about 11 MB each), which makes client test runs use 17+ GiB
+- [ ] `#14537` (2026-11-10): A dispensed item's own random skips the two ItemEntity constructor draws, so an item pushed out of a block escapes at the wrong speed
+- [ ] `#14550` (2026-11-11): Native mods: panel_style for JEI 1.12's item list layout (classic look)
+- [ ] `#14551` (2026-11-12): In adventure mode a click on a sign eats the placement of a `can_place_on` block
+- [ ] `#14555` (2026-11-10): A waxed wall hanging sign with a command chains a new sign instead of running it
+- [ ] `#14618` (2026-11-10): A thrown or hurting projectile isn't pushed by flowing water or lava
+- [ ] `#14650` (2026-11-12): A mob sitting in a boat on water counts as in the water: a drowned or zombie in a boat never burns in daylight
+- [ ] `#14664` (2026-11-10): bed_explosion harness: client kicked with "Flying is not enabled" on main since a84f637dd6
+- [ ] `#14690` (2026-11-10): Campfires and candles: sneaking still places food, plain candle cake picks nothing, and water dousing is silent
+- [ ] `#14722` (2026-11-10): Firework rockets: a Silent rocket still booms, no explosion vibration, and no "Times Used" from a block
+- [ ] `#14728` (2026-11-11): Pets: the sitting pose, a cat's chest pose for other players, a bolting horse's target, a cat's stroll
+- [ ] `#14736` (2026-11-10): A cat sitting on a chest does not silence the comparator that reads it
+- [ ] `#14808` (2026-11-10): Particle culling: a newer answer throws away the older ones
+- [ ] `#14873` (2026-11-11): Perf: the block-event queue is O(E²) per tick (Vec::remove(0) and a linear dedupe)
+- [ ] `#14875` (2026-11-10): Perf: raider patrol companions and the cat's occupied-bed check scan every mob
+- [ ] `#14895` (2026-11-11): A thrown egg, snowball or potion keeps an Item count above 1; vanilla's setItem forces it to 1
+- [ ] `#14908` (2026-11-10): A smoker, furnace or blast furnace loaded with a negative cooking_total_time panics the server thread
+- [ ] `#14920` (2026-11-10): Perf: guest replay excuse scans every entity, block write and guest per guest per tick
+- [ ] `#14923` (2026-11-11): Perf: the recording branch of the block broadcast tests every changed block against every viewer
+- [ ] `#14957` (2026-11-12): A squid out of water ignores NoGravity and levitation, so it still sinks
+- [ ] `#14971` (2026-11-11): A falling block's HurtEntities, CancelDrop and DropItem given as ints are not read as bytes
+- [ ] `#14977` (2026-11-11): A block entity's booleans given as ints are not read as bytes
+- [ ] `#15062` (2026-11-11): Shulker boxes stay open, and chests glow when shaders are enabled
+- [ ] `#15134` (2026-11-12): Torch and campfire flame and smoke particles are drawn offset from the block, and keep the previous camera position after sleeping
+- [ ] `#15179` (2026-11-11): Friends: separate existing account-social models and response parsing
+- [ ] `#15180` (2026-11-11): Endermen put a carried block down where it cannot survive, and a Horizon client on a vanilla server never hears the stare sound
+- [ ] `#15197` (2026-11-11): High-resolution resource packs fail: one 16384² atlas can't hold 128x packs
+- [ ] `#15267` (2026-11-11): A fall onto a trapdoor says "other climbable"; vanilla counts trapdoors as a ladder
+- [ ] `#15276` (2026-11-12): `/item modify` `set_custom_data` leaves an empty `custom_data` where vanilla removes the component
+- [ ] `#15293` (2026-11-11): Adreno on Vulkan: the device is lost while the pipelines are made, and occlusion culling drops sections
+- [ ] `#15303` (2026-11-12): A snow golem strolls with the default 0.001 probability where vanilla passes 1.0000001E-5
+- [ ] `#15320` (2026-11-11): use_item_on fails on main since #14900: placing a jukebox that holds a record posts block_change
+- [ ] `#15322` (2026-11-11): block_entity_render fails on main since #11899: the decorated pot has no face normals
+- [ ] `#15369` (2026-12-18): Pack formats: connected textures, custom item textures, entity textures and pack options (#13961, #14031)
+- [ ] `#15378` (2026-12-18): Auto-reconnect leaves the engine: hooks and the horizon-reconnect crate (#13930, #14124, #14172)
+- [ ] `#15406` (2026-12-18): Replay Studio's editor leaves the engine (spec first)
+- [ ] `#15412` (2026-11-22): Entity picking: entities out of entity reach don't hide the block behind, some kinds let uses through, scaled armor stands
+- [ ] `#15434` (2026-11-12): Pure move: the model parts out of mobs.rs, so the next Seen change fits the file-size rule
+- [ ] `#15467` (2026-11-21): GPU culling draws sections in id order, so it loses to CPU culling
+- [ ] `#15507` (2026-12-11): Problems with integrated graphics when applying texture
+- [ ] `#15523` (2026-11-17): Hands not visible when server side texture pack is used
+- [ ] `#15533` (2026-12-12): CEM random models: models.<n> rules don't pick numbered .jem variants
+- [ ] `#15623` (2026-11-12): Custom entity models: `rot_x`/`rot_y` read degrees, so a pack's turn-in-place animation spins mobs round several times
+- [ ] `#15631` (2026-11-15): A /tp that leaves a player where they stand sends no position packet (vanilla always does)
+- [ ] `#15641` (2026-11-15): With Improved Transparency on, solid blocks' cracks use the transparency sprites (vanilla: translucent blocks only)
+- [ ] `#15673` (2026-11-12): A use packet with a negative block sequence is carried out by the LAN and dedicated server; vanilla throws and does nothing
+- [ ] `#15707` (2026-11-14): Naga HLSL: texture sampling offsets are always cast to int2
+- [ ] `#15724` (2026-11-14): Raw integer shader textures wrap instead of clamping to the internal format
+- [ ] `#15738` (2026-12-10): Custom container/menu support for modded blocks (Iron Chests, machines)
+- [ ] `#15742` (2026-11-15): Items, primed TNT, falling blocks, rockets and experience orbs don't run Block.fallOn when they land
+- [ ] `#15758` (2026-11-14): Parity regression: loot_mine_location_block
+- [ ] `#15774` (2026-11-14): A strider can be boarded while its eyes are in lava
+- [ ] `#15778` (2026-11-14): A snow golem leaves no snow on top of a full snow layer, a top slab or upside-down stairs
+- [ ] `#15811` (2026-11-22): A server's sword that blocks shows no block animation (consumable animation block, blocks_attacks)
+- [ ] `#15831` (2026-11-14): block_drops false does not stop bone meal and berry drops
+- [ ] `#15833` (2026-11-14): Air supply: a water creature below −20 air never drowns again, and a submerged dolphin under Water Breathing climbs +4 instead of refilling to 4800
+- [ ] `#15837` (2026-11-14): Jumps and straw beds are missing from the statistics screen
+- [ ] `#15848` (2026-11-24): Make a mob's tick cheaper: profile the shared move/push/block-check code
+- [ ] `#15891` (2026-11-14): Killing another player scores nothing, and a wither leaves no rose on a player's death
+- [ ] `#15895` (2026-11-14): A cauldron under a waterlogged block or kelp thinks it is dry
+- [ ] `#15930` (2026-11-14): Brewing stand: the remainder drops like a broken block, and free fuel is not saved
+- [ ] `#15949` (2026-11-14): Tags defined by a data pack are "Unknown item/block tag" in commands; 20 functions of 5 Vanilla Tweaks packs fail to load
+- [ ] `#16017` (2026-11-14): Docs: owners.md leaves out three typed server.toml keys and names too few live-applied settings
+- [ ] `#16019` (2026-11-14): Docs: server.md's command list leaves out `report` and three flags that the help and hosting.md list
+- [ ] `#16029` (2026-11-14): Server panel: nothing tests that a login code lasts ten minutes or that failed logins count for one minute
+- [ ] `#16034` (2026-11-19): Older clients through 1.21.4: sign text and block entity names must be JSON strings (empty signs)
+- [ ] `#16053` (2026-11-19): Server: nothing checks that the hosting guide's `server.toml` block shows the defaults
+- [ ] `#16073` (2026-12-15): Beacon grafic issue with water as background.
+- [ ] `#16082` (2026-11-14): Shader API: `MaterialInput.tangent` points where `uv.x` shrinks, the reference says where it grows
+- [ ] `#16151` (2026-11-14): The relay ignores a RELAY_* setting it cannot parse, so `RELAY_PER_ADDRESS_LIMITS=false` leaves the limits on
+- [ ] `#16154` (2026-11-14): A drop resting on a hopper's rim under flowing water is never picked up
+- [ ] `#16164` (2026-11-15): Anticheat prediction: no test holds the replay's catch-up to half a block a tick
+- [ ] `#16167` (2026-11-17): docs/modpacks.md lists Lithostitched's block swaps and Repurposed's pillar, fluid and void processors as taken out, but carry converts them
+- [ ] `#16174` (2026-11-14): port_map: TripWireBlock.entityInside says the game counts every entity; it skips the ones that ignore block triggers
+- [ ] `#16175` (2026-11-15): Firework trail sparks appear a tick late, ~2 blocks behind the player, during an elytra boost (follow-up to #14422)
+- [ ] `#16176` (2026-11-14): Soul sand and honey slow a gliding or flying player; vanilla's Player.getBlockSpeedFactor is 1.0 then
+- [ ] `#16207` (2026-11-14): `/xp add` a negative amount at level 0 leaves the saved experience total too high
+- [ ] `#16213` (2026-11-14): `/clone` reports more blocks than it wrote
+- [ ] `#16245` (2026-11-14): Block loot tables never resolve predicate references
+- [ ] `#16285` (2026-11-14): /particle drops block crumbs, option data and the elder guardian
+- [ ] `#16305` (2026-11-17): Leaf culling dont work on both graphics api
+- [ ] `#16312` (2026-11-17): Add Bedrock to the horizon launcher as well?
+- [ ] `#16327` (2026-11-14): A mount's inventory closes at 7 blocks in creative instead of 9
+- [ ] `#16331` (2026-11-14): A donkey's or mule's chest is half as loud, and a mule plays the donkey's sound
+- [ ] `#16337` (2026-11-14): Infested misses absorbed hits and player death effects fire early
+- [ ] `#16388` (2026-11-17): Native mods: name the position parameter of GlobalFluidPicker::compute so hooks can read x and z
+- [ ] `#16402` (2026-11-21): A tamed zombie horse is ridden instead of armoured; a foal refuses a chest; a hurt skeleton horse is fed
+- [ ] `#16404` (2026-12-14): `/give` ignores `max_stack_size`, `/enchant` skips mob swords, and `/clear` leaves the cursor and result slot
+- [ ] `#16443` (2026-11-14): Block-state placement updates neighbors and scaffolding loses inside clicks
+- [ ] `#16451` (2026-12-22): Official client predicts placement for block clicks consumed by native mods
+- [ ] `#16527` (2026-12-18): Standalone Studio replay draws the local player seconds ahead while they stand in an open door's cell
+- [ ] `#16555` (2026-11-24): End gateway bedrock frame can be clipped at a chunk boundary
+- [ ] `#16591` (2026-11-15): Only you can tilt a big dripleaf
+- [ ] `#16621` (2026-11-15): A vibration particle's block destination without its namespace or as an int array is not read
+- [ ] `#16626` (2026-11-15): A mob's block-contact box is deflated by the double 1e-5, not vanilla's float 1.0E-5F
+- [ ] `#16653` (2026-11-15): Frame identity: world_pack's water shots mirror about a stale level, so the same build sometimes differs from itself
+- [ ] `#16676` (2026-11-15): Shield: the breaking hit still blocks, and a stack's own component is half-parsed
+- [ ] `#16684` (2026-11-15): Smooth Lighting is discontinuous at block boundaries.
+- [ ] `#16698` (2026-11-15): A thrown egg or snowball loses its Item after it moves and its chunk reloads; vanilla keeps it
+- [ ] `#16700` (2026-11-21): CI cache: pin_mtimes leaves changed leading-dash inputs backdated and Cargo reuses stale output
+- [ ] `#16710` (2026-11-15): A piglin's inventory, a donkey's chest and a named saddle lose their item data when dropped
+- [ ] `#16730` (2026-11-15): A mob entering water fast plays its own splash instead of the generic one
+- [ ] `#16760` (2026-11-24): A mob killed long after your last hit, or by lava, still counts as your kill
+- [ ] `#16784` (2026-11-15): Ice friction comes from the wrong block, and /attribute friction_modifier does nothing to a mob
+- [ ] `#16921` (2026-11-17): A bed's head half can be placed outside the world border
+- [ ] `#16931` (2026-11-15): Flaky test: sampler::tests::a_spinning_thread_has_wall_samples_that_are_running wants 80% running samples and fails on a loaded runner
+- [ ] `#16943` (2026-11-15): README: the download sits under a tall banner, the panels hide their claims, and the Discord badge reads "widget disabled"
+- [ ] `#16963` (2026-11-19): Pick block gives nothing on tall seagrass
+- [ ] `#16978` (2026-12-21): Kelp blocks a lily pad, and a boat pops pads in a sleeping chunk
+- [ ] `#17174` (2026-11-23): Encapsulate ShadowCull with canonical constructors and accessors
+- [ ] `#17184` (2026-11-19): parity(blocks): handlingTick is set only for scheduled ticks, so checkIfExtend sees event 1 where vanilla sends event 2
+- [ ] `#17185` (2026-12-15): Encapsulate gpu_culling::FrameInputs with canonical constructors
+- [ ] `#17192` (2026-11-16): Native mods: read and write a block state as text, as /setblock does (native_block_state_from_string, native_block_state_string)
+- [ ] `#17198` (2026-11-20): Shader API 0.2: the block light sources around the camera for traced packs (`ray_lights_near`)
+- [ ] `#17242` (2026-11-17): bug(rendering): a section whose mesh upload fails is dropped for good, without a retry or a log
+- [ ] `#17297` (2026-12-21): Texture packs aren't working 100% parity
+- [ ] `#17338` (2026-11-16): parity(commands): /data get block no longer reads a moving piston or a hopper's TransferCooldown
+- [ ] `#17342` (2026-11-17): parity(effects): /effect give with hidden particles leaves a mob's show_icon on
+- [ ] `#17393` (2026-11-17): Roadmap: Server panel extras and vanilla's management protocol
+- [ ] `#17406` (2026-12-13): perf(server): a guest's move builds the old box's shape even when no block is met
+- [ ] `#17408` (2026-12-14): perf(rendering): don't queue mesh jobs for all-air sections
+- [ ] `#17417` (2026-11-23): bug(launcher): the game-lease cleanup test fails in optimized builds and blocks launcher releases
+- [ ] `#17506` (2026-11-19): Cannot activate Creative flight while actively swimming underwater
+- [ ] `#17518` (2026-11-24): port_report omits block state-ID shifts and existing-item default-component changes from the readiness report
+- [ ] `#17519` (2026-11-19): port_report.blocking_items drops stale generated-table checks when regen.json is partial (--only)
+- [ ] `#17524` (2026-11-17): CI: mojang republish fails on every light runner: another bot's sparse checkout leaves its script out
+- [ ] `#17551` (2026-11-18): Trident with riptide enchantment is not working as expected when player is looking up under the water
+- [ ] `#17569` (2026-11-24): perf(server): share identical block and light broadcast payloads
+- [ ] `#17579` (2026-12-21): I tried to port a Realistic Water Physics-style mod
+- [ ] `#17610` (2026-11-17): api_scaffold: rank every overload's blockers, not only the first raw_shape
+- [ ] `#17641` (2026-11-18): move_to_daily: restore leaves an orphan daily row when one function has a row per target
+- [ ] `#17661` (2026-11-17): model_library_bench: negative values dropped and partial metrics lost after a 20-process run
+- [ ] `#17665` (2026-11-17): port_report: shifted block state IDs produce a green report with zero work items
+- [ ] `#17667` (2026-11-18): net_capture: six-byte varints accepted and play-to-configuration reconfiguration mislabeled
+- [ ] `#17801` (2026-11-18): lra_schem._varints accepts a 6-byte LEB128 block index instead of rejecting it
+- [ ] `#17816` (2026-11-17): horizon_mod_binstall.url() silently leaves an unknown pkg-url placeholder in the download URL instead of raising KeyError
+- [ ] `#17819` (2026-11-17): neoforge_extension_counts.counts() raises KeyError when IBlockStateExtension precedes IBlockExtension
+- [ ] `#17872` (2026-11-17): horizon-prepare: OUTPUT_VERSION is still 4 although the block behaviour export now writes fluid_state_definitions, so old preparations crash the game
+- [ ] `#17952` (2026-11-17): bug(launcher): 0.2.70 refuses content mods whose block shapes use the singular `property` field
+- [ ] `#17963` (2026-11-18): The pointer is grabbed on the title screen and in a background window
+- [ ] `#17982` (2026-11-24): Mod chunk tickets: a named owner for features with no block or entity
+- [ ] `#17987` (2026-11-24): mods: read and write the inventory and ender chest of an offline player
+- [ ] `#17990` (2026-11-18): bug(parity): Sulphur cubes do not retain blocks put inside them
+- [ ] `#17994` (2026-11-17): Nightly (2026-11-13-9f42064): Section culling render pipeline fails to create on OpenGL / Mesa r600 — startup panic (Too many vertex shader storage blocks)
+- [ ] `#17996` (2026-11-19): Block entity renderers walk every block entity
+- [ ] `#17997` (2026-11-19): Unloading a chunk walks every block entity
+- [ ] `#17999` (2026-11-18): Far block-entity visibility is folded again every frame
+- [ ] `#18009` (2026-11-17): Test-instance markers walk every block entity
+- [ ] `#18038` (2026-11-19): CEM: textures under optifine/ and emf/ (e.g. optifine/cem/*.png) are not packed into the atlas
+- [ ] `#18066` (2026-12-15): HUD atlas: a pack the size of All the Mods 10 doesn't fit 16384x16384, and the game drops every mod's resources
+- [ ] `#18081` (2026-11-17): parity-main stays red for days and holds every Nightly: let known failures report without blocking
+- [ ] `#18082` (2026-11-18): Hand insertion into a decorated pot leaves its comparator output stale
+- [ ] `#18102` (2026-11-17): tooling(parity): fishing_rng's bobbing fixture leaves 5 hooks extracted, so the integrated server stops with UnbalancedPass
+- [ ] `#18107` (2026-11-17): parity(blocks): block_removal and dispenser miss vanilla's `set` and container-entity `slot0` records
+- [ ] `#18114` (2026-11-17): parity(combat): player_blocking: the shield's `used` statistic counts one event late
+- [ ] `#18125` (2026-11-17): Proposal: one setChanged call for block-entity writes, so every write path wakes comparators
+- [ ] `#18221` (2026-11-18): Content mods: a mod tag naming a vanilla tag 26.3 dropped leaves the block tags unresolved, and every mod's resources go
+- [ ] `#18239` (2026-12-22): perf(chunks): start a mesh job only if its estimated cost fits the tick's time
+- [ ] `#18275` (2026-11-19): bug(client): the border fade and wall span reach one chunk further than vanilla on servers with a smaller view distance
+- [ ] `#18287` (2026-11-19): parity(entities): a guest's trident stops when its position is inside a block's collision shape
+- [ ] `#18339` (2026-11-18): tooling(parity): the fuzzer's reload leaves vanilla's chunk in memory
+- [ ] `#18340` (2026-11-19): Item model select(component) fails to match styled text, books, entity_data, and ID-normalized components
+- [ ] `#18343` (2026-11-23): Buttons in menus did not render their textures properly with 'Unique Dark' resource pack
+- [ ] `#18347` (2026-11-20): Native mods: open a vanilla workstation menu without a block
+- [ ] `#18422` (2026-11-19): The horizon_hdr pack lights an occluded corner beside a torch 6.6/255 off the built-in look
+- [ ] `#18478` (2026-11-20): Glitched water on ATI Radeon HD 5500
+- [ ] `#18493` (2026-12-12): Issue with lava physics for parity with java 26.3
+- [ ] `#18540` (2026-12-13): The account block list, abuse-report service and chat privilege flags are unimplemented (authlib parity)
+- [ ] `#18575` (2026-11-19): Mods can't read the correct-tool rule, a state's light, friction or solid render, or whether a block conducts redstone
+- [ ] `#18581` (2026-11-19): bug(mods): archive entry names with backslashes and dot-ended namespaces get past the package fence
+- [ ] `#18645` (2026-12-13): Off mods' blocks: deferred ticks and client replay
+- [ ] `#18660` (2026-12-16): After a graphics driver reset, recovery takes the first backend that answers and leaves the game on OpenGL
+- [ ] `#18667` (2026-11-21): TEXTURE BUG
+- [ ] `#18732` (2026-11-20): tooling(ci): a docs file that Rust embeds skips the Rust checks when changed alone
+- [ ] `#18783` (2026-11-21): Mod request: Entity Model Features and Entity Texture Features
+- [ ] `#18893` (2026-11-20): Mod hooks: entity_change_block and entity_change_block_pre name no level
+- [ ] `#18999` (2026-11-22): parity(entities): an armor stand in a fire block burns far slower than vanilla (Fire 100 counting down, 0.15 a tick)
+- [ ] `#19017` (2026-12-11): Bug: Missing entity textures and emissive effects when using Vulkan
+- [ ] `#19019` (2026-11-20): Shader API 0.2 reference leaves the view-bob projection offset implicit
+- [ ] `#19022` (2026-11-24): Texture packs broken
+- [ ] `#19066` (2026-11-20): perf(world,lan): fast non-full block overlap check and avoid replay clone
+- [ ] `#19075` (2026-11-22): Mods screen: the info panel covers the selected row's outline and the buttons reach into the list
+- [ ] `#19094` (2026-11-24): bug(audio): bottle sounds play on the player category instead of neutral and blocks
+- [ ] `#19101` (2026-11-24): bug(audio): three item sounds play on the player category instead of blocks
+- [ ] `#19103` (2026-11-24): bug(blocks): falling concrete powder falls through water instead of solidifying
+- [ ] `#19107` (2026-11-22): Humanoid mobs ignore the worn ItemStack’s equippable.asset_id and render vanilla armor textures
+- [ ] `#19116` (2026-11-22): Bottom slabs slow boats on a slab–ice–slab track
+- [ ] `#19119` (2026-11-20): Rapid jump taps give excessive sprint speed on ice under a two-block ceiling
+- [ ] `#19172` (2026-11-24): bug(mobs): a boat falling into water lands one block too high
+- [ ] `#19173` (2026-11-22): bug(blocks): a hopper misses items resting on its outer rim
+- [ ] `#19196` (2026-11-22): bug(audio): note blocks play on the blocks category instead of records
+- [ ] `#19280` (2026-11-22): feature(mods): RecipesClientHost::panel_recipes, a mod's recipe pages in the item panel
+- [ ] `#19336` (2026-11-21): horizon-ctl memory: allocator.live_heap_mb is mimalloc's cumulative huge-block counter (statistic decrements are compiled out), so it grows past commit and past RAM
+- [ ] `#19379` (2026-11-21): Connected textures: let a non-overlay rule join listed blocks (horizon.connectBlocks)
+- [ ] `#19397` (2026-11-21): tooling: far_bench leaves the bots' error file open, so Windows can't delete it
+- [ ] `#19401` (2026-11-22): A mod block's declared container always scatters on removal; a mod can't keep its stacks in its drop
+- [ ] `#19495` (2026-11-24): Resource packs: a pack's core/text reads vanilla's font textures (Wynncraft's HUD is not anchored), and its gui, item, entity and position_color shaders are never run
+- [ ] `#19541` (2026-11-21): Horizon launcher blocked by Smart App Control
+- [ ] `#19567` (2026-12-11): Buggy texture packs
+- [ ] `#19569` (2026-11-24): Mod menus: a server-side take notice (menu_slot_take) for block-entity menus
+- [ ] `#19607` (2026-11-22): Launcher: Move Data shows nothing while it copies, and a stopped move's staging folder blocks a retry
+- [ ] `#19705` (2026-11-22): modding: block loot's shears check never asks a mod's shears_dig ability
+- [ ] `#19713` (2026-12-10): Native (mixin) builds split horizon-client-render statics; registration-style mod hooks (add_section_geometry) never reach the mesher
+- [ ] `#19735` (2026-11-22): perf(blocks): stop hashing tag names and block positions in the hot tick paths (size: S)
+- [ ] `#19742` (2026-11-22): bug(hud): a still non-square item or block texture is cut to its top-left square in the atlas
+- [ ] `#19766` (2026-11-22): Problem with container (craft inventory, furnace, crafting table etc ...) huge book
+- [ ] `#19792` (2026-11-22): bug(loot): /loot, block drops and roll_loot_table drop nothing for a minecraft:tag entry (horizon-items' evaluator has no tag arm)
+- [ ] `#19884` (2026-11-22): [Feature Request / Parity] Restore essential technical Minecraft mechanics (TNT Duping, Bedrock Breaking, and classic Duping quirks)
+- [ ] `#19902` (2026-11-24): feature(server): generic safe force-stop control for hosting panels
+- [ ] `#19930` (2026-11-22): Data pack block tag unknown in `fill ... replace #ns:tag` on startup function load (works after /reload)
+- [ ] `#19979` (2026-11-24): OptiFine Better Grass (bettergrass.properties) isn't supported
+- [ ] `#20012` (2026-11-23): DX12: GPU memory leak from unaligned texture uploads crashes with OutOfMemory on drivers without unrestricted copy pitch (Adreno 680)
+- [ ] `#20013` (2026-11-22): DX12: GPU memory leak from unaligned texture uploads crashes with OutOfMemory on drivers without unrestricted copy pitch (Adreno 680)
+- [ ] `#20029` (2026-12-19): Entity predicate flag `is_in_water` is true while standing in a snow layer
+- [ ] `#20030` (2026-11-23): Advancements: item predicate `components` (e.g. `minecraft:item_model`) is ignored in `inventory_changed`, so any item matches
+- [ ] `#20060` (2026-11-24): Chat filter: an allowed prefix excuses a blocked word right after it, and invisible Hangul fillers split a blocked word
+- [ ] `#20064` (2026-11-23): A crash while the ban, op or whitelist file is being saved leaves it empty, which loads as an empty list
+- [ ] `#20066` (2026-11-23): A content mod with thousands of fluid files takes time that grows with the square of their number to load
+- [ ] `#20086` (2026-11-23): Bare item ids and #tags skip namespace canonicalization in brewing recipes, furnace_smelt and ingredient tag lookup
+- [ ] `#20089` (2026-11-23): An animation .mcmeta with a 1x1 frame size cuts a large texture into millions of frames
+- [ ] `#20091` (2026-12-14): A resource pack's sounds and textures are decoded with a limit per file but none in total
+- [ ] `#20108` (2026-11-24): cargo horizon-mod new: a quote in --name breaks the manifest, and a failed new leaves its folder behind
+- [ ] `#20218` (2026-11-23): A crash report's text is not scrubbed of the player's own name
+- [ ] `#20231` (2026-11-24): horizon-ctl panics on "inf" or huge seconds, and "hold w inf" leaves the key pressed in the game
+- [ ] `#20257` (2026-11-23): bug(launcher): a code block in a tight list item is drawn above the item's text
+- [ ] `#20306` (2026-11-24): bug(server): a crash while the anticheat strikes file is being saved leaves it empty, silently resetting every player's strike history
+- [ ] `#20312` (2026-11-24): A resource pack's obj and composite models can ask for unbounded memory when they resolve
+- [ ] `#20317` (2026-11-23): bug(server): the panel never times out a write, and an update tag can be a drive-relative path
+- [ ] `#20345` (2026-11-24): Beacon texture doesn't light in water
+- [ ] `#20351` (2026-11-23): A multipart blockstate file with very many parts takes (block states) × (parts) memory
+- [ ] `#20362` (2026-12-21): feature(blocks): brittle ice cracks under foot, drops only with Silk Touch, and forms where water meets blue ice
+- [ ] `#20365` (2026-12-20): feature(blocks): the calcite, packed-ice brick and snow brick sets with crafting and stonecutting
+- [ ] `#20368` (2026-11-24): Web panel: the session cookie reaches every port of the panel's host, and sessions never expire
+- [ ] `#20446` (2026-11-23): tooling(parity): the scenario fuzzer needs new scenario kinds (item stacks, block-entity data) and a way to run on hosted runners
+- [ ] `#20454` (2026-11-23): perf(blocks): borrow crafting grids and reuse non-empty stack slices per recipe lookup
+- [ ] `#20463` (2026-11-24): Contributors wall sometimes shows the Nov 19 snapshot instead of the current counts
+- [ ] `#20492` (2026-12-11): TEXTURE BUG
+- [ ] `#20505` (2026-12-18): perf(mobs): gate per-mob and per-item block hazard sweeps with section palettes
+- [ ] `#20542` (2026-12-12): Player item pickup reach is larger than vanilla's (1.5 vs 1.425 blocks)
+- [ ] `#20568` (2026-12-13): Parity regression: block_removal
+- [ ] `#20663` (2026-11-24): perf(geometry): use inline stack visited set in sweep_intersected_blocks
+- [ ] `#20666` (2026-12-10): Fast-falling concrete powder doesn't solidify at the first water source block it passes through, as vanilla's does
+- [ ] `#20673` (2026-12-12): A wandering trader picks the nearest bell in a cube where vanilla takes the first meeting POI within a 48-block sphere
+- [ ] `#20680` (2026-12-12): A shulker bullet's block hit shows no explosion puff to players, and no bullet impact posts vanilla's entity_damage game event
+- [ ] `#20687` (2026-12-12): Right-clicking a sign the player can't edit eats the click; vanilla passes it, so the held block is placed
+- [ ] `#20699` (2026-12-12): A wither's side heads target invisible and sneaking players at the full 20 blocks; vanilla shrinks the range by their visibility
+- [ ] `#20715` (2026-12-12): A mob chasing a target paths off the same height of drop on every difficulty; vanilla allows 4 blocks more on Hard and 4 less on Easy
+- [ ] `#20720` (2026-12-12): With tnt_explodes off, TNT burned by fire or unstable TNT broken by a player comes back where vanilla leaves it gone
+- [ ] `#20721` (2026-12-12): Zombies, drowned and skeletons hunt baby turtles in the water, where vanilla only targets them on land
+- [ ] `#20723` (2026-12-10): A pufferfish doesn't puff up next to an armor stand; vanilla counts any visible living entity within 2 blocks
+- [ ] `#20735` (2026-12-12): A thrown egg's chick hatches inside the ceiling or wall it hit; vanilla moves it into free space first (fudgePositionAfterSizeChange)
+- [ ] `#20749` (2026-11-24): A mob wearing Frost Walker boots takes magma and campfire damage that vanilla makes it immune to
+- [ ] `#20753` (2026-12-12): Taking from a furnace's output never counts as Times Crafted, never learns the cooking recipe and never fires recipe_crafted
+- [ ] `#20755` (2026-12-10): A mob's Fire Aspect and Knockback weapon burn and push a target whose shield blocked the hit
+- [ ] `#20763` (2026-12-12): A turtle laying eggs plays its sound on the Friendly Creatures slider at its feet; vanilla uses Blocks at the block centre
+- [ ] `#20767` (2026-12-12): Using a block beyond the world border flashes a placement and says "Height limit for building"; vanilla's client refuses before sending
+- [ ] `#20786` (2026-11-24): perf(command): avoid heap allocations and per-char UTF-8 scans in args and block parsers
+- [ ] `#20790` (2026-12-10): A delayed block break waits out the server's tick count; 26.3 measures it from the dig's start tick and breaks the block the next tick
+- [ ] `#20796` (2026-12-12): An anvil that breaks from use leaves sand on top of it floating: Horizon removes it without block updates
+- [ ] `#20805` (2026-12-12): Loom, stonecutter and cartography table take sounds use the Interface volume and category where vanilla uses Blocks
+- [ ] `#20807` (2026-12-12): A non-op creative player's client shows a command block broken (sound, particles) before the server restores it; vanilla's client predicts no break
+- [ ] `#20812` (2026-12-10): Breaking a waterlogged block, kelp or seagrass leaves an air pocket on the client until the server answers; vanilla predicts the water
+- [ ] `#20813` (2026-12-12): Getting out of a boat ignores slabs, carpets and fences, low ceilings and the crouching pose: the rider lands inside a block or on top of the boat where vanilla sets them on the shore
+- [ ] `#20822` (2026-12-12): Getting out of a minecart refuses a spot with water, ignores slabs and fences, never checks headroom and never crouches, where vanilla's search does all of these
+- [ ] `#20827` (2026-12-12): A mob wearing Frost Walker boots never freezes water: mobs run no location_changed enchantment effects
+- [ ] `#20828` (2026-11-24): A locked chest, barrel or shulker box awards no open stat and angers no piglins, where vanilla does both
+- [ ] `#20834` (2026-12-12): Hoppers under a furnace ignore the furnace_fuel_bottom_takeable tag and only take buckets
+- [ ] `#20838` (2026-11-24): A data pack tag with a missing required entry still loads; vanilla fails the whole tag and leaves it empty
+- [ ] `#20844` (2026-12-12): Shearing the leads off a fence knot makes no shear vibration, and an empty knot still snips and wears the shears
+- [ ] `#20861` (2026-12-12): /place feature leaves dungeon and bonus chests empty, End spikes without crystals, and fails end_gateway_return and freeze_top_layer, where vanilla places them in full
+- [ ] `#20863` (2026-12-12): Boats, minecarts, primed TNT, falling blocks and end crystals cast no entity shadow where vanilla draws one
+- [ ] `#20874` (2026-12-10): Mobs breathe under water by a fixed species rule; vanilla reads the #can_breathe_under_water tag a data pack can change
+- [ ] `#20875` (2026-12-12): A furnace minecart takes only coal and charcoal; vanilla takes the #furnace_minecart_fuel item tag a data pack can change
+- [ ] `#20890` (2026-12-12): A server's container-close packet leaves the creative inventory, a server-opened book, the sign editor, chat and the pause menu open; vanilla closes any screen
+- [ ] `#20897` (2026-12-12): A lectern's page turn, a dragon fireball's burst, the End portal forming and a mob's totem play on the wrong volume slider: Players, Friendly Creatures and Blocks where vanilla uses Blocks and Hostile
+- [ ] `#20914` (2026-12-12): Mobs without a CustomHeadLayer (creepers, pigs, endermen, witches...) draw a worn pumpkin or block on their head where vanilla draws nothing
+- [ ] `#20929` (2026-12-12): Splitscreen: P1's badge stays after the last player leaves, a player can reopen the shared sound output, P1's name file is read every frame
+- [ ] `#20945` (2026-12-10): A mob's footsteps, block fall sounds and fire hiss play on the slider named by the sound, not the mob's: cow steps on Blocks, a burning zombie's hiss and a killer bunny on Friendly Creatures
+- [ ] `#20948` (2026-12-12): Other players hear a player's log stripping, path making, tilling and bucket pouring on the Players slider; vanilla plays them on Blocks (Friendly Creatures for a fish bucket)
+- [ ] `#20960` (2026-12-12): Cauldron bucket and bottle sounds, a water bottle filling and a honey bottle play on the Players slider; vanilla uses Blocks (Friendly Creatures for the water bottle)
+- [ ] `#20971` (2026-12-10): Trident returns, fish buckets, wolf armor, mob equip and shear sounds play on the Players slider, and placing an armor stand on Friendly Creatures; vanilla uses the entity's own category (Blocks for the stand)
+- [ ] `#21046` (2026-12-15): A mount's inventory window opened before the mount got its chest keeps working, and the chest's contents are lost on its next click
+- [ ] `#21100` (2026-12-18): Horizon's own client draws a data pack's mob variant with the species' default texture
+- [ ] `#21170` (2026-11-24): bug(launcher): ports/downloads and non-pack folders break startup migration and silently block Play
+- [ ] `#21237` (2026-12-12): Startup: snapshot the decoded block facts (core.block_facts) in .horizon-cache
+- [ ] `#21239` (2026-12-12): Dedicated server: skip render-only resources at startup (player models, Polytone colormaps, post effects, particles)
+- [ ] `#21258` (2026-12-12): Staff and moderation suite: permissions, punishments, staff tools, block log, alts as native server mods
+- [ ] `#21282` (2026-12-10): Dialog inline sprite from the map-decorations atlas draws as missing
+- [ ] `#21283` (2026-12-10): Mannequin ignores inline profile texture and model overrides
+- [ ] `#21302` (2026-12-16): Broken Model & Textures on Guardians and Elder Guardians
+- [ ] `#21342` (2026-12-18): Sword blocking shows no animation
+- [ ] `#21353` (2026-12-11): /give names an untranslated content mod item with a block. key instead of item.
+- [ ] `#21392` (2026-12-17): Shader API 0.2: the block the crosshair is on (frame.selected_block)
+- [ ] `#21395` (2026-12-15): An invalid content-mod block declaration crashes the client at startup instead of refusing the mod
+- [ ] `#21397` (2026-12-10): docs(mods): block_signal's face is the opposite of vanilla getSignal's direction
+- [ ] `#21400` (2026-12-12): bug(mobs): unify CEM layer resolution so energy-swirl layers (charged creeper, powered wither) use custom models and variants
+- [ ] `#21401` (2026-12-12): bug(rendering): unify entity-atlas size gate and texel budget so rejected or oversized textures do not displace valid ones
+- [ ] `#21402` (2026-12-15): feature(optifine): pair emissive (_e) and blink (_blink) companions across all extra entity texture sources, including CEM folders
+- [ ] `#21437` (2026-12-14): A deleted native mod still blocks joining the official server
+- [ ] `#21509` (2026-12-12): bug(rendering): the first resource load plans block textures for eight sprite arrays on a GPU that binds sixteen, so a large pack shows missing textures until F3+T
+- [ ] `#21531` (2026-12-21): feature(blocks,audio): jukebox playlists — a chest of discs plays them in turn
+- [ ] `#21534` (2026-12-21): bug(blocks): survival digging randomly leaves a phantom air block on the client (needs-info)
+- [ ] `#21585` (2026-12-11): A mod block entity slot written in contents_changed while its menu is open isn't shown on screen
+- [ ] `#21618` (2026-12-11): security(server): refuse non-private binds for HTTP api/panel even with allow_public
+- [ ] `#21630` (2026-12-12): Launcher: refuse plain-HTTP initial fetches (except loopback) and fetch textures over https
+- [ ] `#21692` (2026-12-13): rendering(mesh-shader): deterministic intra-band ordering for coplanar cutout runs >64 quads
+- [ ] `#21694` (2026-12-18): Texture Inaccuracy in Replay Studio
+- [ ] `#21702` (2026-12-11): perf(server): find conduits from their block entities, not every chunk section
+- [ ] `#21749` (2026-12-16): Entity disguises and per-viewer camera, profile name, score text and block entity
+- [ ] `#21770` (2026-12-13): Chickens are unaffected by lava in cauldrons
+- [ ] `#21776` (2026-12-14): bug(rendering): one pack's atlas file the codec refuses drops the whole atlas
+- [ ] `#21831` (2026-12-14): Port pack: a mod block with its own properties is left out ("no vanilla Block with properties"), #12429 still happens
+- [ ] `#21941` (2026-12-12): A standing player is not swept for blocks again until a block around it changes
+- [ ] `#22007` (2026-12-14): Renumber block ids of can_place_on, can_break and tool for older clients
+- [ ] `#22028` (2026-12-21): No entity type VarInt in bees, entity_data and block_entity_data before 1.21.9
+- [ ] `#22031` (2026-12-12): BlocksAttacks.bypassedBy as a bare tag before 26.1
+- [ ] `#22052` (2026-12-12): Elder guardian curse apparition looks up a missing texture
+- [ ] `#22081` (2026-12-14): Classic shader texelFetch and textureSize expose physical pages of material maps
+- [ ] `#22131` (2026-12-15): Client predicts mod block placement and survival rules
+- [ ] `#22148` (2026-12-12): Custom Resource Pack Models Not Rendering on Item Display Entities
+- [ ] `#22164` (2026-12-15): perf(projectiles): stuck arrows re-scan 27 blocks with an allocation each per tick, and every flying arrow scans every projectile
+- [ ] `#22180` (2026-12-14): CEM: per-part `texture` overrides aren't drawn, so FA Details' sheep wool draws with the sheep skin
+- [ ] `#22216` (2026-12-12): tooling: daily tests get a 16 MiB minimum stack; skip server window textures
+- [ ] `#22230` (2026-12-12): fix(furnace): read each stack's effective cooking_fuel component
+- [ ] `#22232` (2026-12-12): Push the local avatar away from solid collision boxes in the wall-escape nudge
+- [ ] `#22243` (2026-12-12): parity(mobs): snap a dismounted shulker to the block centre on server paths
+- [ ] `#22250` (2026-12-12): parity(blocks): placed automatic command block schedules no first tick
+- [ ] `#22261` (2026-12-12): Skin textures resolve as a set; remote profiles need valid signatures
+- [ ] `#22301` (2026-12-13): Mod content: include declaration file path in block state-property load refusals
+- [ ] `#22323` (2026-12-13): Mods can read resolved piston reactions and enchanting power for a block state
+- [ ] `#22352` (2026-12-13): Mods: a fluid tag can't name a tank-only fluid (declare_fluid)
+- [ ] `#22394` (2026-12-14): Refuse mod block containers exceeding the 256-slot save format
+- [ ] `#22412` (2026-12-14): Allow tagged mod blocks to serve as golem heads via horizon:golem_heads
+- [ ] `#22417` (2026-12-14): Skip snapshots and write-back when ticking unsubscribed mod block entities
+- [ ] `#22431` (2026-12-15): feat(mods): add BlockPart::set_placed_by and LevelRef::set_placed_by
+- [ ] `#22462` (2026-12-14): Add client block part hook play_break_sound (IClientBlockExtensions.playBreakSound)
+- [ ] `#22481` (2026-12-17): Pass read-only position and level to block_entity_on_load and block_entity_update_tag
+- [ ] `#22505` (2026-12-14): feature(mods): allow declared blocks to choose item name key style (use_block_description_prefix)
+- [ ] `#22516` (2026-12-17): fix(mods): keep transaction block-entity removal cleanup in its own level
+- [ ] `#22522` (2026-12-13): docs(modding): clean up third-party naming references in dynamic texture docs
+- [ ] `#22545` (2026-12-13): fix(mobs): underwater air loss creates a saved oxygen_bonus entry
+- [ ] `#22558` (2026-12-17): feature(mods): add block_interaction_range hook for per-block interaction reach
+- [ ] `#22606` (2026-12-15): feat(mods): let mod blocks declare suspicious stew effects
+- [ ] `#22615` (2026-12-14): feat(mods): add LevelRef::brush_block for mod-driven brushing
+- [ ] `#22620` (2026-12-17): Mods: let mod fluids declare bucket item, flowing id and light level
+- [ ] `#22639` (2026-12-13): Mods: a block entity with block_entity_tick but no block_entity_ticks answer silently never ticks
+- [ ] `#22640` (2026-12-13): horizon-ctl: interact aims at the full cube's face, so thin blocks (carpet, buttons) can't be clicked
+- [ ] `#22642` (2026-12-16): Mods: a fluid tank can't filter which fluids it takes, and its faces can't follow the block's state
+- [ ] `#22656` (2026-12-15): Fire player_destroyed_block hook on the breaking client as well as server
+- [ ] `#22663` (2026-12-15): feature(mods): support arbitrary fluids with a look in BlockEntityDrawContext::fluid_box
+- [ ] `#22697` (2026-12-15): feature(mods): add ClientRenderClientHost::fluid_look query for fluid appearance
+- [ ] `#22724` (2026-12-13): fix(mobs): sweep lava cauldrons in the inside-block walk so fast crossings burn
+- [ ] `#22741` (2026-12-13): fix(rendering): item-break particles ignore a supplied RGB tint
+- [ ] `#22742` (2026-12-13): perf(client): skip per-frame work for mod block entities with no draw part
+- [ ] `#22744` (2026-12-13): feat(mods): bake neoforge:empty models and root model transforms
+- [ ] `#22762` (2026-12-14): feat(mods): LevelRef block_break_effect, place_block, and typed update_from_neighbour_shapes
+- [ ] `#22765` (2026-12-13): bug(client): predicted block breaks do not update neighbour shapes
+- [ ] `#22777` (2026-12-14): Mods can read a block state's fire odds from a level
+- [ ] `#22784` (2026-12-17): feature(mods): let level views query whether a block offers an item handler
+- [ ] `#22810` (2026-12-15): feature(mods): add BlockClass::Fallable query on BlockStates
+- [ ] `#22905` (2026-12-14): fix(damage): player damage_post source, mob aiStep block-walk/freeze order, and inline hurt teleports
+- [ ] `#22915` (2026-12-14): Content blocks: arbitrary shape boxes, shape-derived solid bit, and declared waterlogged defaults
+- [ ] `#22944` (2026-12-15): fix(lan): out-of-range STOP_DESTROY_BLOCK packet should not cancel active dig
+- [ ] `#22967` (2026-12-14): bug(blocks): load gameplay fluid tags from all namespaces and nested paths, skipping malformed tag files
+- [ ] `#22981` (2026-12-15): fix(client): use instabuild ability for game-master block and infinite-material checks
+- [ ] `#22995` (2026-12-15): Area effect clouds in fluid do not receive current push
+- [ ] `#23008` (2026-12-14): docs(modding): list engine-kept fields in mod block entity saved data
+- [ ] `#23014` (2026-12-13): Dead LAN guests stop acting as block triggers before body removal
+- [ ] `#23019` (2026-12-15): can_survive docs: may a part on a vanilla block make its survival stricter?
+- [ ] `#23026` (2026-12-17): Number providers: use world datapack providers in brewing, furnace, /compute, and item components
+- [ ] `#23043` (2026-12-13): Test: retained block entity handles test should install its own holder type table
+- [ ] `#23052` (2026-12-13): fix(parity): burning mob in lava takes no on-fire damage on its first tick
+- [ ] `#23056` (2026-12-13): Scaled Dinnerbone/Grumm mobs flip at the wrong height; sleeping named mobs flip in bed
+- [ ] `#23074` (2026-12-14): perf(world,render): single-lookup cardinal neighbour reads for leaf updates and bounded memoised fluid slope search
+- [ ] `#23090` (2026-12-13): Sync primed TNT custom block state to clients
+- [ ] `#23107` (2026-12-15): Physical ender chest menus stay open when block entity is removed or replaced
+- [ ] `#23127` (2026-12-17): fix(interaction): read live block and entity interaction range attributes
+- [ ] `#23131` (2026-12-15): Crosshair picking misses falling blocks and camera root-vehicle chain exclusion
+- [ ] `#23140` (2026-12-13): Keep leaf culling enabled for resource packs that do not override leaves
+- [ ] `#23169` (2026-12-13): fix(menus): remote mount screens preserve supplied chest columns instead of clamping to five
+- [ ] `#23176` (2026-12-13): docs(modding): make book guard fence scanner follow nested code fences
+- [ ] `#23191` (2026-12-17): Container opener effects should start only for installed menus and survive mid-open block swaps
+- [ ] `#23192` (2026-12-13): Connected-texture panes are recognised by block class
+- [ ] `#23207` (2026-12-15): parity(blocks,audio): decode and play server-defined jukebox songs from synced registry
+- [ ] `#23211` (2026-12-15): Client block writes still run server-only removal, neighbour, and repeater-lock callbacks
+- [ ] `#23223` (2026-12-15): Warn about mesh memory on long render distance in custom video settings
+- [ ] `#23236` (2026-12-15): Drive enderman carried_block_tool from enchantment provider instead of hard-coded silk touch
+- [ ] `#23266` (2026-12-13): parity-main: block_event_readiness ignored tests never run; friends loopback invite can have zero endpoints
+- [ ] `#23276` (2026-12-13): perf: park cooldown-blocked chunks so save_eagerly stops rescanning them every tick
+- [ ] `#23309` (2026-12-15): Mods: entity_tick_pre/post aren't told for projectiles, primed TNT or falling blocks
+- [ ] `#23365` (2026-12-15): protocol: damage_resistant holder-set blocks keep older numbering (26.1+)
+- [ ] `#23368` (2026-12-15): protocol: can_place_on/can_break/tool block holder sets keep older numbering
+- [ ] `#23377` (2026-12-15): protocol: BlockEvent.block not renumbered up for older servers
+- [ ] `#23379` (2026-12-15): protocol: block_entity_data/entity_data/bees/mob_visibility ids never renumbered
+- [ ] `#23435` (2026-12-15): protocol: convert sign-line JSON to components for 1.20.6-1.21.4 block entities up
+- [ ] `#23470` (2026-12-15): protocol: renumber minecart display block state when writing down
+- [ ] `#23498` (2026-12-15): launcher: fix free_port edges (65535 overflow, busy-port fallback, panel pick)
+- [ ] `#23582` (2026-12-14): launcher: duplicated startup block runs telemetry watchers twice (and in specimen mode)
+- [ ] `#23609` (2026-12-14): launcher: a new server's panel port can be chosen equal to its game port
+- [ ] `#23638` (2026-12-15): prepare: a truncated horizon-resources.json blocks every later prepare
+- [ ] `#23660` (2026-12-14): server: the panel's allowlist toggles write unusable server.properties keys instead of the typed settings
+- [ ] `#23667` (2026-12-14): client: removing the High Contrast pack in Resource Packs leaves the accessibility option on
+- [ ] `#23706` (2026-12-15): launcher: a failed instance creation leaves its folder behind as a real instance
+- [ ] `#23774` (2026-12-17): Dropped-item tick repeats block scans and damage lookups per item
+- [ ] `#23777` (2026-12-17): perf(server): end-gateway scan and entity-inside sweep cost every tick even with no matching blocks
+- [ ] `#23781` (2026-12-21): perf(mobs): skip the second fluid measure in check_fall_damage when nothing changed
+- [ ] `#23782` (2026-12-16): perf(mobs): redundant block-state reads in Entity.move for grounded mobs
+- [ ] `#23894` (2026-12-15): fix(server): guest-driven boat sinks when paddled from land into water (server broadcasts client displacement as boat motion)
+- [ ] `#23918` (2026-12-15): perf(server): navigation following and moveTo trim repeat block/tag work per tick
+- [ ] `#23920` (2026-12-15): parity(commands): /loot mine names the block by id when it has no loot table
+- [ ] `#23937` (2026-12-15): parity(commands): /data modify checks the block target before its source
+- [ ] `#23950` (2026-12-15): parity(commands): a block container does not take hotbar/inventory slot names
+- [ ] `#23981` (2026-12-15): Avoid duplicating lighting bounds in baked block models
+- [ ] `#23988` (2026-12-15): perf(rendering): share block-entity section selection between GPU cache warming and camera draws
+- [ ] `#24001` (2026-12-17): Server closes the Nether and End when their last player leaves for 300 ticks
+- [ ] `#24005` (2026-12-15): Lava cauldrons miss XP orbs, falling blocks, boats and minecarts
+- [ ] `#24019` (2026-12-15): perf(mobs): avoid repeated block-name hashing for custom fire tags in path searches
+- [ ] `#24023` (2026-12-17): parity(rendering): submit visible entity bodies in client insertion order before block entities
+- [ ] `#24042` (2026-12-15): Split Game-independent block, world and entity rules out of horizon-client
+- [ ] `#24051` (2026-12-17): Resource-pack core/text rejects Polytone expression blocks and PolyGlobals
+- [ ] `#24058` (2026-12-21): perf(server): wet mobs rescan their box for fluid currents every tick
+- [ ] `#24069` (2026-12-17): Nonliving entities report a different ground block without moving
+- [ ] `#24116` (2026-12-15): Use item on a block is accepted while a teleport waits for the client's acceptance
+- [ ] `#24131` (2026-12-15): perf(rendering): the section arena's one grown page never shrinks after travel (256 MiB for ~125 MiB of meshes)
+- [ ] `#24166` (2026-12-21): perf(client): deterministic entity cull bench and CPU occlusion-query speedup
+- [ ] `#24173` (2026-12-16): perf(assets): resolve models without intermediate slots map and cycle sets
+- [ ] `#24178` (2026-12-18): perf(client-render): deterministic section-meshing bench and byte-identical speedup
+- [ ] `#24180` (2026-12-21): perf(client): scalar early-exit in Frustum entity cull queries
+- [ ] `#24220` (2026-12-21): perf(memory): P1-8 render prep allocs (texture mips/sprites finish)
+- [ ] `#24226` (2026-12-18): perf(world): reduce retained bytes per resident BlockSection
+- [ ] `#24227` (2026-12-15): perf(save): speed up block entity encode in chunk saves
+- [ ] `#24277` (2026-12-15): bug(datafix): byte-array BlockStates makes optimized_container pad ~2^63 entries (hang)
+- [ ] `#24311` (2026-12-15): launcher: Build and play drops launch intent and Don't build leaves the instance stuck after the worlds-at-stake prompt
+- [ ] `#24323` (2026-12-15): perf(bench): deterministic fluids_bench example for fluid ticking
+- [ ] `#24324` (2026-12-15): bench(light): deterministic lighting_bench for full light + block-change relight phases
+- [ ] `#24364` (2026-12-18): perf(world): cheaper BlockCollisionScan::find_next iteration
+- [ ] `#24400` (2026-12-16): perf(launcher): stream benchmark report scrub/parse without retaining raw text, scrubbed text and Value together
+- [ ] `#24422` (2026-12-15): perf(save): cut compression-pool per-record overhead (claim-block stealing, lock-free result slots)
+- [ ] `#24424` (2026-12-15): perf(startup): cut redundant walks/caches misses in BlockFacts::load
+- [ ] `#24428` (2026-12-16): perf(memory): W2-10 drop meshing sort scratch duplicate buffers
+- [ ] `#24429` (2026-12-18): perf(save): cut compression-pool per-record overhead (claim-block stealing, lock-free result slots)
+- [ ] `#24442` (2026-12-16): perf(assets): cut model library parse/retained allocations (W2-12)
+- [ ] `#24449` (2026-12-21): perf(render): build immediate-mesh regions lazily, drop per-call hash map
+- [ ] `#24478` (2026-12-16): perf(client-render): reduce sprite/atlas CPU building churn (unstitch row copies, cutout mip coverage)
+- [ ] `#24498` (2026-12-16): perf(memory): W2-13 sprite/texture metadata retained
+- [ ] `#24506` (2026-12-16): perf(rendering): immediate section meshing for block edits — bench and small win
+- [ ] `#24523` (2026-12-15): perf(world): make BlockStateJsonCodec construction lazy (defer state-count index)
+- [ ] `#24535` (2026-12-15): perf(save): cut per-block-entity allocations in chunk decode (save-load swarm wave 2)
+- [ ] `#24548` (2026-12-21): perf(block-entity): pack_normal without libm round
+- [ ] `#24569` (2026-12-15): perf: index fluid model resolution instead of scanning registered models per look
+- [ ] `#24590` (2026-12-16): perf(client-render): deterministic mesher face/UV/geometry bench + one proven win (W2-01)
+- [ ] `#24725` (2026-12-21): perf(client-render): mesher input prep (Padded fill neighbour/light) byte-identical speedup
+- [ ] `#24785` (2026-12-16): Launcher: resource preparation for a native build restarts from zero on every start and leaves `.26.3.partial-<pid>-0` folders behind; `prepare --version native-…` prepares the base nightly instead
+- [ ] `#24924` (2026-12-16): tooling(tests): server panel tests fail to import on Windows with CP936
+- [ ] `#24925` (2026-12-16): tooling(tests): Windows cannot execute the installed shell fixture in the server panel test
+- [ ] `#24947` (2026-12-17): perf(mobs): path finder recomputes block classifications on every query
+- [ ] `#24964` (2026-12-16): bug(antidupe): fix three quarantine-blocking false positives (mod-held retirement, same-chunk entity transfer, deferred station take)
+- [ ] `#24977` (2026-12-16): bug(mods): InsideEffect::Freeze from a block part does not freeze a mob
+- [ ] `#25023` (2026-12-16): feature(mods): LevelHost::face_sturdy for block-part hooks
+- [ ] `#25070` (2026-12-18): Names don't show through walls
+- [ ] `#25145` (2026-12-19): Shelves draw no items on nightly 2026-12-13, and loaded shelves lose their block entity
+- [ ] `#25146` (2026-12-17): Windows server panel tests can resolve the real curl and a non-writable temp path in Git Bash
+- [ ] `#25179` (2026-12-18): tooling(client-render): meshing_bench omits the model_data field and breaks workspace Clippy
+- [ ] `#25220` (2026-12-19): Server resourcepack core model and text shaders fail
+- [ ] `#25275` (2026-12-19): extra(mods): LevelHost::is_solid_render for block-part hooks
+- [ ] `#25323` (2026-12-19): Shader API 0.2: a `[reflection] scale` for the water mirror
+- [ ] `#25337` (2026-12-19): perf(blocks): skip per-chunk random-tick bookkeeping for chunks with no ticking sections
+- [ ] `#25341` (2026-12-19): perf(mobs): sparse-entity tick cost (a few mobs, items or block entities)
+- [ ] `#25345` (2026-12-19): perf(server): per-tick heap allocation churn in an idle world (tick_block_entities and friends)
+- [ ] `#25351` (2026-12-19): A block update can restart a mob path after its goal stops navigation
+- [ ] `#25461` (2026-12-19): A refused break empties the block's block entity on the breaking player's client
+- [ ] `#25466` (2026-12-19): perf(world): widen resident block palettes a word at a time
+- [ ] `#25504` (2026-12-19): bug(mods): a part over an unrendered vanilla block entity (jukebox) is not drawn in a world with no mod block entity
+- [ ] `#25531` (2026-12-21): Horizon Extras: burning arrows leave nearby blocks dark with Dynamic lights enabled
+- [ ] `#25548` (2026-12-22): Shader API 0.2: read block ids and fluids around the camera
+- [ ] `#25555` (2026-12-21): perf(server): reduce fixed block tick costs in resident regions
+- [ ] `#25585` (2026-12-21): perf(world): eliminate per-call allocations in fluid spread and experimental redstone evaluator
+- [ ] `#25594` (2026-12-21): regions: groups of players 512 blocks apart merge into one region
+- [ ] `#25596` (2026-12-21): server: a burst of ~2500 joins leaves ~1000 connections stuck in login, and the server stops at ~1500 players
+- [ ] `#25678` (2026-12-21): perf(rendering): cull item-frame and painting back faces against opaque backing blocks
+- [ ] `#25687` (2026-12-21): perf(rendering): single-pass HizSpd downsample and subgroup prefix scans for GPU culling
+- [ ] `#25702` (2026-12-21): perf(rendering): pool static block-entity GPU buffers and reuse origin_buffer
+- [ ] `#25716` (2026-12-21): Parity: entity_model frostbite_baby#main differs from vanilla
+- [ ] `#25731` (2026-12-21): Remove dead mesh shader helpers and narrow their lint allowances
+- [ ] `#25760` (2026-12-22): perf(hud): pack the HUD atlas with a skyline, 192 MB less GPU memory on a full pack
+- [ ] `#25776` (2026-12-22): perf(memory): block facts keep one record per distinct set of facts (a million block states, 211 MB to 57 MB)
+- [ ] `#25786` (2026-12-21): perf(memory): block entity render kinds keep a row per distinct kind
+- [ ] `#25788` (2026-12-22): perf(memory): block state model bindings keep one row per distinct binding
+- [ ] `#25791` (2026-12-22): perf(memory): MeshTables keeps one Info row per distinct row
+- [ ] `#25863` (2026-12-21): tooling(render): remove unused mesh tuning helpers and test output limits directly
+- [ ] `#25876` (2026-12-21): refactor(mobs): derive regular species model and sound identifiers
+- [ ] `#25891` (2026-12-21): tooling(render): extract inline render mesh tests
+- [ ] `#25929` (2026-12-21): tooling(commands): move command block and harness tests out of the implementation
+- [ ] `#25935` (2026-12-21): tooling(movement): move block contact and fluid motion tests to separate files
+- [ ] `#25943` (2026-12-21): tooling(world): move region and block survival tests to sibling files
+- [ ] `#25953` (2026-12-21): tooling(client): move native fluid tests into a sibling file
+- [ ] `#25976` (2026-12-22): test(render): reuse block entity scene defaults
+- [ ] `#26010` (2026-12-22): refactor(placement): share the kelp and seagrass water check
+- [ ] `#26047` (2026-12-22): refactor(world): lend block entity position sets without temporary vectors
+- [ ] `#26058` (2026-12-22): perf(tnt): the blast's entity walk and primed TNT's block sweeps cost ~3 ms/tick in mass TNT
+- [ ] `#26059` (2026-12-22): perf(blocks): air chunks' random tick phase costs 19 % of a void server tick
+- [ ] `#26080` (2026-12-22): test(mesher): share source test render assets
+- [ ] `#26085` (2026-12-22): perf(explosion): blast exposure reads far more blocks than its rays can reach
+- [ ] `#26094` (2026-12-22): perf: block reads pay an out-of-line call and a jump table for 4-bit sections
+- [ ] `#26131` (2026-12-22): test(packs): share the empty atlas across the icon tests
+- [ ] `#26210` (2026-12-22): test(native block states): separate the block state test suites

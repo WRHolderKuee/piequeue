@@ -25,7 +25,7 @@ use crate::assets::AssetPack;
 use crate::light::ChunkLight;
 use crate::mesh::{mesh_chunk, ChunkMesh, ChunkPieCounts, ChunkVertex, ColumnHeader, Frustum, NeighborChunks};
 use crate::overlay::{build_overlay, DebugHudState, OverlayVertex};
-use crate::player::{raycast_block, MoveInput, Player, REACH_DISTANCE};
+use crate::player::{raycast_block, MoveInput, Perspective, Player, REACH_DISTANCE};
 use crate::server::{IntegratedServer, ServerSnapshot};
 use crate::{ClientConfig, ClientExitAction};
 
@@ -107,6 +107,8 @@ struct ClientApp {
     pointer_locked: bool,
     show_f3: bool,
     show_pie: bool,
+    show_hotbar: bool,
+    seed_ready: bool,
     pie_path: Vec<usize>,
     pie_report: Option<PieChartReport>,
 
@@ -134,6 +136,14 @@ pub fn run_native_client(config: ClientConfig) -> Result<ClientExitAction, Strin
     let event_loop = EventLoop::new().map_err(|e| format!("failed to create winit event loop: {e}"))?;
     event_loop.set_control_flow(ControlFlow::Poll);
 
+    let mut start_player = Player::new(0, 80, 0);
+    start_player.perspective = match config.initial_f5 {
+        1 => Perspective::ThirdPersonBack,
+        2 => Perspective::ThirdPersonFront,
+        _ => Perspective::FirstPerson,
+    };
+
+    let show_hotbar = config.show_hotbar;
     let mut app = ClientApp {
         client_cfg: config,
         assets,
@@ -143,11 +153,13 @@ pub fn run_native_client(config: ClientConfig) -> Result<ClientExitAction, Strin
         bank_index: 0,
         window: None,
         gpu: None,
-        player: Player::new(0, 80, 0),
+        player: start_player,
         input: InputFlags::default(),
         pointer_locked: false,
         show_f3: true,
         show_pie: false,
+        show_hotbar,
+        seed_ready: false,
         pie_path: Vec::new(),
         pie_report,
         chunks: HashMap::new(),
@@ -602,6 +614,7 @@ impl ClientApp {
                         spawn.spawn_z as f32 + 0.5,
                     );
                     self.last_sent_chunk = (spawn.chunk_x, spawn.chunk_z);
+                    self.seed_ready = true;
                     self.pie_report = Some(evaluate_seed(seed, &ScanConfig::default()).pie_chart);
                     if let Some(ref win) = self.window {
                         win.set_title(&format!("PieQueue 1.16.1 — Seed {seed}"));
@@ -656,8 +669,17 @@ impl ClientApp {
         if self.dirty_mesh.is_empty() || self.gpu.is_none() {
             return;
         }
-        // Build up to 8 meshes per frame in parallel on rayon so frame times stay flat!
-        let coords: Vec<(i32, i32)> = self.dirty_mesh.iter().copied().take(8).collect();
+        // Sort dirty chunks closest-to-player FIRST so spawn & nearby structures appear immediately
+        // instead of popping in after far chunks (Horizon streaming priority parity!).
+        let px_c = self.player.pos.x.div_euclid(16.0) as i32;
+        let pz_c = self.player.pos.z.div_euclid(16.0) as i32;
+        let mut sorted: Vec<(i32, i32)> = self.dirty_mesh.iter().copied().collect();
+        sorted.sort_by_key(|&(cx, cz)| {
+            let dx = cx - px_c;
+            let dz = cz - pz_c;
+            dx * dx + dz * dz
+        });
+        let coords: Vec<(i32, i32)> = sorted.into_iter().take(16).collect();
         for c in &coords {
             self.dirty_mesh.remove(c);
         }
@@ -787,6 +809,7 @@ impl ClientApp {
         };
         self.server.reset_to_seed(next_seed);
         self.active_gen = self.server.current_generation();
+        self.seed_ready = false;
         self.chunks.clear();
         self.lights.clear();
         self.dirty_mesh.clear();
@@ -834,7 +857,7 @@ impl ClientApp {
             });
         }
 
-        if chunk_coord != self.last_sent_chunk {
+        if self.seed_ready && chunk_coord != self.last_sent_chunk {
             self.last_sent_chunk = chunk_coord;
             self.server
                 .update_player(chunk_coord.0, chunk_coord.1, self.client_cfg.render_distance);
@@ -863,17 +886,18 @@ impl ClientApp {
         let aspect = (gpu.config.width as f32 / gpu.config.height.max(1) as f32)
             * self.client_cfg.stretched_aspect.clamp(0.5, 2.5);
         let far = (self.client_cfg.render_distance.max(2) * 16 + 32) as f32;
-        let view = self.player.view_matrix();
+        let eye = self.player.eye_pos();
+        let (cam_pos, cam_dir) = self.player.camera_state(|x, y, z| self.get_block(x, y, z).is_solid());
+        let view = self.player.view_matrix_from(cam_pos, cam_dir);
         let proj = self.player.proj_matrix(self.client_cfg.fov_deg, aspect, far);
         let view_proj = proj * view;
         let frustum = Frustum::from_view_proj(view_proj);
-        let eye = self.player.eye_pos();
 
         let fog_end = (self.client_cfg.render_distance.max(2) * 16) as f32;
         let fog_start = fog_end * 0.62;
         let uniforms = FrameUniforms {
             view_proj: view_proj.to_cols_array_2d(),
-            camera_pos: [eye.x, eye.y, eye.z, 1.0],
+            camera_pos: [cam_pos.x, cam_pos.y, cam_pos.z, 1.0],
             fog_color: [0.73, 0.84, 0.96, 1.0],
             fog_params: [
                 fog_start,
@@ -977,6 +1001,12 @@ impl ClientApp {
             selected_slot: self.player.selected_slot,
             show_f3: self.show_f3,
             show_pie: self.show_pie,
+            show_hotbar: self.show_hotbar && self.seed_ready && self.chunks.contains_key(&chunk_coord),
+            show_hand: self.seed_ready
+                && self.chunks.contains_key(&chunk_coord)
+                && self.player.perspective == Perspective::FirstPerson
+                && self.player.hotbar[self.player.selected_slot] == BlockId::Air,
+            time_secs: self.start_time.elapsed().as_secs_f32(),
             pointer_locked: self.pointer_locked,
             pie_path: self.pie_path.clone(),
             pie_report: self.pie_report.clone(),
@@ -991,7 +1021,7 @@ impl ClientApp {
         let (ov_verts, ov_indices) = build_overlay(
             gpu.config.width,
             gpu.config.height,
-            &self.assets.glyph_widths,
+            &self.assets,
             &hud_state,
         );
         let ov_vb = if !ov_verts.is_empty() {
@@ -1009,6 +1039,27 @@ impl ClientApp {
                 contents: bytemuck::cast_slice(&ov_indices),
                 usage: wgpu::BufferUsages::INDEX,
             }))
+        } else {
+            None
+        };
+
+        // Build 3rd-person player model mesh when in F5 Back / Front perspective!
+        let player_bufs = if self.player.perspective != Perspective::FirstPerson {
+            let t = self.start_time.elapsed().as_secs_f32();
+            let (pv, pi) = build_player_mesh(&self.player, &self.assets, sky_light, block_light, t);
+            Some((
+                gpu.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                    label: Some("player_model_vb"),
+                    contents: bytemuck::cast_slice(&pv),
+                    usage: wgpu::BufferUsages::VERTEX,
+                }),
+                gpu.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                    label: Some("player_model_ib"),
+                    contents: bytemuck::cast_slice(&pi),
+                    usage: wgpu::BufferUsages::INDEX,
+                }),
+                pi.len() as u32,
+            ))
         } else {
             None
         };
@@ -1055,6 +1106,13 @@ impl ClientApp {
                     pass.set_index_buffer(ib.slice(..), wgpu::IndexFormat::Uint32);
                     pass.draw_indexed(0..gc.opaque_count, 0, 0..1);
                 }
+            }
+
+            // 1b. 3rd-person player model (visible in F5 Back & F5 Front!).
+            if let Some((ref vb, ref ib, count)) = player_bufs {
+                pass.set_vertex_buffer(0, vb.slice(..));
+                pass.set_index_buffer(ib.slice(..), wgpu::IndexFormat::Uint32);
+                pass.draw_indexed(0..count, 0, 0..1);
             }
 
             // 2. Translucent terrain pass (water, glass, ice sorted back-to-front).
@@ -1143,6 +1201,10 @@ impl ApplicationHandler for ClientApp {
         event: WindowEvent,
     ) {
         match event {
+            WindowEvent::Focused(false) => {
+                // Horizon #5206: clear held movement/sneak/sprint flags on focus loss so they never stick!
+                self.input = InputFlags::default();
+            }
             WindowEvent::CloseRequested => {
                 self.exit_action = Some(ClientExitAction::ReturnToMenu);
                 event_loop.exit();
@@ -1213,12 +1275,18 @@ impl ApplicationHandler for ClientApp {
                         }
                         KeyCode::ControlLeft | KeyCode::ControlRight => self.input.sprint = pressed,
                         KeyCode::KeyF if pressed && !event.repeat => self.player.toggle_flight(),
+                        KeyCode::F1 if pressed && !event.repeat => {
+                            self.show_hotbar = !self.show_hotbar;
+                        }
                         KeyCode::F3 if pressed && !event.repeat => {
                             if self.input.shift_held {
                                 self.show_pie = !self.show_pie;
                             } else {
                                 self.show_f3 = !self.show_f3;
                             }
+                        }
+                        KeyCode::F5 if pressed && !event.repeat => {
+                            self.player.cycle_perspective();
                         }
                         KeyCode::KeyR if pressed && !event.repeat => self.trigger_instant_reset(),
                         KeyCode::Escape if pressed && !event.repeat => {
@@ -1403,4 +1471,184 @@ fn build_selection_box(pos: [i32; 3]) -> [LineVertex; 24] {
         p(x1, y0, z1), p(x1, y1, z1),
         p(x0, y0, z1), p(x0, y1, z1),
     ]
+}
+
+/// Emit a pixel-exact Vanilla 1.16.1 Steve player model sampled directly from the user's
+/// `assets/minecraft/textures/entity/steve.png` (`64x64` UV layout — zero redistributed files!):
+/// - Exact inner body parts + dilated outer skin layers (hat, jacket, sleeves, pants — Horizon #8087)
+/// - Head pitch follows `player.pitch_deg`
+/// - Walking arm/leg swing animation (`limb_swing` — Horizon #66)
+/// - Sneak crouch pose tilt + drop (Horizon #11418)
+/// - Ground contact shadow offset above block top to prevent z-fighting (Horizon #1440)
+fn build_player_mesh(
+    player: &Player,
+    assets: &AssetPack,
+    sky: u8,
+    blk: u8,
+    time_secs: f32,
+) -> (Vec<ChunkVertex>, Vec<u32>) {
+    let mut verts = Vec::with_capacity(4200);
+    let mut indices = Vec::with_capacity(6300);
+    let yaw = player.yaw_deg.to_radians();
+    let (sy, cy) = yaw.sin_cos();
+    let base = player.pos;
+    let sneaking = player.sneaking && !player.flying;
+    let sneak_drop = if sneaking { 0.14 } else { 0.0 };
+    let horiz_speed = (player.vel.x * player.vel.x + player.vel.z * player.vel.z).sqrt();
+    let swing_amp = (horiz_speed / 5.5).clamp(0.0, 1.0) * 0.72;
+    let walk_phase = time_secs * 9.5;
+    let leg_swing = walk_phase.sin() * swing_amp;
+    let arm_swing = -walk_phase.sin() * swing_amp + (time_secs * 1.4).sin() * 0.035;
+    let head_pitch = (-player.pitch_deg).clamp(-75.0, 75.0).to_radians();
+
+    // Rotate local offset `(lx, ly, lz)` around pivot `(px, py, pz)` by X-axis angle `rx`, then yaw to world.
+    let xform_rot = |lx: f32, ly: f32, lz: f32, pivot: [f32; 3], rx: f32| -> [f32; 3] {
+        let dy = ly - pivot[1];
+        let dz = lz - pivot[2];
+        let (sr, cr) = rx.sin_cos();
+        let ry = pivot[1] + dy * cr - dz * sr;
+        let rz = pivot[2] + dy * sr + dz * cr;
+        [
+            base.x + lx * cy - rz * sy,
+            base.y + ry,
+            base.z + lx * sy + rz * cy,
+        ]
+    };
+
+    let torso_y = 0.75 - sneak_drop;
+    let head_y = torso_y + 0.75;
+    let torso_tilt = if sneaking { 0.45 } else { 0.0 };
+    let pad = 0.016f32; // Outer skin layer dilation (0.25 px — matches Vanilla PlayerEntityModel).
+    let head_pad = 0.031f32; // Hat dilation (0.5 px).
+
+    // Ground contact shadow (lifted +0.015m above feet to eliminate Horizon #1440 z-fighting).
+    // Emitted before `emit_tex_face` closure borrows `verts`/`indices`.
+    if player.on_ground {
+        let b = verts.len() as u32;
+        let r = 0.36f32;
+        let sh_y = 0.015;
+        let light_ao_face = (0u32) | (0u32 << 4) | (0u32 << 8) | (0u32 << 11) | (255u32 << 16);
+        for p in [
+            [base.x - r, base.y + sh_y, base.z - r],
+            [base.x - r, base.y + sh_y, base.z + r],
+            [base.x + r, base.y + sh_y, base.z + r],
+            [base.x + r, base.y + sh_y, base.z - r],
+        ] {
+            verts.push(ChunkVertex {
+                pos: p,
+                uv_layer: 0,
+                light_ao_face,
+                tint_rgb: 0x00101014,
+            });
+        }
+        indices.extend_from_slice(&[b, b + 1, b + 2, b, b + 2, b + 3]);
+    }
+
+    // Emit one textured quad grid sampling `steve.png` rectangle `(u0, v0)` of size `(uw, vh)`.
+    let mut emit_tex_face = |origin: [f32; 3],
+                             right: [f32; 3],
+                             down: [f32; 3],
+                             pivot: [f32; 3],
+                             rx: f32,
+                             u0: u32,
+                             v0: u32,
+                             uw: u32,
+                             vh: u32,
+                             face: u32| {
+        let light_ao_face = (sky.min(15) as u32)
+            | ((blk.min(15) as u32) << 4)
+            | (face << 8)
+            | (3u32 << 11)
+            | (255u32 << 16);
+        for py in 0..vh {
+            let t0 = py as f32 / vh as f32;
+            let t1 = (py + 1) as f32 / vh as f32;
+            for px in 0..uw {
+                let rgba = assets.sample_steve_pixel(u0 + px, v0 + py);
+                if rgba[3] < 128 {
+                    continue;
+                }
+                let s0 = px as f32 / uw as f32;
+                let s1 = (px + 1) as f32 / uw as f32;
+                let pt = |s: f32, t: f32| {
+                    xform_rot(
+                        origin[0] + right[0] * s + down[0] * t,
+                        origin[1] + right[1] * s + down[1] * t,
+                        origin[2] + right[2] * s + down[2] * t,
+                        pivot,
+                        rx,
+                    )
+                };
+                let tint = ((rgba[0] as u32) << 16) | ((rgba[1] as u32) << 8) | (rgba[2] as u32);
+                let b = verts.len() as u32;
+                for p in [pt(s0, t0), pt(s0, t1), pt(s1, t1), pt(s1, t0)] {
+                    verts.push(ChunkVertex {
+                        pos: p,
+                        uv_layer: 0,
+                        light_ao_face,
+                        tint_rgb: tint,
+                    });
+                }
+                indices.extend_from_slice(&[b, b + 2, b + 1, b, b + 3, b + 2]);
+            }
+        }
+    };
+
+    // Standard Vanilla 64x64 entity UV box layout (`tex_u, tex_v` top-left of box net).
+    let mut add_skin_box = |x0: f32,
+                            y0: f32,
+                            z0: f32,
+                            x1: f32,
+                            y1: f32,
+                            z1: f32,
+                            pivot: [f32; 3],
+                            rx: f32,
+                            w: u32,
+                            h: u32,
+                            d: u32,
+                            tu: u32,
+                            tv: u32| {
+        let sx = x1 - x0;
+        let sy_h = y1 - y0;
+        let sz = z1 - z0;
+        emit_tex_face([x1, y1, z1], [-sx, 0.0, 0.0], [0.0, -sy_h, 0.0], pivot, rx, tu + d, tv + d, w, h, 2);
+        emit_tex_face([x0, y1, z0], [sx, 0.0, 0.0], [0.0, -sy_h, 0.0], pivot, rx, tu + d + w + d, tv + d, w, h, 3);
+        emit_tex_face([x1, y1, z0], [0.0, 0.0, sz], [0.0, -sy_h, 0.0], pivot, rx, tu, tv + d, d, h, 4);
+        emit_tex_face([x0, y1, z1], [0.0, 0.0, -sz], [0.0, -sy_h, 0.0], pivot, rx, tu + d + w, tv + d, d, h, 5);
+        emit_tex_face([x1, y1, z0], [-sx, 0.0, 0.0], [0.0, 0.0, sz], pivot, rx, tu + d, tv, w, d, 0);
+        emit_tex_face([x1, y0, z1], [-sx, 0.0, 0.0], [0.0, 0.0, -sz], pivot, rx, tu + d + w, tv, w, d, 1);
+    };
+
+    // Head (8x8x8, UV 0,0) + Hat outer layer (UV 32,0)
+    let head_piv = [0.0, head_y, 0.0];
+    add_skin_box(-0.25, head_y, -0.25, 0.25, head_y + 0.50, 0.25, head_piv, head_pitch, 8, 8, 8, 0, 0);
+    add_skin_box(-0.25 - head_pad, head_y - head_pad, -0.25 - head_pad, 0.25 + head_pad, head_y + 0.50 + head_pad, 0.25 + head_pad, head_piv, head_pitch, 8, 8, 8, 32, 0);
+
+    // Body / Torso (8x12x4, UV 16,16) + Jacket outer layer (UV 16,32)
+    let torso_piv = [0.0, torso_y + 0.75, 0.0];
+    add_skin_box(-0.25, torso_y, -0.125, 0.25, torso_y + 0.75, 0.125, torso_piv, torso_tilt, 8, 12, 4, 16, 16);
+    add_skin_box(-0.25 - pad, torso_y - pad, -0.125 - pad, 0.25 + pad, torso_y + 0.75 + pad, 0.125 + pad, torso_piv, torso_tilt, 8, 12, 4, 16, 32);
+
+    // Right Arm (4x12x4, UV 40,16) + Right Sleeve (UV 40,32)
+    let r_arm_piv = [-0.375, torso_y + 0.625, 0.0];
+    add_skin_box(-0.50, torso_y, -0.125, -0.25, torso_y + 0.75, 0.125, r_arm_piv, arm_swing, 4, 12, 4, 40, 16);
+    add_skin_box(-0.50 - pad, torso_y - pad, -0.125 - pad, -0.25 + pad, torso_y + 0.75 + pad, 0.125 + pad, r_arm_piv, arm_swing, 4, 12, 4, 40, 32);
+
+    // Left Arm (4x12x4, UV 32,48) + Left Sleeve (UV 48,48)
+    let l_arm_piv = [0.375, torso_y + 0.625, 0.0];
+    add_skin_box(0.25, torso_y, -0.125, 0.50, torso_y + 0.75, 0.125, l_arm_piv, -arm_swing, 4, 12, 4, 32, 48);
+    add_skin_box(0.25 - pad, torso_y - pad, -0.125 - pad, 0.50 + pad, torso_y + 0.75 + pad, 0.125 + pad, l_arm_piv, -arm_swing, 4, 12, 4, 48, 48);
+
+    // Right Leg (4x12x4, UV 0,16) + Right Pants (UV 0,32)
+    let leg_h = 0.75 - sneak_drop * 0.3;
+    let r_leg_piv = [-0.125, leg_h, 0.0];
+    add_skin_box(-0.25, 0.0, -0.125, 0.0, leg_h, 0.125, r_leg_piv, -leg_swing, 4, 12, 4, 0, 16);
+    add_skin_box(-0.25 - pad, 0.0, -0.125 - pad, 0.0 + pad, leg_h + pad, 0.125 + pad, r_leg_piv, -leg_swing, 4, 12, 4, 0, 32);
+
+    // Left Leg (4x12x4, UV 16,48) + Left Pants (UV 0,48)
+    let l_leg_piv = [0.125, leg_h, 0.0];
+    add_skin_box(0.0, 0.0, -0.125, 0.25, leg_h, 0.125, l_leg_piv, leg_swing, 4, 12, 4, 16, 48);
+    add_skin_box(0.0 - pad, 0.0, -0.125 - pad, 0.25 + pad, leg_h + pad, 0.125 + pad, l_leg_piv, leg_swing, 4, 12, 4, 0, 48);
+
+    (verts, indices)
 }

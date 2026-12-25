@@ -27,6 +27,7 @@ pollster = "1.0"
 bytemuck = { version = "1.25", features = ["derive"] }
 glam = "0.34"
 zip = { version = "9.10", default-features = false, features = ["deflate"] }
+flate2 = "1.1"
 image = { version = "0.25", default-features = false, features = ["png"] }
 eframe = "0.38.1"
 egui = "0.38.1"

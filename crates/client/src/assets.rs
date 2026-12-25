@@ -38,6 +38,10 @@ pub struct AssetPack {
     pub font_rgba: Vec<u8>,
     pub font_width: u32,
     pub font_height: u32,
+    /// `entity/steve.png` 64x64 RGBA8 player skin (loaded from user's `client.jar` at runtime).
+    pub steve_rgba: Vec<u8>,
+    pub steve_width: u32,
+    pub steve_height: u32,
     /// Pixel advance width for each ASCII glyph (0..255), computed from `ascii.png`.
     pub glyph_widths: [u8; 256],
     /// Whether assets were loaded from a real Minecraft 1.16.1 JAR.
@@ -59,6 +63,9 @@ impl AssetPack {
         let mut font_rgba = build_fallback_font();
         let mut font_width = FONT_SIZE;
         let mut font_height = FONT_SIZE;
+        let mut steve_rgba = build_fallback_steve();
+        let mut steve_width = 64u32;
+        let mut steve_height = 64u32;
         let mut loaded_from_jar = false;
         let mut jar_block_textures = 0usize;
 
@@ -137,6 +144,13 @@ impl AssetPack {
                         font_height = rgba.height();
                         font_rgba = rgba.into_raw();
                     }
+
+                    // Authentic Vanilla 1.16.1 Steve player skin (`entity/steve.png`, 64x64).
+                    if let Some(rgba) = read_zip_png(&mut archive, "assets/minecraft/textures/entity/steve.png") {
+                        steve_width = rgba.width();
+                        steve_height = rgba.height();
+                        steve_rgba = rgba.into_raw();
+                    }
                 }
             }
         }
@@ -176,6 +190,9 @@ impl AssetPack {
             font_rgba,
             font_width,
             font_height,
+            steve_rgba,
+            steve_width,
+            steve_height,
             glyph_widths,
             loaded_from_jar,
             jar_block_textures,
@@ -187,6 +204,40 @@ impl AssetPack {
         Self::load_from_jar(Path::new(""))
     }
 
+    /// Inspect `jar_path` and return any `(block, face, stem)` whose PNG is missing from
+    /// `assets/minecraft/textures/block/<stem>.png`. Returns an empty Vec on 100% coverage.
+    pub fn missing_block_textures(jar_path: &Path) -> Vec<(BlockId, Face, &'static str)> {
+        let mut stems = std::collections::HashSet::new();
+        if let Ok(file) = File::open(jar_path) {
+            if let Ok(archive) = ZipArchive::new(file) {
+                for i in 0..archive.len() {
+                    if let Some(Ok(name)) = archive.name_for_index(i) {
+                        if let Some(rest) = name.strip_prefix("assets/minecraft/textures/block/") {
+                            if let Some(stem) = rest.strip_suffix(".png") {
+                                if !stem.contains('/') {
+                                    stems.insert(stem.to_string());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        let mut missing = Vec::new();
+        for &block in &ALL_BLOCKS {
+            if block == BlockId::Air {
+                continue;
+            }
+            for face in Face::ALL {
+                let stem = block.texture_name(face);
+                if !stems.contains(stem) {
+                    missing.push((block, face, stem));
+                }
+            }
+        }
+        missing
+    }
+
     /// Layer index for a given block and face (`0..6`).
     #[inline]
     pub fn layer_for(&self, block: BlockId, face: Face) -> u16 {
@@ -196,6 +247,19 @@ impl AssetPack {
             .get(bi)
             .map(|arr| arr[fi])
             .unwrap_or(0)
+    }
+
+    /// Sample a single pixel `(u, v)` from the loaded Vanilla `entity/steve.png` skin (`64x64`).
+    #[inline]
+    pub fn sample_steve_pixel(&self, u: u32, v: u32) -> [u8; 4] {
+        let x = u.min(self.steve_width.saturating_sub(1));
+        let y = v.min(self.steve_height.saturating_sub(1));
+        let i = ((y * self.steve_width + x) * 4) as usize;
+        if i + 3 < self.steve_rgba.len() {
+            [self.steve_rgba[i], self.steve_rgba[i + 1], self.steve_rgba[i + 2], self.steve_rgba[i + 3]]
+        } else {
+            [198, 142, 104, 255]
+        }
     }
 
     /// Sample biome tint color `[R, G, B]` from `grass.png` / `foliage.png` or water tint.
@@ -355,7 +419,14 @@ fn resolve_or_fallback_layer(
     let alpha = match block {
         BlockId::Water => 170,
         BlockId::Ice => 190,
-        BlockId::Glass => 110,
+        BlockId::Glass
+        | BlockId::GlassPane
+        | BlockId::WhiteStainedGlass
+        | BlockId::OrangeStainedGlass
+        | BlockId::YellowStainedGlass
+        | BlockId::WhiteStainedGlassPane
+        | BlockId::OrangeStainedGlassPane
+        | BlockId::YellowStainedGlassPane => 115,
         BlockId::Air => 0,
         _ => 255,
     };
@@ -486,6 +557,10 @@ fn sample_colormap(map: &[u8], temperature: f32, downfall: f32) -> [u8; 3] {
     } else {
         [121, 192, 90]
     }
+}
+
+fn build_fallback_steve() -> Vec<u8> {
+    vec![198u8; 64 * 64 * 4]
 }
 
 fn default_colormap(rgb: [u8; 3]) -> Vec<u8> {

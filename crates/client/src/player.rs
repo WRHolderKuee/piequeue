@@ -39,7 +39,26 @@ pub struct BlockHit {
     pub distance: f32,
 }
 
-/// Complete first-person player state.
+/// Camera perspective mode matching Vanilla 1.16.1 F5 cycling.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Perspective {
+    #[default]
+    FirstPerson,
+    ThirdPersonBack,
+    ThirdPersonFront,
+}
+
+impl Perspective {
+    pub fn next(self) -> Self {
+        match self {
+            Self::FirstPerson => Self::ThirdPersonBack,
+            Self::ThirdPersonBack => Self::ThirdPersonFront,
+            Self::ThirdPersonFront => Self::FirstPerson,
+        }
+    }
+}
+
+/// Complete first-person / third-person player state.
 pub struct Player {
     /// Feet center position in world coordinates.
     pub pos: Vec3,
@@ -48,6 +67,7 @@ pub struct Player {
     pub yaw_deg: f32,
     /// Pitch in degrees (`-89..89`).
     pub pitch_deg: f32,
+    pub perspective: Perspective,
     pub on_ground: bool,
     pub flying: bool,
     pub sneaking: bool,
@@ -63,22 +83,49 @@ impl Player {
             vel: Vec3::ZERO,
             yaw_deg: 0.0,
             pitch_deg: -6.0,
+            perspective: Perspective::FirstPerson,
             on_ground: false,
             flying: false,
             sneaking: false,
             sprinting: false,
-            hotbar: [
-                BlockId::Cobblestone,
-                BlockId::OakPlanks,
-                BlockId::OakLog,
-                BlockId::Glass,
-                BlockId::Torch,
-                BlockId::Furnace,
-                BlockId::CraftingTable,
-                BlockId::StoneBricks,
-                BlockId::Dirt,
-            ],
+            hotbar: [BlockId::Air; 9], // Survival Easy starts with an empty hotbar!
             selected_slot: 0,
+        }
+    }
+
+    pub fn cycle_perspective(&mut self) {
+        self.perspective = self.perspective.next();
+    }
+
+    /// Exact Vanilla 1.16.1 `Camera.java:34-55` position & look direction with `clipToSpace(4.0)`.
+    pub fn camera_state<F>(&self, is_solid: F) -> (Vec3, Vec3)
+    where
+        F: Fn(i32, i32, i32) -> bool,
+    {
+        let eye = self.eye_pos();
+        let look = self.forward();
+        match self.perspective {
+            Perspective::FirstPerson => (eye, look),
+            Perspective::ThirdPersonBack | Perspective::ThirdPersonFront => {
+                let cam_dir = if self.perspective == Perspective::ThirdPersonFront {
+                    -look
+                } else {
+                    look
+                };
+                let max_dist = 4.0f32;
+                let back = -cam_dir;
+                let mut dist = max_dist;
+                let steps = 24;
+                for i in 1..=steps {
+                    let t = (i as f32 / steps as f32) * max_dist;
+                    let p = eye + back * t;
+                    if is_solid(p.x.floor() as i32, p.y.floor() as i32, p.z.floor() as i32) {
+                        dist = (t - 0.18).max(0.25);
+                        break;
+                    }
+                }
+                (eye + back * dist, cam_dir)
+            }
         }
     }
 
@@ -144,6 +191,10 @@ impl Player {
 
     pub fn view_matrix(&self) -> Mat4 {
         look_to_rh(self.eye_pos(), self.forward(), Vec3::Y)
+    }
+
+    pub fn view_matrix_from(&self, cam_pos: Vec3, cam_dir: Vec3) -> Mat4 {
+        look_to_rh(cam_pos, cam_dir, Vec3::Y)
     }
 
     pub fn proj_matrix(&self, fov_deg: f32, aspect: f32, far: f32) -> Mat4 {

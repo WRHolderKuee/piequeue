@@ -902,6 +902,8 @@ pub struct WorldPreviewSettings {
     pub front_yaw_deg: f32,
     pub fog_enabled: bool,
     pub show_chunk_map: bool,
+    /// Show the Survival hotbar inside playable worlds (`F1` toggles in-game too).
+    pub show_hotbar: bool,
     /// PieQueue extension: render the Back view (yaw + 180°) alongside the Front preview.
     pub show_back_preview: bool,
     /// Mirror all Front preview camera/visual settings to the Back preview (toggle OFF to customize).
@@ -927,6 +929,7 @@ impl Default for WorldPreviewSettings {
             front_yaw_deg: 0.0,
             fog_enabled: true,
             show_chunk_map: false,
+            show_hotbar: true,
             show_back_preview: true,
             mirror_front_settings: true,
             back_fov_deg: QUAKE_PRO_FOV_DEG,
@@ -1595,7 +1598,7 @@ impl AppSettings {
             rd_entities: self.rd_entities,
             fov_deg: self.fov_deg,
             stretched_aspect: self.effective_preview_aspect(),
-            particle_radius: 16,
+            particle_radius: 32,
             entity_spike_threshold: self.entity_spike_threshold,
             skip_strongholds: true,
             skip_decorations: true,

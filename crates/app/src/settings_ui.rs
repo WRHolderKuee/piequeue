@@ -1037,11 +1037,11 @@ fn show_mod_piequeue(
         },
     );
 
-    // 5. Particles (PREVIEW-ONLY binary check + HARDCODED in vanilla ClientWorld.java:350-353 — NO radius settings!)
+    // 5. Particles (HARDCODED in vanilla ClientWorld.java:350-359 & ParticleManager.java:345-355)
     mc_pie_route_row(
         ui,
-        "root.tick.animateTick / root.gameRenderer.level.particles  [PREVIEW-ONLY]",
-        "Binary only (no emitter spoilers) · FOV + F5 · hardcoded 16/32m (667×2/tick)",
+        "root.tick.animateTick / root.gameRenderer.level.particles",
+        "Binary only · player-centered 16/32m (667×2/tick), NO CPU frustum cull",
         |ui, sz| {
             mc_button(ui, gui, "Particles: FIXED (16/32m)", sz, false);
         },
@@ -1467,6 +1467,9 @@ fn show_mod_world_preview(ui: &mut Ui, gui: &McGuiTextures, s: &mut AppSettings)
             mc_toggle(ui, gui, "Fog", &mut wp.fog_enabled, sz);
         },
     );
+    mc_single_centered(ui, 274.0, |ui, sz| {
+        mc_toggle(ui, gui, "Show Hotbar [F1]", &mut wp.show_hotbar, sz);
+    });
 
     ui.add_space(8.0);
     // High-quality preview resolution selector + editable W x H (up to 1920x1080!)

@@ -1,0 +1,2490 @@
+# Horizon Issues — `misc_other` (2,484 issues)
+
+Done: **0** / In-scope: **2,484** · Back to [`INDEX.md`](INDEX.md)
+
+- [ ] `#40` (2026-10-14): Kira GitHub test (ignore)
+- [ ] `#60` (2026-10-14): [gameplay] advancements persist between worlds
+- [ ] `#65` (2026-10-14): [gameplay systems] taming wolves grants extra achievements
+- [ ] `#70` (2026-10-14): [gameplay] composters do not work (nothing can be right clicked into them)
+- [ ] `#93` (2026-10-14): [gameplay] Sweet Berries cannot be planted
+- [ ] `#94` (2026-10-14): [gameplay] Nether Portals do not work in survival mode, nor do items go through them
+- [ ] `#109` (2026-10-14): [animations] rabbits do not have animations
+- [ ] `#119` (2026-10-14): [gameplay] arrows cannot be picked back up after firing
+- [ ] `#124` (2026-10-14): [gameplay] flame does not work on bows
+- [ ] `#131` (2026-10-14): [misc] strange death messages
+- [ ] `#142` (2026-10-14): [gameplay] there are no pickup animations (items do not float to you like in Vanilla)
+- [ ] `#249` (2026-10-15): [world gen] bastion world gen is strange. some whole chunks are gone
+- [ ] `#338` (2026-10-23): Credits and end poem screen (WinScreen)
+- [ ] `#339` (2026-10-23): Locator bar and waypoint styles
+- [ ] `#364` (2026-10-16): [parity] World loading screen is not accurate
+- [ ] `#369` (2026-10-16): [parity] Missing play icon for worlds
+- [ ] `#372` (2026-10-16): [parity] cheat commands are enabled by default
+- [ ] `#419` (2026-10-15): [Launcher] No files found error on prepare is not clear to users
+- [ ] `#432` (2026-10-16): [Launcher] "View what would be sent" scroll bug
+- [ ] `#441` (2026-10-16): vsync stuck on in windowed mode.
+- [ ] `#443` (2026-10-16): Holding down drop item should repeatdly drop the item to mathc minecraft parity
+- [ ] `#469` (2026-10-16): [horizon-ctl] wait N releases held movement keys
+- [ ] `#490` (2026-10-16): [ci] Website-only pull requests run the full Rust verify job
+- [ ] `#497` (2026-10-16): F11 does not work everywhere.,
+- [ ] `#504` (2026-10-21): [gameplay systems] KB Displacement seemingly doesn't work (low certainty)
+- [ ] `#526` (2026-10-29): Ominous Banner loses its patterns and becomes a White Banner after placement
+- [ ] `#536` (2026-10-22): Trident animations wrong
+- [ ] `#558` (2026-10-21): F11 fullscreen is slow with Present Mode = Auto and VSync off (2026.10.16.09)
+- [ ] `#577` (2026-10-22): [mod suggestion] offical Horizon mod browser on the horizon website. mods must provide their source, checksums, be reviewed before being submitted, and have all good safety measures.
+- [ ] `#584` (2026-10-17): Add fullbright as a toggle in extras or allow the brightness slider to go to %1500 (15.0 gamma = full bright)
+- [ ] `#592` (2026-10-19): /execute in <dimension> run tp @s ... stays in the current dimension
+- [ ] `#625` (2026-10-17): [gameplay] no variant of redstone ore glows while you mine it
+- [ ] `#666` (2026-10-21): prepare doesn't work for prismlauncher
+- [ ] `#684` (2026-10-17): VSync option has no effect except in fullscreen with Present Mode = Mailbox
+- [ ] `#693` (2026-10-17): Launcher: choosing Prism's instances folder (or an instance's minecraft folder) fails Prepare
+- [ ] `#709` (2026-10-21): Features button.
+- [ ] `#716` (2026-10-17): [Launcher] Custom arguments for game launch
+- [ ] `#749` (2026-10-22): Flaky tests: world deletion right after releasing the session lock (front, title)
+- [ ] `#770` (2026-10-21): [parity] World generation loading screen fills a circle of chunks instead of vanilla's square
+- [ ] `#805` (2026-10-21): Porting QOL mods
+- [ ] `#849` (2026-10-18): Launcher: Prepare from a Prism Launcher folder fails on a missing jtracy natives jar
+- [ ] `#937` (2026-10-19): Scoreboard sidebar draws § and a missing-glyph box at the end of lines (anticheat-test.com)
+- [ ] `#940` (2026-10-21): Rename Horizon
+- [ ] `#978` (2026-10-21): Scroll Bar
+- [ ] `#996` (2026-10-21): Fresh worlds drop about twice as many items as vanilla (moss carpets, azaleas, kelp, gravel)
+- [ ] `#1040` (2026-10-21): Mod capability: storage
+- [ ] `#1047` (2026-10-21): Fireworks does not show their lenght/proprieties
+- [ ] `#1049` (2026-10-21): Double blast protection does not prevent explosion knockback
+- [ ] `#1051` (2026-10-22): End crystals does not rotate
+- [ ] `#1056` (2026-10-21): Elytra hop/bhop does not work
+- [ ] `#1067` (2026-10-21): Shears consume durability without carving pumpkins
+- [ ] `#1098` (2026-10-21): Fire Charge does not work
+- [ ] `#1270` (2026-10-29): Support Alternative Authentication Providers
+- [ ] `#1272` (2026-10-24): Language support
+- [ ] `#1346` (2026-11-03): Improve benchmark reliability, coverage and presentation
+- [ ] `#1374` (2026-10-23): [knockback parity] from Discord by user M4: "hitting animals is definitely not 1:1, it feels like old minecraft knockback"
+- [ ] `#1383` (2026-10-23): [bossbar] New custom boss bars start hidden instead of visible
+- [ ] `#1393` (2026-10-23): [combat] Blindness does not prevent critical hits
+- [ ] `#1396` (2026-10-23): [saving] Cows lose breeding readiness after reopening the world
+- [ ] `#1403` (2026-10-30): Idea: Implement native upscaling
+- [ ] `#1437` (2026-10-26): loot in end cities is never enchanted
+- [ ] `#1438` (2026-10-26): banners on end cities are plain magenta banners without the correct design
+- [ ] `#1441` (2026-10-29): Implement HDR
+- [ ] `#1531` (2026-10-27): [commands] Selectors omit live dragons and placed End crystals
+- [ ] `#1568` (2026-10-25): When items drop, there is a lag, and you suddenly teleport from a high place to a lower one
+- [ ] `#1604` (2026-10-25): horizon-ctl screenshot cuts the path at the first space and writes the PNG somewhere else
+- [ ] `#1647` (2026-10-24): Github latest release shows the client instead of the launcher.
+- [ ] `#1660` (2026-10-26): Enchantments in Loot tables
+- [ ] `#1672` (2026-10-30): Language: the client's own screens stay English
+- [ ] `#1703` (2026-10-29): Far away kelp starts flickering at predictable timings
+- [ ] `#1762` (2026-10-27): throwable stuff lag/stay in place for a bit
+- [ ] `#1763` (2026-10-26): item cooldowns not appearing on items like pearls
+- [ ] `#1764` (2026-10-25): you cant ctrl+backspace in creative
+- [ ] `#1766` (2026-11-03): [suggestion] [horizon launcher] update horizon launcher screenshots
+- [ ] `#1767` (2026-10-30): Playing ping made optional, but on by default.
+- [ ] `#1772` (2026-10-25): 26.3.json is a 26.3 version file Horizon does not know yet
+- [ ] `#1776` (2026-10-27): Weird turtle feet behavior
+- [ ] `#1780` (2026-10-27): bug when i broke ender portal in end
+- [ ] `#1782` (2026-10-26): Scroll bar not working everywhere
+- [ ] `#1783` (2026-10-25): Can't prepare when I have the exact folder
+- [ ] `#1854` (2026-10-25): [mods] Code mods: the gap ranking, a proven first port, and which path to take
+- [ ] `#1873` (2026-10-29): Amplified world type doesn't exist
+- [ ] `#1880` (2026-10-26): Flower automatically breaks after replacing
+- [ ] `#1910` (2026-10-26): Broken enchanted book loot
+- [ ] `#1921` (2026-10-29): No Background on Title Screen after V0.2.57
+- [ ] `#1927` (2026-11-03): [regression] Support other Languages
+- [ ] `#1935` (2026-10-26): Cant place cushions
+- [ ] `#1942` (2026-10-26): peaceful doesn't do anything
+- [ ] `#1948` (2026-10-26): Uncraftable potion as trade item (loot pool and items bug)
+- [ ] `#1949` (2026-10-26): Ropes don't drop from trader's llama
+- [ ] `#1957` (2026-10-26): Can't use firework rockets while flying with elytra
+- [ ] `#1961` (2026-11-03): Windows: the first launch after a Defender signature update takes 77-92 s to load (23,000 loose resource files)
+- [ ] `#2000` (2026-10-26): Bats don't flap wings
+- [ ] `#2014` (2026-10-27): No ender dragon and glowing effect does not work
+- [ ] `#2034` (2026-10-26): Bossbar does not vanish properly
+- [ ] `#2054` (2026-11-03): [Feature request] Splitscreen support
+- [ ] `#2062` (2026-10-26): When getting killed by an enderman the death message shows placeholder data for names
+- [ ] `#2065` (2026-11-06): [FEATURE] Github PAT to resolve rate limits
+- [ ] `#2067` (2026-10-27): can't hit ghast fireballs back at them
+- [ ] `#2083` (2026-10-29): Ender dragon which is invisible still throws dragon's breath, which is also invisible too
+- [ ] `#2084` (2026-10-26): Weird enderman behaviour
+- [ ] `#2093` (2026-11-05): Package a Flatpak
+- [ ] `#2110` (2026-10-31): Appimage support
+- [ ] `#2165` (2026-10-31): Request: contributor (triage) and reviewer access for @kacpherek
+- [ ] `#2289` (2026-10-27): no shield animation
+- [ ] `#2309` (2026-10-27): Release notes: "Known issues" are cut off
+- [ ] `#2314` (2026-10-29): Release notes: Add heading for contributors section
+- [ ] `#2384` (2026-10-27): Last sorted item is appears under the cursor
+- [ ] `#2447` (2026-10-27): trident drowned glitch
+- [ ] `#2556` (2026-10-27): pistons do not push entities
+- [ ] `#2558` (2026-10-27): incorrect sword size on vexes
+- [ ] `#2568` (2026-10-30): Inconsistent shulker behavior
+- [ ] `#2630` (2026-10-27): husks give you the hunger effect even if using a shield
+- [ ] `#2633` (2026-10-27): Dragon's breath is white.
+- [ ] `#2681` (2026-10-27): Suggestion: a nightly channel and a shared testing branch for contributors
+- [ ] `#2697` (2026-10-29): Untamed horse taming behavior is missing or incorrect
+- [ ] `#2701` (2026-10-27): Lunge not implemented
+- [ ] `#2709` (2026-10-27): Dirt path's edge is see-through when viewed at an angle
+- [ ] `#2710` (2026-10-27): Movement Inconsistent
+- [ ] `#2715` (2026-10-27): Riptide Trident not Working
+- [ ] `#2718` (2026-10-27): [Dependency CVE] zip library
+- [ ] `#2749` (2026-10-27): test
+- [ ] `#2756` (2026-10-29): ZA WARUDO bug ( i named it)
+- [ ] `#2757` (2026-10-27): frost walker doesn't work
+- [ ] `#2758` (2026-10-30): Peacefull gamemod
+- [ ] `#2764` (2026-10-29): Sweep Hits just don't exist
+- [ ] `#2772` (2026-10-31): dupe hack 100% work no f​ix latest version
+- [ ] `#2774` (2026-10-28): not colored armor
+- [ ] `#2775` (2026-10-28): jukebox not playing music.
+- [ ] `#2794` (2026-10-31): black screen
+- [ ] `#2796` (2026-10-31): persian letter that are not exist in Arabic dont show correctly
+- [ ] `#2800` (2026-11-01): weird shield
+- [ ] `#2820` (2026-10-29): I hit dog, dog eye no red
+- [ ] `#2830` (2026-10-29): Potion effect didn't last as same
+- [ ] `#2835` (2026-10-29): 防具のバグ
+- [ ] `#2855` (2026-10-27): cannot put discs in a jukebox
+- [ ] `#2857` (2026-10-29): entities have no variant
+- [ ] `#2863` (2026-10-29): no closed captions
+- [ ] `#2865` (2026-10-28): wrong offhand pickup
+- [ ] `#2869` (2026-10-29): issue with horse health bar
+- [ ] `#2870` (2026-10-28): being able to hit horses when riding them
+- [ ] `#2874` (2026-10-31): multiple craft while holding right click
+- [ ] `#2877` (2026-10-27): Attribute 'password encoded as UTF-16' is longer than platform limit of 2560 chars when signing in with Microsoft
+- [ ] `#2885` (2026-10-30): random bugs
+- [ ] `#2890` (2026-11-02): The "H" in the word "HORIZON" in the logo is not wight and looks more like "W" than "H"
+- [ ] `#2897` (2026-10-27): Microsoft Log In Error
+- [ ] `#2902` (2026-11-08): HORIZON_MSA_CLIENT_ID is set as a github env secret.
+- [ ] `#2908` (2026-10-31): Suggestion: use voxy's LOD system instead of DH LOD system
+- [ ] `#2914` (2026-10-29): No skin customization option available.
+- [ ] `#2915` (2026-10-27): Can;t login
+- [ ] `#2917` (2026-10-27): Arm 64
+- [ ] `#2918` (2026-10-27): error when signing in via a Microsoft account
+- [ ] `#2919` (2026-10-29): bug
+- [ ] `#2920` (2026-10-30): Horse handling issues
+- [ ] `#2921` (2026-10-28): Seeing steve hand when in first person with a real microsoft acc
+- [ ] `#2926` (2026-10-28): Support for slim skins is missing.
+- [ ] `#2933` (2026-10-27): Couldn't load releases
+- [ ] `#2934` (2026-10-29): *bug
+- [ ] `#2946` (2026-10-27): Eaglercraft?
+- [ ] `#3003` (2026-10-30): Constantly sent back and forth when trying to move on Hypixel
+- [ ] `#3013` (2026-10-28): It shouldn't need microsoft auth at all. kinda like offprism
+- [ ] `#3018` (2026-10-29): Glowstone doesn't go in anchor properly
+- [ ] `#3020` (2026-10-31): Incorrect hand position
+- [ ] `#3022` (2026-10-30): Tile drops appear to be appearing late
+- [ ] `#3024` (2026-10-29): Enchantment effects not appearing on worn items
+- [ ] `#3026` (2026-10-30): Fish not forming schools
+- [ ] `#3030` (2026-11-01): Resolution Scaled F2 Screenshots
+- [ ] `#3045` (2026-10-29): Does Not Work
+- [ ] `#3047` (2026-10-28): Music disc is thrown out of jukebox and music doesn't play
+- [ ] `#3051` (2026-10-31): Project Legality
+- [ ] `#3071` (2026-10-29): Bow only shoots regular arrows; spectral, poison and other arrows don't work
+- [ ] `#3072` (2026-10-30): Pearl had incorrect momentum which also caused pearl catching not working
+- [ ] `#3074` (2026-10-30): Eye of Ender
+- [ ] `#3081` (2026-10-29): Pearl thrown at crystal explodes instead of teleporting
+- [ ] `#3091` (2026-10-30): parrot bug
+- [ ] `#3094` (2026-10-31): there are questions regarding the risk
+- [ ] `#3108` (2026-11-01): Items in the storage area do not rotate
+- [ ] `#3117` (2026-10-30): Cushions are broken.
+- [ ] `#3118` (2026-10-29): Resource loader stopped before finishing
+- [ ] `#3121` (2026-11-03): Bug related to item division
+- [ ] `#3136` (2026-10-29): Hands doesn't show when holding a map.
+- [ ] `#3137` (2026-10-29): Mysterious stew has no effect and its description doesn't list effects
+- [ ] `#3142` (2026-10-29): Totem of Undying: no on-screen spinning totem animation when it activates
+- [ ] `#3147` (2026-10-29): Riptide trident not woking in offhand while bucket in main hand
+- [ ] `#3156` (2026-10-29): Perpetual black screen every startup
+- [ ] `#3157` (2026-10-31): LOD issue: showing overworld LOD instead of the end on relog
+- [ ] `#3158` (2026-10-29): Both default and custom key binds beying used at the same time
+- [ ] `#3160` (2026-10-31): Game can't handle too much clicks
+- [ ] `#3168` (2026-10-29): [Bug]
+- [ ] `#3173` (2026-10-29): mudic disc bug
+- [ ] `#3175` (2026-10-31): [Bug] Windows Defender detects Trojan:Script/Wacatac.H!ml in Horizon Launcher
+- [ ] `#3178` (2026-10-29): Ocelot Behaviour
+- [ ] `#3182` (2026-10-31): attribute swapping doesnt work
+- [ ] `#3190` (2026-10-28): Withdrawn report
+- [ ] `#3198` (2026-10-31): frozen screens
+- [ ] `#3205` (2026-10-28): /dialog show and /dialog clear report success but never send the dialog
+- [ ] `#3206` (2026-10-30): The game won't start
+- [ ] `#3207` (2026-10-29): I want to play a version of Minecraft downloaded through unofficial channels.
+- [ ] `#3212` (2026-10-28): Offline mode
+- [ ] `#3216` (2026-10-30): Version dropdown doesn't c​lose when clicking outside it
+- [ ] `#3219` (2026-11-03): Launcher: Play should download and prepare by itself
+- [ ] `#3220` (2026-10-30): Armor stnad visual bug
+- [ ] `#3222` (2026-10-30): I am unable to place Lily Pads
+- [ ] `#3224` (2026-10-28): VSync error
+- [ ] `#3232` (2026-10-31): The launcher for this version won't start
+- [ ] `#3233` (2026-10-29): Unable to make airspace for breathing
+- [ ] `#3234` (2026-11-08): resource pack issue
+- [ ] `#3239` (2026-10-28): 26.3 was republished
+- [ ] `#3242` (2026-10-28): Please add offline account support.
+- [ ] `#3243` (2026-10-29): The Key-repeat feature doesn't work
+- [ ] `#3248` (2026-10-30): After leaving world when being on horse i was stuck in sitting position
+- [ ] `#3249` (2026-10-30): Launcher logs me out when reopened
+- [ ] `#3252` (2026-10-31): Harmony os support
+- [ ] `#3275` (2026-10-31): Bug when picking up items in Creative
+- [ ] `#3287` (2026-10-29): Bug: I can't launch
+- [ ] `#3290` (2026-10-29): Startup takes 1-3 minutes when any resource pack is enabled, even a 2-file pack
+- [ ] `#3298` (2026-10-29): Hardcore worlds display as 'Survival Mode' instead of red 'Hardcore Mode'
+- [ ] `#3302` (2026-10-29): walking animation while i am flying upwards
+- [ ] `#3305` (2026-11-03): Suggestions and few station bugs from porting content mods (item properties, hardcoded item IDs, smithing recipes)
+- [ ] `#3307` (2026-10-29): Creative mode slot duplication bug
+- [ ] `#3309` (2026-10-30): Sweep Attacks don't work.
+- [ ] `#3311` (2026-10-29): compatibility
+- [ ] `#3312` (2026-10-29): Item tooltips display raw formatting placeholders for attributes in Russian
+- [ ] `#3314` (2026-10-29): A Message to Contributors & Owner
+- [ ] `#3317` (2026-10-29): Breaking an extended piston head drops the piston in Creative mode
+- [ ] `#3319` (2026-10-29): Kill command reports success but does not kill the Ender Dragon
+- [ ] `#3324` (2026-10-29): laast update dont work idk why
+- [ ] `#3334` (2026-10-29): Launcher: multi-language and localization support (i18n)
+- [ ] `#3338` (2026-10-31): knockback issue
+- [ ] `#3343` (2026-10-29): НЕРАБОТАИТ
+- [ ] `#3356` (2026-10-31): Trident position bug
+- [ ] `#3376` (2026-10-31): Modpack won`t start
+- [ ] `#3392` (2026-11-08): hitching/Lag
+- [ ] `#3393` (2026-11-03): Не рабочие функции
+- [ ] `#3394` (2026-10-29): Weird error
+- [ ] `#3407` (2026-10-29): Banner shields turn white when enchanted
+- [ ] `#3425` (2026-10-29): Potion tooltips print effect durations as "0:07" instead of vanilla's "00:07"
+- [ ] `#3432` (2026-10-29): Horses don't rear when hurt
+- [ ] `#3458` (2026-10-30): Riptide does not work while wearing elytra
+- [ ] `#3459` (2026-10-31): White screen and application not responding after launching through Horizon Launcher
+- [ ] `#3460` (2026-10-29): Interacting with items does not show hand animation
+- [ ] `#3465` (2026-10-29): Launcher starts the game while first-time setup is still downloading
+- [ ] `#3497` (2026-10-29): Question about using the "horizon-lite" name for an independent 1.0+ project
+- [ ] `#3501` (2026-10-29): Bug with the ominous bottle
+- [ ] `#3503` (2026-10-29): Paintings have no descriptions and placing one gives a random painting
+- [ ] `#3509` (2026-10-31): CubeCraft kind of glitched
+- [ ] `#3523` (2026-10-29): Items disappear if you drop them in creative
+- [ ] `#3528` (2026-10-30): Redstone Repeater
+- [ ] `#3532` (2026-10-29): Horizon: resource loader stopped before finishing
+- [ ] `#3535` (2026-10-29): Attribute Swapping
+- [ ] `#3538` (2026-10-30): Horizon not launching on my PC
+- [ ] `#3540` (2026-10-31): Problems with runing client.
+- [ ] `#3542` (2026-10-31): LOD-DISTANCE as a slider rather than a button
+- [ ] `#3597` (2026-10-29): Сrashing
+- [ ] `#3604` (2026-11-03): [BUGS] I found some bugs
+- [ ] `#3613` (2026-10-29): Incorrect display of characteristics
+- [ ] `#3629` (2026-10-31): chunks load slowly and game lags over time with 32/12 chunks (rx 570, ryzen 5 2600)
+- [ ] `#3662` (2026-10-29): Skin doesnt load
+- [ ] `#3671` (2026-10-31): Duping armor
+- [ ] `#3672` (2026-10-31): my minecraft not loading(((
+- [ ] `#3682` (2026-10-29): to launch the game you need to sign up with microsoft account
+- [ ] `#3685` (2026-11-03): bridge between Java and Rust
+- [ ] `#3689` (2026-10-29): screenshots
+- [ ] `#3694` (2026-10-31): Ressource pack bug
+- [ ] `#3709` (2026-10-29): I am still able to sleep during day
+- [ ] `#3710` (2026-10-31): Mods not working
+- [ ] `#3711` (2026-10-30): Prompts for microsoft account every time
+- [ ] `#3719` (2026-10-30): Launcher: a second version cannot be removed while one is being deleted
+- [ ] `#3728` (2026-10-31): Can't prepare: stuck at 75 of 76 files for an hour
+- [ ] `#3733` (2026-10-31): Run at background feature doesn't work
+- [ ] `#3768` (2026-11-06): Cooldown Animation Bug
+- [ ] `#3770` (2026-10-30): color bug
+- [ ] `#3778` (2026-10-29): Armor stands don't move in soul sand bubble column
+- [ ] `#3781` (2026-10-30): Fishing rod bobber and hooked items move choppy
+- [ ] `#3785` (2026-10-31): White window
+- [ ] `#3786` (2026-11-07): Proposal: choose the Microsoft account at sign-in (needs a localhost redirect URI on the Azure app)
+- [ ] `#3798` (2026-11-19): dont work if i enable full screen
+- [ ] `#3804` (2026-10-31): Sidebar and Tablist stacking
+- [ ] `#3814` (2026-10-29): Totem no animation
+- [ ] `#3822` (2026-11-03): Bug In the title Minecraft: Rust Edition
+- [ ] `#3824` (2026-10-29): Bug in /locate command
+- [ ] `#3835` (2026-10-29): usage of AI
+- [ ] `#3837` (2026-10-29): ender pearl catching issue
+- [ ] `#3842` (2026-10-31): Sprites don't work
+- [ ] `#3845` (2026-11-03): Missing/Brokne features that break gameplay
+- [ ] `#3852` (2026-10-31): I dont have my cape ingame?
+- [ ] `#3854` (2026-10-29): Lever drops when placed on a piston
+- [ ] `#3856` (2026-10-30): TNT duper doubles the TNT should be duped
+- [ ] `#3858` (2026-10-29): Latest Release Forces Vsync?
+- [ ] `#3859` (2026-11-03): Coordination: claim issues, flag overlap, kind labels, a short roadmap with owners
+- [ ] `#3863` (2026-10-29): Parrots and Bats Achievement not issued after breeding two cows
+- [ ] `#3882` (2026-10-30): World upgrade: DataVersion is stamped before chunks are converted, so a failed upgrade silently loses data
+- [ ] `#3884` (2026-10-29): Data-pack recipe result counts are not validated: 0 / 2^31 / 2^32 wrap into result stacks
+- [ ] `#3889` (2026-10-29): Explosion drops merge with a hardcoded 16 stack size and drop item components
+- [ ] `#3901` (2026-10-29): sleeping at any time
+- [ ] `#3911` (2026-12-18): Roadmap: Mods
+- [ ] `#3913` (2026-11-19): Roadmap: Modpacks' world generation, natively
+- [ ] `#3915` (2026-11-19): Roadmap: Minecraft Java instances in the launcher
+- [ ] `#3971` (2026-10-31): S-1 bots: a fight behaviour
+- [ ] `#3972` (2026-10-31): S-2 bench: bring the load driver into bench/
+- [ ] `#3973` (2026-11-08): S-3 bench: bots on another machine
+- [ ] `#3976` (2026-10-31): S-6 bots: report bytes and join time
+- [ ] `#3933` (2026-10-31): Registries.json
+- [ ] `#3937` (2026-10-31): Launcher: import ATLauncher instances into Java instances
+- [ ] `#3958` (2026-10-30): Bug: jeb_ Easter Egg Does Not Work, While Dinnerbone and Toast Work Correctly
+- [ ] `#3963` (2026-10-30): Preparing problem
+- [ ] `#3977` (2026-10-30): Some parts not fitting their boxes when the launcher is set to ukrainian language
+- [ ] `#3997` (2026-10-30): Arrows from a normal bow can't be picked up
+- [ ] `#4000` (2026-10-30): Invisibility bug
+- [ ] `#4023` (2026-10-30): Cushions have no place animation in hand
+- [ ] `#4024` (2026-10-29): Armor stand has no place animation in hand
+- [ ] `#4025` (2026-10-30): Can't move from one cushion to another while sitting
+- [ ] `#4038` (2026-10-29): Arrow disappears when shot at an enderman
+- [ ] `#4079` (2026-10-31): Bow and crossbow start the draw animation without arrows
+- [ ] `#4086` (2026-10-30): Broken setting: Main Hand cannot be moved to be on the left
+- [ ] `#4087` (2026-10-30): [Feature Request] Native hook point for tooltip modification (native_tooltip / native_hovered_stack)
+- [ ] `#4091` (2026-10-30): Attribute minecraft:attack_speed has no effect
+- [ ] `#4115` (2026-10-30): Shield stays up on screen but still gets hit after it gets disabled
+- [ ] `#4116` (2026-10-30): Heads
+- [ ] `#4119` (2026-10-31): dogs are fighting back
+- [ ] `#4126` (2026-10-31): turn language selector into a button with a scrollable list
+- [ ] `#4129` (2026-10-30): Nametags feel offset
+- [ ] `#4130` (2026-10-30): Throwable entities feels offset
+- [ ] `#4131` (2026-10-30): End crystals always have the same place rotation
+- [ ] `#4150` (2026-10-31): Animation on swapping armor
+- [ ] `#4166` (2026-10-31): Shift Clicking in Crafting not Implemented
+- [ ] `#4167` (2026-11-06): 128x64 capes+online capes
+- [ ] `#4170` (2026-11-03): Windows ARM
+- [ ] `#4174` (2026-10-31): Launcher poor check minecraft accounts design
+- [ ] `#4190` (2026-10-31): Ender dragon reviving rays from end crystals don't disappear
+- [ ] `#4192` (2026-10-30): Can't prepare minecraft 26.3 person (too new apparently)
+- [ ] `#4210` (2026-10-31): OpenGL 4.2: Enable indirect execution and simulated multi-draw batching
+- [ ] `#4212` (2026-10-30): 'Return to Sender' achievement is not granted when killing a ghast with a fireball
+- [ ] `#4221` (2026-10-31): Intel hd 4600 in horizon not opening
+- [ ] `#4230` (2026-10-31): Fatal-error
+- [ ] `#4235` (2026-10-31): Fatal error on mac
+- [ ] `#4237` (2026-10-31): End portal looks cursed
+- [ ] `#4254` (2026-10-31): Going downwards in scaffoling does not work
+- [ ] `#4266` (2026-10-30): Cannot put a Candle on a Cake
+- [ ] `#4273` (2026-10-30): Brushing suspicious sand/gravel does not play the brushing animation
+- [ ] `#4281` (2026-10-30): Crossbow Firework Behaviour
+- [ ] `#4288` (2026-10-30): Native mods: buttons, tooltips and item icons on mod screens
+- [ ] `#4290` (2026-10-30): Native mods: a hook point for using an item (right click)
+- [ ] `#4291` (2026-10-31): Launcher: Versions page fails with "GitHub's rate limit was reached" for anonymous users; add GitHub sign-in (device flow)
+- [ ] `#4298` (2026-10-31): Renamed banners don't create map markers
+- [ ] `#4305` (2026-10-31): A sheared dyed sheep loses its wool undercoat, which vanilla keeps
+- [ ] `#4309` (2026-10-31): /place not working
+- [ ] `#4310` (2026-10-31): Resource pack screen: packs added to the folder show only after reopening it
+- [ ] `#4313` (2026-10-30): Microsoft account linking fails with error code 8
+- [ ] `#4314` (2026-10-30): please add 1.21.4
+- [ ] `#4317` (2026-10-30): Sliders Have Outlines that don't appear in vanilla
+- [ ] `#4329` (2026-11-03): Triage: ten open bugs are already fixed on main or are vanilla behaviour
+- [ ] `#4354` (2026-12-18): [FEATURE REQUEST] Have the launcher compile the chosen version of Horizon if running on an unsupported system.
+- [ ] `#4355` (2026-10-31): Spectator mode does not allow spectating.
+- [ ] `#4356` (2026-10-30): Piglins holding crossbows melee with them instead of shooting arrows
+- [ ] `#4366` (2026-10-30): Microsoft login error
+- [ ] `#4383` (2026-10-30): Bugs found in Horizon
+- [ ] `#4388` (2026-11-03): Resourcepack Can't be applied
+- [ ] `#4393` (2026-10-31): Language section in Launcher
+- [ ] `#4396` (2026-10-30): Shulker box loses its contents when broken
+- [ ] `#4404` (2026-10-31): Wind Burst doesn't launch when hitting an armor stand
+- [ ] `#4405` (2026-10-30): AUTO - REMOVE PREVIOUS VERSIONS
+- [ ] `#4423` (2026-10-31): Trading: holding Space (or Enter) doesn't re-select the trade to refill the payment slots
+- [ ] `#4428` (2026-10-30): Toasts are not drawn over the title screen
+- [ ] `#4431` (2026-10-30): skins.rs hand-rolls SHA-1 and Base64 although the workspace has crates for both
+- [ ] `#4435` (2026-10-31): Several bugs discovered playing
+- [ ] `#4449` (2026-10-31): Visual Bugs on Intel Integrated Graphics
+- [ ] `#4460` (2026-10-31): Closing the recipe book using LMB with an item in your hand throws the item
+- [ ] `#4464` (2026-10-31): Force Pack + Cracked Login + Proxy Error
+- [ ] `#4466` (2026-10-30): [Suggestion] native Splitscreen?
+- [ ] `#4473` (2026-10-30): While you’re holding the map, your hands aren’t visible
+- [ ] `#4477` (2026-10-31): Launcher: hide the Mods page's sources and tabs that aren't usable yet
+- [ ] `#4486` (2026-10-31): Arrows entities do not show correct client-side pickup animation
+- [ ] `#4487` (2026-10-30): Opening bug
+- [ ] `#4488` (2026-10-31): Exp orbs are laggy
+- [ ] `#4495` (2026-11-03): It detects as a SmartScreen Virus.
+- [ ] `#4509` (2026-10-31): Bug with cushion
+- [ ] `#4554` (2026-10-31): Data pack dialogs (data/<ns>/dialog/) are never loaded, so /dialog show can't open them
+- [ ] `#4571` (2026-11-01): Cushion Clipping
+- [ ] `#4649` (2026-10-31): Reject packs whose pack_format contradicts their declared range
+- [ ] `#4668` (2026-10-31): Native mods: mod messages and event hook points
+- [ ] `#4670` (2026-11-08): Elytra related bugs
+- [ ] `#4699` (2026-11-03): Mods on the website are invisible in the launcher
+- [ ] `#4707` (2026-10-31): Windows 7 horizon client PLEASE
+- [ ] `#4719` (2026-10-31): The bees fly out of the hive when a fire is smoldering.
+- [ ] `#4728` (2026-10-31): Redstone dust breaks when a downward-facing piston is activated
+- [ ] `#4758` (2026-11-19): Complete and demonstrate the new-Minecraft-version port workflow
+- [ ] `#4760` (2026-11-03): Locator bar still shows when locator_bar gamerule is disabled
+- [ ] `#4768` (2026-10-30): PS Vita: establish a native homebrew client feasibility path
+- [ ] `#4770` (2026-10-31): Horizon Native Mods not showing up or running in game?
+- [ ] `#4778` (2026-10-31): An off-hand item use is flagged as `3` where vanilla sends `2`, and the reader only reads bit 0
+- [ ] `#4780` (2026-10-31): Test a_candle_on_an_uneaten_cake_makes_a_candle_cake fails on main when vanilla data is in .local
+- [ ] `#4793` (2026-11-01): Ender Dragon death animation and beam effects look incorrect
+- [ ] `#4802` (2026-10-31): Launcher: Modpacks tab is not localized
+- [ ] `#4806` (2026-11-01): Mods: register their own data component types for item stacks
+- [ ] `#4809` (2026-10-31): Mods: register their own recipe types and serializers
+- [ ] `#4829` (2026-10-31): Launcher: Instances modal, Export, Launch, Shortcut, and Home tabs are not localized
+- [ ] `#4830` (2026-10-31): Invisibility not working correctly
+- [ ] `#4844` (2026-10-31): Can't place flowers or plants in flower pots
+- [ ] `#4863` (2026-10-31): `a_candle_on_an_uneaten_cake_makes_a_candle_cake` fails with prepared resources
+- [ ] `#4865` (2026-11-01): bug with endermen
+- [ ] `#4867` (2026-10-31): Item becomes invisible with resource pack that uses composite + nested condition
+- [ ] `#4882` (2026-10-31): Shulker Box Clipping
+- [ ] `#4896` (2026-10-31): main does not compile: streaming.rs's SectionMask (from #3961)
+- [ ] `#4904` (2026-10-31): [Content Mods] Recipes with custom item output gives "minecraft:air" in game.
+- [ ] `#4910` (2026-10-31): BEHAVIORAL IMPAIRMENT in domesticated wolves.
+- [ ] `#4944` (2026-11-03): [Question] Why do I need an account that owns Minecraft if this is a rust rewrite?
+- [ ] `#4952` (2026-11-03): Launcher: play several accounts from one instance at the same time
+- [ ] `#4978` (2026-10-31): CI: run verify's checks in parallel jobs (~8 min → ~4 min)
+- [ ] `#4979` (2026-10-31): In-game: Commands positions don't work with the ^
+- [ ] `#4999` (2026-10-31): Startup: load_resources runs its independent tables one after another
+- [ ] `#5014` (2026-10-31): A very serious bug that needs fixing!
+- [ ] `#5021` (2026-10-31): Add Musl support
+- [ ] `#5027` (2026-10-31): Data packs: content_overlay ignores selected priority order, including after /reload
+- [ ] `#5047` (2026-10-31): [FR] shell completion
+- [ ] `#5049` (2026-10-31): Showing false offhand
+- [ ] `#5052` (2026-11-07): repeated lag spikes
+- [ ] `#5076` (2026-10-31): Feature Request: multi version support
+- [ ] `#5099` (2026-10-31): Recipe book: Space and Enter don't place the last clicked recipe again
+- [ ] `#5109` (2026-11-03): Proposal (sketch): runtime mod loading via stable-ABI native plugins — a vision for modding's future
+- [ ] `#5115` (2026-11-01): No Mojang logo loading screen when entering the game or when loading a resourcepack
+- [ ] `#5135` (2026-10-31): resolution glitch that makes horizon unplayable
+- [ ] `#5144` (2026-10-31): Native hooks: batch API numbering from fragments
+- [ ] `#5145` (2026-10-31): Native mods: the level's random from mod code (level.getRandom())
+- [ ] `#5185` (2026-11-03): Better support for worse Computers
+- [ ] `#5205` (2026-10-31): Investigate native Rust support for Minecraft 26.1.2
+- [ ] `#5221` (2026-10-31): i made a discord rpc for horizon
+- [ ] `#5230` (2026-11-01): Previously Explored Chunks Missing After Importing a Vanilla Minecraft World
+- [ ] `#5260` (2026-10-31): Own nametag position doesn't update
+- [ ] `#5261` (2026-10-31): Native mods: item_bar hook (vanilla Item.isBarVisible/getBarWidth/getBarColor)
+- [ ] `#5265` (2026-10-31): Says I have to log in while im logged in (see ss)
+- [ ] `#5274` (2026-10-31): lan_e2e and agent_control_e2e can't run on Windows (symlink privilege, vscreen, horizon-ctl launch never returns)
+- [ ] `#5278` (2026-10-31): Firework problems
+- [ ] `#5280` (2026-10-31): Sheared wool drops instantly instead of popping out
+- [ ] `#5302` (2026-10-31): CI: checks' three verify jobs fill the organisation's runner pool
+- [ ] `#5320` (2026-10-31): TNT wagons don't explode if they collide
+- [ ] `#5328` (2026-10-31): Idea: Ely.by
+- [ ] `#5350` (2026-10-31): Console spam when running horizon-client
+- [ ] `#5362` (2026-10-31): Lead is bugged
+- [ ] `#5368` (2026-11-01): Native mods: conditional data files, loaded only when their conditions hold
+- [ ] `#5389` (2026-11-01): RCON: serve vanilla's remote console (enable-rcon, rcon.port, rcon.password)
+- [ ] `#5395` (2026-10-31): Graphics totally bugged
+- [ ] `#5398` (2026-10-31): Launcher: allow offline play without login
+- [ ] `#5448` (2026-11-01): Native mods: a mod's own consume effects, beside vanilla's
+- [ ] `#5449` (2026-11-01): Native mods: a mod's own enchantment effect kinds, beside vanilla's
+- [ ] `#5451` (2026-11-01): Native mods: a mod's own loot functions and conditions, beside vanilla's
+- [ ] `#5481` (2026-11-01): Native mods: a mod's own advancement criteria triggers
+- [ ] `#5501` (2026-11-03): Native mods: recipe book categories for a mod's own recipe types
+- [ ] `#5505` (2026-10-31): lan_bot: 13 of 15 tests fail on main (minecraft:dialog entries carry data with the known pack)
+- [ ] `#5531` (2026-11-01): Native mods: mod dispenser behaviours
+- [ ] `#5534` (2026-11-01): Native mods: image tooltip components
+- [ ] `#5555` (2026-12-15): Content mods that fetch their assets by hash
+- [ ] `#5567` (2026-11-02): /summon drops passengers on primed TNT
+- [ ] `#5577` (2026-11-01): Arrows and tridents have no pickup animation
+- [ ] `#5581` (2026-11-01): Native mods: contribute data pack files when the game loads or reloads its data
+- [ ] `#5583` (2026-11-01): Data packs and content mods: remove and replace recipes by filter
+- [ ] `#5690` (2026-11-01): Launcher | Bug when Using native mods added from github repos
+- [ ] `#5703` (2026-11-03): Horizon shows a blank/black screen when starting
+- [ ] `#5704` (2026-11-03): Lunge enchant bug
+- [ ] `#5721` (2026-11-01): Durability bar is drawn on unbreakable items
+- [ ] `#5725` (2026-11-19): Anticheat prediction: tell its false positives from cheats, then let it act
+- [ ] `#5727` (2026-11-01): Native port of Orbital Laser: the hooks it needs
+- [ ] `#5728` (2026-11-01): feat(mods): native mods can read the world's clock
+- [ ] `#5740` (2026-11-01): feat(mods): native client mods can open a screen of their own
+- [ ] `#5745` (2026-11-01): Invis ender dragon
+- [ ] `#5759` (2026-11-11): Verify Essential-client interoperability with Horizon-hosted worlds
+- [ ] `#5764` (2026-11-03): When Are You Adding ely.by account system
+- [ ] `#5766` (2026-11-01): Native mods: lead drops through native_loot_drops
+- [ ] `#5768` (2026-11-03): magma bubbles
+- [ ] `#5773` (2026-11-01): Armor with a glide tag can't glide .
+- [ ] `#5784` (2026-11-03): downloads
+- [ ] `#5817` (2026-11-01): putting illegal enchants on armor works
+- [ ] `#5805` (2026-11-01): Native mods: notify client mods after a successful resource-pack reload
+- [ ] `#5821` (2026-11-01): in creative mode, breaking a shulker with contents does not give the shulker as item
+- [ ] `#5807` (2026-11-01): Native mods: custom decorations after an item icon (RegisterItemDecorationsEvent)
+- [ ] `#5838` (2026-11-01): Frost Walker enchantment does not work on armor stands
+- [ ] `#5839` (2026-11-01): Foxes don't pick up items or use their special item abilities
+- [ ] `#5843` (2026-11-02): Parity regression: datafix
+- [ ] `#5863` (2026-11-01): Native mods: music a client mod chooses and layers
+- [ ] `#5865` (2026-11-19): Mods: one .hmod file, its contents decide how it runs
+- [ ] `#5867` (2026-11-01): Piglin gold bartering and offhand behaviors are incorrect
+- [ ] `#5896` (2026-11-01): Fishing bobbers, thrown tridents and firework rockets don't press pressure plates or trip tripwires
+- [ ] `#5906` (2026-11-07): Using `horizon-launcher account session` from another launcher (RustLauncherMC)
+- [ ] `#5957` (2026-11-03): Cursor does not lock to game
+- [ ] `#5975` (2026-11-07): Character Disappearing
+- [ ] `#5989` (2026-11-01): Hand animation plays when trying to place invalid items in flower pots
+- [ ] `#5995` (2026-11-01): /datapack enable and disable do not reload recipes, tags or loot, as /reload does
+- [ ] `#6004` (2026-11-03): Verify classic shadow activation and shadow-compute dispatch in the Nether
+- [ ] `#6008` (2026-11-01): Primed TNT does not get pushed upwards by soul sand bubble columns
+- [ ] `#6011` (2026-11-01): Native mods: screen key release pre event
+- [ ] `#6015` (2026-11-03): submitting mods on playhorizon.dev/mods/submit currently fails
+- [ ] `#6018` (2026-11-01): Primed TNT does not travel through Nether portals
+- [ ] `#6020` (2026-11-02): Dogs don't work like normal
+- [ ] `#6024` (2026-11-02): Dropped items do not consistently travel through Nether portals
+- [ ] `#6030` (2026-11-01): Enchantments applied over Level 255 are CAPPED not ERASED.
+- [ ] `#6080` (2026-11-01): Clicked commands: the confirmation screens of sendUnattendedCommand are missing
+- [ ] `#6083` (2026-11-01): Native mods: decide how experience orbs merge
+- [ ] `#6105` (2026-11-03): no option to add local mod in launcher
+- [ ] `#6108` (2026-11-01): GS4 Query: serve vanilla's UDP query (enable-query, query.port)
+- [ ] `#6121` (2026-11-01): Enderman eye contact detection seems inconsistent when moving
+- [ ] `#6154` (2026-11-01): Native mods: a level loading and unloading, LevelEvent.Load / Unload
+- [ ] `#6157` (2026-11-03): Arrow rotation animation is incorrect when fired upwards at low power
+- [ ] `#6159` (2026-11-01): Posting Problems
+- [ ] `#6176` (2026-11-03): Left hand kinda buggie doogie
+- [ ] `#6196` (2026-11-01): CI: the mod registry's Cargo.lock is stale, so `check` fails on any PR touching horizon-mods
+- [ ] `#6235` (2026-11-01): Fix three stale tests that CI skips
+- [ ] `#6248` (2026-11-01): Native mods: breathing, LivingBreatheEvent
+- [ ] `#6267` (2026-11-01): OpenGL backend - ARB_arrays_of_arrays is not supported
+- [ ] `#6269` (2026-11-01): Native mods: a mod's own icons on filled maps, MapDecorationType
+- [ ] `#6302` (2026-11-19): Native mods: instanced drawing for many moving parts, a small Flywheel-style API (design proposal)
+- [ ] `#6312` (2026-11-01): Native mods: data maps, RegisterDataMapTypesEvent
+- [ ] `#6316` (2026-11-01): Native mods: the client level hooks don't fire between two levels of the same dimension type
+- [ ] `#6342` (2026-11-01): Play with friends: a Windows relay refuses the host's next attach from the same port (TIME_WAIT), so the second guest can't join
+- [ ] `#6353` (2026-11-01): Primed TNT: /tag add and /tag remove report success but write nothing
+- [ ] `#6368` (2026-11-01): Recipe book sync sends empty ingredients for NeoForge's object shapes
+- [ ] `#6372` (2026-11-02): native_loot_kinds_stay_hookable fails on Windows checkouts with core.autocrlf
+- [ ] `#6391` (2026-11-01): parity.py can't run a harness on Windows: fcntl, os.killpg and resource
+- [ ] `#6393` (2026-11-01): RCON: the Rcon command source and broadcast-rcon-to-ops
+- [ ] `#6400` (2026-11-01): Native mods: a file-declared item can't use a code-declared item as its crafting remainder
+- [ ] `#6405` (2026-11-02): The lore and rarity of Items is not shown in their Tooltip
+- [ ] `#6409` (2026-11-01): Using items not animated properly
+- [ ] `#6439` (2026-11-01): playhorizon.dev: /docs/* subpages (e.g. /docs/make-a-mod) return HTTP 500 white screen
+- [ ] `#6444` (2026-11-03): Native mods: living_knockback runs after knockback resistance and doesn't see the attacker
+- [ ] `#6469` (2026-11-11): Right click doesn't work on Mac
+- [ ] `#6490` (2026-11-02): Launcher: warn when mods inject into the same function, or a cancelling injection sits on a trait-hooked one
+- [ ] `#6517` (2026-11-03): Can't sell anything
+- [ ] `#6525` (2026-11-02): Custom resource packs fail to load
+- [ ] `#6526` (2026-11-02): Trident impact hook reports the wrong hit point (follow-up to #6407)
+- [ ] `#6553` (2026-11-02): Native mods: energy in an item, Capabilities.Energy.ITEM
+- [ ] `#6563` (2026-11-02): Draw an `ItemStack` with its components on a mod screen
+- [ ] `#6565` (2026-11-02): `own_background` on `NativeScreen`, for screens that aren't a rectangle
+- [ ] `#6569` (2026-11-03): Sitting on a cushion plays a flying animation instead of teleporting
+- [ ] `#6574` (2026-11-02): Item hooked by a fishing rod teleports instead of moving smoothly
+- [ ] `#6576` (2026-11-02): Native mod helper for physical window size
+- [ ] `#6595` (2026-11-02): The recipe book shows a filter's swapped recipe unswapped
+- [ ] `#6601` (2026-11-02): Fishing rod can't hook primed TNT
+- [ ] `#6642` (2026-11-02): Summoned splash potions never join the world
+- [ ] `#6646` (2026-11-02): Wind bursts push firework rockets and thrown tridents
+- [ ] `#6648` (2026-11-02): Tridents and rockets go through portals
+- [ ] `#6657` (2026-11-02): Shulker pushes are jerky/weird
+- [ ] `#6667` (2026-12-18): A public address for a world at home: a self-hostable hostname-routing gateway (Feather-style, any client)
+- [ ] `#6699` (2026-11-03): docs under the website are blank white
+- [ ] `#6708` (2026-11-02): The hands' sway follows vanilla's yaw again
+- [ ] `#6713` (2026-11-02): Hardcoded 99 limit in item_defaults.rs makes it impossible for native mods to stack above 99
+- [ ] `#6714` (2026-11-02): Launcher: add a Sort by dropdown to the Mods page
+- [ ] `#6718` (2026-11-03): Add Downgradable Versions
+- [ ] `#6731` (2026-11-02): Items and primed TNT bounce and slide on slime like vanilla
+- [ ] `#6740` (2026-11-03): Issue: Option toggling spam
+- [ ] `#6741` (2026-11-08): Oracle Java HotSpot code is illegally ported / included
+- [ ] `#6747` (2026-11-02): Two tests fail on a Windows checkout of main
+- [ ] `#6759` (2026-11-02): Startup trace: a world's open has no steps for its slowest ~800 ms
+- [ ] `#6768` (2026-11-02): Native mods: items in an item, Capabilities.Item.ITEM
+- [ ] `#6771` (2026-11-03): Dragon's breath is OP
+- [ ] `#6774` (2026-11-06): Native mods: hook points for custom payloads (plugin channels) on the client
+- [ ] `#6775` (2026-11-02): Ender dragon takes no knockback
+- [ ] `#6790` (2026-11-03): Zombified Piglin behaviour
+- [ ] `#6791` (2026-11-02): Mount issues
+- [ ] `#6792` (2026-11-06): Dragon dmg indication
+- [ ] `#6834` (2026-11-02): Launch into a world: the world data preload starts ~250 ms after the tables it needs are ready
+- [ ] `#6889` (2026-11-03): Primed TNT ignores explosion_power (always 4.0)
+- [ ] `#6895` (2026-11-02): Redstone: experimental feature flag still uses the default wire evaluator
+- [ ] `#6902` (2026-11-03): /compute round provider rounds 0.49999997 up (floor(x+0.5f) instead of Math.round(float))
+- [ ] `#6928` (2026-11-02): Invisible Skin
+- [ ] `#6951` (2026-11-02): Visible armor and items in spectator
+- [ ] `#6968` (2026-11-02): Mod screen item_stack helper draws an empty (count 0) stack
+- [ ] `#6987` (2026-11-02): Native mods: ArrowLooseEvent hook
+- [ ] `#6988` (2026-11-02): Native mods: CriticalHitEvent hook
+- [ ] `#7007` (2026-11-03): Can't go down on scaffolding
+- [ ] `#7045` (2026-11-02): Redstone dust does not connect to pistons from the side or back
+- [ ] `#7046` (2026-11-02): Redstone dust breaks when a piston activates underneath it
+- [ ] `#7078` (2026-11-02): Ender pearls can be thrown through the world border
+- [ ] `#7080` (2026-11-03): Entities can pass through the world border, including Enderman teleportation
+- [ ] `#7112` (2026-11-03): Parity regression: lan_auth
+- [ ] `#7114` (2026-11-02): Parity regression: pack_screen
+- [ ] `#7180` (2026-11-07): Crazy visual glitch, OpenGL
+- [ ] `#7181` (2026-11-03): Hyprland: inactive workspace still spins title screen after #6779
+- [ ] `#7186` (2026-11-02): A recipe unlocked by crafting it is learned under its bare name, so the book never shows it
+- [ ] `#7192` (2026-11-02): Join check: name the content mods that differ, by version and file hash
+- [ ] `#7210` (2026-11-02): Avoid redundant compilation before ignored CI tests
+- [ ] `#7216` (2026-11-02): Scoreboard remainder overflows with a large positive divisor
+- [ ] `#7230` (2026-11-02): NoAI prevents animal growth and breeding cooldown updates
+- [ ] `#7257` (2026-11-02): Content root: hard-link the base files on Windows instead of copying them
+- [ ] `#7277` (2026-11-02): Native mods: screen opening, init and closing, ScreenEvent.Opening / Init.Post / Closing
+- [ ] `#7309` (2026-11-03): Hard mode world difficulty does not work.
+- [ ] `#7340` (2026-11-02): horizon-world: 64-bit atomics break no-64-bit-atomic targets
+- [ ] `#7341` (2026-11-07): Density functions: fuse pure-arithmetic subgraphs into flat op-list samplers
+- [ ] `#7355` (2026-12-18): Proposal:Add stable native hook points for a 1:1 Carpet + Carpet Extra .hnmod port
+- [ ] `#7388` (2026-11-08): Wrong letter size and other artifacts
+- [ ] `#7389` (2026-11-02): Selectors and /data find thrown tridents, and NoGravity holds them
+- [ ] `#7419` (2026-11-02): Avoid duplicate LOD scheduling simulations in tests
+- [ ] `#7422` (2026-11-02): Named name tags do not name armor stands
+- [ ] `#7441` (2026-11-03): A summoned llama spit never moves
+- [ ] `#7451` (2026-11-02): Forceload query lists chunks in coordinate order instead of signed packed-ID order
+- [ ] `#7457` (2026-11-03): Arrows do not appear on fire when passing through flames
+- [ ] `#7469` (2026-11-02): Bossbar list replies use insertion order instead of Java map order
+- [ ] `#7470` (2026-11-03): Titan fish
+- [ ] `#7483` (2026-11-03): Wither side heads occasionally snap to a different rotation
+- [ ] `#7485` (2026-11-03): Nice
+- [ ] `#7493` (2026-11-03): Craft wooden planks hint doesn't disappear
+- [ ] `#7500` (2026-11-03): Tridents do not display the fire effect when passing through flames
+- [ ] `#7529` (2026-11-03): Painting interior faces are visible when moving through them
+- [ ] `#7547` (2026-11-09): Raid captain banners appear completely white
+- [ ] `#7556` (2026-11-03): Item PickupDelay loses negative values and its infinite sentinel
+- [ ] `#7628` (2026-11-03): UPnP: split_url rejects a bracketed IPv6 URL without a port
+- [ ] `#7630` (2026-11-03): beacon effects not working (idk if normal effects are working)
+- [ ] `#7631` (2026-11-03): VecDelta::apply rounds negative ties away from zero; vanilla Math.round rounds them up
+- [ ] `#7638` (2026-11-03): use_cooldown component ignores an integer `seconds` (e.g. {seconds:5})
+- [ ] `#7643` (2026-11-03): Add Korean (ko) translation support
+- [ ] `#7644` (2026-11-03): Local coordinates: a missing ^ coordinate after a space reports 'mixed' instead of 'Expected a coordinate'
+- [ ] `#7649` (2026-11-03): Add Croatian (hr) translation support
+- [ ] `#7665` (2026-11-03): NO_PROXY: unbracketed IPv6 entry is truncated at its last colon and never matches
+- [ ] `#7672` (2026-11-03): Command reader skips no-break spaces as whitespace; Brigadier's Character.isWhitespace does not
+- [ ] `#7700` (2026-11-03): Launching Horizon doesn't work
+- [ ] `#7702` (2026-11-11): A Nether portal does nothing after a /tp trip to the End and back
+- [ ] `#7711` (2026-11-03): Update Mandarin (zh) launcher translation
+- [ ] `#7717` (2026-11-03): Add Arabic (ar) launcher translation support
+- [ ] `#7726` (2026-11-03): Add Hindi (hi) launcher translation support
+- [ ] `#7728` (2026-11-03): Update French (fr) launcher translation
+- [ ] `#7731` (2026-11-03): Add Indonesian (id) launcher translation support
+- [ ] `#7733` (2026-11-08): Launcher: Forge and NeoForge Java instances
+- [ ] `#7737` (2026-11-03): Add Indonesian (id) launcher translation support
+- [ ] `#7738` (2026-11-03): Add Portuguese (pt) launcher translation support
+- [ ] `#7742` (2026-11-03): Character lags and teleports back and forth while flying with elytra after a firework boost
+- [ ] `#7749` (2026-11-03): Graphical errors when starting Minecraft
+- [ ] `#7779` (2026-11-03): Update French game (fr_fr) translation
+- [ ] `#7781` (2026-11-03): Add Hindi game (hi_in) translation
+- [ ] `#7783` (2026-11-03): Add Indonesian game (id_id) translation
+- [ ] `#7786` (2026-11-03): Add Portuguese (pt_pt) game translation
+- [ ] `#7788` (2026-11-03): Add Urdu game (ur_pk) translation
+- [ ] `#7790` (2026-11-03): piglin and piglin brute aggro issue
+- [ ] `#7794` (2026-11-03): Negated missing selector predicates incorrectly select entities
+- [ ] `#7825` (2026-11-03): Summoned evoker fangs never advance Warmup or expire
+- [ ] `#7854` (2026-11-03): cannot connect microsoft
+- [ ] `#7855` (2026-11-03): NoAI adult chickens do not advance their egg timer or lay eggs
+- [ ] `#7859` (2026-11-03): White Banner On Pillager Captain Bug
+- [ ] `#7874` (2026-11-03): Phantom group size ignores difficulty
+- [ ] `#7882` (2026-11-03): Filesystem safety: active-world operations, failed version removal, external chunk flushing
+- [ ] `#7888` (2026-11-03): Speed, Slowness, Haste and Mining Fatigue modifiers use double literals where vanilla widens floats (0.2 vs 0.2F)
+- [ ] `#7917` (2026-11-03): I can't hear anything in Minecraft
+- [ ] `#7931` (2026-11-09): GLSL vertex and instance IDs lose their signed type during translation
+- [ ] `#7950` (2026-11-03): Native mods: mod config files, loaded and reloaded (`ModConfigEvent.Loading` / `.Reloading`)
+- [ ] `#7962` (2026-11-03): Horizon takes significantly longer to close than vanilla Minecraft Java Edition
+- [ ] `#8001` (2026-11-11): launcher: prepared_versions_get_what_the_asset_store_adds_without_preparing_again is flaky ("Waiting for another horizon-prepare")
+- [ ] `#8015` (2026-11-03): Profile fair chunk integration budgets
+- [ ] `#8024` (2026-12-18): Partial ports: vanilla methods with branches missing (35 flags run beside vanilla, 20 real)
+- [ ] `#8037` (2026-11-14): Slime and magma cube splits: 26.3's offset, a yaw per child, and the parent's random
+- [ ] `#8048` (2026-11-05): Hoglin CannotBeHunted is ignored: bastion piglins hunt their stable hoglins
+- [ ] `#8052` (2026-11-03): limited_crafting game rule does nothing: unlocked-recipe-only crafting not enforced or sent
+- [ ] `#8071` (2026-11-03): Withdrawn
+- [ ] `#8075` (2026-11-11): Ominous, and the ordinary storage unit accepts more than just keys.
+- [x] `#8087` (2026-11-03): Feature: 3D skin layers (outer layer drawn as real geometry, off by default) — *v1.09: `engine.rs` `build_player_mesh` renders dilated hat/jacket/sleeves/pants from runtime `entity/steve.png`*
+- [ ] `#8102` (2026-11-03): Signs don't copy properly
+- [ ] `#8105` (2026-11-03): Carpet duplication machine does not work
+- [ ] `#8112` (2026-11-03): Offhand issue
+- [ ] `#8114` (2026-11-06): Issue whenever placing something
+- [ ] `#8115` (2026-11-04): Implement live view-distance management
+- [ ] `#8119` (2026-11-04): Implement live simulation-distance management
+- [ ] `#8135` (2026-11-03): Implement live operator permission level management
+- [ ] `#8143` (2026-11-05): launcher: add socks proxies
+- [ ] `#8154` (2026-11-03): Implement live status-replies management
+- [ ] `#8165` (2026-11-03): Fix bug
+- [ ] `#8178` (2026-11-03): Shutdown delay returns after extended gameplay despite the recent shutdown optimization
+- [ ] `#8183` (2026-11-03): Move standalone bench script into tools
+- [ ] `#8190` (2026-11-04): Implement live accept-transfers and status-heartbeat-interval management
+- [ ] `#8191` (2026-11-04): Prometheus metrics: horizon_entities and horizon_loaded_chunks per dimension
+- [ ] `#8205` (2026-11-03): Scoreboard `air` criterion stays at 300 while drowning
+- [ ] `#8220` (2026-11-07): Fishing: a guest's hook does not catch armor stands (fishing_hook_entities is red every night)
+- [ ] `#8251` (2026-12-18): Investigate slow initial loading of resource packs
+- [ ] `#8253` (2026-11-07): Background problems after leaving the game and display error
+- [ ] `#8255` (2026-11-04): Moderation commands (/mute, /tempban): replies through translation keys
+- [ ] `#8260` (2026-11-03): Disc Fragment tooltip lacks the "Music Disc - 5" line
+- [ ] `#8283` (2026-11-05): Add Italian (it) launcher and game translations
+- [ ] `#8299` (2026-11-05): Add Dutch (nl) launcher and game translations
+- [ ] `#8300` (2026-11-05): Add Vietnamese (vi) launcher and game translations
+- [ ] `#8301` (2026-11-05): Add Thai (th) launcher and game translations
+- [ ] `#8310` (2026-11-05): Add Arabic (ar_sa) game translation
+- [ ] `#8311` (2026-11-05): Add Brazilian Portuguese (pt_br) game translation
+- [ ] `#8312` (2026-11-05): Add Urdu (ur) launcher translation support
+- [ ] `#8319` (2026-11-05): Add Czech (cs) launcher and game translations
+- [ ] `#8320` (2026-11-05): Add Swedish (sv) launcher and game translations
+- [ ] `#8321` (2026-11-05): Add Greek (el) launcher and game translations
+- [ ] `#8322` (2026-11-05): Add Persian (fa) launcher and game translations
+- [ ] `#8334` (2026-11-03): Add Hebrew (he) launcher and game translations
+- [ ] `#8335` (2026-11-03): Add Hungarian (hu) launcher and game translations
+- [ ] `#8336` (2026-11-03): Add Romanian (ro) launcher and game translations
+- [ ] `#8337` (2026-11-03): Add Danish (da) launcher and game translations
+- [ ] `#8356` (2026-11-03): Mojang republished 26.3: 80608ff6
+- [ ] `#8372` (2026-11-03): Launcher: worlds lock test fails now and then (flock inherited by a forked child)
+- [ ] `#8419` (2026-11-04): Certain entities do not appear in the /summon autocomplete
+- [ ] `#8423` (2026-11-06): Arrows appear to emerge from wrong side of screen while strafing
+- [ ] `#8488` (2026-11-04): A LAN guest's ordinary /execute on owner targets that guest instead of the world owner
+- [ ] `#8490` (2026-11-04): Carpet duplication machine does not work in Horizon
+- [ ] `#8508` (2026-11-06): Restock in crafting not working
+- [ ] `#8521` (2026-11-04): Spacebar Not Working
+- [ ] `#8573` (2026-11-04): Health stays above max health after health_boost ends
+- [ ] `#8578` (2026-11-10): Bot ACK mode for controlled chunk batch pacing test
+- [ ] `#8618` (2026-11-08): [AUTHORIZED SECURITY TEST] agent marker RECON-AHAKK32W
+- [ ] `#8623` (2026-11-06): 13678
+- [ ] `#8633` (2026-11-06): What kind of pack is this?
+- [ ] `#8655` (2026-11-06): my mods not compiling
+- [ ] `#8656` (2026-11-06): Also Allow to confirm minecraft ownership with google account
+- [ ] `#8670` (2026-11-04): pr_ready: run the Python checks beside cargo instead of before it
+- [ ] `#8688` (2026-11-11): Custom data-driven enchantments show as raw ID and break anvil result preview
+- [ ] `#8723` (2026-11-04): Arrows hitting a closed Shulker shell vanish instead of being deflected
+- [ ] `#8725` (2026-11-04): Content mods load in quadratic time: Content::check reopens the .hmod for every declaration
+- [ ] `#8731` (2026-11-04): NoAI ravagers retain positive attack, stun and roar counters
+- [ ] `#8734` (2026-11-04): LAN io_pool test fails on Windows: the socket takes the whole 64 MiB
+- [ ] `#8739` (2026-11-04): Silent Ender Dragon plays global death roar (LevelEvent 1028) on death
+- [ ] `#8776` (2026-11-04): Wither is not immune to potion effects (WitherBoss.addEffect returns false in Vanilla)
+- [ ] `#8782` (2026-11-04): Wither side heads shoot from wrong positions due to off-by-one index (i + 1)
+- [ ] `#8825` (2026-11-04): NoAI animals skip InLove countdown and age-based clearing
+- [ ] `#8840` (2026-11-12): Wither random blue-skull volleys do not check Easy difficulty
+- [ ] `#8848` (2026-11-04): Raiders never celebrate victory on clients (Raider.IS_CELEBRATING metadata index 16 is not synchronized)
+- [ ] `#8858` (2026-11-04): animals do not react to food when it is in left hand.
+- [ ] `#8861` (2026-11-04): Dropped items and armor stands omit landing game events
+- [ ] `#8863` (2026-11-04): Wandering Trader drinks Invisibility potion and Milk in The End dimension
+- [ ] `#8868` (2026-11-04): Experience Orbs break when going through end fountain portal
+- [ ] `#8875` (2026-11-07): resource packs doesn't work well
+- [ ] `#8879` (2026-11-04): HDR screenshots from an --offscreen run, without an HDR display
+- [ ] `#8883` (2026-11-04): Recipe commands accept explicit special recipe ids instead of rejecting them
+- [ ] `#8893` (2026-11-04): Slimes and magma cubes never squash
+- [ ] `#8901` (2026-11-04): A shulker teleport only slides with ordinary position interpolation
+- [ ] `#8905` (2026-11-04): End gateway cooldown beam never starts on the window
+- [ ] `#8929` (2026-11-04): Marker data mutations are rejected
+- [ ] `#8937` (2026-11-04): Item sync: preserve per-stack max_stack_size components
+- [ ] `#8957` (2026-11-04): Parity: Container open and close game events fire for spectators and subsequent openers
+- [ ] `#8973` (2026-11-04): Function return fail omits returned-zero feedback
+- [ ] `#9013` (2026-11-06): HELPPP
+- [ ] `#9016` (2026-11-07): Bug between native and nightly versions
+- [ ] `#9030` (2026-11-06): Suggestion: Feature Request: Add OpenGL 2.0 Support
+- [ ] `#9042` (2026-11-04): Packs: a pack.mcmeta format written as a decimal ("[97.1]") is listed as incompatible
+- [ ] `#9052` (2026-11-11): Investigate chunk batch feedback collapse over TCP proxy
+- [ ] `#9070` (2026-11-06): drowned behavior
+- [ ] `#9089` (2026-11-05): Parity regression: peaceful_summon
+- [ ] `#9123` (2026-11-08): Cow's head is flying
+- [ ] `#9124` (2026-11-04): Remove a pig's saddle with shears before mounting
+- [ ] `#9125` (2026-11-04): Maintenance: resolve open PR merge conflicts and CI failures
+- [ ] `#9146` (2026-11-08): Item commands cannot address chiseled bookshelf slots
+- [ ] `#9149` (2026-11-06): Account related.
+- [ ] `#9162` (2026-11-06): PR triage: resolve current merge conflicts and interrupted checks
+- [ ] `#9167` (2026-11-04): Launcher: the Windows setup window should wear the launcher's look
+- [ ] `#9169` (2026-11-04): Scrolling tabs in launcher
+- [ ] `#9190` (2026-11-06): Additional content
+- [ ] `#9202` (2026-11-04): Evaluate inline execute predicates instead of looking them up as IDs
+- [ ] `#9213` (2026-11-04): Launcher: the Shop's clock overrules the service, and an unknown claim state fails the whole catalogue
+- [ ] `#9214` (2026-11-04): Launcher: a signed-out Shop shows loading cards for good when the catalogue fails
+- [ ] `#9234` (2026-11-04): Launcher Shop: founder claim through Paddle's free checkout, and a purchase history
+- [ ] `#9240` (2026-11-04): Evaluate named weather_check predicates using effective weather
+- [ ] `#9268` (2026-12-18): Scope: written rules for what belongs in the base game and what is a mod
+- [ ] `#9269` (2026-11-04): Shulker teleport behavior inconsistent with vanilla
+- [ ] `#9272` (2026-11-04): Replay Studio: add .mcpr recording archive container
+- [ ] `#9290` (2026-11-05): Teleport: vehicles don't cross dimensions, and an End gateway splits a rider from its vehicle
+- [ ] `#9312` (2026-11-05): Resolve advancement loot rewards through world datapack tables
+- [ ] `#9332` (2026-11-05): The space
+- [ ] `#9354` (2026-11-05): Gliding firework boost does not drop leads or play the lead snap
+- [ ] `#9355` (2026-11-05): Flying ender dragon is not knocked back by a melee hit
+- [ ] `#9357` (2026-11-05): Ridden pig and strider boost time is not applied on the client
+- [ ] `#9376` (2026-11-04): Flaky test: lan::conn accepting_transfers_can_be_turned_on_and_off_live fails with "broken pipe"
+- [ ] `#9377` (2026-11-07): The “say” command and the color values for the signs aren't working properly
+- [ ] `#9379` (2026-11-05): Crafting selection keeps world recipes after base recipes instead of resource order
+- [ ] `#9389` (2026-11-08): Carpet farm does not work
+- [ ] `#9414` (2026-11-05): Launcher tests fail clippy on Windows, and PR CI skips the launcher binary's tests
+- [ ] `#9416` (2026-11-04): Wardrobe: free Founder Set claim where Paddle doesn't sell
+- [ ] `#9424` (2026-11-05): On Windows, Math.sin and Math.cos round unlike vanilla's for about 3% of arguments
+- [ ] `#9464` (2026-11-05): A dragon summoned in the End after the fight opens another gateway when it dies
+- [ ] `#9465` (2026-11-05): Launcher MCP can't reach a game started from the window after Agent Control is turned on; the Copy Connection Details workaround breaks after updates
+- [ ] `#9475` (2026-11-05): Dropped-item neighbour merges ignore stack-size overrides
+- [ ] `#9492` (2026-11-05): Advancements: item predicate component keys without a namespace are ignored, so the check lets any stack through
+- [ ] `#9500` (2026-11-05): Shulker boxes stay open visually
+- [ ] `#9517` (2026-11-06): Please remove the purchase verification, I’m asking you.
+- [ ] `#9524` (2026-11-05): Windows: Open Pack Folder points outside redirected AppData
+- [ ] `#9557` (2026-11-05): Resource packs: lang files with comments or other lenient JSON are ignored
+- [ ] `#9571` (2026-11-05): Adapt contents slot sources to live item components
+- [ ] `#9587` (2026-11-05): parity-main: command_exec fails on the Java fixture's /fill stone control
+- [ ] `#9591` (2026-11-05): Native mods: native_send_map (drawn maps) is not on Host, so a trait mod cannot send a map picture
+- [ ] `#9593` (2026-11-07): /enchant can't lower the level of an enchantment the item already has
+- [ ] `#9603` (2026-11-06): API to hot-swap the running session's auth credentials mid-run
+- [ ] `#9609` (2026-11-05): Ore placement scans each sphere's whole box with a division per cell
+- [ ] `#9614` (2026-11-07): Launcher: a modpack can plant mod-browser.json and make Update/Remove touch files outside the instance
+- [ ] `#9615` (2026-11-07): Play with Friends: the relay gets unlimited guesses at the short code
+- [ ] `#9616` (2026-11-05): Relay: one client can hold every host slot
+- [ ] `#9629` (2026-11-05): Modpacks: the coverage report answers in tier terms, not "will my pack work?"
+- [ ] `#9630` (2026-11-05): Launcher: common errors don't say what to do next
+- [ ] `#9643` (2026-11-08): Accented characters and special characters bug
+- [ ] `#9644` (2026-11-05): Launcher: translate the modpack report's per-row plain sentences
+- [ ] `#9671` (2026-11-05): World recipes: crafting grid, dye mixing, recipe-book ids and cooking still use the base table or order
+- [ ] `#9708` (2026-11-05): Fishing: cast randomness comes from the level's random, vanilla uses the bobber's own
+- [ ] `#9710` (2026-11-05): Native mods: a cancellable toast_add hook (ToastAddEvent)
+- [ ] `#9727` (2026-11-05): Canonicalize map decoration component type namespaces
+- [ ] `#9738` (2026-11-05): Refresh button cuts off even in full screen
+- [ ] `#9742` (2026-11-05): Refresh button cuts off even in full screen
+- [ ] `#9746` (2026-11-05): Fishing: a local triangle() draws two floats; vanilla's RandomSource.triangle draws two doubles
+- [ ] `#9750` (2026-11-06): Horizon
+- [ ] `#9762` (2026-11-05): Apply transmute result component patches after inherited components
+- [ ] `#9777` (2026-11-05): With tnt_explodes off, TNT still primes from redstone, fire and flint and steel, and still explodes
+- [ ] `#9781` (2026-11-05): Map markers never show their name (named banners)
+- [ ] `#9782` (2026-11-05): A named cushion drops unnamed; potion tooltips drop infinite durations
+- [ ] `#9783` (2026-11-05): Missing feature: colord signes
+- [ ] `#9786` (2026-11-05): A Loyalty trident returns to a dead or spectating owner instead of dropping
+- [ ] `#9792` (2026-11-07): Multiple Bug Report
+- [ ] `#9806` (2026-11-05): Native hook stamping cannot register reviewed fragments independently of unfinished APIs
+- [ ] `#9816` (2026-11-07): Native mods: left_click_empty and right_click_empty hooks (LeftClickEmpty / RightClickEmpty)
+- [ ] `#9831` (2026-11-05): native_post test expects 128 from 0.5 through an 8-bit target, and fails on NVIDIA
+- [ ] `#9834` (2026-11-05): Parity regression: tab_list
+- [ ] `#9852` (2026-11-06): Buf
+- [ ] `#9874` (2026-11-06): Titre
+- [ ] `#9875` (2026-11-06): T
+- [ ] `#9902` (2026-11-05): launcher: top bar clips Microsoft button and invite field overflows under join button on non-English locales
+- [ ] `#9914` (2026-11-05): Normalize Enderman carried states against neighbors before placement
+- [ ] `#9925` (2026-11-11): Lot of styles are broken with Patrix Resource pack
+- [ ] `#9929` (2026-11-05): Launcher: a registry project's GitHub stars and a Star on GitHub button, instead of 0 followers
+- [ ] `#9933` (2026-11-05): Drinking a potion or an ominous bottle fires no consume_item and awards no used statistic
+- [ ] `#9948` (2026-11-05): Music Toast bug
+- [ ] `#9959` (2026-11-07): A spectator using a nether portal, end portal or end gateway is not teleported
+- [ ] `#9984` (2026-11-06): Bottom Bar on Ultrawide
+- [ ] `#10045` (2026-11-10): Endermen forget their anger the moment they lose their target, and a splash of harming hurts them instead of making them teleport
+- [ ] `#10071` (2026-11-06): Launcher: an automatic content update re-enables a disabled mod
+- [ ] `#10103` (2026-11-05): Redstone contraption catalogue for parity
+- [ ] `#10109` (2026-11-07): Selectors: read the selected guest advancement progress
+- [ ] `#10121` (2026-11-11): Let launchers offer the official Minimap without compiling the game
+- [ ] `#10157` (2026-11-06): Shulker Box not correctly showing items inside in tooltip
+- [ ] `#10160` (2026-11-06): upgrade-datapack writes a simple state provider as a bare id, and the feature is skipped
+- [ ] `#10164` (2026-11-06): /forceload add doesn't load the chunk before the next command
+- [ ] `#10165` (2026-11-06): Jdhjd
+- [ ] `#10183` (2026-11-06): Resource packs' lang files with comments never apply: the pack merge drops them
+- [ ] `#10212` (2026-11-06): Selectors: reject missing advancement criteria before boolean comparison
+- [ ] `#10222` (2026-11-06): Fix reversed empty tag selectors
+- [ ] `#10230` (2026-11-06): Native hooks: AnvilUpdateEvent, a mod's say in an anvil's result
+- [ ] `#10244` (2026-11-06): An directX 11 support
+- [ ] `#10248` (2026-11-06): add a function to enable tailscale funnel (optional)
+- [ ] `#10249` (2026-11-06): Port pack: carry and report count mods made for 1.20 as ported content
+- [ ] `#10262` (2026-11-19): Port pack: carry 1.20.x mods' data over to 26.3 (proposal, measured on two 1.20.1 packs)
+- [ ] `#10285` (2026-11-06): A summoned Ender Dragon holds its pattern instead of hovering
+- [ ] `#10296` (2026-11-07): Floor fractional item Health before short narrowing
+- [ ] `#10318` (2026-11-06): Piglins skip vanilla's armour and weapon comparison when picking up gear
+- [ ] `#10322` (2026-11-06): A map with can_place_on can't be used on a banner in adventure mode
+- [ ] `#10323` (2026-11-06): Evoker fangs ignore scoreboard teams when deciding who is an ally
+- [ ] `#10329` (2026-11-06): Offscreen burning entities still prepare and upload their flame billboards
+- [ ] `#10353` (2026-11-06): Use NumericTag integer conversion for loaded animal age and love fields
+- [ ] `#10369` (2026-11-08): Treasure map is missing the X marker
+- [ ] `#10380` (2026-11-06): Use the baby pig passenger attachment when seating a rider
+- [ ] `#10385` (2026-11-06): Enchant glint isn't loading with value enchantment_glint_override set to true
+- [ ] `#10390` (2026-11-19): HDR support not detected
+- [ ] `#10399` (2026-11-06): Stopped moderation commands treat unreadable user lists as empty
+- [ ] `#10408` (2026-11-06): F keys not working
+- [ ] `#10447` (2026-11-06): lead bug in creative and spectator mode
+- [ ] `#10482` (2026-11-06): [gameplay] Flame on a crossbow does not ignite TNT or entities
+- [ ] `#10504` (2026-11-07): Native mods: permission nodes (provider hook, has_permission, command nodes)
+- [ ] `#10514` (2026-11-06): This account doesn't own Minecraft: Java Edition
+- [ ] `#10533` (2026-11-11): Horses have weird lines
+- [ ] `#10547` (2026-11-06): Arrows, tridents and ender pearls pass through ghast fireballs instead of redirecting them
+- [ ] `#10560` (2026-11-07): Merchant result takes omit crafted-item statistics
+- [ ] `#10574` (2026-11-06): Parity regression: active_effects
+- [ ] `#10578` (2026-11-06): Parity regression: anchor
+- [ ] `#10579` (2026-11-06): Parity regression: anvil_turtle_egg
+- [ ] `#10580` (2026-11-06): Parity regression: armor_stand_frost
+- [ ] `#10581` (2026-11-06): Parity regression: armor_stand_turtle_egg
+- [ ] `#10582` (2026-11-06): Parity regression: arrow
+- [ ] `#10583` (2026-11-06): Parity regression: arrow_wind_charge
+- [ ] `#10584` (2026-11-06): Parity regression: attribute
+- [ ] `#10585` (2026-11-06): Parity regression: attribute_health
+- [ ] `#10586` (2026-11-06): Parity regression: attribute_map_queries
+- [ ] `#10588` (2026-11-06): Parity regression: attribute_updates
+- [ ] `#10591` (2026-11-06): Parity regression: bamboo
+- [ ] `#10592` (2026-11-06): Parity regression: basic_feature
+- [ ] `#10602` (2026-11-06): Parity regression: blending
+- [ ] `#10628` (2026-11-06): Parity regression: blue_ice
+- [ ] `#10637` (2026-11-06): Parity regression: bulk_section
+- [ ] `#10641` (2026-11-06): Parity regression: carving_geometry
+- [ ] `#10642` (2026-11-06): Parity regression: carving_mask
+- [ ] `#10643` (2026-11-06): Parity regression: cauldron
+- [ ] `#10648` (2026-11-06): Parity regression: chicken_egg
+- [ ] `#10649` (2026-11-06): Parity regression: chorus_plant
+- [ ] `#10650` (2026-11-06): Parity regression: chunk_generation
+- [ ] `#10651` (2026-11-06): Parity regression: chunk_stage
+- [ ] `#10652` (2026-11-06): Parity regression: chunk_status
+- [ ] `#10653` (2026-11-06): Parity regression: client_arrow
+- [ ] `#10658` (2026-11-06): Parity regression: combat_rules
+- [ ] `#10659` (2026-11-06): Parity regression: command_exec
+- [ ] `#10660` (2026-11-06): Parity regression: command_parse
+- [ ] `#10661` (2026-11-06): Parity regression: component_durability
+- [ ] `#10662` (2026-11-06): Parity regression: component_patch
+- [ ] `#10663` (2026-11-06): Parity regression: composter
+- [ ] `#10664` (2026-11-06): Parity regression: consumable
+- [ ] `#10665` (2026-11-06): Parity regression: consumable_emission
+- [ ] `#10666` (2026-11-06): Parity regression: consume_effect
+- [ ] `#10667` (2026-11-06): Parity regression: container_screen
+- [ ] `#10668` (2026-11-06): Parity regression: container_title
+- [ ] `#10672` (2026-11-06): Parity regression: crafting_priority
+- [ ] `#10673` (2026-11-06): Parity regression: creative
+- [ ] `#10674` (2026-11-06): Parity regression: creative_mining
+- [ ] `#10676` (2026-11-06): Parity regression: cursor_death
+- [ ] `#10677` (2026-11-06): Parity regression: cushion_placement
+- [ ] `#10682` (2026-11-06): Parity regression: datafix
+- [ ] `#10688` (2026-11-06): Parity regression: delta
+- [ ] `#10689` (2026-11-06): Parity regression: density
+- [ ] `#10690` (2026-11-06): Parity regression: disk
+- [ ] `#10691` (2026-11-06): Parity regression: dispenser
+- [ ] `#10692` (2026-11-06): Parity regression: dragon_contacts
+- [ ] `#10693` (2026-11-06): Parity regression: dragon_death_outside_end
+- [ ] `#10694` (2026-11-06): Parity regression: dragon_death_roar
+- [ ] `#10695` (2026-11-06): Parity regression: dragon_no_ai
+- [ ] `#10696` (2026-11-06): Parity regression: dragon_not_the_fights
+- [ ] `#10699` (2026-11-06): Parity regression: dynamic_support
+- [ ] `#10700` (2026-11-06): Parity regression: edge_backoff
+- [ ] `#10702` (2026-11-06): Parity regression: effect_attribute_modifiers
+- [ ] `#10704` (2026-11-06): Parity regression: effect_notifications
+- [ ] `#10705` (2026-11-06): Parity regression: effect_sync
+- [ ] `#10706` (2026-11-06): Parity regression: elder_curse
+- [ ] `#10708` (2026-11-06): Parity regression: enchanting
+- [ ] `#10709` (2026-11-06): Parity regression: enchantment_components
+- [ ] `#10710` (2026-11-06): Parity regression: end_gateway
+- [ ] `#10711` (2026-11-06): Parity regression: end_podium
+- [ ] `#10725` (2026-11-06): Parity regression: extra_items
+- [ ] `#10726` (2026-11-06): Parity regression: face_support
+- [ ] `#10727` (2026-11-06): Parity regression: face_visibility
+- [ ] `#10730` (2026-11-06): Parity regression: feature_catalog
+- [ ] `#10731` (2026-11-06): Parity regression: feature_graph
+- [ ] `#10732` (2026-11-06): Parity regression: feature_placement
+- [ ] `#10734` (2026-11-06): Parity regression: feature_sort
+- [ ] `#10735` (2026-11-06): Parity regression: fill_layer
+- [ ] `#10738` (2026-11-06): Parity regression: firework_tooltip
+- [ ] `#10739` (2026-11-06): Parity regression: first_person
+- [ ] `#10740` (2026-11-06): Parity regression: fishing_hook_entities
+- [ ] `#10741` (2026-11-06): Parity regression: flat_generation
+- [ ] `#10742` (2026-11-06): Parity regression: flat_place
+- [ ] `#10743` (2026-11-06): Parity regression: float_log
+- [ ] `#10749` (2026-11-06): Parity regression: food
+- [ ] `#10750` (2026-11-06): Parity regression: food_properties
+- [ ] `#10751` (2026-11-06): Parity regression: food_storage
+- [ ] `#10752` (2026-11-06): Parity regression: forced_end
+- [ ] `#10754` (2026-11-06): Parity regression: free_space
+- [ ] `#10755` (2026-11-06): Parity regression: friends_integration
+- [ ] `#10756` (2026-11-06): Parity regression: game_loop
+- [ ] `#10758` (2026-11-06): Parity regression: geometry
+- [ ] `#10759` (2026-11-06): Parity regression: ghost_recipe
+- [ ] `#10761` (2026-11-06): Parity regression: ground_support
+- [ ] `#10763` (2026-11-06): Parity regression: height_provider
+- [ ] `#10765` (2026-11-06): Parity regression: held_drop
+- [ ] `#10766` (2026-11-06): Parity regression: held_item_stack
+- [ ] `#10769` (2026-11-06): Parity regression: inline_object
+- [ ] `#10771` (2026-11-06): Parity regression: interaction_shape
+- [ ] `#10775` (2026-11-06): Parity regression: item_after_use
+- [ ] `#10777` (2026-11-06): Parity regression: item_contents
+- [ ] `#10778` (2026-11-06): Parity regression: item_cooldowns
+- [ ] `#10779` (2026-11-06): Parity regression: item_durability
+- [ ] `#10782` (2026-11-06): Parity regression: item_stack_storage
+- [ ] `#10784` (2026-11-06): Parity regression: item_use
+- [ ] `#10785` (2026-11-06): Parity regression: item_use_catalog
+- [ ] `#10786` (2026-11-06): Parity regression: item_use_lifecycle
+- [ ] `#10787` (2026-11-06): Parity regression: item_use_order
+- [ ] `#10788` (2026-11-06): Parity regression: item_use_start
+- [ ] `#10789` (2026-11-06): Parity regression: item_wire
+- [ ] `#10790` (2026-11-06): Parity regression: java_hash_map
+- [ ] `#10792` (2026-11-06): Parity regression: lan
+- [ ] `#10793` (2026-11-06): Parity regression: lan_auth
+- [ ] `#10795` (2026-11-06): Parity regression: level_place
+- [ ] `#10796` (2026-11-06): Parity regression: level_shape
+- [ ] `#10799` (2026-11-06): Parity regression: live_attribute_updates
+- [ ] `#10800` (2026-11-06): Parity regression: live_attributes
+- [ ] `#10801` (2026-11-06): Parity regression: living_air
+- [ ] `#10805` (2026-11-06): Parity regression: living_health
+- [ ] `#10806` (2026-11-06): Parity regression: living_hurt
+- [ ] `#10807` (2026-11-06): Parity regression: living_landing
+- [ ] `#10808` (2026-11-06): Parity regression: living_motion
+- [ ] `#10809` (2026-11-06): Parity regression: loaded_command
+- [ ] `#10811` (2026-11-06): Parity regression: locator_bar
+- [ ] `#10813` (2026-11-06): Parity regression: lore_tooltip
+- [ ] `#10814` (2026-11-06): Parity regression: lunge_motion
+- [ ] `#10819` (2026-11-06): Parity regression: material_condition
+- [ ] `#10820` (2026-11-06): Parity regression: material_extension
+- [ ] `#10821` (2026-11-06): Parity regression: material_rule_library
+- [ ] `#10822` (2026-11-06): Parity regression: material_stage
+- [ ] `#10835` (2026-11-06): Parity regression: mount_submerged
+- [ ] `#10836` (2026-11-06): Parity regression: movement_emission
+- [ ] `#10838` (2026-11-06): Parity regression: movement_registry
+- [ ] `#10839` (2026-11-06): Parity regression: movement_support
+- [ ] `#10840` (2026-11-06): Parity regression: music
+- [ ] `#10842` (2026-11-06): Parity regression: neighbor_spread
+- [ ] `#10843` (2026-11-06): Parity regression: nether_portal
+- [ ] `#10845` (2026-11-06): Parity regression: object_open_map
+- [ ] `#10846` (2026-11-06): Parity regression: object_open_set
+- [ ] `#10847` (2026-11-06): Parity regression: online_mode
+- [ ] `#10848` (2026-11-06): Parity regression: opened_loot
+- [ ] `#10852` (2026-11-06): Parity regression: pack_screen
+- [ ] `#10853` (2026-11-06): Parity regression: pack_selection
+- [ ] `#10854` (2026-11-06): Parity regression: paletted_container
+- [ ] `#10856` (2026-11-06): Parity regression: peaceful_summon
+- [ ] `#10857` (2026-11-06): Parity regression: pearl_death
+- [ ] `#10858` (2026-11-06): Parity regression: pearl_wind_charge
+- [ ] `#10860` (2026-11-06): Parity regression: pillar
+- [ ] `#10861` (2026-11-06): Parity regression: piston_movement
+- [ ] `#10862` (2026-11-06): Parity regression: piston_push
+- [ ] `#10863` (2026-11-06): Parity regression: piston_shape
+- [ ] `#10864` (2026-11-06): Parity regression: place_recipe
+- [ ] `#10865` (2026-11-06): Parity regression: placement
+- [ ] `#10874` (2026-11-06): Parity regression: pufferfish_contact
+- [ ] `#10876` (2026-11-06): Parity regression: raid
+- [ ] `#10877` (2026-11-06): Parity regression: raider_celebration
+- [ ] `#10880` (2026-11-06): Parity regression: recipe
+- [ ] `#10881` (2026-11-06): Parity regression: recipe_book
+- [ ] `#10883` (2026-11-06): Parity regression: recipe_book_view
+- [ ] `#10884` (2026-11-06): Parity regression: redstone
+- [ ] `#10890` (2026-11-06): Parity regression: remote_attack
+- [ ] `#10891` (2026-11-06): Parity regression: remote_fireball
+- [ ] `#10892` (2026-11-06): Parity regression: remote_fireworks
+- [ ] `#10893` (2026-11-06): Parity regression: replace_blobs
+- [ ] `#10895` (2026-11-06): Parity regression: resource_pack
+- [ ] `#10896` (2026-11-06): Parity regression: restitution
+- [ ] `#10897` (2026-11-06): Parity regression: retrogen_chunk
+- [ ] `#10898` (2026-11-06): Parity regression: retrogen_data
+- [ ] `#10899` (2026-11-06): Parity regression: return_to_sender
+- [ ] `#10900` (2026-11-06): Parity regression: rule_test
+- [ ] `#10901` (2026-11-06): Parity regression: rust
+- [ ] `#10903` (2026-11-06): Parity regression: scattered_ore
+- [ ] `#10904` (2026-11-06): Parity regression: scoreboard
+- [ ] `#10905` (2026-11-06): Parity regression: screen_layout
+- [ ] `#10924` (2026-11-06): Parity regression: sheep_dye
+- [ ] `#10925` (2026-11-06): Parity regression: shulker_space
+- [ ] `#10927` (2026-11-06): Parity regression: simple_container
+- [ ] `#10928` (2026-11-06): Parity regression: situational_music
+- [ ] `#10936` (2026-11-06): Parity regression: speleothem
+- [ ] `#10937` (2026-11-06): Parity regression: spike
+- [ ] `#10938` (2026-11-06): Parity regression: spring
+- [ ] `#10940` (2026-11-06): Parity regression: sprite_animation
+- [ ] `#10942` (2026-11-06): Parity regression: state_provider
+- [ ] `#10943` (2026-11-06): Parity regression: status_effect
+- [ ] `#10945` (2026-11-06): Parity regression: stepped_interpolation
+- [ ] `#10949` (2026-11-06): Parity regression: stored_consume
+- [ ] `#10950` (2026-11-06): Parity regression: stored_effect_attributes
+- [ ] `#10951` (2026-11-06): Parity regression: stored_effect_notifications
+- [ ] `#10954` (2026-11-06): Parity regression: subtitle
+- [ ] `#10955` (2026-11-06): Parity regression: suffocation
+- [ ] `#10957` (2026-11-06): Parity regression: synced_bytes
+- [ ] `#10958` (2026-11-06): Parity regression: synced_floats
+- [ ] `#10959` (2026-11-06): Parity regression: team_rules
+- [ ] `#10960` (2026-11-06): Parity regression: teleport_consume
+- [ ] `#10969` (2026-11-06): Parity regression: toggle_keys
+- [ ] `#10970` (2026-11-06): Parity regression: tooltip_display
+- [ ] `#10971` (2026-11-06): Parity regression: trading
+- [ ] `#10972` (2026-11-06): Parity regression: translucency
+- [ ] `#10975` (2026-11-06): Parity regression: trident
+- [ ] `#10977` (2026-11-06): Parity regression: tropical_fish_variant
+- [ ] `#10979` (2026-11-06): Parity regression: use_flag_reaction
+- [ ] `#10980` (2026-11-06): Parity regression: use_item_on
+- [ ] `#10981` (2026-11-06): Parity regression: use_remainder
+- [ ] `#10983` (2026-11-06): Parity regression: value_provider
+- [ ] `#10984` (2026-11-06): Parity regression: vault
+- [ ] `#10985` (2026-11-06): Parity regression: vehicle_container
+- [ ] `#10986` (2026-11-06): Parity regression: view_direction
+- [ ] `#10988` (2026-11-06): Parity regression: vines
+- [ ] `#10991` (2026-11-06): Parity regression: wither_wind_charge
+- [ ] `#10992` (2026-11-06): Parity regression: world
+- [ ] `#10993` (2026-11-06): Parity regression: world_border
+- [ ] `#10997` (2026-11-06): Parity regression: world_edge_backoff
+- [ ] `#10998` (2026-11-06): Parity regression: world_movement
+- [ ] `#11000` (2026-11-06): Parity regression: world_ray
+- [ ] `#11001` (2026-11-06): Parity regression: world_reopen
+- [ ] `#11027` (2026-11-07): Missing icuuc.dll on Windows 8.1
+- [ ] `#11029` (2026-11-06): Evokers and illusioners forget an unseen target after 3 seconds instead of 15
+- [ ] `#11053` (2026-11-07): Primed TNT ignores non-Short numeric fuse values on load
+- [ ] `#11059` (2026-11-06): T
+- [ ] `#11069` (2026-11-07): An enderman hurt with no living attacker teleports on its next AI step, not at the hurt
+- [ ] `#11074` (2026-11-06): No dismount message when riding entities
+- [ ] `#11078` (2026-11-06): Mnff
+- [ ] `#11084` (2026-11-06): README: outdated screenshots and claims; make it a clean, current page
+- [ ] `#11085` (2026-11-06): Remove stale Animal LoveCause when no reference was parsed
+- [ ] `#11095` (2026-11-06): Native mods: let held-item durability select the break animation slot
+- [ ] `#11120` (2026-11-06): tests/test_harness_args: test failures on Windows due to hardcoded POSIX path
+- [ ] `#11141` (2026-11-06): Dolphin and spell parity harnesses reject the runner’s default invocation
+- [ ] `#11147` (2026-11-06): Honor fork state for terminal execute condition errors
+- [ ] `#11160` (2026-11-06): Preserve literal quotation characters in modern sign messages
+- [ ] `#11166` (2026-11-06): Thai launcher translation (th.json) is hard to read
+- [ ] `#11170` (2026-11-07): Error in launcher! I don’t know how to fix this.The error appears when I download the game at the training stage.
+- [ ] `#11175` (2026-11-11): MCPVP bug
+- [ ] `#11176` (2026-11-06): I can't play it!
+- [ ] `#11184` (2026-11-06): Raid Captain has the White Banner Instead of Ominous Banner
+- [ ] `#11189` (2026-11-06): Is this a virus? (Avast One keeps red-flagging it)
+- [ ] `#11191` (2026-11-06): i recommend 
+- [ ] `#11193` (2026-11-06): Elytra Gliding State Is Not Preserved After Saving and Reloading a World
+- [ ] `#11194` (2026-11-06): Reject unknown inline slot-range names before item-fill execution
+- [ ] `#11208` (2026-11-06): whats the point
+- [ ] `#11210` (2026-11-07): Strange behavior when pistons interact with arrows
+- [ ] `#11215` (2026-11-07): Suggestion: Windows Certificate by SignPath Foundation
+- [ ] `#11232` (2026-11-07): [Redacted]
+- [ ] `#11233` (2026-11-07): [Redacted]
+- [ ] `#11234` (2026-11-07): [Redacted]
+- [ ] `#11245` (2026-11-06): Can Horizon host its own relay? (question)
+- [ ] `#11248` (2026-11-07): Preserve zero-count loot result positions for slot replacement
+- [ ] `#11251` (2026-11-07): HORIZON_STILL: end crystals and rain fading in still differ between launches
+- [ ] `#11257` (2026-11-06): Error while exporting
+- [ ] `#11260` (2026-11-06): Loot mine drops lose actual pot-decoration components, including empty
+- [ ] `#11267` (2026-11-06): Validate enchantment component map entries before item commands execute
+- [ ] `#11269` (2026-11-06): 1.20.1
+- [ ] `#11282` (2026-11-21): Levels for every dimension, datapack dimensions included (today: three fixed Dim values)
+- [ ] `#11293` (2026-11-08): Newly noted inaccuracies
+- [ ] `#11300` (2026-11-06): Adopt valid live TNT data command updates
+- [ ] `#11306` (2026-11-07): Anvil and grindstone results ignore stack names and durability components
+- [ ] `#11316` (2026-11-12): Mining ignores stack tool rules and actual eye immersion
+- [ ] `#11319` (2026-11-19): End gateways omit eligible entities, erase item motion and stop exit search at unloaded chunks
+- [ ] `#11328` (2026-11-07): Trade generation skips enchantment modifiers and provider costs, and overmatches payment components
+- [ ] `#11335` (2026-11-07): Brewing fuel ignores per-stack brewing_fuel components
+- [ ] `#11336` (2026-11-11): Thrown potions and tipped arrows ignore custom potion contents and duration scaling
+- [ ] `#11353` (2026-11-07): Kill removal loses explicit vehicle container contents
+- [ ] `#11365` (2026-11-06): Photo Lab: add atmospheric scattering and distance haze
+- [ ] `#11367` (2026-11-06): CLAUDE.md: give agents one query for the issues free to claim
+- [ ] `#11388` (2026-11-07): Breeding XP is split and bottle XP loses its impact direction
+- [ ] `#11399` (2026-11-07): Tnt duper doesn't work like in Java
+- [ ] `#11429` (2026-11-07): Avoid unused dropped-item bounds work
+- [ ] `#11435` (2026-11-19): Recipes: let the transfer button fill a grid without teaching the recipe
+- [ ] `#11462` (2026-11-07): Preserve loaded llama temper independently of taming limits
+- [ ] `#11472` (2026-11-11): /advancement grant @s everything returns one less than vanilla in command_exec
+- [ ] `#11481` (2026-11-08): Failed with transaction order
+- [ ] `#11493` (2026-11-07): /recipe tab completion only suggests minecraft: recipes
+- [ ] `#11506` (2026-11-08): Last ordinary guest container close emits no game event
+- [ ] `#11514` (2026-11-08): no enchant glint
+- [ ] `#11520` (2026-11-07): loaded_pig_tags and loot_mine_pot_components harnesses refuse to run under parity.py
+- [ ] `#11522` (2026-12-14): Death message persists on the title screen confirmation screen on the death screen
+- [ ] `#11525` (2026-11-07): AGENTS.md: harness, probe, field and file counts have gone stale
+- [ ] `#11539` (2026-11-07): horizon-client: put Discord presence, Play with Friends and the live ping behind default-on features
+- [ ] `#11546` (2026-11-07): Reject a data-pack function containing an invalid ordinary command
+- [ ] `#11560` (2026-11-07): Workspace crates declare rust-version 1.85 to 1.95
+- [ ] `#11567` (2026-11-08):  controls
+- [ ] `#11568` (2026-11-07): 23 crates appear in more than one version
+- [ ] `#11582` (2026-11-08): 2015 macbook pro doesnt work
+- [ ] `#11583` (2026-11-07): Review the allow(dead_code) attributes
+- [ ] `#11592` (2026-11-09): Preserve explicit component removals through item command materialization
+- [ ] `#11593` (2026-11-11): Give horizon-client-lib its own directory
+- [ ] `#11605` (2026-11-07): Load active world-pack enchantment definitions into the existing catalog
+- [ ] `#11608` (2026-11-07): Login problem
+- [ ] `#11609` (2026-11-08): Standardized asset format
+- [ ] `#11618` (2026-11-11): Pull cohesive domains out of horizon-client-lib
+- [ ] `#11623` (2026-12-21): Time visual bug
+- [ ] `#11626` (2026-11-07): Selectors don't find cushions: @e[type=minecraft:cushion] matches nothing
+- [ ] `#11641` (2026-11-10): Item count equality predicates ignore the actual stack count
+- [ ] `#11644` (2026-11-08): Minecraft 26.3 fails to launch after clicking Play in Horizon Launcher
+- [ ] `#11653` (2026-11-07): /advancement grant @s everything returns 115, vanilla returns 116
+- [ ] `#11664` (2026-11-07): Loot kill omits unshorn sheep wool despite actual target state
+- [ ] `#11718` (2026-11-08): Item component-presence predicates omit actual prototype components
+- [ ] `#11721` (2026-11-07): Older clients: explosion radius sent to 1.21.1 and older clients is guessed
+- [ ] `#11722` (2026-11-08): Older clients: pick-item from 1.21.3 and older clients is dropped
+- [ ] `#11743` (2026-11-07): Launcher: make the newest version obvious in the versions list
+- [ ] `#11747` (2026-11-07): Windows pr_ready silently skips launcher binary tests
+- [ ] `#11784` (2026-11-11): Can't grab creative dropped items
+- [ ] `#11785` (2026-11-07): Upscaling Sharpness: sharpen the TAA-upscaled world
+- [ ] `#11787` (2026-11-07): TAA upscaling smears the world under motion
+- [ ] `#11796` (2026-11-07): Infested's silverfish draws run after an enderman's or shulker's own hurt roll
+- [ ] `#11798` (2026-11-08): Older clients: 1.21.1/1.20.6 get no attributes, effects keep 26.3 ids
+- [ ] `#11808` (2026-11-11): Windows ARM64: Horizon reads 60 Hz at startup when Dynamic Refresh Rate is on
+- [ ] `#11814` (2026-11-08): Launcher: 87 Spanish strings still show in English; es_es misses 20 keys
+- [ ] `#11816` (2026-11-08): Evaluate literal random-chance predicates with the actual command world RNG
+- [ ] `#11824` (2026-11-08): Forked function replies interleave results before later starts
+- [ ] `#11843` (2026-11-07): /place feature fails for every valid inline feature
+- [ ] `#11849` (2026-11-07): Launcher: Home's tab strip can be scrolled sideways and is left misaligned
+- [ ] `#11853` (2026-11-08): Launcher: scrolling up in Home's Patch log scrolls the whole page
+- [ ] `#11857` (2026-12-18): Split game.rs into game/<feature>.rs in small pure moves
+- [ ] `#11877` (2026-11-08): Armor stands do not collide with shulkers
+- [ ] `#11884` (2026-11-07): Enable/Disable "View Bobbing" setting does not exist
+- [ ] `#11888` (2026-11-08): A vehicle teleported by a command shows its rider as far again past it
+- [ ] `#11889` (2026-11-07): Launcher Shop: show the items (game-style item shop)
+- [ ] `#11970` (2026-11-08): Shulker bullet pathfinding different from vanilla.
+- [ ] `#11976` (2026-11-07): /test does not find test instances defined in the world's data packs
+- [ ] `#11984` (2026-11-08): Overlap note times out at 10 minutes on busy days
+- [ ] `#11989` (2026-11-09): add sported OpenGL 4.0 4.2 4.6 Fix
+- [ ] `#11997` (2026-11-08): /clone ignores its sourceDimension and targetDimension arguments
+- [ ] `#12019` (2026-11-07): A repeater or comparator on a retracting piston breaks, where vanilla keeps it
+- [ ] `#12040` (2026-11-07): Simulation flags.
+- [ ] `#12065` (2026-11-11): MASSIVE cpu usage in launcher
+- [ ] `#12067` (2026-11-08): Title screen icon buttons show no tooltip on hover
+- [ ] `#12077` (2026-11-07): `tools/neoforge_oracle.py` fails on Windows (symlink privilege, unix_args.txt)
+- [ ] `#12081` (2026-11-08): Launcher: the Modpacks page should list the modpacks other launchers keep on this computer
+- [ ] `#12085` (2026-11-08): Modpack import drops mod jars that are only a data pack
+- [ ] `#12089` (2026-11-08): Button keeps its outline and the cursor stays wrong after clicking it and moving away
+- [ ] `#12129` (2026-11-08): Native mods' warn/info log lines never reach latest.log
+- [ ] `#12136` (2026-11-08): Studio C1+C2: top bar and timeline controls
+- [ ] `#12144` (2026-11-08): Port pack: a mod's own rarity or a map colour past 61 makes the game refuse the whole carried mod
+- [ ] `#12170` (2026-11-08): After a restart, the first command sees the default world border, and a first /worldborder set is lost
+- [ ] `#12171` (2026-11-08): /place feature runs a malformed inline feature instead of refusing it while parsing
+- [ ] `#12179` (2026-11-08): Modded instance native-6560641-29b387d4fcfd won't start
+- [ ] `#12190` (2026-11-08): PORTING 26.2 TO HORIZON
+- [ ] `#12192` (2026-11-08): Opaque Ice: draw regular ice in the solid pass
+- [ ] `#12196` (2026-11-08): Loot match_tool and item predicates ignore minecraft:custom_data
+- [ ] `#12201` (2026-11-08): Java Error-1 I don't know what happen
+- [ ] `#12203` (2026-11-11): Weird movement glitch after using container
+- [ ] `#12228` (2026-11-08): Empty stored enchantments serialize explicitly on enchanted books
+- [ ] `#12250` (2026-11-08): /loot ignores set_name and set_components
+- [ ] `#12258` (2026-11-08): downloads take up 20+ GB
+- [ ] `#12264` (2026-11-11): Reject an unused invalid configured feature before world readiness
+- [ ] `#12281` (2026-11-08): /loot can't name a world data pack's loot table, and a pack function that does is dropped
+- [ ] `#12310` (2026-11-08): Resource-pack parity header splits workspace paths containing spaces
+- [ ] `#12313` (2026-12-17): Unit tests that need the vanilla data never run in CI, so they go stale
+- [ ] `#12351` (2026-11-08): A potion or tipped arrow is named by its item_name, not by its contents
+- [ ] `#12356` (2026-11-08): Launcher: a native mod's Versions tab shows which version fits your Horizon and lets you pick one
+- [ ] `#12411` (2026-11-08): Port pack: two mods that add to a third mod's tags refuse to load together
+- [ ] `#12413` (2026-11-08): Port pack: a vanilla-type recipe with `neoforge:conditions` is never upgraded, so 26.3 refuses it
+- [ ] `#12419` (2026-11-08): upgrade-datapack: `random_patch` / `flower` features are left as they are, and 26.3 refuses them
+- [ ] `#12421` (2026-11-08): upgrade-datapack: `nether_forest_vegetation` features are left as they are, and 26.3 refuses them
+- [ ] `#12423` (2026-11-08): upgrade-datapack: `weird_scaled_sampler` density functions are left as they are (26.3 has no such type)
+- [ ] `#12428` (2026-11-09): A content mod plant with a growing-plant rule of no vanilla family stops every world from starting
+- [ ] `#12454` (2026-11-08): Windows: test_optional_release_assets fails (sha256sum writes *name in binary mode)
+- [ ] `#12471` (2026-11-08): Windows: No connecting: https://github.com/horizon-rust/horizon/releases//dowloading/nightly/SHA256SUMS
+- [ ] `#12506` (2026-11-08): HDR: an Auto setting that follows the system's HDR
+- [ ] `#12512` (2026-11-08): Piglins don't swing their arms when they drop items
+- [ ] `#12524` (2026-11-09): Ender pearls and small fireballs lose Fire, Air, HasVisualFire and PortalCooldown when loaded
+- [ ] `#12526` (2026-11-08): Spectral arrows are named "Arrow", and small fireballs ignore their CustomName
+- [ ] `#12530` (2026-11-08): Ominous Banner from Pillager Captain shows as 'White Banner'
+- [ ] `#12543` (2026-11-11): Bugs with Tridents(idk why)
+- [ ] `#12554` (2026-11-08): An experience orb without Value, or with Value 0 or below, is worth 1 XP
+- [ ] `#12570` (2026-11-09): Idea sobre esconder el cmd que se abre al ejecutar el juego
+- [ ] `#12582` (2026-11-08): Prepare: a Prism Launcher folder isn't found when Prism keeps 26.3 as `meta/net.minecraft/26.3.json`
+- [ ] `#12584` (2026-11-08): A summoned dragon fireball never moves
+- [ ] `#12586` (2026-11-08): Splitscreen shows its windows even with --offscreen
+- [ ] `#12588` (2026-11-08): Launcher on Windows: removing a version half deletes it while horizon-ctl runs from it (os error 5)
+- [ ] `#12595` (2026-11-08): Slower loading (idk if its a bug or not)
+- [ ] `#12600` (2026-11-08): Russian Language IssueS
+- [ ] `#12610` (2026-11-08): horizon-relay: bridge_slots test fails on Windows ("bridges stuck at 1")
+- [ ] `#12624` (2026-11-08): Startup: every content mod's files are read three times, 3-4 s each with a large modpack
+- [ ] `#12645` (2026-11-08): Launcher sidebar: the update card and the Discord button overflow in long translations
+- [ ] `#12650` (2026-11-08): Launcher: inner scroll boxes trap the wheel when they cannot scroll (no scroll chaining)
+- [ ] `#12659` (2026-11-08): An inline /loot table that references a missing loot table runs instead of failing the parse
+- [ ] `#12665` (2026-11-08): Launcher: a registry project's GitHub stars in the list and the side card, as a star
+- [ ] `#12674` (2026-11-08): Launcher Shop: looks drawn without their items; Owned pack still shows Buy
+- [ ] `#12688` (2026-11-08): Launcher on Windows never finds a Java that only the PATH names: it looks for `java`, not `java.exe`
+- [ ] `#12707` (2026-11-08): Agent control: goto reports a 3D distance larger than near while arrival is checked horizontally
+- [ ] `#12708` (2026-11-08): Laithhh0098
+- [ ] `#12709` (2026-11-08): Launcher: Find mods should list what works on the instance, not reopen the last mod's page
+- [ ] `#12714` (2026-11-08): tooling: nothing reports the keys a language is missing, so a 510-key gap looks green
+- [ ] `#12724` (2026-11-08): Agent control: item stacks don't say how much durability is left
+- [ ] `#12726` (2026-11-08): Agent control: "no face visible" and failed place errors don't say what is in the way
+- [ ] `#12728` (2026-11-08): Agent control: a command running when the window closes gets no reply
+- [ ] `#12754` (2026-11-08): Agent control: let an MCP agent stop the world while it thinks
+- [ ] `#12780` (2026-11-08): verify is red on main: the reviewers test predates itarqos5
+- [ ] `#12788` (2026-11-24): A hoglin hit beside another hit hoglin stops attacking its attacker after one hit
+- [ ] `#12804` (2026-11-08): slimes having auto clickers
+- [ ] `#12807` (2026-11-08): A summoned or loaded eye of ender doesn't move, never shatters and has no Item
+- [ ] `#12828` (2026-11-08): Port pack: a carried mod's configured features keep 1.21.1's `config` wrapper, so its ores never generate
+- [ ] `#12831` (2026-11-08): Saving a chunk section unpacks 4,096 cells to discover it holds one value
+- [ ] `#12834` (2026-11-08): /tp keeps the target's motion and never puts it on the ground
+- [ ] `#12839` (2026-11-11): Mod browser shows modpacks that can't really work in Horizon
+- [ ] `#12896` (2026-11-09): Primed TNT ignores explosion_power unless it is a float: {explosion_power:50} explodes at power 4
+- [ ] `#12897` (2026-11-09): An ender dragon summoned with {Health:50} has full health: Health, DragonPhase and DragonDeathTime read one number type
+- [ ] `#12907` (2026-11-08): Interaction entities ignore a whole-number width or height: {width:2,height:3} stays 1x1
+- [ ] `#12909` (2026-11-11): Native mods: let prepare_item_craft see the crafting grid
+- [ ] `#12910` (2026-11-08): Content mods: painting variants, jukebox songs and banner patterns are read from minecraft: only
+- [ ] `#12939` (2026-11-09): Tamed pets teleport while leashed or riding, and wolf dye and sitting interactions differ
+- [ ] `#12940` (2026-11-09): Piglin food, item pickups, guarding and barter throws diverge from vanilla
+- [ ] `#12982` (2026-11-09): CI: check the crate layers of docs/layers.md
+- [ ] `#12985` (2026-11-09): Horizontal piston Guest contacts use double standing-box dimensions
+- [ ] `#13012` (2026-12-18): 3-layer split: engine / platform / Horizon (design review and steps)
+- [ ] `#13016` (2026-11-09): A single lead's pull uses exact trigonometry where vanilla uses Mth's table
+- [ ] `#13024` (2026-11-09): catalog_matches_hook_points fails on main: native_push_voice sits among the hook points
+- [ ] `#13050` (2026-11-09): A painting summoned without a variant is refused; vanilla gives it the registry's first variant
+- [ ] `#13052` (2026-11-09): Native mods: a recipe viewer API (lookups from other mods, mod recipe categories, loot table odds)
+- [ ] `#13062` (2026-11-09): Parity harnesses can pass after selecting an invalid shard
+- [ ] `#13071` (2026-11-11): TNT drop rate
+- [ ] `#13091` (2026-11-24): Registered slot-source IDs are missing from execute condition reads
+- [ ] `#13100` (2026-11-23): Chicken Farm is not working
+- [ ] `#13184` (2026-11-11): resource reload failed on custom resource pack
+- [ ] `#13217` (2026-11-12): Name tags and below-name scores ignore NAME_TAG_DISTANCE and BELOW_NAME_DISTANCE
+- [ ] `#13226` (2026-11-09): Recipe viewer transfer: as many sets as the items allow (Shift on "+")
+- [ ] `#13231` (2026-11-11): Docs cleanup: remove, merge and compact stale Markdown pages
+- [ ] `#13235` (2026-11-09): Portuguese (Brazil): the 3 keys it still missed
+- [ ] `#13238` (2026-11-09): Native hooks: set a level's day time, game rules and weather
+- [ ] `#13241` (2026-11-09): Italian: the 14 keys it still missed
+- [ ] `#13242` (2026-11-09): Spanish: the 14 keys it still missed
+- [ ] `#13245` (2026-11-09): French: the 14 keys it still missed
+- [ ] `#13246` (2026-11-09): German: the 14 keys it still missed
+- [ ] `#13249` (2026-11-09): Serbian (Cyrillic): the 554 keys it still missed
+- [ ] `#13253` (2026-11-09): Launcher: the 9 strings Spanish still shows in English
+- [ ] `#13254` (2026-11-09): Launcher: the 3 strings Italian still shows in English
+- [ ] `#13255` (2026-11-09): Launcher: the 161 strings Arabic still shows in English
+- [ ] `#13256` (2026-11-09): Launcher: the 14 strings Czech still shows in English
+- [ ] `#13257` (2026-11-09): Launcher: the 1 strings Russian still shows in English
+- [ ] `#13258` (2026-11-09): Launcher: the 158 strings Bosnian still shows in English
+- [ ] `#13260` (2026-11-09): Launcher: the 129 strings Bulgarian still shows in English
+- [ ] `#13261` (2026-11-09): Launcher: the 156 strings Danish still shows in English
+- [ ] `#13262` (2026-11-09): Launcher: the 125 strings Malay still shows in English
+- [ ] `#13263` (2026-11-09): Launcher: the 162 strings Hindi still shows in English
+- [ ] `#13264` (2026-11-09): Launcher: the 126 strings Catalan still shows in English
+- [ ] `#13265` (2026-11-09): Launcher: the 22 strings French still shows in English
+- [ ] `#13267` (2026-11-09): Launcher: the 122 strings Galician still shows in English
+- [ ] `#13275` (2026-11-09): Launcher: the 33 strings Thai still shows in English
+- [ ] `#13277` (2026-11-09): Launcher: the 33 strings German still shows in English
+- [ ] `#13278` (2026-11-09): Launcher: the 111 strings Georgian still shows in English
+- [ ] `#13279` (2026-11-09): Launcher: the 123 strings Lombard still shows in English
+- [ ] `#13283` (2026-11-09): Launcher: the 109 strings Persian still shows in English
+- [ ] `#13284` (2026-11-09): Launcher: the 120 strings Esperanto still shows in English
+- [ ] `#13286` (2026-11-09): Launcher: the 141 strings Afrikaans still shows in English
+- [ ] `#13291` (2026-11-09): Launcher: the 121 strings Hungarian still shows in English
+- [ ] `#13296` (2026-11-09): Launcher: the 192 strings Indonesian still shows in English
+- [ ] `#13298` (2026-11-09): Launcher: the 139 strings Norwegian still shows in English
+- [ ] `#13303` (2026-11-09): Danish: the 601 keys it still missed
+- [ ] `#13305` (2026-11-09): Launcher: the 122 strings Uzbek still shows in English
+- [ ] `#13306` (2026-11-09): Launcher: the 113 strings Korean still shows in English
+- [ ] `#13309` (2026-11-09): Launcher: the 136 strings Romanian still shows in English
+- [ ] `#13311` (2026-11-09): Occitan: the 577 keys it still missed
+- [ ] `#13312` (2026-11-09): Launcher: the 73 strings Simplified Chinese still shows in English
+- [ ] `#13317` (2026-11-09): Launcher: the 120 strings Finnish still shows in English
+- [ ] `#13319` (2026-11-09): Launcher: the 119 strings Greek still shows in English
+- [ ] `#13320` (2026-11-09): Launcher: the 129 strings Latvian still shows in English
+- [ ] `#13321` (2026-11-09): Armenian: the 577 keys it still missed
+- [ ] `#13322` (2026-11-09): Launcher: the 21 strings Portuguese (Brazil) still shows in English
+- [ ] `#13323` (2026-11-09): Launcher: the 117 strings Mongolian still shows in English
+- [ ] `#13324` (2026-11-09): Launcher: the 109 strings Tamil still shows in English
+- [ ] `#13326` (2026-11-09): Launcher: the 172 strings Filipino still shows in English
+- [ ] `#13327` (2026-11-09): Launcher: the 185 strings Portuguese (Portugal) still shows in English
+- [ ] `#13331` (2026-11-09): Launcher: the 135 strings Slovak still shows in English
+- [ ] `#13332` (2026-11-09): Launcher: the 158 strings Ukrainian still shows in English
+- [ ] `#13333` (2026-11-09): zz-diagnostic-ignore
+- [ ] `#13334` (2026-11-09): probe: ignore
+- [ ] `#13335` (2026-11-09): Probe issue, created by mistake (closing)
+- [ ] `#13336` (2026-11-09): PROBE2 delete me
+- [ ] `#13337` (2026-11-09): Launcher: the 114 strings Faroese still shows in English
+- [ ] `#13338` (2026-11-09): Launcher: the 116 strings Breton still shows in English
+- [ ] `#13339` (2026-11-09): Latin: the 643 keys it still missed
+- [ ] `#13340` (2026-11-09): Launcher: the 119 strings Albanian still shows in English
+- [ ] `#13341` (2026-11-09): Launcher: the 183 strings Limburgish still shows in English
+- [ ] `#13342` (2026-11-09): Finnish: the 592 keys it still missed
+- [ ] `#13344` (2026-11-09): Launcher: the 111 strings Yiddish still shows in English
+- [ ] `#13345` (2026-11-09): Launcher: the 162 strings Maltese still shows in English
+- [ ] `#13346` (2026-11-09): PROBE4 delete me
+- [ ] `#13347` (2026-11-09): probe: body-file test
+- [ ] `#13348` (2026-11-09): Launcher: the 132 strings Somali still shows in English
+- [ ] `#13349` (2026-11-09): Igbo: the 582 keys it still missed
+- [ ] `#13350` (2026-11-09): Launcher: the 128 strings Croatian still shows in English
+- [ ] `#13351` (2026-11-09): Norwegian: the 592 keys it still missed
+- [ ] `#13352` (2026-11-09): Launcher: the 122 strings Estonian still shows in English
+- [ ] `#13357` (2026-11-09): Launcher: the 126 strings Kyrgyz still shows in English
+- [ ] `#13359` (2026-11-09): Launcher: the 136 strings Hawaiian still shows in English
+- [ ] `#13358` (2026-11-09): Launcher: the 135 strings Swedish still shows in English
+- [ ] `#13363` (2026-11-09): Launcher: the 124 strings Friulian still shows in English
+- [ ] `#13366` (2026-11-09): Esperanto: the 574 keys it still missed
+- [ ] `#13367` (2026-11-09): Launcher: the 131 strings Igbo still shows in English
+- [ ] `#13368` (2026-11-09): Mongolian: the 567 keys it still missed
+- [ ] `#13370` (2026-11-09): Launcher: the 122 strings Welsh still shows in English
+- [ ] `#13372` (2026-11-09): Launcher: the 150 strings Hebrew still shows in English
+- [ ] `#13373` (2026-11-09): Launcher: the 116 strings Slovenian still shows in English
+- [ ] `#13374` (2026-11-09): Launcher: the 155 strings Kazakh still shows in English
+- [ ] `#13375` (2026-11-09): Launcher: the 210 strings West Frisian still shows in English
+- [ ] `#13376` (2026-11-09): Limburgish: the 608 keys it still missed
+- [ ] `#13377` (2026-11-09): Igbo: the 582 keys it still missed
+- [ ] `#13378` (2026-11-09): Launcher: the 118 strings Icelandic still shows in English
+- [ ] `#13379` (2026-11-09): zz-probe-do-not-use
+- [ ] `#13384` (2026-11-09): Somali: the 590 keys it still missed
+- [ ] `#13385` (2026-11-09): Luxembourgish: the 607 keys it still missed
+- [ ] `#13386` (2026-11-09): Launcher: the 125 strings Northern Sami still shows in English
+- [ ] `#13387` (2026-11-09): Northern Sami: the 581 keys it still missed
+- [ ] `#13389` (2026-11-09): Launcher: the 109 strings Vietnamese still shows in English
+- [ ] `#13390` (2026-11-09): Launcher: the 113 strings Tatar still shows in English
+- [ ] `#13391` (2026-11-09): zz-probe-api
+- [ ] `#13392` (2026-11-09): Launcher: the 110 strings Urdu still shows in English
+- [ ] `#13393` (2026-11-09): Welsh: the 582 keys it still missed
+- [ ] `#13394` (2026-11-09): Launcher: the 221 strings Turkish still shows in English
+- [ ] `#13395` (2026-11-09): probe-sq-3-rest
+- [ ] `#13396` (2026-11-09): Kyrgyz: the 594 keys it still missed
+- [ ] `#13397` (2026-11-09): Launcher: the 162 strings Belarusian still shows in English
+- [ ] `#13398` (2026-11-09): Maltese: the 609 keys it still missed
+- [ ] `#13399` (2026-11-09): Launcher: the 124 strings Scottish Gaelic still shows in English
+- [ ] `#13400` (2026-11-09): Launcher: the 109 strings Bashkir still shows in English
+- [ ] `#13401` (2026-11-09): Lombard: the 572 keys it still missed
+- [ ] `#13402` (2026-11-09): Azerbaijani: the 579 keys it still missed
+- [ ] `#13404` (2026-11-09): Launcher: the 114 strings Armenian still shows in English
+- [ ] `#13405` (2026-11-09): Launcher: the 108 strings Serbian (Cyrillic) still shows in English
+- [ ] `#13409` (2026-11-09): Launcher: the 117 strings Silesian still shows in English
+- [ ] `#13417` (2026-11-09): Launcher: the 166 strings Polish still shows in English
+- [ ] `#13418` (2026-11-09): zz-probe-do-not-use-8
+- [ ] `#13419` (2026-11-09): Launcher: the 134 strings Occitan still shows in English
+- [ ] `#13422` (2026-11-09): Launcher: the 119 strings Azerbaijani still shows in English
+- [ ] `#13427` (2026-11-09): Friulian: the 575 keys it still missed
+- [ ] `#13435` (2026-11-09): Launcher: the 137 strings Dutch still shows in English
+- [ ] `#13437` (2026-11-09): Hawaiian: the 584 keys it still missed
+- [ ] `#13440` (2026-11-09): Bashkir: the 553 keys it still missed
+- [ ] `#13441` (2026-11-09): Albanian: the 577 keys it still missed
+- [ ] `#13443` (2026-11-09): Launcher: the 120 strings Zulu still shows in English
+- [ ] `#13445` (2026-11-09): Faroese: the 571 keys it still missed
+- [ ] `#13446` (2026-11-09): Belarusian: the 567 keys it still missed
+- [ ] `#13447` (2026-11-09): Georgian: the 569 keys it still missed
+- [ ] `#13448` (2026-11-09): Launcher: the 116 strings Lithuanian still shows in English
+- [ ] `#13449` (2026-11-09): Friulian: the 575 keys it still missed
+- [ ] `#13453` (2026-11-09): Sakha: the 551 keys it still missed
+- [ ] `#13455` (2026-11-09): Silesian: the 562 keys it still missed
+- [ ] `#13457` (2026-11-09): Launcher: the 124 strings Yoruba still shows in English
+- [ ] `#13463` (2026-11-09): Breton: the 568 keys it still missed
+- [ ] `#13467` (2026-11-09): Yiddish: the 564 keys it still missed
+- [ ] `#13468` (2026-11-09): Yoruba: the 572 keys it still missed
+- [ ] `#13469` (2026-11-09): Launcher: the 109 strings Sakha still shows in English
+- [ ] `#13471` (2026-11-09): Uzbek: the 579 keys it still missed
+- [ ] `#13476` (2026-11-09): Launcher: the 112 strings Kannada still shows in English
+- [ ] `#13479` (2026-11-09): Tatar: the 564 keys it still missed
+- [ ] `#13487` (2026-11-09): West Frisian: the 643 keys it still missed
+- [ ] `#13489` (2026-11-09): Scottish Gaelic: the 578 keys it still missed
+- [ ] `#13495` (2026-11-09): Launcher: the 164 strings Luxembourgish still shows in English
+- [ ] `#13498` (2026-11-09): Launcher: the 204 strings Latin still shows in English
+- [ ] `#13499` (2026-11-09): Scottish Gaelic: the 578 keys it still missed
+- [ ] `#13502` (2026-11-09): Launcher: the 115 strings Basque still shows in English
+- [ ] `#13510` (2026-11-09): Scottish Gaelic: the 578 keys it still missed
+- [ ] `#13512` (2026-11-09): Lao: the 577 keys it still missed
+- [ ] `#13514` (2026-11-09): Venetian: the 577 keys it still missed
+- [ ] `#13516` (2026-11-09): Scottish Gaelic: the 578 keys it still missed
+- [ ] `#13518` (2026-11-09): Launcher: the 131 strings Venetian still shows in English
+- [ ] `#13523` (2026-11-09): Scottish Gaelic: the 578 keys it still missed
+- [ ] `#13527` (2026-11-09): Scottish Gaelic: the 578 keys it still missed
+- [ ] `#13529` (2026-11-09): Scottish Gaelic: the 578 keys it still missed
+- [ ] `#13542` (2026-11-09): Native hooks: three-valued permission node (set true / set false / not set)
+- [ ] `#13545` (2026-11-09): Materialize exploration maps requested by the item modifier command
+- [ ] `#13567` (2026-11-09): Native hooks: list a level's marker entities with their data
+- [ ] `#13650` (2026-11-09): Startup: content mods are read one after another, about 3.5 s of a warm start with a large modpack
+- [ ] `#13670` (2026-11-11): Symlinked resource and data packs are loaded; vanilla refuses them unless allowed_symlinks.txt lists the target
+- [ ] `#13671` (2026-11-12): A fox that was hurt once never searches for items or perches again (its attacker is never forgotten)
+- [ ] `#13706` (2026-11-09): OptiFine CTM: `matchTiles=./1.png` (a tile beside the .properties file) matches nothing, so chained rules never apply
+- [ ] `#13729` (2026-11-09): pls Fix This Glitch or error or tell me what the fault
+- [ ] `#13732` (2026-11-11): Unbreakable doesn't make tools unbreakable
+- [ ] `#13781` (2026-11-09): its not an issue but a request
+- [ ] `#13815` (2026-11-10): OptiFine CEM: `this` in a replacing entry's animation moves the vanilla part, not the pack's bone
+- [ ] `#13822` (2026-11-22): Console execute on vehicle omits a mounted connected Guest
+- [ ] `#13826` (2026-11-10): no armor on the horses
+- [ ] `#13834` (2026-11-09): File-size rule: count code, not inline tests, so fixes stop reshaping code to fit
+- [ ] `#13837` (2026-11-09): Can we play an old Minecraft version in Rust on Horizon?
+- [ ] `#13858` (2026-11-09): Windows: pr_ready's Python tests fail on a clean main, and three more Windows-only failures
+- [ ] `#13863` (2026-11-09): Item duplication
+- [ ] `#13872` (2026-11-09): preparing issue
+- [ ] `#13874` (2026-11-09): CI: the size, layer and address checks compare with a stale base, so PRs fail for files they never touched
+- [ ] `#13889` (2026-11-19): game locks up when moved to second monitor
+- [ ] `#13891` (2026-11-09): docs/layers.md: add the File size section on main, so the size check's link works
+- [ ] `#13892` (2026-11-09): File-size check: tests.rs and *_tests.rs files don't count
+- [ ] `#13901` (2026-11-11): Content mods: potions, so ported brewing mixes have a potion to brew
+- [ ] `#13914` (2026-11-19): Java bridge: separate optional download, an offer when a Java mod is found, benchmarks against Java before promotion
+- [ ] `#13937` (2026-11-12): The wither's nether star disappears after five minutes instead of ten
+- [ ] `#14008` (2026-11-12): A hoglin pacified by a warped fungus still eats crimson fungus and breeds
+- [ ] `#14024` (2026-11-09): test_git_slim fails on Windows: WSL's bash, and git 2.54 repacks the test's packs
+- [ ] `#14043` (2026-11-12): Pure moves so #11190, #11261 and #11283 fit the file-size rule
+- [ ] `#14050` (2026-11-11): Feature Request: Offline LAN Skin Synchronization Without Microsoft Accounts
+- [ ] `#14100` (2026-11-09): Relay: one short code can take the whole unknown-code budget
+- [ ] `#14111` (2026-11-09): Relay: one short code can take the whole unknown-code budget
+- [ ] `#14117` (2026-11-09): Relay: one short code can take the whole unknown-code budget
+- [ ] `#14157` (2026-11-11): Sign loading: a side whose messages is missing or has not exactly 4 lines loads empty
+- [ ] `#14163` (2026-11-20): [BUG] can't play splitscreen
+- [ ] `#14167` (2026-12-18): Spec: Play with Friends' host side and Join a Friend leave horizon-client (layer plan M5)
+- [ ] `#14175` (2026-11-24): Without live features, a malformed inline /place feature is now refused while parsing
+- [ ] `#14177` (2026-11-09): OptiFine CEM names miss 26.3's baby armour layers and the rabbit's hind legs
+- [ ] `#14209` (2026-11-11): CI: the manual vanilla-parity job fails at its first step on every dispatch; nightly parity.py --all already runs its harnesses
+- [ ] `#14210` (2026-11-11): Split tools/lan_e2e.py (14,260 lines, 124 checks, one harness) into domain harnesses
+- [ ] `#14225` (2026-11-11): Native hooks: read a whole chunk section from a chunk snapshot
+- [ ] `#14234` (2026-11-12): Spec: confirmed resource-pack drag-and-drop imports
+- [ ] `#14248` (2026-11-10): Native hooks: read a map's colours (native_map_colors)
+- [ ] `#14261` (2026-11-10): Six prepared-data tests went stale: datapack fixtures, TNT's float box, an unrun gateway test, two dead tests
+- [ ] `#14264` (2026-11-10): A dragon's wing hit costs the host's armour no durability
+- [ ] `#14273` (2026-11-11): Native hooks: command usages accept vanilla literal characters and the vec3 kind
+- [ ] `#14279` (2026-11-10): /team and /scoreboard replies name score holders and teams without vanilla's hover and insertion
+- [ ] `#14286` (2026-11-12): Launcher stuck with error: Minecraft 26.3 was not found
+- [ ] `#14292` (2026-11-11): Trait mods: explode and container_slots on Host
+- [ ] `#14297` (2026-11-10): Hoppers don't pull items out of a decorated pot
+- [ ] `#14298` (2026-11-10): A tab name given as a translation key shows the raw key
+- [ ] `#14317` (2026-11-10): Local layer and address checks fail a branch for entries main dropped after it
+- [ ] `#14320` (2026-12-18): Spec: the Horizon layer moves to its own repository (layer plan)
+- [ ] `#14338` (2026-11-10): Command's hints
+- [ ] `#14369` (2026-11-10): /rotate: relative angles use the target's rotation, vanilla uses the source's
+- [ ] `#14382` (2026-11-10): jmath::pow returns 1.0 where Java's Math.pow returns NaN
+- [ ] `#14407` (2026-11-10): Launcher: the Home version picker's list doesn't scroll; the wheel scrolls the page instead
+- [ ] `#14414` (2026-11-11): Native mods: a helper that rolls a loot table and hands back the stacks
+- [ ] `#14479` (2026-11-11): Layer split: the "no prepared files" screen names playhorizon.dev from the engine: move it behind a hook
+- [ ] `#14480` (2026-12-18): Layer split: HORIZON_CLIENTS_ONLY_REASON names playhorizon.dev from the engine: move it behind a hook
+- [ ] `#14481` (2026-11-11): A negative AbsorptionAmount is clamped to 0 on load; vanilla keeps it
+- [ ] `#14500` (2026-12-18): horizon-ctl: take crate commands from the game's hello at run time
+- [ ] `#14515` (2026-11-11): Native hooks: let a mod cancel a plugin message from the client
+- [ ] `#14521` (2026-11-11): Native hooks: create, join and leave scoreboard teams, with colour
+- [ ] `#14522` (2026-11-11): Native hooks: registry id lookup from a registry name
+- [ ] `#14525` (2026-11-10): Native hooks: motd helper for mods
+- [ ] `#14530` (2026-11-10): A geyser stops at scaffolding in its column
+- [ ] `#14540` (2026-11-10): A cat summoned or loaded without a variant is tabby; vanilla's default is black
+- [ ] `#14545` (2026-11-10): AGENTS.md: agents review pull requests only when asked, and post only findings
+- [ ] `#14557` (2026-11-12): Lecterns: a comparator reads 0, a placed book is invisible, and no vibration when a book goes on or off
+- [ ] `#14576` (2026-11-12): Jukeboxes: a finished song restarts after a reload, and no vibration on insert or eject
+- [ ] `#14577` (2026-11-11): The preedit tests share one static state and fail at random in parallel
+- [ ] `#14586` (2026-11-13): Launcher doesn't allow running multiple instances at the same time
+- [ ] `#14599` (2026-11-10): Bred wolf pups always have the classic voice, and the coat coin uses the level's random
+- [ ] `#14616` (2026-11-13): Crafting book is broken for some items
+- [ ] `#14634` (2026-11-11): Items with the consumable component do not act correctly in Horizon
+- [ ] `#14649` (2026-11-11): mass selling diamonds
+- [ ] `#14652` (2026-11-11): Recipe viewer transfer skips worn, enchanted and renamed ingredients
+- [ ] `#14654` (2026-11-11): levels world border tests fail on a second run: their scratch world is not removed
+- [ ] `#14685` (2026-11-20): Please add prism launcher (from flatpak, specifically) support.
+- [ ] `#14718` (2026-11-11): I am beautiful the putki Mara xx f****** f***
+- [ ] `#14721` (2026-11-10): Attack Speed Bug
+- [ ] `#14730` (2026-11-11): Eating takes too long in the Rust Edition
+- [ ] `#14748` (2026-11-10): hand holding carved pumpkin keeps swinging when trying to place it on nothing
+- [ ] `#14751` (2026-12-18): Reject data-pack descriptions that fail the rich Component metadata codec
+- [ ] `#14759` (2026-11-11): verisons
+- [ ] `#14762` (2026-11-12): The beacon window lists diamond before emerald, and its buttons have no tooltips
+- [ ] `#14764` (2026-11-12): A fox eating a golden apple gets nothing from it, and a panda's pickup is never credited
+- [ ] `#14773` (2026-11-11): rapidly using flint and steel has a delay when also holding an unusable item
+- [ ] `#14789` (2026-11-10): Launcher: hidden_processes test does not compile on Windows (horizon_prepare path)
+- [ ] `#14791` (2026-11-20): Game Turning Into OOOOO
+- [ ] `#14793` (2026-11-21): general lag
+- [ ] `#14807` (2026-11-12): Parity regression: wire_stream
+- [ ] `#14835` (2026-11-12): Sea level follows the level's generator
+- [ ] `#14844` (2026-11-21): Achievements System
+- [ ] `#14845` (2026-11-15): Custom screens created with /dialog aren't clickable.
+- [ ] `#14858` (2026-11-11): Loot boxes open with a delay when clicked
+- [ ] `#14867` (2026-11-11): A dropped item loads Age and PickupDelay without narrowing them to a short
+- [ ] `#14883` (2026-11-12): A fireball loads ExplosionPower without narrowing it to a byte
+- [ ] `#14897` (2026-11-12): A wolf's or cat's CollarColor outside 0..15 wraps instead of reading white
+- [ ] `#14905` (2026-11-15): 'Rust' in 'Rust Edition' in logo is not angled the same as 'Edition'
+- [ ] `#14926` (2026-11-11): A horse's unknown coat or markings id is clamped; vanilla wraps it
+- [ ] `#14936` (2026-11-11): Horizon Mods
+- [ ] `#14940` (2026-11-12): A shulker's AttachFace given as an int is not narrowed to a byte first
+- [ ] `#14946` (2026-11-11): Missing icuuc.dll on Windows 8.1
+- [ ] `#14959` (2026-11-23): Problems with armor stands
+- [ ] `#14975` (2026-11-11): An end gateway's ExactTeleport given as an int is not read as a byte
+- [ ] `#14981` (2026-11-11): Pushed arrows and client shulker bullets miss the bubble column push
+- [ ] `#15025` (2026-11-10): Main doesn't compile: hold_fullbright reads Game::studio_replay, which moved to Game::replay
+- [ ] `#15033` (2026-11-11): Restore CI on main after the bulk PR merge
+- [ ] `#15040` (2026-11-11): Main doesn't compile: cem.rs shadows the own-file map with a list of keys
+- [ ] `#15048` (2026-11-11): A summoned rabbit keeps yaw 0; vanilla turns it towards the constructor's wanted position (the world origin)
+- [ ] `#15054` (2026-11-11): A comparator beside a decorated pot always reads 0
+- [ ] `#15065` (2026-11-19): Windcharge knockback with elytra is bugged
+- [ ] `#15074` (2026-11-11): big problem
+- [ ] `#15075` (2026-11-11): automatic_workers_leave_a_core_as_vanilla_does fails on runners whose cores report different top frequencies
+- [ ] `#15082` (2026-11-11): ci.yml's game job runs cargo without --locked, so a stale Cargo.lock is rewritten instead of failing
+- [ ] `#15084` (2026-11-24): Friends: retain the list ETag until a fresh response is parsed
+- [ ] `#15088` (2026-11-11): lang_coverage.py silently ignores --show-keys when it is combined with --summary
+- [ ] `#15090` (2026-11-12): port_ledger.py's --json only works before the query's name
+- [ ] `#15093` (2026-11-11): generate_lan_command_order.py has no argument parser, so --help runs the generator and dies
+- [ ] `#15095` (2026-11-11): supervise.py and nightly_set.py fail with a git usage dump on git older than 2.38
+- [ ] `#15108` (2026-11-11): The port modules do nothing when run on their own, and the port report misses the version sites
+- [ ] `#15110` (2026-12-15): Dozens of tools spell the pinned Minecraft version out in their paths
+- [ ] `#15112` (2026-11-11): AGENTS.md says --summary lists the keys; it lists the counts
+- [ ] `#15126` (2026-11-11): /claim
+- [ ] `#15133` (2026-11-11): Spiders never get their Hard-difficulty effect
+- [ ] `#15137` (2026-11-11): Can't create offline account, launcher forces Microsoft account
+- [ ] `#15138` (2026-11-13): Older clients: offer the client's own core pack; 26.2 clients fail to load 26.3 registry data
+- [ ] `#15143` (2026-11-13): Older clients 26.1 - 1.20.5: their own registry data (follow-up of #15138)
+- [ ] `#15154` (2026-11-20): horizon 0.7.8 bugs
+- [ ] `#15158` (2026-12-15): Parity harnesses merged red: fix the Rust side or move them to named_only
+- [ ] `#15171` (2026-11-11): A flag is not a directory or a folder
+- [ ] `#15173` (2026-11-11): roadmap.py's help marks checks as (CI) that no workflow runs
+- [ ] `#15177` (2026-11-11): Two scripts under tools/ci/ have no test, unlike their siblings
+- [ ] `#15200` (2026-11-11): Anvil: a Protection IV book applies again to armour that already has Protection IV
+- [ ] `#15206` (2026-11-11): Fully automatic chicken farms dont work.
+- [ ] `#15209` (2026-11-21): Bug
+- [ ] `#15210` (2026-11-11): Bug
+- [ ] `#15259` (2026-11-13): Windows: "Open pack folder" always opens File Explorer, ignoring the default file manager
+- [ ] `#15260` (2026-11-11): RCON output is cut at 4096 characters; vanilla cuts it at 4096 UTF-16 units
+- [ ] `#15263` (2026-11-11): LAN: a login with the host's own name is not refused
+- [ ] `#15266` (2026-11-11): Identifier::from_parts accepts the namespace ".."; vanilla refuses it
+- [ ] `#15269` (2026-11-11): LAN: a keep-alive answer with the wrong id is accepted and counted as alive
+- [ ] `#15274` (2026-11-12): Create New World: the folder name differs from vanilla's findResultFolder
+- [ ] `#15275` (2026-11-12): Worn armour, a shield or boots that break don't count the "broken" statistic
+- [ ] `#15277` (2026-11-12): LAN: a repeated accept of the same teleport id is ignored, vanilla disconnects
+- [ ] `#15284` (2026-11-11): Permit reading copyleft source without copying it
+- [ ] `#15294` (2026-11-12): Horses doesn't die correctly.
+- [ ] `#15300` (2026-11-11): port map: 3 rows of game2-001.tsv still list gaps that are fixed
+- [ ] `#15301` (2026-11-11): port map: 3 rows of game2-004.tsv still list gaps that are fixed
+- [ ] `#15302` (2026-11-11): port map: 2 rows of game-003.tsv still list gaps that are fixed
+- [ ] `#15316` (2026-11-24): parity-main has not passed since 2026-11-07: no Nightly, and its bisect never finishes
+- [ ] `#15321` (2026-11-11): recipe_book_view fails on main since #14910: a recipe search also matches item ids
+- [ ] `#15336` (2026-11-11): CI: verify repeatedly fails resolving Ubuntu package mirrors
+- [ ] `#15345` (2026-11-11): Preserve parity-main failure logs before diagnosis
+- [ ] `#15352` (2026-11-11): Login custom-query payloads have no 1 MiB cap: vanilla refuses one over 1048576 bytes, Horizon reads any size
+- [ ] `#15370` (2026-12-18): Pack formats: Polytone environment, post chains, sprite and creative-tab modifiers (#14068, #14069, #14072, #14076)
+- [ ] `#15372` (2026-11-24): The plain game executable moves to horizon-game (#14313)
+- [ ] `#15384` (2026-12-18): Telemetry: the play session hears the game through the hooks (#14201)
+- [ ] `#15385` (2026-12-18): Benchmark: --benchmark and the process probes leave the engine (#13962, #14246)
+- [ ] `#15386` (2026-12-18): Drop horizon-telemetry from horizon-client and horizon-client-lib
+- [ ] `#15387` (2026-12-18): Anticheat: the hub calls an engine hook and the code moves to horizon-anticheat (#14039, #14007)
+- [ ] `#15389` (2026-12-18): Play with Friends: the host side goes through hooks and a page (#14334, #14380, #14405)
+- [ ] `#15390` (2026-12-18): Play with Friends: the host side moves to horizon-friends (#14419)
+- [ ] `#15392` (2026-12-17): horizon-ctl becomes its own platform crate (#13931)
+- [ ] `#15399` (2026-11-21): IT WONT LAUNCH
+- [ ] `#15400` (2026-12-18): Splitscreen: one Role instead of five fields
+- [ ] `#15401` (2026-12-18): Splitscreen: the turn swap moves into the engine (Game::run_turn)
+- [ ] `#15402` (2026-12-18): Splitscreen: an app hook, and Split registered from horizon_game::main
+- [ ] `#15403` (2026-12-18): Splitscreen: move into horizon-splitscreen
+- [ ] `#15405` (2026-12-18): Replays: recording, mcpr and playback move to a platform crate, horizon-replay
+- [ ] `#15407` (2026-11-24): horizon-client stops naming horizon-theme
+- [ ] `#15408` (2026-11-12): docs/layers.md: replace the dated exceptions table
+- [ ] `#15429` (2026-11-12): Question/suggestion: could Vibrant Visuals be implemented?
+- [ ] `#15436` (2026-11-12): Add offline accounts back
+- [ ] `#15438` (2026-11-21): Add the horizon-gameplay and horizon-client-gameplay crates, and a portable.pending layer rule
+- [ ] `#15449` (2026-11-15): An agent's game window takes the pointer when it gets the focus without a click (Windows)
+- [ ] `#15456` (2026-11-12): Mojang republished 26.3: 9f67e10e
+- [ ] `#15482` (2026-11-12): Parity regression: fishing_hook_entities
+- [ ] `#15483` (2026-11-13): Parity regression: pet_owner_teleport
+- [ ] `#15485` (2026-11-12): Parity regression: recipe_book_view
+- [ ] `#15486` (2026-11-12): Parity regression: use_item_on
+- [ ] `#15487` (2026-11-12): Exporter JVM stopped
+- [ ] `#15488` (2026-11-12): Bug en portal del end
+- [ ] `#15492` (2026-11-14): Naga HLSL: zero-LOD ordinary samples emit nonexistent SampleLevelZero
+- [ ] `#15494` (2026-11-12): Vendored Naga: glsl-in alone does not compile
+- [ ] `#15500` (2026-11-12): wire_stream/vanilla_client harness can't run on Windows: natives, console encoding, .exe
+- [ ] `#15516` (2026-11-15): Right click is twice when it should be once
+- [ ] `#15524` (2026-11-15): lunge swapping doesnt work
+- [ ] `#15579` (2026-11-12): anticheat_e2e: the `off` case never runs the checks that act by default (combat, ground)
+- [ ] `#15588` (2026-11-12): docs/anticheat.md: three sentences disagree with the code (wrong section, who bans, "always told")
+- [ ] `#15595` (2026-11-12): anticheat_e2e: nothing tests `log = ""` (no flag log, the checks still act)
+- [ ] `#15609` (2026-11-24): Launcher: "Copy code" on the sign-in screen shows no feedback
+- [ ] `#15617` (2026-11-21): Games trache when launghing
+- [ ] `#15649` (2026-11-15): /loot mine and fish read the source's main hand when no tool is named, and any source's hand when one is
+- [ ] `#15665` (2026-11-12): The relay stops pinging a host while guests keep joining, and drops a host that is alive
+- [ ] `#15686` (2026-11-13): Impossible to login w/ Github on MS.
+- [ ] `#15692` (2026-11-13): The 500-line pull request rule doesn't say what counts (docs, tests), and five places word it differently
+- [ ] `#15705` (2026-11-18): MCP: malformed JSON-RPC envelopes can execute tools
+- [ ] `#15711` (2026-11-13): Anticheat prediction resumes after history gaps
+- [ ] `#15717` (2026-11-14): Play with Friends: public IPv6 hosts are incorrectly marked LAN-only
+- [ ] `#15722` (2026-11-14): mklink /j fails
+- [ ] `#15743` (2026-11-12): error
+- [ ] `#15748` (2026-11-14): Windows: horizon_system::rss_bytes and cpu_seconds always return None
+- [ ] `#15750` (2026-12-12): Container loot tables are rolled at load, not at vanilla's first access (opener's luck never reaches the roll)
+- [ ] `#15757` (2026-11-14): Parity regression: loot_kill_sheep_state
+- [ ] `#15760` (2026-11-12): Parity regression: tab_list
+- [ ] `#15763` (2026-11-14): A ghast's fireball ignores ExplosionPower
+- [ ] `#15772` (2026-11-14): Rabbit babies never take the other parent's colour
+- [ ] `#15776` (2026-11-14): Taking a stonecutter or smithing result does not count as "Times Crafted"
+- [ ] `#15787` (2026-11-21): Not a Issue Just a Recommendation
+- [ ] `#15788` (2026-11-14): Pprof export loses signed start times and overflows nanoseconds
+- [ ] `#15802` (2026-11-14): pr_ready reports skipped and expected-failure tests as passed
+- [ ] `#15812` (2026-11-12): Repair the seven remaining nightly parity regressions
+- [ ] `#15819` (2026-11-15): Track scoped source reviews separately from release checksums
+- [ ] `#15825` (2026-11-14): Slimes and magma cubes ignore the difficulty's size bonus
+- [ ] `#15839` (2026-11-14): A phantom's dive delay is halved twice, and a silent phantom still bites at full volume
+- [ ] `#15880` (2026-11-14): End XP farm doesn't work like Java
+- [ ] `#15889` (2026-11-24): CI: playhorizon-horizon disk is full; parity jobs cannot start
+- [ ] `#15893` (2026-11-14): Filled buckets and cauldrons never count as "Times Used"
+- [ ] `#15903` (2026-11-14): /execute if score and scoreboard ... >< report the wrong thing
+- [ ] `#15909` (2026-11-14): Selectors see the wrong name, team and gamemode
+- [ ] `#15911` (2026-11-14): `/reload` brings back a scheduled function that already ran
+- [ ] `#15915` (2026-11-14): A raid's boss bar appears and disappears instantly
+- [ ] `#15917` (2026-11-14): Macro files: a `$` line with no variable runs, and a bad substitution is silent
+- [ ] `#15927` (2026-11-24): Wolf armour never wears from thorns, and breaks too loudly
+- [ ] `#15940` (2026-11-13): CI: self-hosted runners are not taking jobs
+- [ ] `#15946` (2026-11-13): CI: self-hosted runners are not taking jobs
+- [ ] `#15955` (2026-11-14): Parity regression: command_reinforcements
+- [ ] `#15961` (2026-11-15): can't login
+- [ ] `#15967` (2026-11-21): Drop item automatically deletes
+- [ ] `#15974` (2026-11-14): /tempban and /tempmute accept a duration so long that adding it to the clock overflows
+- [ ] `#15993` (2026-11-14): Anticheat: only the timer's own `enabled = false` is tested
+- [ ] `#16000` (2026-11-14): Three rows of tools/port_map/client-002.tsv name gaps that the code has closed
+- [ ] `#16002` (2026-11-17): The R is not straight
+- [ ] `#16003` (2026-11-14): The port map says CustomData.set and CustomData.update leave an empty custom_data component; the code removes it
+- [ ] `#16008` (2026-11-14): A stunned or roaring ravager still sees its targets; vanilla's `Ravager.hasLineOfSight` says no
+- [ ] `#16013` (2026-11-13): CI: self-hosted runners are not taking jobs
+- [ ] `#16015` (2026-11-24): docs/release-flow.md says the checks workflow runs two jobs and verify runs on ubuntu-latest; ci.yml has a launcher job and ubuntu-24.04
+- [ ] `#16021` (2026-11-14): Anticheat: the refusal of negative, NaN or infinite thresholds is tested for the timer's kick only
+- [ ] `#16023` (2026-11-14): docs/mod-browser.md lists fewer download hosts, image hosts and sources than the launcher's code has
+- [ ] `#16035` (2026-11-18): Older clients through 1.21.1: use_item_on lacks the world border flag
+- [ ] `#16036` (2026-12-12): Older clients through 1.21.4: jukebox_playable lacks its tooltip flag and the either-holder flag
+- [ ] `#16039` (2026-12-15): Studio recorder drops every CustomPayload, so native mods' messages and synced attachments never reach a replay
+- [ ] `#16040` (2026-11-22): Standalone Studio replay plays at the wrong time of day: the recorded world clock isn't resolved
+- [ ] `#16042` (2026-12-15): Relay: nothing checks that the defaults in the docs table are the relay's defaults
+- [ ] `#16061` (2026-12-16): Relay: nothing ties the fixed limits `play-with-friends.md` states to the relay's defaults
+- [ ] `#16065` (2026-12-12): Older clients 1.21.10, 1.21.11 and 26.1.2: no stand-ins for what 26.3 added
+- [ ] `#16069` (2026-12-12): Older clients through 1.21.4: experience orbs lose their value (add_experience_orb)
+- [ ] `#16070` (2026-12-12): Older clients 26.1 and 26.2: decorated pot sherds must be a list of items
+- [ ] `#16071` (2026-12-12): Older clients before 26.1: either-holder components other than jukebox_playable lack their flag
+- [ ] `#16072` (2026-11-22): Older clients 1.21.2 to 1.21.4: explosion knockback is written as a double and two floats
+- [ ] `#16084` (2026-11-21): Imput Lag when doing Alt+Tab
+- [ ] `#16097` (2026-11-13): CI: self-hosted runners are not taking jobs
+- [ ] `#16102` (2026-12-21): Half of the monitor's screen turns green
+- [ ] `#16105` (2026-12-21): Launcher (Windows): Play from the window starts the game without the signed-in account (no --session-file)
+- [ ] `#16122` (2026-11-14): Studio: a click on the Sequence bar sends the playhead to the scene start, not to the click
+- [ ] `#16133` (2026-11-13): CI: self-hosted runners are not taking jobs
+- [ ] `#16144` (2026-11-14): Anticheat timer: no test holds max_lag_ms to the 1000 ms the docs give
+- [ ] `#16145` (2026-11-17): 🫵
+- [ ] `#16147` (2026-11-17): The most failed developers in history sorry for my words
+- [ ] `#16148` (2026-11-24): docs/native-mods.md still calls eleven stamped native hooks pending and points at a fragment file that no longer exists
+- [ ] `#16156` (2026-11-14): horizon-anticheat: two doc comments describe the defaults before #5125 and #5495
+- [ ] `#16159` (2026-11-21): Horizon – World Generation Bugs
+- [ ] `#16186` (2026-11-17): Horizon Launcher "ready" and "running" status swaps when clicking on different instances.
+- [ ] `#16187` (2026-11-14): port_map: ProfilePublicKey.Data.hasExpired says the grace-period overload is not separate; it is
+- [ ] `#16191` (2026-11-14): Four port_map rows still list a gap that the code has closed
+- [ ] `#16195` (2026-11-14): Three rows of tools/port_map/game-010.tsv name gaps that the code has closed (hoglin sensor, golem goals, dolphin goals)
+- [ ] `#16198` (2026-11-18): The game interface does not scale to fit the game window size, unlike in the original.
+- [ ] `#16218` (2026-11-14): The dragon's boss bar ignores a custom name
+- [ ] `#16230` (2026-11-21): Launcher: selecting another instance while a game is starting runs the game in that instance's folder
+- [ ] `#16233` (2026-11-13): Withdrawn
+- [ ] `#16240` (2026-12-22): Crafting never teaches the recipe, and right-clicking the result counts the whole stack as crafted
+- [ ] `#16244` (2026-11-14): Spec: bounded async Minecraft downloads in the launcher
+- [ ] `#16247` (2026-11-14): CI: self-hosted runners are not taking jobs
+- [ ] `#16279` (2026-11-22): TNT entering a bubble column sideways misses the autocannon’s slime piston
+- [ ] `#16283` (2026-11-14): /random: broadcast rolls, name the source, and suggest sequences
+- [ ] `#16287` (2026-11-19): Minecraft EULA
+- [ ] `#16289` (2026-11-14): Mending ignores a pack's match_tool gate on repair_with_xp
+- [ ] `#16302` (2026-11-15): Parity regression: pearl_wind_charge
+- [ ] `#16303` (2026-11-14): A compass on a shelf never points anywhere
+- [ ] `#16306` (2026-11-24): Shadow 3d skin layer Bug
+- [ ] `#16307` (2026-11-14): Adventure mode allows TNT ignition and omits permitted placement prediction
+- [ ] `#16313` (2026-11-14): /data modify compute has no executor
+- [ ] `#16320` (2026-11-14): Chiseled bookshelf: a book over a book is not re-pointed, and an empty slot click is silent
+- [ ] `#16349` (2026-11-14): CI: self-hosted runners are not taking jobs
+- [ ] `#16353` (2026-12-15): Ender pearls do not load chunks
+- [ ] `#16356` (2026-11-14): Treasure hearts fire half as often, and a silent dolphin still squeaks
+- [ ] `#16361` (2026-11-14): Naming raises no vibration, an armour stand's name ignores F1 and teams, and a trade title loses the name's style
+- [ ] `#16366` (2026-11-14): Signing a book throws away its name and every other component
+- [ ] `#16375` (2026-11-14): Saddling or armouring a horse plays at a random pitch
+- [ ] `#16379` (2026-11-14): A renamed cushion loses its name, a creative blast drops it, and losing its support is heard as a death
+- [ ] `#16392` (2026-11-15): HORIZON_STILL: a dropped item bobs and spins differently between launches
+- [ ] `#16396` (2026-12-14): Some ender pearl bugs i believe
+- [ ] `#16397` (2026-11-15): Banner names given as a component, inline patterns and unknown pattern ids
+- [ ] `#16416` (2026-11-14): CI: self-hosted runners are not taking jobs
+- [ ] `#16420` (2026-11-14): `/summon item` fails, and `/summon experience_orb` relocates the orb
+- [ ] `#16423` (2026-12-16): crouching animation
+- [ ] `#16428` (2026-11-20): missing unicode characters
+- [ ] `#16439` (2026-12-10): A relative /tp throws away motion, does not wake a sleeper and does not stop the item in use
+- [ ] `#16449` (2026-11-20): el juego bajo su rendimiento ya no es como antes
+- [ ] `#16472` (2026-12-22): @p inside /say, /me and /msg is not resolved for a guest
+- [ ] `#16496` (2026-11-14): A cactus flower stays on an open shulker box
+- [ ] `#16524` (2026-11-24): parity(entities): primed TNT drops its Rotation, keeps its PortalCooldown and keeps its Fire
+- [ ] `#16533` (2026-11-14): CI: self-hosted runners are not taking jobs
+- [ ] `#16542` (2026-11-24): A level-zero operator misses command replies and LAN guests receive them
+- [ ] `#16557` (2026-11-15): bug(launcher): Home's patch log and a Nightly's Patch notes lay out ~1,500 items on every redraw
+- [ ] `#16577` (2026-11-15): feature(launcher): arrows show and scroll the top bar's hidden tabs
+- [ ] `#16587` (2026-11-24): An eyeblossom poisons bees on Peaceful and flips without its trail
+- [ ] `#16598` (2026-12-21): Animals Missing in base
+- [ ] `#16607` (2026-11-24): Kick and ban-ip replies drop team names, and an expired ip ban stops counting
+- [ ] `#16616` (2026-11-15): An explosion whose cause is explicitly none credits its TNT's owner instead of no one
+- [ ] `#16619` (2026-12-15): `/kick` ignores the selector it just parsed
+- [ ] `#16624` (2026-12-18): animate all button to make the launcher feel smoother.
+- [ ] `#16625` (2026-12-12): Weird Looking Rain At High Y Axis
+- [ ] `#16642` (2026-11-19): piston head bug
+- [ ] `#16643` (2026-12-21): A closed shulker box and farmland never suffocate you
+- [ ] `#16656` (2026-12-12): Minecraft World Time Does Not Visually Sync After Sleeping
+- [ ] `#16659` (2026-11-15): /execute if stopwatch never looks at the stopwatch
+- [ ] `#16662` (2026-11-15): Parity regression: exploration_map_command
+- [ ] `#16663` (2026-12-12): Parity regression: hdr_auto_flip
+- [ ] `#16664` (2026-11-15): A world data pack's enchantment is missing from the registry sent to clients
+- [ ] `#16666` (2026-11-16): enchantment_glint_override is not sent to clients
+- [ ] `#16674` (2026-11-19): Native hook gaps for the rrls port (horizon-mods PR #921)
+- [ ] `#16678` (2026-11-21): SmartAppControl
+- [ ] `#16685` (2026-11-24): 数据迁移失败
+- [ ] `#16702` (2026-12-15): mod构建失败
+- [ ] `#16724` (2026-11-15): An ender dragon summoned or loaded with more Health than 200 keeps it; vanilla's setHealth clamps it
+- [ ] `#16735` (2026-12-12): Timer - game clock bug
+- [ ] `#16803` (2026-11-15): /raid start never absorbs your Raid Omen
+- [ ] `#16824` (2026-11-15): Flaky test: spans::tests::samples_inside_a_span_carry_its_id needs 60 samples in 120 ms and fails on a loaded runner
+- [ ] `#16833` (2026-11-15): Command harness: groups in their own files, so two PRs that add a group do not conflict
+- [ ] `#16834` (2026-11-19): Parity fuzzer: a known-differences table, a reload witness, and randoms synced when a redstone dispenser fires
+- [ ] `#16835` (2026-11-15): Test the_port_box_explains_itself_on_hover fails in a full run when prepared resources are present
+- [ ] `#16849` (2026-11-18): Launcher: prepare downloads Mojang's Java again when the Microsoft Store's Minecraft Launcher already has it
+- [ ] `#16860` (2026-11-15): Windows: the Python tests run WSL's bash when WSL is the Microsoft Store's (its bash.exe is on PATH in WindowsApps)
+- [ ] `#16864` (2026-11-17): Redstone dust does not flicker
+- [ ] `#16865` (2026-11-17): Dog and iron golem
+- [ ] `#16889` (2026-11-18): Horizon native compilation error
+- [ ] `#16891` (2026-11-15): Prepare's missing-files hint doesn't mention --prism-dir
+- [ ] `#16892` (2026-11-21): native-hooks.json is missing break_speed (and other stamped hooks), so mods can't use them by name
+- [ ] `#16898` (2026-11-18): Double-headed piston glitch is not reproducible
+- [ ] `#16904` (2026-11-17): parity-main bisect names a merge for a flaky harness (it blamed #16690 for pearl_wind_charge)
+- [ ] `#16910` (2026-11-17): bug(packs): preserve Java properties natural lines and whitespace
+- [ ] `#16944` (2026-12-21): flashes in game
+- [ ] `#16972` (2026-12-10): `/compute` `random_chance` with a provider chance is always false, and `binomial` accepts Infinity
+- [ ] `#16980` (2026-11-24): The off hand never gets its turn
+- [ ] `#16996` (2026-12-11): Components accept refused clicks, titles resolve once per command, selectors ignore their separator
+- [ ] `#16998` (2026-11-24): Function recursion stops at 128, and a function tag does not stop at its first return
+- [ ] `#17002` (2026-11-23): Mod Version Bug
+- [ ] `#17155` (2026-11-17): Parity fuzzer: absolute game times (LastGossipDecay, a vault's state_updating_resumes_at) are reported as differences every round
+- [ ] `#17158` (2026-11-16): Native mods: `native_prepare_grindstone` hears the result but not the stacks that made it, and cannot reshape one vanilla made
+- [ ] `#17215` (2026-11-16): Native mods: hear the answer of a dialog button (native_custom_click_action)
+- [ ] `#17238` (2026-11-18): Native mods: request_world, open a world from the title screen
+- [ ] `#17252` (2026-11-17): A hit never moves a shulker in vanilla; Horizon knocks it back
+- [ ] `#17255` (2026-11-17): A stack's tooltip_display is not sent to clients: hide_tooltip and hidden_components are ignored
+- [ ] `#17257` (2026-11-17): A potion's custom_color, custom_effects and custom_name are not sent to clients
+- [ ] `#17259` (2026-11-17): A potion's tooltip lists only its type's effects, not its custom_effects
+- [ ] `#17285` (2026-11-24): A shulker summoned with its lid shut already has the covered shell's +20 armor in Horizon, not in vanilla
+- [ ] `#17290` (2026-11-17): tooling(worlds): empty comparison domains report matching worlds
+- [ ] `#17291` (2026-11-18): tooling(worlds): gzip Anvil chunks silently vanish from comparisons
+- [ ] `#17298` (2026-11-17): tooling(worlds): missing dimensions silently compare the overworld
+- [ ] `#17299` (2026-11-18): tooling(prepare): --work deletes unrelated existing files before validation
+- [ ] `#17300` (2026-11-17): tooling(prepare): stale second-reference manifest hashes report success
+- [ ] `#17301` (2026-11-17): tooling(profiling): invalid measurements produce successful non-JSON reports
+- [ ] `#17302` (2026-11-17): tooling(profiling): binary replacement misattributes sampled executable hashes
+- [ ] `#17307` (2026-12-12): tooling(layers): locally patched registry dependencies bypass layer checks
+- [ ] `#17341` (2026-12-13): Advancements: item predicates ignore exact components, object-form custom_data and stored_enchantments, so the check lets any stack through
+- [ ] `#17347` (2026-11-16): parity(entities): a summoned eye of ender has no Item, or keeps the summon's count
+- [ ] `#17351` (2026-11-17): parity(datapacks): a world pack's function naming the pack's loot table is dropped when the world opens
+- [ ] `#17365` (2026-11-16): launcher tests: unit_tests_never_resolve_the_real_profile fails when the run names a home, so pr_ready's launcher tests are red on main
+- [ ] `#17373` (2026-12-18): Request for TLS (wss:// and https://) support in Rust mods
+- [ ] `#17409` (2026-12-12): Cobweb error (pvp)
+- [ ] `#17412` (2026-11-16): Dog doesn't sit
+- [ ] `#17416` (2026-11-22): bug: Multiple people able to ride same mount
+- [ ] `#17434` (2026-11-17): Modularize gfx.rs: extract sprite upload tests into dedicated submodule
+- [ ] `#17489` (2026-11-17): refactor(gfx): extract device startup and adapter management into dedicated submodule
+- [ ] `#17504` (2026-12-16): refactor(gfx): extract display telemetry and watch into display_watch module
+- [ ] `#17509` (2026-12-16): refactor(commands): extract teleport_pitch_tests from mod.rs
+- [ ] `#17516` (2026-11-17): bug(tools): port_regen drops a generator's first-time output file
+- [ ] `#17517` (2026-11-17): bug(tools): parity.manifest_lines truncates '#' inside quoted TOML values
+- [ ] `#17521` (2026-11-18): tooling(ci): ignored example and bench tests pass rowless_problems for an INTEGRATION_TESTS package
+- [ ] `#17523` (2026-11-17): tools/harness_args.py: named_work_dir() parses --work-dir after argparse's "--" separator (default appended after it too)
+- [ ] `#17529` (2026-11-17): refactor(commands): extract local_coordinate_command_tests from mod.rs
+- [ ] `#17555` (2026-11-17): Bara
+- [ ] `#17556` (2026-11-17): Bara
+- [ ] `#17560` (2026-11-21): refactor(horizon-client): extract armor_destroy_tests from creatures/mod.rs
+- [ ] `#17563` (2026-11-17): refactor(horizon-client): extract loaded_arrow_shot_tests from creatures/mod.rs
+- [ ] `#17585` (2026-11-17): refactor(horizon-client): extract pearl and glide tests from creatures/mod.rs
+- [ ] `#17588` (2026-11-23): refactor(horizon-client): extract combat and arrow permission tests from creatures/mod.rs
+- [ ] `#17594` (2026-11-17): Agents mark a pull request three times; one mark per post is enough
+- [ ] `#17606` (2026-11-17): tooling(ci): a size label on every pull request
+- [ ] `#17609` (2026-11-17): paper_parity: read 26.3 bare-string palette entries instead of aborting the report
+- [ ] `#17611` (2026-11-18): triage_command: count actions for the exact reviewer login, not a prefix
+- [ ] `#17612` (2026-11-18): nightly_set: honor CODEOWNERS wildcards and slashless directory patterns
+- [ ] `#17613` (2026-11-17): startup_trace: use nearest-rank p95 when the sample count is a multiple of 20
+- [ ] `#17614` (2026-11-18): runner_watch: read every page of queued runs and their jobs
+- [ ] `#17616` (2026-11-18): triage_command: URL-encode '/' in remove_label like label()
+- [ ] `#17642` (2026-11-18): triage_command: parse ignores the agent prefix that claim_command strips
+- [ ] `#17643` (2026-11-18): overlap_note: a second marker comment is never cleaned
+- [ ] `#17644` (2026-11-18): daily_summary: a git error is read as a fix newer than the tested commit
+- [ ] `#17645` (2026-11-24): parity_issues: the mass-failure issue is opened again every audit and never closed
+- [ ] `#17646` (2026-11-17): pacing_bench: an even run set reports the upper middle run as its median
+- [ ] `#17657` (2026-11-22): check_ignored_test_rows: an ignored example or bench test is excused by its package's shard
+- [ ] `#17659` (2026-11-22): reexec_include_ignored: launcher test reruns are silently excluded
+- [ ] `#17660` (2026-11-18): claim_command: a saturated timeline window releases a claim protected by an open PR
+- [ ] `#17663` (2026-11-17): docs: CONTRIBUTING and the roadmap still send mod pull requests to a fork
+- [ ] `#17666` (2026-11-18): port_publish: failure diagnostics dropped and human notes wiped by a lost marker
+- [ ] `#17668` (2026-11-18): vanilla_login: play keep-alives unanswered and --seconds unbounded
+- [ ] `#17669` (2026-11-17): port_ledger: where misses supertypes, untracked files and removed methods; dotted names fail
+- [ ] `#17670` (2026-11-19): layering: stacked cfg(all(test, ...)) treated as production and // inside strings as a comment
+- [ ] `#17671` (2026-11-17): agent_control_e2e: wrong CLI flags and cleanup failures mask scenario results
+- [ ] `#17686` (2026-11-18): parity.py::run drops the 'reused oracle results' retry marker for multi-round harnesses
+- [ ] `#17687` (2026-11-18): test_item_wire_parity.py::compare ignores extra Rust result records (missing result / wrong machine comparison)
+- [ ] `#17688` (2026-11-18): test_dispenser_parity.py::numbers_close accepts any Rust value when the oracle '~' spread bound is NaN
+- [ ] `#17689` (2026-11-18): interaction_lab.py::compare prints a line-count mismatch but still compares with truncating zip() and reports a false match count
+- [ ] `#17690` (2026-11-22): harness_args.py::named_work_dir keeps parsing --work-dir after the argparse '--' separator
+- [ ] `#17691` (2026-11-17): datapack_upgrade_rosetta.py::extract writes jar entries outside the documented temporary folder (zip-slip / clobber)
+- [ ] `#17692` (2026-11-18): velocity_forwarding_probe.py::parse_varint returns unsigned values, contradicting Java VarInt semantics and net_capture
+- [ ] `#17708` (2026-11-24): check_layers.edges() only sees path dependencies, so a registry dep resolved by [patch] bypasses the gate
+- [ ] `#17709` (2026-11-17): check_mod_vocabulary_state.violations() admits production process state as 'test-support' when two cfg attributes are stacked
+- [ ] `#17710` (2026-11-18): lab.parse_varint accepts overlong (>5-byte) VarInts instead of rejecting them like vanilla's VarInt.read
+- [ ] `#17720` (2026-11-18): wire_stream.Reader.varint accepts overlong VarInts instead of rejecting them like Java's VarInt.read
+- [ ] `#17722` (2026-11-17): version_port.to_remove lets a scratch entry steal one of the two version-keep slots and deletes a real version
+- [ ] `#17726` (2026-11-18): check_game_boot_tests.call misses fixture calls whose type carries a turbofish, despite its documented turbofish support
+- [ ] `#17728` (2026-11-18): cargo_timings.summary raises on an empty UNIT_DATA report instead of reporting it
+- [ ] `#17738` (2026-11-18): vanilla_wire_e2e known-packs rule false-passes when both payloads are head-only (no 'data' key)
+- [ ] `#17741` (2026-11-18): nightly.stale() treats a negative --days as 'delete everything', including today's nightly
+- [ ] `#17744` (2026-11-22): cargo_timings.summary() accepts a negative --top and silently drops the fastest units
+- [ ] `#17746` (2026-11-18): fix(launcher): prepare --download emits a dangling sign-in sentence
+- [ ] `#17757` (2026-11-17): Launcher: "Move Data" fails with an error message for paths containing non-ASCII characters or spaces in Windows
+- [ ] `#17760` (2026-11-17): roadmap.dated mistakes lowercase 'may 5' for a date, though May is excluded as a verb and months count only when capitalised
+- [ ] `#17761` (2026-11-18): check_process_tests.offenders_in flags a test that only mentions Command in a comment as a child-process test
+- [ ] `#17762` (2026-11-17): check_imports.check aborts the whole gate on a malformed binary instead of failing that binary
+- [ ] `#17763` (2026-11-17): bench.percentile reports the sample above the requested rank, so p50 of four values is the third and p99 of 100 is the maximum
+- [ ] `#17764` (2026-11-18): legacy_releases.tag_key sorts a pre-release tag after the final release it precedes
+- [ ] `#17765` (2026-11-18): parity_gaps.rewrite reports success but silently omits the status badge when the page has no badge and a non-default title
+- [ ] `#17776` (2026-11-18): datafix_worlds.Bot.read_varint() accepts overlong VarInts that vanilla VarInt.read rejects
+- [ ] `#17778` (2026-11-17): check_mod_api_wire.decode_literal() mis-decodes escaped backslashes in Rust string literals
+- [ ] `#17780` (2026-11-17): parity_shard.label() gives an empty output-directory name when PARITY_SHARD is set but empty
+- [ ] `#17794` (2026-11-20): Nightly audit: 57 harnesses newly fail
+- [ ] `#17795` (2026-11-18): run_test_binaries.py --time-limits with one value raises an unhandled ValueError instead of a clean CLI error
+- [ ] `#17797` (2026-11-17): mod_browser_harness.pick_recipe rejects vanilla's object-form crafting ingredients as 'no crafting recipe'
+- [ ] `#17798` (2026-11-17): graphics_bench.compare omits scenes missing from the 'after' run and reports a complete-looking table
+- [ ] `#17800` (2026-11-24): oracle_harness.explain ignores sections that appear only in the Rust output
+- [ ] `#17802` (2026-11-18): generate_strict_math_vectors.Cases.around generates negative u64 bit values that format into invalid Rust literals
+- [ ] `#17814` (2026-11-17): parity_reach.impl_subject() treats the '>' of an Fn(..) -> T generic bound as the end of the impl generic list
+- [ ] `#17815` (2026-11-17): check_lists.longest_list() counts commas inside generic type arguments as separate `pub use` names
+- [ ] `#17818` (2026-11-17): split_part_table.top_items() raises ValueError on a Rust `extern crate` declaration
+- [ ] `#17820` (2026-11-17): mod_host_map.area() groups a file directly under horizon-client/src/game/ as 'client (non-game)'
+- [ ] `#17827` (2026-12-12): Chunks disappearing only when i move
+- [ ] `#17860` (2026-11-17): docs: CONTRIBUTING and AGENTS.md still run the game with -p horizon-client, which has no executable since the move to horizon-game
+- [ ] `#17867` (2026-11-17): proposal: small fixes of one kind go in one pull request
+- [ ] `#17873` (2026-12-12): reliability of mods
+- [ ] `#17874` (2026-11-18): Six horizon-client tests fail on main
+- [ ] `#17903` (2026-11-24): Remove the anticheat.
+- [ ] `#17904` (2026-11-22): [Launcher] Scroll c​loses instances list
+- [ ] `#17909` (2026-11-17): tooling(ci): fork pull requests ending in 0 or 1 wait up to 2.5 hours for the two checks runners
+- [ ] `#17914` (2026-12-13): tooling(ci): the game-boot, format and mod-vocabulary checks fail on main
+- [ ] `#17934` (2026-11-21): horizon only shows mods from official mods list
+- [ ] `#17936` (2026-12-21): The modpack management system forces me to use them with Rust, leaving me no option to play vanilla Minecraft while using that same modpack.
+- [ ] `#17939` (2026-11-17): Mojang republished 26.3: 969f7ab0
+- [ ] `#17955` (2026-11-17): tooling(review): CodeRabbit comments on pull requests
+- [ ] `#17964` (2026-11-18): A stack's minecraft:consumable component is not sent
+- [ ] `#17969` (2026-11-19): cracked  account
+- [ ] `#17983` (2026-11-24): feature(mods): mods log through the game's logger, tagged with their id
+- [ ] `#18049` (2026-11-24): tooling: coordinate autonomous open PR maintenance
+- [ ] `#18056` (2026-11-17): Launcher don't launch
+- [ ] `#18057` (2026-11-24): bug(parity): level environment wrapper rejects six passing regressions
+- [ ] `#18065` (2026-11-24): Load conditions: neoforge:tag_empty and item_exists are unknown, and one unknown condition stops the recipe load
+- [ ] `#18070` (2026-11-22): Mods list slow to load
+- [ ] `#18071` (2026-11-17): 'Show everything' - slider not working
+- [ ] `#18072` (2026-11-19): Port pack: a carried mod's recipes of its own types stop the world until a port registers them
+- [ ] `#18078` (2026-11-17): Label pull requests by author vouch status
+- [ ] `#18092` (2026-11-18): Recipes: a recipe type without a namespace stops the recipe load
+- [ ] `#18103` (2026-11-17): tooling(parity): lan_auth runs an ignored test, so Horizon prints no rows
+- [ ] `#18104` (2026-11-17): tooling(parity): level_environment_reads expects exactly 5 passed tests; there are 6
+- [ ] `#18126` (2026-11-17): Proposal: make raw float trig in simulation code a lint error, and check each call site against vanilla
+- [ ] `#18128` (2026-11-17): Proposal: work through the port ledger's seam, client and callee gaps for the busiest systems
+- [ ] `#18130` (2026-11-17): Proposal: ask parity PRs which sibling paths share the rule, and for tests that fail before the fix
+- [ ] `#18145` (2026-11-19): Suggest: Mods converter from a java mod loader to this rust minecraft version
+- [ ] `#18153` (2026-11-18): Document a proposed split between account Friends and invite-code entries
+- [ ] `#18156` (2026-11-18): Crafting table screen has no recipe book button
+- [ ] `#18160` (2026-11-19): And for those who don't have Minecraft on their account, shouldn't there be an offline account that works the same way?
+- [ ] `#18167` (2026-11-22): bug(launcher): a GitHub mod link in another letter case ignores the release's .hmod
+- [ ] `#18178` (2026-11-22): Mined Air
+- [ ] `#18190` (2026-11-22): Touchpad not working when direction key pressed
+- [ ] `#18194` (2026-11-18): Port pack: carried predicate files keep 1.21.1's condition key and stop the data load
+- [ ] `#18210` (2026-11-18): Port pack: carried advancement criteria keep 1.21.1's predicates and stop the advancement load
+- [ ] `#18223` (2026-11-19): Mojang republished 26.3: ead839cb
+- [ ] `#18240` (2026-11-24): feat(client): follow the machine's power state instead of reading it once at startup
+- [ ] `#18264` (2026-11-19): Vanilla creative tabs overlaping second page tabs
+- [ ] `#18266` (2026-11-18): Mod list: a pack of more than 128 mods can't join its own world
+- [ ] `#18273` (2026-11-19): bug(commands): /worldborder get echoes its result to every op, vanilla sends it to the caller only
+- [ ] `#18286` (2026-11-18): Port pack: advancements naming a mod's item components or predicates are granted at once
+- [ ] `#18296` (2026-11-18): verify (mod points) fails any pull request that adds code under game/
+- [ ] `#18305` (2026-11-19): Offline Account Support
+- [ ] `#18308` (2026-11-18): Mods list: registry entries whose files are gone show as Failed (os error 2)
+- [ ] `#18310` (2026-11-18): main's checks time out on every admin-merged commit since #17605
+- [ ] `#18313` (2026-11-18): Loading World:  Connection Lost: End of stream
+- [ ] `#18317` (2026-11-19): Maintenance: owner-06 assigned PR assessment during merge stop
+- [ ] `#18318` (2026-11-19): PR maintenance: owner-03 assigned batch during merge stop
+- [ ] `#18322` (2026-12-21): Error 78 when launching through the launcher
+- [ ] `#18328` (2026-11-18): Launcher: Play fails with "missing value after …session….json" when the game runs through a wrapper
+- [ ] `#18331` (2026-11-21): Spamming the shield slows down the interactions of the game.
+- [ ] `#18342` (2026-11-18): HDR: a Color Boost slider for wide-gamut displays
+- [ ] `#18361` (2026-11-19): Key Binds doesn't list Horizon's own keys: the emote key can't be rebound or unbound
+- [ ] `#18366` (2026-11-19): Content mods: an item's declared item_name doesn't name its stacks
+- [ ] `#18373` (2026-11-19): -
+- [ ] `#18388` (2026-11-19): CI: self-hosted runners are not taking jobs
+- [ ] `#18393` (2026-11-19): bug(launcher): a version whose client predates runtime leases can never be removed
+- [ ] `#18394` (2026-11-19): bug(launcher): a Java instance shows Horizon's Nightly Update button and its progress
+- [ ] `#18411` (2026-11-19): Launcher: a junction path holding %NAME% is expanded by cmd on Windows
+- [ ] `#18412` (2026-11-22): Launcher: a queued Play takes over Stop from a running pre-launch command on Windows
+- [ ] `#18424` (2026-11-19): DataFix JSON parser takes quadratic time on wide objects
+- [ ] `#18426` (2026-12-12): Parity regression: command_parse
+- [ ] `#18429` (2026-11-20): Parity regression: level_environment_reads
+- [ ] `#18436` (2026-12-12): Parity regression: recipe
+- [ ] `#18444` (2026-11-19): Nothing holds the horizon_hdr pack in the running game to Horizon's HDR look
+- [ ] `#18462` (2026-11-20): Native mixins fail on SDK dd67b76: E0603 through private re-exports (any native_hooks target)
+- [ ] `#18471` (2026-11-19): Game not launching (os error 20)
+- [ ] `#18475` (2026-11-19): tooling(cargo): horizon-bench, horizon-prepare and horizon-theme don't inherit the workspace lints
+- [ ] `#18512` (2026-11-19): bug(launcher): old-format native mods stop Prepare and play
+- [ ] `#18520` (2026-11-20): mods: dragon_egg_form fires only before the first egg, Paper's DragonEggFormEvent on every win
+- [ ] `#18523` (2026-11-21): Play fails with 'Not a directory' on Bazzite (/home is a symlink)
+- [ ] `#18524` (2026-11-19): bug(launcher): a native mod can't enable features of a crate the game also locks
+- [ ] `#18532` (2026-11-19): Command errors count positions in bytes, not Java chars
+- [ ] `#18543` (2026-11-19): Equal enchanted stacks differ when their enchantments are in another order
+- [ ] `#18548` (2026-11-19): Entities drawn in mod screens lose double-sided parts and layers
+- [ ] `#18550` (2026-11-22): Loot drops above the stack size come out as one oversized stack
+- [ ] `#18563` (2026-11-19): docs: stale licence metadata, signature-check status and daily-run section
+- [ ] `#18604` (2026-11-22): An open shulker box still conducts redstone
+- [ ] `#18615` (2026-11-19): verify (launcher) fails on every pull request: launcher/tests/storage.rs is not rustfmt-clean on main
+- [ ] `#18617` (2026-11-19): A try run: compile and test a branch on hosted runners without a pull request
+- [ ] `#18620` (2026-11-19): bug(mods): a package can hide entries past its end record's count, and platform-special entry names pass
+- [ ] `#18631` (2026-11-19): Launcher: a minimum launcher version, and bug reports that flag an old launcher
+- [ ] `#18644` (2026-11-20): Parity cannot run on runners without parity state: no shards, no shared dependency lists
+- [ ] `#18656` (2026-11-20): Parity can run only on the self-hosted Macs and playhorizon
+- [ ] `#18687` (2026-11-24): Remove Replay Studio and its recording pipeline
+- [ ] `#18700` (2026-11-24): Fullbright: a rebindable "Toggle Fullbright" key (and a ClientHost toggle for mods)
+- [ ] `#18705` (2026-11-20): Remove obsolete one-shot migration scripts
+- [ ] `#18706` (2026-11-20): Remove small dead code
+- [ ] `#18707` (2026-11-20): Fix outdated code navigation and parity documentation
+- [ ] `#18717` (2026-11-20): An old world with a very large chunk cannot be upgraded
+- [ ] `#18720` (2026-11-20): A resource pack PNG claiming a huge size ends the game
+- [ ] `#18725` (2026-11-20): Unused dependencies in horizon-client and cargo-horizon-mod
+- [ ] `#18737` (2026-11-22): A shulker with AI keeps a loaded OnGround
+- [ ] `#18738` (2026-11-20): Stale nested Cargo.lock files are only caught after the merge
+- [ ] `#18739` (2026-11-22): Optimize World can lose or break chunks stored in their own .mcc file
+- [ ] `#18757` (2026-11-20): bug(recipes): one recipe with an unknown type fails the whole recipe load
+- [ ] `#18765` (2026-11-20): The Nightly's Windows archive waits 25 min for the Polytone tests
+- [ ] `#18767` (2026-11-20): Implementation spec: Restore versioned releases
+- [ ] `#18775` (2026-11-20): Parity shim keys oracle runs on the command line only, and never says why it re-ran Java
+- [ ] `#18779` (2026-11-20): A Nightly dry run shares the real cut's concurrency group
+- [ ] `#18793` (2026-11-20): ci(parity): job limits too tight for a full batch on a loaded Mac
+- [ ] `#18843` (2026-11-20): tooling(ci): a pull request that doesn't reach the launcher still pays a 16 vCPU runner for verify (launcher)
+- [ ] `#18851` (2026-11-20): Native mods: list every item id (item_ids, Material.values())
+- [ ] `#18852` (2026-11-22): parity(entities): an Invulnerable experience orb loses health while it burns
+- [ ] `#18867` (2026-11-20): feature(mods): a typed service registry for mod-to-mod services (economy, protection queries, cross-mod events, placeholders)
+- [ ] `#18927` (2026-11-20): Design: per-level difficulty (level.set_difficulty)
+- [ ] `#18948` (2026-11-20): Native mods: ender pearl teleport can keep the owner's motion (relative flags)
+- [ ] `#18977` (2026-11-24): tooling(tests): move the largest inline test modules into their own files
+- [ ] `#19005` (2026-11-22): bug(recipes): an item id written without a namespace names no item
+- [ ] `#19018` (2026-12-11): dog tail up too much
+- [ ] `#19021` (2026-12-11): Mods referencing to Horizon version
+- [ ] `#19023` (2026-11-21): Consider integrate with PumpkinMC
+- [ ] `#19030` (2026-11-20): parity-main holds its only runner for the merge search, and can judge an earlier run's failures
+- [ ] `#19039` (2026-11-20): Mod commands: literal words can't use uppercase letters, as Brigadier's can
+- [ ] `#19043` (2026-11-20): Parity oracle calls miss the replay because harnesses share their work folder with them
+- [ ] `#19053` (2026-12-11): Something’s up with PvP
+- [ ] `#19062` (2026-11-20): Support selecting Minecraft 1.8.8
+- [ ] `#19080` (2026-11-22): Chunk Flickering
+- [ ] `#19121` (2026-11-20): tooling(ci): verify parts pay for 16 vCPU runners they don't use
+- [ ] `#19124` (2026-11-20): tooling(ci): the manual SDK route hands every secret to sdk-publish
+- [ ] `#19131` (2026-11-22): bug(scrub): an IPv6 address with two groups (`fd00::1`, `fe80::1%eth0`) isn't hidden
+- [ ] `#19134` (2026-12-21): horizon is not allowed on mcpvp
+- [ ] `#19142` (2026-11-20): pls fix my isssue 0xc0000005 , ig7icd64.dll
+- [ ] `#19147` (2026-11-20): Shazwan
+- [ ] `#19152` (2026-11-21): bug(items): an off-hand fishing rod breaking reports a main-hand break
+- [ ] `#19166` (2026-12-12): bug(world): refusing a TNT prime advances the level random
+- [ ] `#19178` (2026-11-24): docs: polish README, docs index, and stale references
+- [ ] `#19180` (2026-11-20): command_history.txt shows up as untracked after a run from the repo root
+- [ ] `#19187` (2026-11-22): bug(mods): a recipe sync of one type erases the content mods' recipes of the other types on the client
+- [ ] `#19188` (2026-11-22): feature(mods): datapack_sync warns when it is asked for a recipe serializer
+- [ ] `#19189` (2026-11-22): feature(mods): the host lists the recipe types it has (RecipesHost::recipe_types)
+- [ ] `#19191` (2026-12-12): docs(mods): an injection at a gated hook's dispatch runs only with a subscriber
+- [ ] `#19255` (2026-11-20): tooling: the tests of two Unix-only tools fail on Windows instead of skipping
+- [ ] `#19265` (2026-11-20): tooling: 15 tests error on Windows where the account may not make symlinks
+- [ ] `#19295` (2026-11-21): tooling(parity): a parity mismatch shows the lines around it
+- [ ] `#19308` (2026-12-22): Ender pearls do not travel through Nether Portals on Horizon Rust 26.3
+- [ ] `#19315` (2026-11-21): The sign editor's Done button never shows its hover outline
+- [ ] `#19327` (2026-12-13): tooling(ci): the stale sweep reaches 18 of 142 conflicting pull requests
+- [ ] `#19341` (2026-11-21): tests: test_the_lock_never_reaches_a_child_process fails now and then in verify
+- [ ] `#19348` (2026-11-21): lan open commands (and force) fails without a port: the keyword lands in the port slot, CLI and MCP alike
+- [ ] `#19354` (2026-12-11): launcher: live percentages, download counts, and timers jitter horizontally with proportional numerals
+- [ ] `#19356` (2026-11-22): horizon-ctl launch --socket with a relative path cannot start the game: the child resolves it against the game home, not the caller directory
+- [ ] `#19357` (2026-11-21): [Bug]: Data migration fails with "invalid unicode code point" when reading running processes
+- [ ] `#19361` (2026-11-23): Minecraft Rust doesn't use mailbox correctly
+- [ ] `#19366` (2026-12-21): Exporter JVM stopped
+- [ ] `#19370` (2026-11-22): Parity regression: client_arrow
+- [ ] `#19371` (2026-11-22): Parity regression: dragon_contacts
+- [ ] `#19372` (2026-11-23): Parity regression: wire_stream
+- [ ] `#19381` (2026-11-21): the game too fast
+- [ ] `#19383` (2026-12-12): Upgrading an old world fails with "Access is denied" on Windows when a chunk's .mcc was left in staging
+- [ ] `#19422` (2026-11-22): bug(mods): a crafting result set by prepare_item_craft can be taken without using up the grid
+- [ ] `#19430` (2026-11-21): Launcher: Move Data stops at the launcher's own links
+- [ ] `#19446` (2026-11-21): PLEASE
+- [ ] `#19547` (2026-11-22): proposal(mods): retire [[inject]] injection points and the generated point catalog
+- [ ] `#19564` (2026-11-23): Improved transparency doesn't work
+- [ ] `#19576` (2026-11-22): tooling(mods): remove [[inject]], the point crates and the verify (mod points) job
+- [ ] `#19596` (2026-11-21): main does not pass lint since #19444: unused variable wants in streaming.rs
+- [ ] `#19622` (2026-11-23): hagan que te vaya más rápido Minecraft para todos
+- [ ] `#19631` (2026-11-22): feature(launcher): unify Mods/Packs browse toolbar and fold Filters into the search row
+- [ ] `#19632` (2026-11-24): tooling(tests): move inline tests out of the largest Rust files
+- [ ] `#19642` (2026-11-22): Level::entities_in on the client never returns display entities
+- [ ] `#19685` (2026-11-22): Parity regression: cauldron
+- [ ] `#19686` (2026-11-23): Parity regression: creative_mining
+- [ ] `#19687` (2026-11-22): Parity regression: enchantment_map_validation
+- [ ] `#19688` (2026-11-24): Parity regression: fishing_rng
+- [ ] `#19704` (2026-12-11): Goye control problem and doesn't support Mojave control
+- [ ] `#19719` (2026-11-22): Launcher: a Java instance fails with "missing value after release" when its command has an odd number of words
+- [ ] `#19720` (2026-11-22): Advanced color tracing doesn't work in Complementary
+- [ ] `#19729` (2026-11-23): Datapack loot tables fail to r​esolve in /loot replace commands (26.3)
+- [ ] `#19730` (2026-11-22): launcher: a_replaced_binary_is_replaced_again_at_its_path fails under umask 0002
+- [ ] `#19738` (2026-11-22): bug(lan): 关键词后的端口被忽略，重复和非法端口未被拒绝
+- [ ] `#19741` (2026-11-22): docs(benchmark): the A/B section reads its result with tools/bench_stats.py, which was never on main
+- [ ] `#19749` (2026-11-22): bug(items): a stack's own glider component never reaches the client, so it can't start a glide
+- [ ] `#19763` (2026-11-22): tooling: wire_layout_tests.rs fails format_scan on main
+- [ ] `#19775` (2026-11-24): heart effect when breeding chickens
+- [ ] `#19785` (2026-11-22): Ender Pearls don't load chunks in Minecraft 26.3 (Horizon Rust Edition)
+- [ ] `#19788` (2026-11-24): The manifest refuses ported-from, the key docs/modpacks.md tells ports to write
+- [ ] `#19798` (2026-12-10): Cannot move the data folder to D drive
+- [ ] `#19803` (2026-11-24): feature(modding): a mod's own title page can do what the title's buttons do (request_title)
+- [ ] `#19876` (2026-11-23): atribute swapping is not working
+- [ ] `#19901` (2026-11-22): deps: Cargo.lock still pins rustix 1.1.5 (security advisory)
+- [ ] `#19903` (2026-11-22): 🤖 Agent: Crowdin proofread download never matches its second config
+- [ ] `#19907` (2026-11-24): feature(modding): a mod can set the game window's icon (set_window_icon)
+- [ ] `#19917` (2026-12-11): feature(modding): a client mod can show skins vanilla refuses (register_skin_processors)
+- [ ] `#19935` (2026-11-24): Armor stand selectors: x_rotation ignores the pitch, and a marker stand has a box in dx/dy/dz
+- [ ] `#19959` (2026-12-11): tooling(i18n): let the nightly translations pull request merge itself
+- [ ] `#19966` (2026-11-22): Translations: a string the game cannot format passes the checks
+- [ ] `#19976` (2026-11-22): CI: self-hosted runners are not taking jobs
+- [ ] `#20011` (2026-11-22): CI: self-hosted runners are not taking jobs
+- [ ] `#20024` (2026-11-23): Play with Friends: a UPnP description can send the port mapping requests to another host than the gateway that answered
+- [ ] `#20031` (2026-11-23): Play with Friends: one address can hold every handshake slot of a host's direct port
+- [ ] `#20045` (2026-11-24): /nightly answers "added" for a pull request whose guarded files lie past the 3000 files GitHub lists
+- [ ] `#20047` (2026-11-24): /claim: an issue stops counting toward the limit of 8 when anyone's pull request links it, not only the claimant's
+- [ ] `#20049` (2026-11-24): /label and /unlabel let a trusted reviewer set run-parity and lift needs-proof
+- [ ] `#20055` (2026-11-23): Mod registry: "Edit project" sends an unchecked project id into the GitHub API path
+- [ ] `#20057` (2026-11-23): Mod registry: the per-address limits use whatever CF-Connecting-IP or X-Forwarded-For a client sends
+- [ ] `#20078` (2026-11-23): A Polytone condition with deeply nested brackets ends the game with a stack overflow
+- [ ] `#20097` (2026-11-24): Relay: bridges are limited only in total, so a few addresses can hold all of them
+- [ ] `#20110` (2026-11-23): cargo horizon-mod run -- --game X runs X as the game, and an option without a value is read as its default
+- [ ] `#20116` (2026-11-23): Properties::load skips a line starting with # or ! when it continues a line that held only a backslash
+- [ ] `#20121` (2026-11-23): Launcher: a .mrpack's loader version goes unchecked into the loader's metadata URL and a folder name
+- [ ] `#20132` (2026-11-23): Proxy: every online-mode login fetches the account service's discovery document again
+- [ ] `#20151` (2026-11-24): When I try to open a game using Horizon Launcher on Ubuntu 26.04, I get an error message.
+- [ ] `#20155` (2026-12-18): Four tests fail now and then in verify on pull requests that don't touch their code
+- [ ] `#20161` (2026-12-13): One chunk that can't be encoded takes the up to 63 other chunks of its write batch with it
+- [ ] `#20170` (2026-11-23): tooling(tests): mod-package's unknown-capability index test fails on a CRLF checkout
+- [ ] `#20227` (2026-11-23): A mod's level_award_experience takes any amount, and u32::MAX makes about 1.7 million orbs in one call
+- [ ] `#20229` (2026-11-23): A mod's level_explode takes any finite radius, and a huge one walks its rays for hundreds of millions of steps
+- [ ] `#20237` (2026-11-24): piglin static
+- [ ] `#20258` (2026-11-23): bug(launcher): a launch variable with a tab or no-break space is not read back
+- [ ] `#20265` (2026-11-23): bug(launcher): a .mrpack's overrides/ can replace its client-overrides/ on import
+- [ ] `#20267` (2026-11-23): Hi! Is there any port of the Upgrader Items mod for Horizon? Or any similar mod that lets you upgrade items? Thanks!
+- [ ] `#20275` (2026-11-23): bug(launcher): Space types a plain space when the layout gives a no-break space
+- [ ] `#20277` (2026-11-23): bug(launcher): Ctrl+C or Ctrl+X with nothing selected empties the clipboard
+- [ ] `#20281` (2026-11-23): bug(launcher): a Java mod whose mods.toml has a comment after logoFile shows no icon
+- [ ] `#20283` (2026-11-23): bug(launcher): the Shop guesses dollars for Bulgaria and for a locale named with its script
+- [ ] `#20285` (2026-11-23): bug(launcher): the account head ignores how the game reads a skin (opaque face, old skins' hat)
+- [ ] `#20314` (2026-11-23): Is there any port of the Upgrader Items mod for Horizon? Or any similar mod that lets you upgrade items?
+- [ ] `#20316` (2026-11-23): Game runs in the background and does not appear on screen after pressing play
+- [ ] `#20342` (2026-11-24): tooling(tests): keep formatter and stand-in repository paths portable on Windows
+- [ ] `#20358` (2026-11-23): sign in is not working
+- [ ] `#20359` (2026-11-23): Anticheat: ground does not judge a claim without a position, and prediction excuses a client that never answers its pings
+- [ ] `#20367` (2026-11-23): A mod can register another mod's config files through register_configs
+- [ ] `#20377` (2026-11-24): Launcher: the MCP play tool passes any game argument without confirm
+- [ ] `#20380` (2026-11-24): tooling(tests): expect a native output path in the nightly SDK signature fixture
+- [ ] `#20384` (2026-12-13): tooling(ci): Blacksmith dependency setup downloads unused APT indexes and exceeds its 300 s bound
+- [ ] `#20385` (2026-11-24): tooling: keep Git-relative workflow hygiene diagnostics portable on Windows
+- [ ] `#20388` (2026-11-24): --benchmark counts its startup times from game::run, not from process start
+- [ ] `#20389` (2026-11-24): tooling: retain tracked Windows source locations in bounded Rust test diagnostics
+- [ ] `#20419` (2026-11-23): tooling(ci): launcher integration tests (launcher/tests/) run on no pull request
+- [ ] `#20421` (2026-11-23): test(lan): `lan_e2e --check recipes` fails on main with `nothing placed in the grid: {}`
+- [ ] `#20424` (2026-11-23): The submit form opens pull requests as a person
+- [ ] `#20435` (2026-11-23): tooling(worlds): a chunk stored in its own c.X.Z.mcc file stops anvil_dump.py and world_compare.py
+- [ ] `#20444` (2026-11-23): Launcher: the data pack world picker doesn't say what it is, and same-named worlds look alike
+- [ ] `#20449` (2026-12-12): Idea: Migrate Horizon launcher to Fluent Design
+- [ ] `#20461` (2026-11-23): /worldborder center uses the double coordinates where vanilla narrows them to a float
+- [ ] `#20485` (2026-11-23): A thrown trident's Loyalty isn't clamped to 127 and a returning trident skips the air drag
+- [ ] `#20494` (2026-11-23): Resource pack pack.mcmeta fails to parse minor pack_format versions like 97.1
+- [ ] `#20495` (2026-11-23): Blank names and loot count numbers follow Rust's whitespace and rounding instead of Java's
+- [ ] `#20500` (2026-11-30): tooling(ci): scoped, time-limited /merge command for trusted reviewers
+- [ ] `#20504` (2026-11-24): tooling(parity): a workflow of its own for the scenario fuzzer
+- [ ] `#20511` (2026-11-24): Fishing casts ignore world-pack lure and luck effects
+- [ ] `#20539` (2026-11-24): Trident doesn't work properly with Riptide III
+- [ ] `#20570` (2026-12-13): Parity regression: dispenser
+- [ ] `#20630` (2026-11-24): Launcher tells me I'm playing instance 2 when I'm playing instance 1
+- [ ] `#20651` (2026-12-12): Hotkeyless fast loot doesn't work in containers
+- [ ] `#20653` (2026-12-11): Errors found
+- [ ] `#20654` (2026-12-10): Arrows, tridents and fishing bobbers fly through the world border; vanilla bounces them back
+- [ ] `#20681` (2026-12-10): With no crystals left, the dragon's holding pattern circles the middle ring; vanilla's keeps aiming at the outer ring
+- [ ] `#20684` (2026-12-12): A drinking wandering trader plays one full-volume gulp where vanilla plays seven at half volume, and raises no drink game event
+- [ ] `#20685` (2026-12-12): A thrown eye of ender drops back as a plain eye; vanilla keeps the thrown stack's name and components
+- [ ] `#20698` (2026-12-12): A jukebox song keeps playing on a client after its chunk unloads, where vanilla stops it
+- [ ] `#20703` (2026-12-12): A hovering ender dragon (a summoned one) shrugs off arrows; vanilla's only perched phases do
+- [ ] `#20714` (2026-12-12): Signing a book drops its trailing empty pages and Done keeps one, where vanilla keeps them when signing and erases them all on Done
+- [ ] `#20719` (2026-12-15): java 25 needed
+- [ ] `#20724` (2026-12-10): A Silent ender dragon still flaps and growls on Horizon's client; vanilla's client checks isSilent for both
+- [ ] `#20732` (2026-12-10): Right-clicking someone else's tame wolf, cat or parrot never uses the held item on Horizon's client
+- [ ] `#20741` (2026-12-12): Feeding a wild ocelot, or a bee a wither rose or open eyeblossom, doesn't swing the arm on Horizon's client; vanilla's client answers SUCCESS
+- [ ] `#20757` (2026-12-11): clutches are bug
+- [ ] `#20769` (2026-12-12): A renamed painting drops unnamed when broken; vanilla's keeps its name
+- [ ] `#20779` (2026-12-12): Potting a plant counts as using the plant item; vanilla only counts Flowers Potted
+- [ ] `#20825` (2026-12-12): Placing a recipe from the recipe book shows the first matching recipe's result, not the placed recipe's, when two recipes match the grid
+- [ ] `#20826` (2026-12-12): A data pack's overlays folders are never loaded; vanilla layers the overlays that match the data format over the pack
+- [ ] `#20829` (2026-12-10): A data pack's pack.mcmeta filter hides nothing; vanilla hides the matching files of every pack below it, vanilla's own included
+- [ ] `#20835` (2026-11-24): A data pack advancement with empty criteria loads and pays its rewards on every join; vanilla refuses to load it
+- [ ] `#20839` (2026-12-12): /datapack list doesn't rescan the datapacks folder, so a pack added while the world runs is unknown until /reload; vanilla rescans on list
+- [ ] `#20846` (2026-12-16): /datapack enable … first lands above the vanilla pack, and before/after vanilla is "Unknown data pack"; vanilla orders packs with vanilla in the list
+- [ ] `#20889` (2026-12-12): Opening a vanilla world's End in Horizon puts the destroyed end crystals back on every spike, even with the dragon dead
+- [ ] `#20931` (2026-12-13): tools/splitscreen_e2e.py: one stale scenario ends the run, and it can't run without real windows
+- [ ] `#20936` (2026-12-12): A dropped file that isn't a pack reports a copy failure; vanilla shows "Non-pack entries" naming what it skipped
+- [ ] `#20983` (2026-12-11): direct3d couldnt start?
+- [ ] `#20994` (2026-12-12): Lang files: %d and %.2f show as written instead of their arguments
+- [ ] `#21079` (2026-11-24): tooling(tests): horizon-mod-package's local_control tests fail under umask 0002 (their tempfile roots are 0775)
+- [ ] `#21099` (2026-12-12): Piglins don't pick up gold when inside scaffolding
+- [ ] `#21105` (2026-11-24): horizon-mod-package: two content tests share a scratch folder and fail when they overlap
+- [ ] `#21119` (2026-11-24): Native mixins on horizon_client::game targets fail on f1bb66f: E0603 TryIntoApi in horizon_patched (#18713 not merged)
+- [ ] `#21142` (2026-11-24): ux(launcher): show/choose data folder in Windows setup and native-mod compiler prompt
+- [ ] `#21150` (2026-12-11): Please fix the Minecraft cushion sitting bug in Horizon 26.3 (Rust Edition)."
+- [ ] `#21163` (2026-11-24): Mojang republished 26.3: 5f217ef4
+- [ ] `#21184` (2026-11-24): pack.mcmeta overlay format parsing diverges from PackFormat codecs ([97, 0] max_format and decimal formats)
+- [ ] `#21190` (2026-12-12): launcher: the local-crate SDK test fails on Windows (refusals name the crate with `\`); main's Windows launcher jobs are red since #18487
+- [ ] `#21193` (2026-12-12): item_tooltip doesn't fire for stacks that hide minecraft:attribute_modifiers (shadowed `shown`)
+- [ ] `#21212` (2026-12-12): tooling(tests): remove duplicate tests that assert the same behaviour
+- [ ] `#21214` (2026-12-12): Prune status tests that preserve the removed parity-percentage presentation
+- [ ] `#21215` (2026-12-12): Prune tests that lock in retired tooling layouts and catalogs
+- [ ] `#21217` (2026-12-12): Prune duplicated and self-testing development tests
+- [ ] `#21260` (2026-12-10): Move /tempban, /tempbanlist and the /mute family out of the engine
+- [ ] `#21269` (2026-12-12): docs: trim CLAUDE.md to cut per-session token cost
+- [ ] `#21288` (2026-12-10): Restore GitHub help and CI links after the cutover
+- [ ] `#21327` (2026-12-10): extra(mods,chunks): implement periodic levels from the proposal #20413
+- [ ] `#21328` (2026-12-15): extra(mods,world): a level can alias chunk positions to stored chunks
+- [ ] `#21415` (2026-12-10): Credit the authors of the GitLab-period commits on GitHub
+- [ ] `#21510` (2026-12-10): `world.inhabited` keeps one entry per chunk ever visited and is never pruned
+- [ ] `#21512` (2026-12-17): Select several mods and delete them at once:
+- [ ] `#21527` (2026-12-12): docs(security): name the official download sources and the look-alike campaign in README and docs/security.md
+- [ ] `#21563` (2026-12-14): bug(mods): a content mod item setting a vanilla component type no default item carries is refused
+- [ ] `#21606` (2026-12-11): test(export): investigate flaky take-claim assertion
+- [ ] `#21622` (2026-12-11): fix(ctl): create_new in a private dir for the MCP screenshot and launch log, refuse symlink capture destinations
+- [ ] `#21623` (2026-12-11): security(client): Realm downloads stream unbounded to disk and tar.gz inflates unbounded
+- [ ] `#21628` (2026-12-11): fix(control): chmod 0600 the Unix control socket and validate explicit socket directories
+- [ ] `#21634` (2026-12-12): security: gate integrated-LAN list on guest_commands and allowlist schemes in desktop::open_uri
+- [ ] `#21653` (2026-12-11): Congrats
+- [ ] `#21665` (2026-12-15): Can't connect by IPv6 with scope ID included
+- [ ] `#21675` (2026-12-12): Connecting Microsoft account shows a bad request
+- [ ] `#21695` (2026-12-18): CI: self-hosted runners are not taking jobs
+- [ ] `#21716` (2026-12-11): The Chinese translation in the exe launcher is incomplete
+- [ ] `#21725` (2026-12-11): Ucivih
+- [ ] `#21726` (2026-12-11): Jggcuhcv
+- [ ] `#21736` (2026-12-11): Older clients read a data pack's environment attributes
+- [ ] `#21766` (2026-12-11): Portal travel passes standing guests and portal-less levels by
+- [ ] `#21801` (2026-12-13): 1.21.10 and 1.21.11 clients read stacks nested in components count-first
+- [ ] `#21807` (2026-12-12): Myrat 13 Rozygulyýew
+- [ ] `#21808` (2026-12-12): Minkraft
+- [ ] `#21908` (2026-12-15): bug(mods): a content mod with more than 65,536 files is refused, though it is well under the byte caps
+- [ ] `#21924` (2026-12-15): bug: Custom items added via datapack/plugin in recipe book/stonecutter not appearing and giving items after it an invalid output
+- [ ] `#21932` (2026-12-12): Job pool: workers that only bursts need keep ~10 MB of buffers each (15 workers at 10% busy)
+- [ ] `#21962` (2026-12-14): Six daily tests pass again on main
+- [ ] `#21988` (2026-12-12): Prepared-extras symlink fixtures error on Windows without symlink privileges
+- [ ] `#21991` (2026-12-12): Test runner fixture expects a POSIX working directory on Windows
+- [ ] `#21997` (2026-12-12): Scoped chunk helpers hold the queue mutex during each callback
+- [ ] `#21999` (2026-12-12): Ignored-test discovery skips manifest-relative includes on Windows
+- [ ] `#22003` (2026-12-16): Consumables, stews and potions in the older clients' layout and ids
+- [ ] `#22005` (2026-12-16): Renumber attribute ids of attribute modifiers, and leave out attributes an older client lacks
+- [ ] `#22009` (2026-12-15): Provides_banner_patterns as a bare tag before 26.1
+- [ ] `#22015` (2026-12-12): Attack_animation as 26.2's swing_animation
+- [ ] `#22017` (2026-12-12): Shoulder parrots as the compound tags older clients read
+- [ ] `#22033` (2026-12-15): Direct trim materials as asset groups before 26.3
+- [ ] `#22035` (2026-12-12): Move_vehicle without on_ground through 1.21.3
+- [ ] `#22040` (2026-12-15): bug(client): world.inhabited keeps one entry per chunk ever visited and is never pruned
+- [ ] `#22041` (2026-12-12): tooling(client): heap census report truncates to 60 tags and never says what it dropped
+- [ ] `#22044` (2026-12-12): Trade costs and results in the older client's ids, an item it lacks shown as a barrier
+- [ ] `#22046` (2026-12-14): Pig and strider saddles as the boolean of clients through 1.21.4
+- [ ] `#22064` (2026-12-16): PBR doesn't work on items held in hand.
+- [ ] `#22084` (2026-12-12): Snapshot policy test drops inherited empty values from Windows child environments
+- [ ] `#22101` (2026-12-14): tooling(pr_ready): run Python tests across parallel workers
+- [ ] `#22104` (2026-12-14): Bound Vec<T> payload list sizes by remaining bytes instead of a fixed count
+- [ ] `#22110` (2026-12-15): Committed mod container writes should mark chunks dirty and notify once
+- [ ] `#22115` (2026-12-15): feature(mods): data map mergers, partial removal, client sync, and decoded entry iterator
+- [ ] `#22170` (2026-12-14): Pad harnesses: four cases red on main from drifted expectations
+- [ ] `#22173` (2026-12-13): A chasing polar bear's head pitch differs from vanilla (e.g. -20.27° vs -27.58°)
+- [ ] `#22177` (2026-12-12): Minecraft 26.4 support
+- [ ] `#22178` (2026-12-15): CEM: `horse_armor.jem` can't find `neck`/`mouth`, so Fresh Animations' horse armour is stuck rearing
+- [ ] `#22179` (2026-12-14): CEM: a pack's `fox_item` anchor is applied on top of the head transform instead of replacing it
+- [ ] `#22208` (2026-12-15): Stonecutter: picking a recipe scrolls the recipe list back to the top
+- [ ] `#22217` (2026-12-12): Key startup snapshots on resource bytes and format version
+- [ ] `#22265` (2026-12-12): docs(hosting): document headless hosting via the launcher command line
+- [ ] `#22267` (2026-12-12): Generate data component wire ids from vanilla registry order
+- [ ] `#22272` (2026-12-12): bug(mods): unreadable WebAssembly mod subscriptions get a clearer refusal
+- [ ] `#22286` (2026-12-12): Spectator team entries read live skins and modes
+- [ ] `#22296` (2026-12-12): fix(skins): decode skull profile patch fields with vanilla identifier rules
+- [ ] `#22303` (2026-12-13): Claim workflow reports failure when the confirmation comment disappears
+- [ ] `#22306` (2026-12-14): Bound Xvfb shutdown in the headless CI wrapper
+- [ ] `#22307` (2026-12-14): Translation review tool deletes existing reviews when the language file cannot be parsed
+- [ ] `#22311` (2026-12-14): Transmute recipes with explicit ingredient lists are missing from the recipe book
+- [ ] `#22314` (2026-12-12): fix(launcher): world scan also reads level.dat_old for recorded mods
+- [ ] `#22332` (2026-12-15): Stale PR sweep exits after a truncated GitHub GraphQL read
+- [ ] `#22343` (2026-12-15): Firework blasts and twinkles use Friendly Creatures volume instead of Ambient
+- [ ] `#22350` (2026-12-12): net_capture: shut sessions down cleanly on stop
+- [ ] `#22366` (2026-12-13): Recipe ingredients refuse mod/pack enchantments in components
+- [ ] `#22368` (2026-12-14): fix(mods): return typed refusals for registry key reads on the section host
+- [ ] `#22374` (2026-12-14): @r and sort=random shuffle with the level random, shifting every later level draw from vanilla
+- [ ] `#22375` (2026-12-14): Blender::blend_density rounds the cell Y down where vanilla truncates toward zero
+- [ ] `#22409` (2026-12-14): Tolerate unknown asset kinds in SDK indexes
+- [ ] `#22414` (2026-12-15): feature(mods): expose full hovered stack and Creative slot boxes
+- [ ] `#22423` (2026-12-15): Add ItemPart::on_stop_using hook when item use stops
+- [ ] `#22425` (2026-12-17): feature(mods): add component-preserving ItemsClientHost::give_stack
+- [ ] `#22457` (2026-12-14): feature(mods): add Host::jukebox_song to read jukebox song facts from a disc stack
+- [ ] `#22467` (2026-12-14): fix(modding): keep scene faces at i32 coordinate edges instead of overflowing
+- [ ] `#22477` (2026-12-13): Fishing catches should check that a medium's loot table exists at roll time
+- [ ] `#22489` (2026-12-13): Thrown items draw as the item they actually carry (ender pearl, experience bottle, mod throwables)
+- [ ] `#22491` (2026-12-15): bug(mods): fire living_experience_drop before living_drops on death
+- [ ] `#22498` (2026-12-13): fix(lan): roll back a guest enchant entirely when its turn cannot start
+- [ ] `#22504` (2026-12-14): Allow Place::Extras sections to host bindable Row::Key rows
+- [ ] `#22513` (2026-12-14): fix(mods): bound armour extraction checks creative mode instead of infinite materials
+- [ ] `#22519` (2026-12-13): bug(launcher): reports from own-profile games are never uploaded or deleted
+- [ ] `#22539` (2026-12-13): Recipe transfer checks report exact missing cells and keep refreshing
+- [ ] `#22574` (2026-12-14): Mods can hook End fight moments and reach the fight from its level
+- [ ] `#22579` (2026-12-13): cargo horizon-mod: reclaim orphaned durable-write temporaries at exclusive recovery points
+- [ ] `#22581` (2026-12-13): fix(naga): nested GLSL constant expressions lose enclosing scope and wrong arena
+- [ ] `#22582` (2026-12-13): Reject truncated JPEG screenshots in mod page validation
+- [ ] `#22628` (2026-12-17): feature(mods): expose data_fix on both sides and support DataKind::ItemStack
+- [ ] `#22661` (2026-12-15): General entities lack synced custom name and CustomNameVisible
+- [ ] `#22679` (2026-12-13): fix(rt): bound HORIZON_RT_CHUNKS reach against overflow and negative values
+- [ ] `#22685` (2026-12-14): Ender dragon killing blow does not fire living_death / living_death_post hooks
+- [ ] `#22751` (2026-12-17): fix(mods): mod container open counts and game events should match vanilla ContainerOpenersCounter timing
+- [ ] `#22792` (2026-12-14): feature(mods): expose weight and anvil_cost on EnchantmentInfo and read synced enchantments
+- [ ] `#22819` (2026-12-14): Validate mod manifest version as semver when read
+- [ ] `#22825` (2026-12-15): Retain earliest console lines in tap and report overflow count
+- [ ] `#22830` (2026-12-15): feature(mods): read an armor stand's pose rotations and client flags on either side
+- [ ] `#22848` (2026-12-17): feat(mods): let item parts answer enchantment support (ItemPart::supports_enchantment)
+- [ ] `#22854` (2026-12-15): feature(mods): add ItemsHost::item_to_json and item_from_json for vanilla ItemStack JSON codec
+- [ ] `#22876` (2026-12-15): feature(mods): let mods register custom holder-set kinds (neoforge:holder_set_type)
+- [ ] `#22881` (2026-12-17): Send tracked general entities to Horizon clients
+- [ ] `#22936` (2026-12-13): bug(launcher): refresh profile list when the window regains focus
+- [ ] `#22940` (2026-12-13): Pack decorated-pot sherds fail to resolve their side sprite
+- [ ] `#22950` (2026-12-15): Piglin arm poses do not match vanilla priority, tool-component melee gate, or charged crossbow check
+- [ ] `#22951` (2026-12-15): tooling(mods): warn in cargo-horizon-mod check about data folders renamed in 26.3
+- [ ] `#22958` (2026-12-14): fix(launcher): log durations for Play steps before sign-in
+- [ ] `#22973` (2026-12-15): Ravager steering checks hardcoded raider species instead of minecraft:raiders tag
+- [ ] `#22977` (2026-12-13): Fox melee attacks should not play an arm swing animation
+- [ ] `#22979` (2026-12-13): tooling(layers): forbid dependencies between horizon-gameplay and horizon-client-gameplay
+- [ ] `#22992` (2026-12-15): fix(launcher): show what an unplayed instance follows in CLI output
+- [ ] `#22994` (2026-12-13): tooling(ci): guard split gameplay crates in check_api_boundary.py
+- [ ] `#22996` (2026-12-15): Dye mixing and dye recipes ignore stack dye components
+- [ ] `#22997` (2026-12-14): fix(recipe-book): colour dye recipe previews from effective minecraft:dye component
+- [ ] `#23030` (2026-12-13): Guard explosion velocity pushes against non-finite impulses
+- [ ] `#23037` (2026-12-14): Use vanilla BinaryHeap ordering in ender dragon pathfinding
+- [ ] `#23040` (2026-12-13): End crystal initial timing draws from level random instead of its own random
+- [ ] `#23050` (2026-12-14): docs(hooks): document shutdown hook duties and mark hand_drawn as having no NeoForge counterpart
+- [ ] `#23057` (2026-12-17): fix(mods): use typed manifest reader in horizon-stage and drop invented metadata quotas
+- [ ] `#23058` (2026-12-17): cargo-horizon-mod: refuse unrecognized arguments instead of silently dropping them
+- [ ] `#23064` (2026-12-14): tooling(parity): stop retries from turning a failed harness into a pass
+- [ ] `#23084` (2026-12-17): cargo-horizon-mod: verify referenced original jars during package and registry checks
+- [ ] `#23095` (2026-12-14): Launcher: prepare signed-in owners from Horizon's own pinned store before borrowed launcher folders
+- [ ] `#23098` (2026-12-17): Placed paintings ignore data-pack variants and placeable tag overrides
+- [ ] `#23139` (2026-12-15): bug(lang): route item names, enchantments, content plan, and pack merge through shared language loader
+- [ ] `#23143` (2026-12-15): Recheck experience orb presence by ID after pickup_xp callbacks
+- [ ] `#23160` (2026-12-14): cargo-horizon-mod: make hooks read the prepared SDK offline without writing
+- [ ] `#23172` (2026-12-13): parity(loot): draw loot pool base rolls before bonus rolls
+- [ ] `#23173` (2026-12-14): feat(launcher): hash single-stream downloads while streaming and resume from partial files
+- [ ] `#23177` (2026-12-13): tools/port_ledger.py: check verdict-map rows against defining Rust files in CI
+- [ ] `#23221` (2026-12-13): test(core): pin next_gaussian() bit patterns against vanilla Java
+- [ ] `#23225` (2026-12-13): launcher/README.md: document running subcommands directly from the AppImage
+- [ ] `#23228` (2026-12-15): Piglin admiring pose keys on using_item instead of off-hand #minecraft:piglin_loved
+- [ ] `#23235` (2026-12-15): Drop redundant second removal of top-level `remove` key in `merge_tag`
+- [ ] `#23298` (2026-12-13): What about 26.4?
+- [ ] `#23312` (2026-12-13): i18n: Horizon game strings that never reached Crowdin (missing from en_us.json)
+- [ ] `#23313` (2026-12-14): i18n: put the launcher catalog on Crowdin
+- [ ] `#23494` (2026-12-15): launcher: parse eula.txt with Java properties semantics like the game
+- [ ] `#23502` (2026-12-15): launcher: CLI language error understates the accepted codes
+- [ ] `#23510` (2026-12-15): launcher: restore previous game files when the set-up swap fails
+- [ ] `#23514` (2026-12-15): launcher: do not offer a download page when the website link is blank
+- [ ] `#23518` (2026-12-15): launcher: write a renamed world's level.dat atomically
+- [ ] `#23521` (2026-12-14): launcher: add the missing zh entry that reddens every PR's launcher CI
+- [ ] `#23525` (2026-12-14): game: merchant min_xp(5) returns 0 instead of 250
+- [ ] `#23535` (2026-12-15): game: port the piglin brute's InteractWith visits to nearby piglins and brutes
+- [ ] `#23537` (2026-12-18): game: walk piglins and hoglins toward what they look at (SetWalkTargetFromLookTarget)
+- [ ] `#23539` (2026-12-15): launcher: fit() returns empty for one huge log line and over-counts unterminated logs
+- [ ] `#23541` (2026-12-15): launcher: folder slugs can be Windows device names (CON, NUL, COM1)
+- [ ] `#23543` (2026-12-14): launcher: disk_use follows symlinks and recurses forever on a cyclic link
+- [ ] `#23548` (2026-12-15): launcher: remove_version reports failure after the version is already deleted
+- [ ] `#23550` (2026-12-15): launcher: instance deletion reports failure after the folder is already trashed
+- [ ] `#23580` (2026-12-14): launcher: env_line doubles backslashes on round-trip and corrupts trailing ones
+- [ ] `#23586` (2026-12-14): launcher: CLI set_setting stores whitespace-only proxy/dirs untrimmed
+- [ ] `#23592` (2026-12-14): fix(commands): remove unused RandomSource import breaking main CI
+- [ ] `#23604` (2026-12-14): launcher: instance groups sort case-sensitively and duplicate headings by case
+- [ ] `#23607` (2026-12-14): launcher: free_name treats a dangling symlink as a free name
+- [ ] `#23620` (2026-12-15): launcher: instance/world name matching folds case ASCII-only while sorting folds Unicode
+- [ ] `#23628` (2026-12-14): launcher: en.json lacks two E_NATIVE_FEATURES strings, so verify (launcher) fails on main
+- [ ] `#23634` (2026-12-14): launcher: the English source catalog is missing three strings and keeps one stale, reddening launcher CI
+- [ ] `#23650` (2026-12-14): Native mods: generated fn-replace helper for `Option<Self>` lacks a `Sized` bound (E0277)
+- [ ] `#23652` (2026-12-15): launcher: importing a different modpack with the same name writes into the first one's folder
+- [ ] `#23678` (2026-12-15): tooling(nightly): a left-out guarded pull request still says "only Ludovic merges"
+- [ ] `#23696` (2026-12-15): launcher: game-file staging drops the version's minor, so two versions share one scratch folder
+- [ ] `#23717` (2026-12-15): client: pack commits never write incompatibleResourcePacks, so vanilla drops confirmed packs
+- [ ] `#23726` (2026-12-15): launcher: the owner gate re-reads the keychain instead of trusting this launch's verdict
+- [ ] `#23735` (2026-12-14): launcher: "Play offline" plays as the first account online instead of offline
+- [ ] `#23759` (2026-12-15): Mojang republished 26.3: cf8ca75b
+- [ ] `#23783` (2026-12-15): commands: /rotate has no effect on armor stands and item entities (from #20532 group 4)
+- [ ] `#23794` (2026-12-15): mods dont work part 97278
+- [ ] `#23827` (2026-12-14): fix(antidupe): unknown StackId fires Resurrection alert repeatedly in alert mode
+- [ ] `#23838` (2026-12-15): 'Show log' button flickers rapidly on hover
+- [ ] `#23839` (2026-12-14): fix(antidupe): alert_level above 4 silently makes /antidupe unreachable
+- [ ] `#23862` (2026-12-14): Help
+- [ ] `#23881` (2026-12-21): parity(recipes): a recipe naming an unknown item loads instead of being refused
+- [ ] `#23888` (2026-12-15): World Space Reflections not working in Complementary Reimagined
+- [ ] `#23906` (2026-12-22): Polish the launcher's look and motion
+- [ ] `#23921` (2026-12-15): launcher: Documentation button still points to GitLab because signed dist/releases.json carries stale links.docs
+- [ ] `#23934` (2026-12-16): parity(commands): /execute if loaded ignores a far force-loaded chunk
+- [ ] `#23948` (2026-12-15): parity(commands): a decorated pot is not a container for command slots
+- [ ] `#23951` (2026-12-15): Pojavloucher 
+- [ ] `#23955` (2026-12-15): parity(commands): /loot replace validates the slot even when the roll is empty
+- [ ] `#23965` (2026-12-15): Creative screen keeps throwing after 64 rapid drops and sends feature-disabled stacks
+- [ ] `#23990` (2026-12-17): Launcher: closing or cancelling Prepare can leave its helper processes running
+- [ ] `#23991` (2026-12-15): parity(commands): /item replace into a stand armor.* never reaches the unrestricted head slot
+- [ ] `#24017` (2026-12-15): parity(commands): /enchant rejects an armor stand as not living
+- [ ] `#24022` (2026-12-15): Simulation directions, rider offsets and horizontal distances round differently from vanilla
+- [ ] `#24033` (2026-12-17): Prove clientbound play order with sealed synthetic captures, including the End credits return
+- [ ] `#24043` (2026-12-15): Launcher: keep a bounded local log of launcher steps and show it in Console
+- [ ] `#24077` (2026-12-17): parity(data packs): collect failed reloadable registry entries and refuse the candidate load
+- [ ] `#24100` (2026-12-15): parity(commands): /effect give does not apply to armor stands
+- [ ] `#24102` (2026-12-15): Can't update the launcher
+- [ ] `#24127` (2026-12-15): parity(items): a bare component ~ predicate never matches
+- [ ] `#24133` (2026-12-15): parity(items): default inner component fields are kept instead of elided
+- [ ] `#24139` (2026-12-15): parity(entities): base fields keep the given tag type instead of the vanilla type
+- [ ] `#24157` (2026-12-16): bench(launcher): deterministic launcher_update_bench for the update-check path
+- [ ] `#24216` (2026-12-18): tooling(ci): remove duplicate cargo test --no-run pass in verify-test flow
+- [ ] `#24218` (2026-12-16): tooling(parity): unseal decompresses the sealed archive once, validating while unpacking
+- [ ] `#24229` (2026-12-16): Rebalance daily ignored-test shards from current measurements
+- [ ] `#24282` (2026-12-15): Older clients: a direct provides_trim_material holder is written in the 26.3 layout
+- [ ] `#24312` (2026-12-15): launcher: native mod incompatibility and worlds-at-stake cards show raw Rust paths and repeat warnings per mod
+- [ ] `#24321` (2026-12-15): tools: generic testbox_job.sh + bench_instr_compare.py for any --example bench (Phase-0)
+- [ ] `#24326` (2026-12-16): bench(mods): deterministic mod_hooks_bench for hook dispatch and listened()
+- [ ] `#24340` (2026-12-15): bench: deterministic pathfinding + AI goals + brain-sensor microbenchmark (path_ai_bench)
+- [ ] `#24350` (2026-12-15): tooling(bench): fix 3 CodeRabbit findings on testbox_job.sh (fresh chunkload out-dir, pinned data version, chunkload timeout box retention)
+- [ ] `#24406` (2026-12-16): tooling(ci): list legged daily-rows legs in the daily summary and row guard
+- [ ] `#24434` (2026-12-16): tooling: pr_ready --timings reports slowest cargo units per step
+- [ ] `#24453` (2026-12-15): tooling(tests): test_datafix_paths canonical-root test chdirs instead of mocking getcwd (#19198)
+- [ ] `#24460` (2026-12-15): tooling: far_bench disk_use keys use as_posix paths (#19198)
+- [ ] `#24464` (2026-12-15): tooling(tests): resolve a POSIX bash/sh in nightly base and hygiene hook tests (#19198)
+- [ ] `#24471` (2026-12-15): tooling(tests): release_train decision-shell test resolves POSIX bash and retries scratch cleanup (#19198)
+- [ ] `#24474` (2026-12-15): tooling(tests): skip data-leg timing fake-cargo test where shebang exec is unavailable (#19198)
+- [ ] `#24482` (2026-12-16): tooling(ci): split the daily-rows leg over two jobs (#24406 follow-up)
+- [ ] `#24486` (2026-12-15): tooling(parity): balance parity_plan shards by recorded harness seconds
+- [ ] `#24752` (2026-12-16): Speed up tools/ci/source_mtimes.py (one stat per file, skip redundant utime)
+- [ ] `#24790` (2026-12-16): Mojang republished 26.3: cf69ce90
+- [ ] `#24797` (2026-12-15): Synced item tags read only data/minecraft, so a vanilla tag that references a mod's own tag fails to load
+- [ ] `#24875` (2026-12-16): bug(launcher): registry_rustc skips SDK argfile injection when Cargo passes @response_file on Windows
+- [ ] `#24877` (2026-12-16): +963 938 946 892
+
+
+- [ ] `#24879` (2026-12-16): فرحان محمد رشاد الزوبع
+- [ ] `#24901` (2026-12-16): tooling(docs): Unicode book anchors depend on the default Python encoding on Windows
+- [ ] `#24917` (2026-12-16): Tamed wolf stays sitting when owner right-clicks with empty hand (nightly-2026-12-13)
+- [ ] `#24980` (2026-12-17): Mojang republished 26.3: 525e2763
+- [ ] `#24986` (2026-12-18): Launcher's Large Mod List LAG
+- [ ] `#25003` (2026-12-16): cargo horizon-mod: `nightly-<date>-<sha> has no SDK in Horizon's releases list` for every Nightly
+- [ ] `#25021` (2026-12-17): feature(mods): LivingRef::enchantment_level reads a worn enchantment's gameplay level
+- [ ] `#25039` (2026-12-17): Windows client SDK crosses the 90% export limit in horizon_mod_host.dll
+- [ ] `#25041` (2026-12-17): Windows SDK export check accepts a truncated DLL as having zero exports
+- [ ] `#25042` (2026-12-17): fix(mods): follow-ups to #25032 and #25036 (remote smithing call, face_sturdy on an unloaded position)
+- [ ] `#25043` (2026-12-17): Restore the four mod vocabulary re-export lists that fail pr_ready on main
+- [ ] `#25048` (2026-12-17): Windows Git fixtures fail after environment patches in the Python self-check
+- [ ] `#25054` (2026-12-19): request about the updates
+- [ ] `#25056` (2026-12-22): Launcher registry still pins the December 14 index after horizon-mods published newer versions
+- [ ] `#25068` (2026-12-17): Windows chunk conversion test expects a noncanonical retained staging path
+- [ ] `#25075` (2026-12-19): [Port] Port Minecraft 26.4 or upcoming 26.4.1 in rust horizon
+- [ ] `#25093` (2026-12-17): tooling(windows): version-path audit uses the default code page
+- [ ] `#25098` (2026-12-18): Benchmark Client Should Be Hidden or Locked During Benchmark Execution
+- [ ] `#25105` (2026-12-18): Horizon Data Folder Relocation Is Slow and Does Not Accept Folders With Contents
+- [ ] `#25127` (2026-12-18): tooling(tests): two shell-step tests fail where python3 is the Windows Store stub
+- [ ] `#25135` (2026-12-17): Mojang republished 26.3: 8a56e718
+- [ ] `#25137` (2026-12-19): Move Horizon’s additions out of the vanilla client
+- [ ] `#25141` (2026-12-17): ci: restore 26.3 parity-main resource export on the Detroit runner
+- [ ] `#25153` (2026-12-18): Windows workspace Clippy fails on six Unix-only imports, test helpers and bindings
+- [ ] `#25170` (2026-12-18): bug(windows): the LAN configuration deadline test does not finish within its budget
+- [ ] `#25196` (2026-12-18): The native HTTP closed-port test times out before Windows reports refusal
+- [ ] `#25197` (2026-12-19): tooling: test-compile-lock.sh depends on flock -o, which BusyBox flock lacks
+- [ ] `#25216` (2026-12-18): tooling(tests): test_nightly and test_release_train copy python.exe, which does not start off PATH
+- [ ] `#25219` (2026-12-18): tooling(tests): three tests start cargo or rustfmt through tools/ without the toolchain guard
+- [ ] `#25238` (2026-12-21): Native mod SDK is missing for Intel Macs (x86_64-apple-darwin)
+- [ ] `#25240` (2026-12-18): tooling(i18n): every translation keeps horizon.extras.sort_key.tooltip, which en_us.json dropped in #22982
+- [ ] `#25244` (2026-12-18): CI: self-hosted runners are not taking jobs
+- [ ] `#25287` (2026-12-19): tooling: nightly SDK signature test assumes the upstream repository on forks
+- [ ] `#25292` (2026-12-19): tooling(parity): parity_fuzz_probe cannot import on supported Python 3.11
+- [ ] `#25305` (2026-12-19): remote_sync oracle does not compile against 26.4
+- [ ] `#25310` (2026-12-19): Six parity oracles do not compile against 26.4
+- [ ] `#25355` (2026-12-19): An Overworld worker returning can overwrite the End island’s dragon fight
+- [ ] `#25397` (2026-12-19): parity(data packs): a world's data pack can't replace entries of most synchronized registries
+- [ ] `#25402` (2026-12-19): Antidupe WAL repeats watched-map hashing and can report stale checkpoint metrics in the benchmark
+- [ ] `#25408` (2026-12-22): Friends: move the existing social manager facade into private social/manager.rs (R4)
+- [ ] `#25414` (2026-12-19): Parity: use_item_on fails 1 of 5247 cases on main (item velocity differs)
+- [ ] `#25415` (2026-12-19): Parity: item_contents fails with 'Java fixture control failed' on main
+- [ ] `#25417` (2026-12-21): Parity: run_coordinate_feedback fails on main ('That position is not loaded')
+- [ ] `#25457` (2026-12-22): Keep group retaliation on the attacker through target loss and reconnects
+- [ ] `#25505` (2026-12-21): Launcher is extremely laggy.
+- [ ] `#25537` (2026-12-22): Launcher: a Refresh button on the Versions page
+- [ ] `#25573` (2026-12-20): CI: self-hosted runners are not taking jobs
+- [ ] `#25575` (2026-12-20): Standalone benchmark examples fail to compile
+- [ ] `#25607` (2026-12-21): Item predicate `components` (exact match) fails on a component's default value; vanilla reads the prototype
+- [ ] `#25662` (2026-12-21): horizon-ctl: click-at has no middle button, and missing-mods entries lack current_version
+- [ ] `#25714` (2026-12-21): Parity: item_contents Java control expects 2 for leading-colon contents op, 26.4.1 vanilla answers 6
+- [ ] `#25717` (2026-12-21): Parity: music keeps an unplayable event as the current track
+- [ ] `#25718` (2026-12-21): Parity: piglin_brain DAB check expects the pre-#25673 hunted_recently clock
+- [ ] `#25722` (2026-12-21): Parity: pack_screen oracle never updates the hovered entry
+- [ ] `#25728` (2026-12-21): Remove the uncompiled copy of the RandomPos ascent helper
+- [ ] `#25729` (2026-12-21): Remove unused Python helpers in benchmark and parity tooling
+- [ ] `#25739` (2026-12-22): Trim unused direct dependencies from first-party Rust manifests
+- [ ] `#25746` (2026-12-21): Share the repeated nearest-visible-nemesis scan in piglin AI
+- [ ] `#25747` (2026-12-21): Trim unused standard-library imports from first-party Python tools and tests
+- [ ] `#25748` (2026-12-21): Remove unused imports from Java parity oracles
+- [ ] `#25756` (2026-12-21): tooling(client): remove redundant local Clippy allowances in horizon-client
+- [ ] `#25758` (2026-12-21): tooling(world): remove redundant local Clippy allowances in horizon-world
+- [ ] `#25759` (2026-12-21): tooling(support): remove redundant local Clippy allowances in the smaller workspace crates
+- [ ] `#25801` (2026-12-22): Ray-query tests request a two-buffer budget but run with higher stage limits
+- [ ] `#25847` (2026-12-21): refactor(maps): share the decoration vertex and label drawing code
+- [ ] `#25848` (2026-12-22): tooling(launcher): share the poisoned mutex test helper
+- [ ] `#25851` (2026-12-21): tooling(core): move the shape tests to their own module file
+- [ ] `#25860` (2026-12-21): tooling(core): move density interpolation and spline tests into sibling modules
+- [ ] `#25867` (2026-12-21): tooling(lan): exercise guest state reuse without a test-only insertion path
+- [ ] `#25871` (2026-12-21): fix(lang): strip stray zero-width spaces from benchmark strings
+- [ ] `#25872` (2026-12-21): fix(lang): restore UTF-8 in corrupted Cyrillic benchmark strings
+- [ ] `#25885` (2026-12-22): tooling(launcher): move inline tests alongside the launcher modules
+- [ ] `#25886` (2026-12-21): tooling(lan): extract inline LAN tests
+- [ ] `#25916` (2026-12-22): tooling(launcher): share the isolated removal test runner
+- [ ] `#25921` (2026-12-21): tooling(modding): move native client API tests into sibling modules
+- [ ] `#25928` (2026-12-21): tooling(interface): separate dialog and name tests
+- [ ] `#25944` (2026-12-22): tooling(client): separate first person, control and narration tests
+- [ ] `#25948` (2026-12-21): tooling(client): move the world export tests to their own file
+- [ ] `#25954` (2026-12-21): tooling(mod-runtime): separate attachment tests
+- [ ] `#25958` (2026-12-21): tooling(items): separate item JSON tests
+- [ ] `#25968` (2026-12-21): tooling(chunk-store): separate simulated filesystem tests
+- [ ] `#25973` (2026-12-21): parity-main fails before any test: dangling .horizon-prepare.lock link
+- [ ] `#25975` (2026-12-22): test(carriers): share the transfer world fixture
+- [ ] `#25980` (2026-12-22): test(motion): reuse the vanilla motion world fixture
+- [ ] `#25981` (2026-12-22): test(lan): share the vehicle host configuration
+- [ ] `#26005` (2026-12-22): refactor(functions): check scheduled callback presence without binding its value
+- [ ] `#26013` (2026-12-22): refactor(entities): share cat and wolf owner tag writes
+- [ ] `#26014` (2026-12-22): refactor(title): stream matching worlds directly to list queries
+- [ ] `#26021` (2026-12-22): test(functions): reuse the loaded game fixture
+- [ ] `#26028` (2026-12-22): test(commands): reuse the loaded game fixture in data tests
+- [ ] `#26030` (2026-12-22): test(commands): reuse the common loader for command game fixtures
+- [ ] `#26055` (2026-12-22): refactor(advancements): remove the unused breeding trigger closure
+- [ ] `#26056` (2026-12-22): refactor(datafix): drop the unused version read in fix_1493
+- [ ] `#26088` (2026-12-22): refactor(streaming): remove the superseded mailbox drain
+- [ ] `#26095` (2026-12-22): refactor(entities): remove stale dead code allowances on the join-order walk
+- [ ] `#26096` (2026-12-22): refactor(dragon): restore unused code checks for set_native_phase
+- [ ] `#26125` (2026-12-22): test(loot): drop unused roll labels from attribute modifier cases
+- [ ] `#26143` (2026-12-22): test(entities): share the dropped item fixture
+- [ ] `#26148` (2026-12-22): test(lan): ignore the unused command decode error in the pattern
+- [ ] `#26153` (2026-12-22): test(language): separate the language tests from the loader
+- [ ] `#26161` (2026-12-22): test(lan): remove the unused record wrapper in arrivals
+- [ ] `#26162` (2026-12-22): test(lan): skip the unused confirmation record binding
+- [ ] `#26167` (2026-12-22): test(native entities): use the item stack constructor for dropped stone
+- [ ] `#26168` (2026-12-22): test(native session): construct the armor swap stacks directly
+- [ ] `#26178` (2026-12-22): test(lan): share the play connection fixture
+- [ ] `#26185` (2026-12-22): refactor(functions): simplify the optional callback result
+- [ ] `#26186` (2026-12-22): test(antidupe): keep companion IDs local to the initial census
+- [ ] `#26187` (2026-12-22): CI: self-hosted runners are not taking jobs
+- [ ] `#26191` (2026-12-22): test(entities): share the size listener fixture
+- [ ] `#26197` (2026-12-22): test(health): share the optional motion resources loader
+- [ ] `#26203` (2026-12-22): test(chunk-store): share the single-operation fault plan
+- [ ] `#26209` (2026-12-22): test(native geometry): extract the custom geometry tests
+- [ ] `#26213` (2026-12-22): refactor(loot): reuse the item stack constructors for loot entries
+- [ ] `#26214` (2026-12-22): refactor(game): reuse item stack constructors for gifts and starter items
+- [ ] `#26219` (2026-12-22): test(fox): drop the discarded shelter fixture result
+- [ ] `#26223` (2026-12-22): refactor(client): derive the zeroed hand heights
+- [ ] `#26224` (2026-12-22): refactor(tooltips): return the converted stack lines directly
+- [ ] `#26230` (2026-12-22): refactor(items): keep plain stack defaults in one constructor

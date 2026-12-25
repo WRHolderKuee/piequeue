@@ -108,15 +108,17 @@ pub fn block_emission(block: BlockId) -> u8 {
 }
 
 /// Light opacity (how much a light ray loses passing through this block).
-/// Returns `15` for fully opaque blocks.
+/// Matches Vanilla 1.16.1 `AbstractBlock.getOpacity`: opaque full cube = 15,
+/// translucent = 0, water/ice/leaves = 1.
 #[inline]
 pub fn block_opacity(block: BlockId) -> u8 {
     if block.is_opaque() {
         15
     } else {
         match block {
-            BlockId::Water | BlockId::Ice => 2,
-            BlockId::OakLeaves
+            BlockId::Water
+            | BlockId::Ice
+            | BlockId::OakLeaves
             | BlockId::SpruceLeaves
             | BlockId::BirchLeaves
             | BlockId::JungleLeaves
